@@ -2,7 +2,11 @@
 
 App Android (Kotlin + WebView) exclusivo para o Boss GT-1. Pode ser instalado junto do GT1Man (applicationId próprio: `br.axisogai.gt1pedalboard`).
 
-## Estado (v0.5)
+## Estado (v0.6)
+- Busca por IA rápida por padrão (sem pesquisa na web; opção de pesquisar).
+- Conexão MIDI: lista atualiza sozinha ao ligar/desligar, conecta automaticamente, botão Atualizar e diagnóstico de dispositivos.
+
+## v0.5
 - Timbre por IA no estilo do Amplifree: o Claude pesquisa o equipamento original, responde com tabela Original → GT-1, fidelidade das fontes, ajustes de ouvido e fontes, e gera um arquivo `.json`. O app recebe o arquivo (ou texto) pelo Compartilhar e mostra tudo num cartão.
 
 ## v0.3

@@ -33,6 +33,16 @@ class MidiBridge(private val ctx: Context, private val toJs: (String) -> Unit) {
     private val bleFound = LinkedHashMap<String, String>()
     private var scanCb: ScanCallback? = null
 
+    init {
+        mgr.registerDeviceCallback(object : MidiManager.DeviceCallback() {
+            override fun onDeviceAdded(info: MidiDeviceInfo) { toJs("window.onDevices && window.onDevices()") }
+            override fun onDeviceRemoved(info: MidiDeviceInfo) {
+                if (device?.info?.id == info.id) { close(); status("Desconectado: dispositivo removido") }
+                toJs("window.onDevices && window.onDevices()")
+            }
+        }, handler)
+    }
+
     private fun status(msg: String) = toJs("window.onStatus && window.onStatus(" + JSONObject.quote(msg) + ")")
 
     fun listDevices(): String {
@@ -47,7 +57,8 @@ class MidiBridge(private val ctx: Context, private val toJs: (String) -> Unit) {
 
     fun connect(id: Int) {
         val info = mgr.devices.firstOrNull { it.id == id } ?: return status("Dispositivo não encontrado")
-        mgr.openDevice(info, { dev -> if (dev == null) status("Falha ao abrir (permissão?)") else attach(dev) }, handler)
+        status("Abrindo " + (info.properties.getString(MidiDeviceInfo.PROPERTY_NAME) ?: "MIDI") + "…")
+        mgr.openDevice(info, { dev -> if (dev == null) status("Falha ao abrir o dispositivo MIDI") else attach(dev) }, handler)
     }
 
     private fun attach(dev: MidiDevice) {
@@ -63,7 +74,7 @@ class MidiBridge(private val ctx: Context, private val toJs: (String) -> Unit) {
                 }
             })
         }
-        status("Conectado: " + (info.properties.getString(MidiDeviceInfo.PROPERTY_NAME) ?: "MIDI"))
+        status("Conectado: " + (info.properties.getString(MidiDeviceInfo.PROPERTY_NAME) ?: "MIDI") + " (" + info.inputPortCount + " ent / " + info.outputPortCount + " saí)")
     }
 
     /** Junta pedaços de SysEx (F0..F7) e entrega cada mensagem completa ao JS em hexadecimal. */

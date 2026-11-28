@@ -118,7 +118,7 @@ const addr=o=>[BASE[0],BASE[1],o[0],o[1]];
 const hasA=typeof Android!=='undefined';
 const logs=[]; const log=m=>{logs.unshift(m); if(logs.length>40)logs.pop(); const e=document.getElementById('log'); if(e)e.textContent=logs.join('\n')};
 function send(a){const h=hex(a);log('→ '+h); if(hasA)Android.sendSysex(h)}
-window.onStatus=s=>{ST.status=s;const e=document.getElementById('status');if(e)e.textContent=s;log(s)};
+window.onStatus=s=>{ST.status=s;if(/^Conectado/.test(s))ST.connected=true;if(/Falha|Sem conexão|não encontrado/i.test(s))ST.connected=false;const e=document.getElementById('status');if(e)e.textContent=s;log(s)};
 window.onBle=l=>{ST.ble=l;if(ST.view==='chain')render()};
 window.onMidi=h=>{log('← '+h); if(h.startsWith('F0411000000030')&&h.substr(14,2)==='12'){const b=h.match(/../g).map(x=>parseInt(x,16));const a=b.slice(8,12),d=b.slice(12,-2);
  Object.keys(B).forEach(id=>{const o=B[id].off;if(o&&a[2]===o[0]&&a[3]===o[1]){ST.on[id]=d[0]===1;render()}})}};
@@ -127,9 +127,9 @@ function readAll(){Object.keys(B).forEach(id=>{if(B[id].off)send(rq1(addr(B[id].
 const SONG_RE=/^\s*\S.*\S\s+[-–—]\s+\S.*\S\s*$|^\s*\S\s+[-–—]\s+\S\s*$/;
 function allowed(){return Object.keys(B).map(id=>{const b=B[id];const types=b.cat?CAT[b.cat].map(t=>t.name):[b.fixed];
  const kn=b.knobs||(b.cat==='FX'?'depende do tipo (use os nomes do guia do GT-1)':KN[b.cat]);return '- '+id+': tipos = '+types.join(' | ')+'; knobs = '+(Array.isArray(kn)?kn.join(', '):kn)}).join('\n')}
-function buildPrompt(song){return `Crie um timbre para o meu Boss GT-1 que soe como a guitarra de "${song}" (gravação de estúdio, a menos que eu diga o contrário).
+function buildPrompt(song,web){return `Crie um timbre para o meu Boss GT-1 que soe como a guitarra de "${song}" (gravação de estúdio, a menos que eu diga o contrário).
 
-1) Pesquise na web qual equipamento foi realmente usado na gravação (guitarra, pedais, amp, caixa, efeitos). Diga com honestidade a fidelidade das fontes: o que é confirmado, o que vem de um único site de fãs e o que é estimativa.
+1) ${web?'Pesquise na web qual equipamento foi realmente usado na gravação (guitarra, pedais, amp, caixa, efeitos). Diga com honestidade a fidelidade das fontes: o que é confirmado, o que vem de um único site de fãs e o que é estimativa.':'NÃO pesquise na web: responda rápido, só com o que você já sabe sobre o equipamento usado na gravação (guitarra, pedais, amp, caixa, efeitos). Marque claramente como estimativa o que não tiver certeza e deixe "sources" vazio.'}
 2) Traduza cada item para os blocos do GT-1. Use SOMENTE o que o GT-1 tem; se algo não existir (ex.: power amp isolado, microfone da caixa), avise e não invente.
 
 Blocos do GT-1 (ordem padrão: FX1, PDL, OD, PRA, NS, DLY, FV, FX2, REV):
@@ -142,7 +142,7 @@ ${allowed()}
 Se não conseguir criar o arquivo, coloque o mesmo JSON em um bloco de código.`}
 function askClaude(){const el=$('#song');const v=el?el.value:'';
  if(!SONG_RE.test(v)){ST.songErr=true;ST.song=v;render();return}
- ST.songErr=false;ST.song=v.trim();const t=buildPrompt(ST.song);
+ ST.songErr=false;ST.song=v.trim();ST.web=!!($('#web')&&$('#web').checked);const t=buildPrompt(ST.song,ST.web);
  if(hasA)Android.askClaude(t);else{navigator.clipboard&&navigator.clipboard.writeText(t);log('Prompt copiado')}}
 function norm(x){return String(x||'').trim().toUpperCase()}
 function importPatch(text){
@@ -164,14 +164,26 @@ function doImport(text){const r=importPatch(text);ST.importMsg=r.ok?'':r.msg;ren
 window.onShared=()=>{if(!hasA)return;const t=Android.takeShared();if(t)doImport(t)};
 // ---------- UI ----------
 const $=s=>document.querySelector(s);
+const esc=x=>String(x==null?'':x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const arrowSvg=d=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 function render(){ST.view==='chain'?chainView():detailView()}
+function devList(){try{return hasA?JSON.parse(Android.listDevices()):[]}catch(e){return []}}
 function connBar(){
- let usb='';try{if(hasA)usb=JSON.parse(Android.listDevices()).map(d=>`<option value="${d.id}">${d.name}</option>`).join('')}catch(e){}
- const ble=(ST.ble||[]).map(d=>`<option value="${d.address}">${d.name}</option>`).join('');
- return `<div class="card"><div class="row"><select id="dev" style="flex:1;min-width:0">${usb||'<option value="">Nenhum USB</option>'}</select><button onclick="connUsb()">USB</button></div>
+ const d=devList();ST.devs=d;
+ const usb=d.map(x=>`<option value="${x.id}">${esc(x.name)} (${x.inputs} ent / ${x.outputs} saí)</option>`).join('');
+ const ble=(ST.ble||[]).map(x=>`<option value="${x.address}">${esc(x.name)}</option>`).join('');
+ return `<div class="card"><div class="lbl">CONEXÃO MIDI</div>
+ <div class="row" style="margin-top:8px"><select id="dev" style="flex:1;min-width:0">${usb||'<option value="">Nenhum dispositivo MIDI</option>'}</select><button onclick="refreshDevs(true)">Atualizar</button><button onclick="connUsb()">Conectar</button></div>
  <div class="row" style="margin-top:8px"><button onclick="hasA&&Android.scanBle()">Bluetooth</button><select id="ble" style="flex:1;min-width:0">${ble||'<option value="">—</option>'}</select><button onclick="connBle()">Conectar</button></div>
- <div id="status">${ST.status||'Desconectado'}</div></div>`}
+ <div id="status">${ST.status||'Desconectado'}</div>
+ ${d.length?'':'<div class="hint">Nenhum dispositivo MIDI visto pelo Android. Confira: cabo/adaptador OTG de dados, GT-1 ligado, e toque em Atualizar. Se o Android perguntar sobre o acessório USB, aceite.</div>'}
+ <div class="hint">Dispositivos vistos: ${d.length?d.map(x=>esc(x.name)).join(', '):'nenhum'}</div></div>`}
+function refreshDevs(manual){const d=devList();ST.devs=d;
+ if(!ST.connected){const g=d.find(x=>x.inputs>0&&x.outputs>0)||d.find(x=>x.outputs>0||x.inputs>0);
+  if(g&&(ST.autoTry!==g.id||manual)){ST.autoTry=g.id;window.onStatus('Dispositivo encontrado: '+g.name+'. Conectando…');Android.connect(g.id)}
+  else if(manual&&!d.length)window.onStatus('Nenhum dispositivo MIDI encontrado.')}
+ if(ST.view==='chain')render()}
+window.onDevices=()=>refreshDevs(false);
 function connUsb(){const v=parseInt($('#dev').value);if(!isNaN(v)&&hasA)Android.connect(v)}
 function connBle(){const v=$('#ble').value;if(v&&hasA)Android.connectBle(v)}
 const ICON={
@@ -188,7 +200,6 @@ const iconOf=id=>{const k=id==='FX1'||id==='FX2'?'FX':id;return `<svg viewBox="0
 const AR={r:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h15M13 6l6 6-6 6"/></svg>',
  l:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H6M11 6l-6 6 6 6"/></svg>',
  d:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v15M6 13l6 6 6-6"/></svg>'};
-const esc=x=>String(x==null?'':x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function loadedCard(){const L=ST.loaded;
  const gear=L.gear.length?`<div class="lbl" style="margin-top:10px">ORIGINAL → GT-1</div>${L.gear.map(g=>`<div style="margin-top:6px;font-size:13px"><b>${esc(g.original)}</b> → ${esc(g.gt1)}${g.note?`<div style="color:#a3aab3;font-size:12px">${esc(g.note)}</div>`:''}</div>`).join('')}`:'';
  const tips=L.tips.length?`<div class="lbl" style="margin-top:10px">AJUSTES DE OUVIDO</div><ul style="margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.4">${L.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'';
@@ -202,10 +213,11 @@ function chainView(){
  <div class="card"><div class="lbl">TIMBRE POR IA (CLAUDE)</div>
   <input id="song" value="${(ST.song||'').replace(/"/g,'&quot;')}" placeholder="Artista - Música" autocomplete="off" style="user-select:text;-webkit-user-select:text;width:100%;margin-top:8px;height:46px;border-radius:12px;border:1px solid ${ST.songErr?'#e5484d':'#2d3136'};background:#101214;color:#e8eaed;padding:0 12px;font:inherit">
   ${ST.songErr?'<div class="hint" style="color:#ff8f8f">Use o formato: Artista - Música</div>':''}
+  <label class="hint" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="web" ${ST.web?'checked':''}> Pesquisar na web (mais preciso, bem mais lento)</label>
   <div class="row" style="margin-top:8px"><button onclick="askClaude()" style="background:#2f6f4f;border-color:#3d8d65">Pedir ao Claude</button><button onclick="ST.paste=!ST.paste;render()">Colar JSON</button></div>
   ${ST.paste?`<textarea id="pj" placeholder="Cole aqui o JSON recebido" style="user-select:text;-webkit-user-select:text;width:100%;height:110px;margin-top:8px;border-radius:12px;border:1px solid #2d3136;background:#101214;color:#e8eaed;padding:10px;font:12px ui-monospace,monospace"></textarea><button style="margin-top:8px" onclick="ST.paste=false;doImport($('#pj').value)">Carregar</button>`:''}
   ${ST.importMsg?`<div class="hint" style="color:#ff8f8f">${ST.importMsg}</div>`:''}
-  <div class="hint">O Claude pesquisa o equipamento original e gera um arquivo .json. Toque em Compartilhar no arquivo e escolha este app: o timbre é carregado sozinho.</div></div>
+  <div class="hint">Por padrão o Claude responde rápido, sem pesquisar. Ele gera um arquivo .json. Toque em Compartilhar no arquivo e escolha este app: o timbre é carregado sozinho.</div></div>
  <div class="card"><div class="row"><button onclick="send([0xF0,0x7E,0x7F,0x06,0x01,0xF7])">Testar conexão</button></div><div style="height:8px"></div><pre id="log">${logs.join('\n')}</pre></div>`+connBar();
  const c=$('#chain');
  const pos=i=>{const r=Math.floor(i/3);let k=i%3;if(r%2)k=2-k;return {r,k}};
@@ -262,5 +274,5 @@ function detailView(){
 function setType(i){ST.type[ST.sel]=i;ST.open=false;render()}
 function step(d){const n=list(ST.sel).length;setType((ST.type[ST.sel]+d+n)%n)}
 render();
-setTimeout(()=>window.onShared&&window.onShared(),50);
+setTimeout(()=>{window.onShared&&window.onShared();hasA&&refreshDevs(false)},80);
 </script></body></html>
