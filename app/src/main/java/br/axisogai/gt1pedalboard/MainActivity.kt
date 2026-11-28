@@ -14,6 +14,7 @@ import android.app.Activity
 class MainActivity : Activity() {
     private lateinit var web: WebView
     private lateinit var midi: MidiBridge
+    private var shared: String? = null
 
     @SuppressLint("SetJavaScriptEnabled", "AddJavascriptInterface")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,7 +26,17 @@ class MainActivity : Activity() {
         web.webViewClient = WebViewClient()
         midi = MidiBridge(this) { js -> runOnUiThread { web.evaluateJavascript(js, null) } }
         web.addJavascriptInterface(Bridge(), "Android")
+        shared = extractShared(intent)
         web.loadUrl("file:///android_asset/index.html")
+    }
+
+    private fun extractShared(i: Intent?): String? =
+        if (i?.action == Intent.ACTION_SEND && i.type?.startsWith("text/") == true) i.getStringExtra(Intent.EXTRA_TEXT) else null
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        shared = extractShared(intent)
+        if (shared != null) web.evaluateJavascript("window.onShared && window.onShared()", null)
     }
 
     override fun onDestroy() {
@@ -39,6 +50,7 @@ class MainActivity : Activity() {
     }
 
     inner class Bridge {
+        @JavascriptInterface fun takeShared(): String { val t = shared ?: ""; shared = null; return t }
         @JavascriptInterface fun listDevices(): String = midi.listDevices()
         @JavascriptInterface fun connect(id: Int) = midi.connect(id)
         @JavascriptInterface fun scanBle() {
