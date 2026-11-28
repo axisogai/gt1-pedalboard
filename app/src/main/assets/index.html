@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>GT-1 Pedalboard</title>
+<style>
+:root{--bg:#0b0c0e;--panel:#16181b;--line:#2d3136;--txt:#e8eaed;--mut:#a3aab3;--acc:#ff6a2b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;background:radial-gradient(120% 50% at 50% 0%,#23262b 0%,#0b0c0e 62%) no-repeat #0b0c0e;color:var(--txt);font:15px system-ui,sans-serif;min-height:100vh}
+button,select{font:inherit;color:var(--txt);background:#1d2024;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.wrap{padding:12px 16px 40px;max-width:520px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;height:44px}
+.brand{font-weight:800;letter-spacing:.16em;color:var(--acc);font-size:20px}
+.card{background:linear-gradient(180deg,#1d2024,#141619);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:12px}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--mut)}
+#status{font-size:12px;color:var(--mut);margin-top:8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+/* cadeia */
+#chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;touch-action:none;position:relative;margin-top:8px}
+.tile{position:relative;height:96px;border-radius:14px;padding:10px 6px 0;text-align:center;border:1px solid #0a0b0c;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 7px 0 rgba(0,0,0,.38),0 14px 14px rgba(0,0,0,.4);transition:opacity .15s}
+.tile.off{opacity:.55}
+.tile.drag{transform:scale(1.07) rotate(-2deg);z-index:6;box-shadow:0 0 0 3px #ff6a2b,0 18px 28px rgba(0,0,0,.6)}
+.tile .n{position:absolute;left:8px;top:6px;font:700 12px ui-monospace,monospace;opacity:.8}
+.tile .l{font-weight:800;font-size:23px;letter-spacing:.06em;line-height:1.05}
+.tile .t{font-size:11px;font-weight:600;margin-top:4px;line-height:1.15;padding:0 2px}
+.tile .st{position:absolute;left:0;right:0;bottom:6px;font-size:10px;font-weight:700;letter-spacing:.14em}
+.tile .led{position:absolute;top:0;right:0;width:36px;height:36px;display:flex;align-items:center;justify-content:center}
+.tile .led i{width:10px;height:10px;border-radius:50%;border:1px solid #0a0b0c;display:block}
+/* detalhe */
+.dd{display:flex;gap:8px;margin-top:6px}
+.dd .sel{flex:1;min-width:0;height:48px;text-align:left;display:flex;align-items:center;gap:10px}
+.arrow{flex:none;width:40px;height:48px;padding:0;display:flex;align-items:center;justify-content:center}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip.on{background:rgba(255,106,43,.18);border-color:var(--acc);color:#ffd2bd}
+.ddl{position:absolute;z-index:30;left:16px;right:16px;max-height:55vh;overflow-y:auto;border-radius:14px;background:#181b1f;border:1px solid #3a3f46;box-shadow:0 18px 40px rgba(0,0,0,.7);padding:6px}
+.ddl button{display:flex;width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:10px;gap:8px;justify-content:space-between}
+.ddl button.on{background:rgba(255,106,43,.16)}
+.ddl small{color:var(--mut);font-size:11px}
+.pedal{margin-top:12px;border-radius:20px;padding:14px 10px 10px;position:relative;border:1px solid rgba(0,0,0,.5);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -4px 10px rgba(0,0,0,.3),0 7px 0 rgba(0,0,0,.42),0 20px 30px rgba(0,0,0,.6)}
+.pedal .scr{position:absolute;width:10px;height:10px;border-radius:50%;background:linear-gradient(35deg,transparent 44%,rgba(0,0,0,.7) 44% 56%,transparent 56%),radial-gradient(circle at 35% 30%,#fff,#b4bac2 40%,#4a4f57);box-shadow:0 1px 1px rgba(0,0,0,.7),inset 0 0 0 1px rgba(0,0,0,.4)}
+.pedal h2{margin:0;font-size:22px;letter-spacing:.1em;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+.knobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 0;margin-top:10px}
+.knob{display:flex;flex-direction:column;align-items:center;touch-action:none}
+.knob b{font-size:11px;letter-spacing:.06em;margin-top:-2px;text-align:center}
+.knob span{font:700 13px ui-monospace,monospace}
+.sw{display:flex;justify-content:center;margin-top:8px}
+.sw button{border:0;padding:0;background:transparent}
+.desc{font-size:13px;line-height:1.4;color:var(--txt)}
+pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap;max-height:160px;overflow:auto}
+.hint{color:var(--mut);font-size:12px;margin-top:8px}
+.back{height:44px;padding:0 12px;display:flex;align-items:center;gap:6px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mxChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#cfd4da"/><stop offset=".46" stop-color="#6b7078"/><stop offset=".5" stop-color="#2a2d31"/><stop offset=".56" stop-color="#8e949c"/><stop offset=".82" stop-color="#e3e6ea"/><stop offset="1" stop-color="#8a9098"/></linearGradient>
+<linearGradient id="mxChromeR" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#cfd4da"/><stop offset=".46" stop-color="#6b7078"/><stop offset=".5" stop-color="#2a2d31"/><stop offset=".56" stop-color="#8e949c"/><stop offset=".82" stop-color="#e3e6ea"/><stop offset="1" stop-color="#8a9098"/></linearGradient>
+<linearGradient id="mxCyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4f57"/><stop offset=".22" stop-color="#e9ecef"/><stop offset=".38" stop-color="#ffffff"/><stop offset=".62" stop-color="#9aa0a8"/><stop offset="1" stop-color="#34373c"/></linearGradient>
+<linearGradient id="mxCylV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d42"/><stop offset=".25" stop-color="#e9ecef"/><stop offset=".4" stop-color="#ffffff"/><stop offset=".65" stop-color="#9aa0a8"/><stop offset="1" stop-color="#2c2f34"/></linearGradient>
+<radialGradient id="mxDome" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".18" stop-color="#e6e9ed"/><stop offset=".55" stop-color="#9aa0a8"/><stop offset="1" stop-color="#3a3f46"/></radialGradient>
+<radialGradient id="mxSheen" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+<linearGradient id="mxRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+<linearGradient id="mxBlack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4d52"/><stop offset=".45" stop-color="#1b1c1f"/><stop offset="1" stop-color="#08090a"/></linearGradient>
+<linearGradient id="mxShadeV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+<linearGradient id="mxGrilleShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+<linearGradient id="mxBrushed" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset=".3" stop-color="#fff" stop-opacity=".4"/><stop offset=".5" stop-color="#000" stop-opacity=".1"/><stop offset=".72" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+<pattern id="mxMesh" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#2a2c30"/><circle cx="1.5" cy="1.5" r=".9" fill="#8e949c"/></pattern>
+<filter id="mxBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+</defs></svg>
+
+<div class="wrap" id="app"></div>
+<script>
+const CAT={"OD":[{"name":"MID BOOST","cat":"Booster","color":"#e9ecef","ref":"Booster","desc":"Booster com médios marcantes. Ligado antes do amp, serve bem para solos."},{"name":"CLEAN BST","cat":"Booster","color":"#c3c8ce","ref":"Clean Boost","desc":"Booster que também dá um timbre limpo e com punch, mesmo sozinho."},{"name":"TREBLE BST","cat":"Booster","color":"#9aa0a8","ref":"Treble Boost","desc":"Booster de timbre brilhante."},{"name":"CRUNCH","cat":"Overdrive","color":"#d9a441","ref":"Crunch","desc":"Crunch com um toque de distorção de amp."},{"name":"NATURAL OD","cat":"Overdrive","color":"#e6c673","ref":"Overdrive natural","desc":"Overdrive com distorção de resposta natural."},{"name":"WARM OD","cat":"Overdrive","color":"#e0883f","ref":"Overdrive quente","desc":"Overdrive quente."},{"name":"BLUES OD","cat":"Overdrive","color":"#5c96e6","ref":"BOSS BD-2","desc":"Crunch que reproduz com fidelidade os detalhes da palhetada."},{"name":"OD-1","cat":"Overdrive","color":"#f0d04a","ref":"BOSS OD-1","desc":"Modela o som do BOSS OD-1, com distorção doce e suave."},{"name":"T-SCREAM","cat":"Overdrive","color":"#58b04a","ref":"Ibanez TS-808","desc":"Modela um Ibanez TS-808, com drive suave e médios em destaque."},{"name":"TURBO OD","cat":"Overdrive","color":"#f2c230","ref":"BOSS OD-2","desc":"Overdrive de alto ganho do BOSS OD-2."},{"name":"FAT DS","cat":"Distorção","color":"#8f4a3a","ref":"Distorção grossa","desc":"Distorção com som grosso e encorpado."},{"name":"LEAD DS","cat":"Distorção","color":"#b0453a","ref":"Lead","desc":"Une a suavidade de um overdrive à profundidade de uma distorção."},{"name":"METAL DS","cat":"Distorção","color":"#4a4f57","ref":"Metal","desc":"Distorção ideal para riffs pesados."},{"name":"A-DIST","cat":"Distorção","color":"#6a5ad0","ref":"MDP","desc":"Distorção MDP, ideal em toda a faixa de notas da guitarra."},{"name":"DISTORTION","cat":"Distorção","color":"#d98a2b","ref":"Distorção clássica","desc":"Som básico e tradicional de distorção."},{"name":"RAT","cat":"Distorção","color":"#2b2d31","ref":"Proco RAT","desc":"Modela um Proco RAT."},{"name":"GUV DS","cat":"Distorção","color":"#c9a24e","ref":"Marshall GUV’NOR","desc":"Modela um Marshall GUV’NOR."},{"name":"DST+","cat":"Distorção","color":"#e8c23a","ref":"MXR Distortion+","desc":"Modela um MXR DISTORTION+."},{"name":"METAL ZONE","cat":"Distorção","color":"#34302d","ref":"BOSS MT-2","desc":"Do som antigo ao metal pesado, com ampla faixa de timbres."},{"name":"OCT FUZZ","cat":"Fuzz","color":"#7a5bd0","ref":"Octave fuzz","desc":"Fuzz com harmônicos ricos."},{"name":"60S FUZZ","cat":"Fuzz","color":"#e0483f","ref":"Fuzz Face","desc":"Modela um FUZZFACE, com fuzz grosso e encorpado."},{"name":"MUFF FUZZ","cat":"Fuzz","color":"#9aa0a8","ref":"EHX Big Muff π","desc":"Modela um Electro-Harmonix Big Muff π."}],"PRA":[{"name":"NATURAL CLEAN","ref":"Original BOSS · limpo neutro","look":"silver"},{"name":"FULL RANGE","ref":"Original BOSS · banda larga e plana","look":"silver"},{"name":"COMBO CRUNCH","ref":"Original BOSS · combo crunch","look":"tweed"},{"name":"STACK CRUNCH","ref":"Original BOSS · stack 4x12\" crunch","look":"gold"},{"name":"HiGAIN STACK","ref":"Original BOSS · estilo Marshall vintage","look":"gold"},{"name":"POWER DRIVE","ref":"Original BOSS · drive direto","look":"gold"},{"name":"EXTREME LEAD","ref":"Original BOSS · stack suavizado","look":"gold"},{"name":"CORE METAL","ref":"Original BOSS · stack para metal","look":"gold"},{"name":"JC-120","ref":"Roland JC-120","look":"jc"},{"name":"CLEAN TWIN","ref":"Fender Twin Reverb","look":"silver"},{"name":"PRO CRUNCH","ref":"Fender Pro Reverb","look":"silver"},{"name":"TWEED","ref":"Fender Bassman 4x10\"","look":"tweed"},{"name":"DELUXE CRUNCH","ref":"Fender Deluxe Reverb","look":"silver"},{"name":"VO DRIVE","ref":"VOX AC-30TB · drive","look":"vox"},{"name":"VO LEAD","ref":"VOX AC-30TB · lead","look":"vox"},{"name":"MATCH DRIVE","ref":"Matchless D/C-30","look":"vox"},{"name":"BG LEAD","ref":"MESA/Boogie combo · lead","look":"black"},{"name":"BG DRIVE","ref":"MESA/Boogie com Treble Shift","look":"black"},{"name":"MS1959 I","ref":"Marshall 1959 · entrada I","look":"gold"},{"name":"MS1959 I+II","ref":"Marshall 1959 · entradas I+II","look":"gold"},{"name":"R-FIER VINTAGE","ref":"MESA Dual Rectifier · Vintage","look":"black"},{"name":"R-FIER MODERN","ref":"MESA Dual Rectifier · Modern","look":"black"},{"name":"T-AMP LEAD","ref":"Hughes & Kettner Triamp AMP3","look":"black"},{"name":"SLDN","ref":"Soldano SLO-100","look":"black"},{"name":"5150 DRIVE","ref":"Peavey EVH 5150 · lead","look":"red"},{"name":"BGNR UB","ref":"Bogner Uberschall · alto ganho","look":"red"},{"name":"ORNG ROCK","ref":"Orange Rockerverb · canal sujo","look":"orange"}],"DLY":[{"name":"STANDARD","color":"#8fb6ff","desc":"Delay mono simples.","bg":"linear-gradient(160deg,#5b92de,#3f78c4 50%,#2d5a96)","fg":"#04101f"},{"name":"PAN","color":"#7fe0d2","desc":"Delay específico para saída estéreo. O tap time divide o tempo entre os canais L e R.","bg":"linear-gradient(160deg,#5fd0c2,#3fb0a2 50%,#2d8a7e)","fg":"#03201b"},{"name":"REVERSE","color":"#c3a8ff","desc":"O som é reproduzido de trás para frente.","bg":"linear-gradient(160deg,#9677e0,#7d5bd0 50%,#5f40a8)","fg":"#ffffff"},{"name":"ANALOG","color":"#9fe08a","desc":"Som de delay analógico suave. Tempo de 1 a 2000 ms.","bg":"linear-gradient(160deg,#7ccb6a,#58b04a 50%,#3f8a34)","fg":"#06160a"},{"name":"TAPE","color":"#ffd08a","desc":"Oscilação característica do eco de fita. Tempo de 1 a 2000 ms.","bg":"linear-gradient(160deg,#ecd3a1,#d8b676 50%,#b08e4e)","fg":"#2a1808"},{"name":"MODULATE","color":"#7fd8ff","desc":"Delay com uma oscilação agradável no som.","bg":"linear-gradient(160deg,#62c6ee,#3fa8d8 50%,#2a82ad)","fg":"#021822"},{"name":"TERA ECHO","color":"#ffb27f","desc":"Usa MDP para criar uma ambiência e um espaço que variam conforme a dinâmica da palhetada.","bg":"linear-gradient(160deg,#3b3f58,#272a3d 50%,#161826)","fg":"#fff1e8"}],"FX":[{"name":"COMPRESSOR","cat":"Dinâmica","desc":"Sustain longo, igualando o volume do sinal. Também serve como limitador. Tipos: BOSS (BOSS CS-3), HI-BAND, LIGHT, D-COMP (MXR DynaComp), ORANGE (Dan Armstrong Orange Squeezer), FAT, MILD, STEREO.","knobs":["SUSTAIN","ATTACK","TONE","LEVEL"]},{"name":"LIMITER","cat":"Dinâmica","desc":"Atenua níveis altos de entrada para evitar distorção. Tipos: BOSS (limitador estéreo), RACK 160D (dbx 160X), VTG RACK U (UREI 1178).","knobs":["ATTACK","THRESHOLD","RATIO","RELEASE","LEVEL"]},{"name":"T. WAH","cat":"Filtro / EQ","desc":"Wah em que o filtro muda conforme o nível da guitarra.","knobs":["SENS","FREQ","PEAK","LEVEL"]},{"name":"GRAPHIC EQ","cat":"Filtro / EQ","desc":"Equalizador gráfico de sete bandas.","knobs":["100 Hz","200 Hz","400 Hz","800 Hz","1.6 kHz","3.2 kHz","6.4 kHz","LEVEL"]},{"name":"PARA.EQ","cat":"Filtro / EQ","desc":"Equalizador paramétrico de quatro bandas.","knobs":["LOW GAIN","LM FREQ","LM Q","LM GAIN","HM FREQ","HM Q","HM GAIN","HIGH GAIN","LEVEL"]},{"name":"TONE MODIFY","cat":"Filtro / EQ","desc":"Muda o timbre da guitarra conectada. Tipos: FAT, PRESENCE, MILD, TIGHT, ENHANCE e RESO 1–3 (original BOSS).","knobs":["LOW","HIGH","RESONANCE","LEVEL"]},{"name":"GUITAR SIM","cat":"Simulação","desc":"Simula captadores e corpos diferentes para alternar tipos de guitarra usando uma só.","knobs":["LOW","HIGH","BODY","LEVEL"]},{"name":"AC.GTR SIM","cat":"Simulação","desc":"Simula o caráter tonal de um violão.","knobs":["LOW","HIGH","BODY","LEVEL"]},{"name":"AC.PROC","cat":"Simulação","desc":"Muda o som do captador de um violão eletroacústico, com timbre próximo ao de um microfone junto ao instrumento.","knobs":["BASS","MIDDLE","TREBLE","PRESENCE","LEVEL"]},{"name":"SLOW GEAR","cat":"Outros","desc":"Efeito de swell de volume, com som que lembra violino.","knobs":["SENS","RISE TIME","LEVEL"]},{"name":"OCTAVE","cat":"Pitch","desc":"Soma uma nota uma oitava abaixo e outra duas oitavas abaixo.","knobs":["-2 OCT","-1 OCT","DIRECT"]},{"name":"PITCH SHIFTER","cat":"Pitch","desc":"Muda a altura do som original em até duas oitavas, para cima ou para baixo.","knobs":["PITCH","FINE","PRE-DELAY","E.LEVEL","FEEDBACK","D.LEVEL"]},{"name":"HARMONIST","cat":"Pitch","desc":"Analisa a entrada e cria harmonia baseada em escalas diatônicas.","knobs":["HARMONY","PRE-DELAY","E.LEVEL","FEEDBACK","D.LEVEL"]},{"name":"OVERTONE","cat":"Pitch","desc":"Usa MDP para somar novos harmônicos, com ressonância e riqueza.","knobs":["DETUNE","TONE","UPPER","LOWER","D.LEVEL"]},{"name":"FEEDBACKER","cat":"Outros","desc":"Gera uma performance de microfonia (feedback).","knobs":["DEPTH","TRIGGER"]},{"name":"PHASER","cat":"Modulação","desc":"Soma partes com fase diferente ao som direto, com efeito de redemoinho.","knobs":["RATE","DEPTH","RESONANCE","MANUAL","LEVEL"]},{"name":"FLANGER","cat":"Modulação","desc":"Flanger com som torcido, de jato de avião.","knobs":["RATE","DEPTH","RESONANCE","MANUAL","LOW CUT","LEVEL"]},{"name":"TREMOLO","cat":"Modulação","desc":"Variação cíclica de volume.","knobs":["RATE","DEPTH","WAVE","LEVEL"]},{"name":"ROTARY","cat":"Modulação","desc":"Efeito de alto-falante rotativo.","knobs":["RATE SLOW","RATE FAST","TRANSITION","BALANCE","LEVEL"]},{"name":"UNI-V","cat":"Modulação","desc":"Modela um Uni-Vibe. Parece um phaser, mas com varredura que um phaser não produz.","knobs":["RATE","DEPTH","LEVEL"]},{"name":"VIBRATO","cat":"Modulação","desc":"Vibrato por leve modulação da altura.","knobs":["RATE","DEPTH","RISE TIME","LEVEL"]},{"name":"CHORUS","cat":"Modulação","desc":"Soma um som levemente desafinado, dando profundidade e amplitude.","knobs":["RATE","DEPTH","LOW CUT","HIGH CUT","E.LEVEL"]},{"name":"SUB DELAY","cat":"Outros","desc":"Delay de até 1.000 ms, útil para engordar o som.","knobs":["TIME","FEEDBACK","HIGH CUT","E.LEVEL","D.LEVEL"]}],"REV":[{"name":"AMBIENCE","ref":"Microfone ambiente","desc":"Simula um microfone de ambiência (distante da fonte). Em vez de enfatizar a reverberação, dá sensação de abertura e profundidade.","color":"#9fe08a"},{"name":"ROOM","ref":"Sala pequena","desc":"Reverberação de uma sala pequena, com reverberações quentes.","color":"#e0a35a"},{"name":"HALL 1","ref":"Sala de concerto","desc":"Reverberação de sala de concerto, clara e espaçosa.","color":"#7fb6ff"},{"name":"HALL 2","ref":"Sala de concerto","desc":"Reverberação de sala de concerto, suave.","color":"#5c8fe0"},{"name":"PLATE","ref":"Placa metálica","desc":"Simula reverb de placa: som metálico com agudos marcantes.","color":"#c3a8ff"},{"name":"SPRING","ref":"Mola de amp","desc":"Simula a reverb de mola embutida em amps de guitarra.","color":"#e0483f"},{"name":"MODULATE","ref":"Hall com ondulação","desc":"Soma a ondulação do hall reverb para um som extremamente agradável.","color":"#62c6ee"},{"name":"DELAY","ref":"Delay no reverb","desc":"Soma um som atrasado ao som direto, dando corpo ou efeitos especiais.","color":"#ffd08a"}],"PDL":[{"name":"CRY WAH","ref":"Cry Baby, anos 70","desc":"Modela o pedal de wah CRY BABY, popular nos anos 70.","color":"#c9d0d8"},{"name":"VO WAH","ref":"VOX V846","desc":"Modela o som do VOX V846.","color":"#d9b36a"},{"name":"FAT WAH","ref":"Timbre encorpado","desc":"Wah com timbre marcante e encorpado.","color":"#e0883f"},{"name":"LIGHT WAH","ref":"Refinado","desc":"Wah refinado, sem características incomuns.","color":"#9fe08a"},{"name":"7STR WAH","ref":"Para 7 cordas e barítonos","desc":"Wah expandido com faixa variável, compatível com guitarras de sete cordas e barítonos.","color":"#7fb6ff"},{"name":"RESO WAH","ref":"Ressonância de sintetizador","desc":"Efeito original que reforça as ressonâncias características de filtros de sintetizadores analógicos.","color":"#c3a8ff"},{"name":"PEDAL BEND","ref":"Pitch bend no pedal","desc":"Faz um pitch bend com o pedal. Como o som é analisado, não funciona com acordes (dois ou mais sons juntos).","color":"#e0483f"}]};
+const FOOT=`<svg width="66" height="66" viewBox="0 0 84 84" aria-hidden="true" style="display:block;overflow:visible">
+<ellipse cx="42" cy="70" rx="31" ry="9" fill="#000" fill-opacity=".6" filter="url(#mxBlur)"/>
+<polygon points="42,9 69,25 69,57 42,73 15,57 15,25" fill="url(#mxChrome)" stroke="#15171a" stroke-width="1.5"/>
+<polygon points="42,9 69,25 42,41 15,25" fill="#fff" fill-opacity=".35"/>
+<polygon points="69,25 69,57 42,73 42,41" fill="#000" fill-opacity=".3"/>
+<polygon points="15,25 42,41 42,73 15,57" fill="#fff" fill-opacity=".08"/>
+<circle cx="42" cy="41" r="24" fill="url(#mxChromeR)" stroke="#1a1c1f" stroke-width="1.2"/>
+<circle cx="42" cy="41" r="19" fill="url(#mxCyl)" stroke="#1a1c1f" stroke-width="1"/>
+<circle cx="42" cy="41" r="19" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3" stroke-dasharray="1.1 1.9"/>
+<circle cx="42" cy="42" r="14.5" fill="#000" fill-opacity=".45" filter="url(#mxBlur)"/>
+<circle cx="42" cy="40" r="14.5" fill="url(#mxDome)" stroke="#2a2d31" stroke-width="1"/>
+<ellipse cx="37" cy="33.5" rx="6.5" ry="3.6" fill="#fff" fill-opacity=".85" transform="rotate(-25 37 33.5)"/>
+<circle cx="42" cy="40" r="14" fill="none" stroke="url(#mxRim)" stroke-width="1.2"/>
+</svg>`;
+// ---------- blocos ----------
+const B={
+ FX1:{n:'FX1',cat:'FX',bg:'linear-gradient(160deg,#52c4b6,#3fb0a2 50%,#2d8a7e)',fg:'#04201c',def:'CHORUS',off:[0x01,0x40]},
+ PDL:{n:'PDL',cat:'PDL',bg:'linear-gradient(160deg,#dfe3e8,#c3c8ce 50%,#8e949c)',fg:'#101214',def:'CRY WAH',off:[0x06,0x20]},
+ OD :{n:'OD', cat:'OD', bg:'linear-gradient(160deg,#72c862,#58b04a 50%,#3f8a34)',fg:'#06160a',def:'T-SCREAM',off:[0x00,0x30]},
+ PRA:{n:'PRA',cat:'PRA',bg:'linear-gradient(160deg,#e6c673,#d3ae5a 50%,#a5833a)',fg:'#1a1205',def:'HiGAIN STACK',off:[0x00,0x50]},
+ NS :{n:'NS', cat:null, bg:'linear-gradient(160deg,#737a82,#5b6168 50%,#40454b)',fg:'#ffffff',fixed:'Noise Suppr.',knobs:['THRESHOLD','RELEASE'],off:null},
+ DLY:{n:'DLY',cat:'DLY',bg:'linear-gradient(160deg,#5b92de,#3f78c4 50%,#2d5a96)',fg:'#ffffff',def:'ANALOG',off:null},
+ FV :{n:'FV', cat:null, bg:'linear-gradient(160deg,#e9ecef,#c3c8ce 50%,#969ca4)',fg:'#101214',fixed:'Foot Volume',knobs:['MIN','MAX','LEVEL'],off:null},
+ FX2:{n:'FX2',cat:'FX',bg:'linear-gradient(160deg,#f7a252,#f08a2c 50%,#c36b17)',fg:'#1d0d02',def:'PHASER',off:null},
+ REV:{n:'REV',cat:'REV',bg:'linear-gradient(160deg,#9677e0,#7d5bd0 50%,#5f40a8)',fg:'#ffffff',def:'PLATE',off:[0x06,0x10]}
+};
+const KN={OD:['DRIVE','TONE','E.LEVEL'],PRA:['GAIN','BASS','MIDDLE','TREBLE','PRESENCE','LEVEL'],DLY:['TIME','FEEDBACK','HIGH CUT','E.LEVEL'],REV:['TIME','PRE-DELAY','LOW CUT','HIGH CUT','E.LEVEL'],PDL:['PEDAL POS','MIN','MAX','E.LEVEL']};
+const ST={order:['FX1','PDL','OD','PRA','NS','DLY','FV','FX2','REV'],on:{},type:{},val:{},view:'chain',sel:null,open:false};
+Object.keys(B).forEach(id=>{ST.on[id]=['OD','PRA','NS','DLY','REV'].includes(id); const b=B[id]; ST.type[id]=b.cat?Math.max(0,CAT[b.cat].findIndex(t=>t.name===b.def)):0});
+const list=id=>B[id].cat?CAT[B[id].cat]:null;
+const cur=id=>{const l=list(id);return l?l[ST.type[id]]:{name:B[id].fixed,ref:''}};
+const knobsOf=id=>{const b=B[id]; if(b.knobs) return b.knobs; if(b.cat==='FX'){const k=cur(id).knobs||[];return k.slice(0,6)} return KN[b.cat]};
+const val=(id,k)=>{const key=id+':'+k; return ST.val[key]===undefined?50:ST.val[key]};
+// ---------- SysEx ----------
+const BASE=[0x60,0x00], HDR=[0x41,0x10,0x00,0x00,0x00,0x30];
+const cks=a=>{let s=0;a.forEach(x=>s+=x);return (128-(s%128))%128};
+const hex=a=>a.map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
+const dt1=(ad,d)=>{const b=[...ad,...d];return [0xF0,...HDR,0x12,...b,cks(b),0xF7]};
+const rq1=(ad,sz)=>{const b=[...ad,0,0,0,sz];return [0xF0,...HDR,0x11,...b,cks(b),0xF7]};
+const addr=o=>[BASE[0],BASE[1],o[0],o[1]];
+const hasA=typeof Android!=='undefined';
+const logs=[]; const log=m=>{logs.unshift(m); if(logs.length>40)logs.pop(); const e=document.getElementById('log'); if(e)e.textContent=logs.join('\n')};
+function send(a){const h=hex(a);log('→ '+h); if(hasA)Android.sendSysex(h)}
+window.onStatus=s=>{ST.status=s;const e=document.getElementById('status');if(e)e.textContent=s;log(s)};
+window.onBle=l=>{ST.ble=l;if(ST.view==='chain')render()};
+window.onMidi=h=>{log('← '+h); if(h.startsWith('F0411000000030')&&h.substr(14,2)==='12'){const b=h.match(/../g).map(x=>parseInt(x,16));const a=b.slice(8,12),d=b.slice(12,-2);
+ Object.keys(B).forEach(id=>{const o=B[id].off;if(o&&a[2]===o[0]&&a[3]===o[1]){ST.on[id]=d[0]===1;render()}})}};
+function toggle(id){ST.on[id]=!ST.on[id];const o=B[id].off;if(o)send(dt1(addr(o),[ST.on[id]?1:0]));render()}
+function readAll(){Object.keys(B).forEach(id=>{if(B[id].off)send(rq1(addr(B[id].off),1))})}
+function askClaude(){const t='Estou configurando um Boss GT-1. Cadeia: '+ST.order.map(id=>id+' '+cur(id).name+(ST.on[id]?' (ligado)':' (desligado)')).join(' → ')+'. Quero o timbre de: ____ . Sugira tipos e ajustes só com modelos do GT-1.';
+ if(hasA)Android.askClaude(t); else navigator.clipboard&&navigator.clipboard.writeText(t)}
+// ---------- UI ----------
+const $=s=>document.querySelector(s);
+const arrowSvg=d=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+function render(){ST.view==='chain'?chainView():detailView()}
+function connBar(){
+ let usb='';try{if(hasA)usb=JSON.parse(Android.listDevices()).map(d=>`<option value="${d.id}">${d.name}</option>`).join('')}catch(e){}
+ const ble=(ST.ble||[]).map(d=>`<option value="${d.address}">${d.name}</option>`).join('');
+ return `<div class="card"><div class="row"><select id="dev" style="flex:1;min-width:0">${usb||'<option value="">Nenhum USB</option>'}</select><button onclick="connUsb()">USB</button></div>
+ <div class="row" style="margin-top:8px"><button onclick="hasA&&Android.scanBle()">Bluetooth</button><select id="ble" style="flex:1;min-width:0">${ble||'<option value="">—</option>'}</select><button onclick="connBle()">Conectar</button></div>
+ <div id="status">${ST.status||'Desconectado'}</div></div>`}
+function connUsb(){const v=parseInt($('#dev').value);if(!isNaN(v)&&hasA)Android.connect(v)}
+function connBle(){const v=$('#ble').value;if(v&&hasA)Android.connectBle(v)}
+function chainView(){
+ $('#app').innerHTML=`<div class="top"><div class="brand">GT-1 PEDALBOARD</div><button onclick="readAll()">Ler</button></div>
+ <div class="lbl" style="margin:10px 2px 0">CADEIA · TOQUE PARA EDITAR · SEGURE E ARRASTE PARA MOVER</div><div id="chain"></div>
+ <div class="card"><div class="row"><button onclick="askClaude()">Perguntar ao Claude</button><button onclick="send([0xF0,0x7E,0x7F,0x06,0x01,0xF7])">Testar conexão</button></div><div style="height:8px"></div><pre id="log">${logs.join('\n')}</pre></div>`+connBar();
+ const c=$('#chain');
+ ST.order.forEach((id,i)=>{const b=B[id],on=ST.on[id],el=document.createElement('div');
+  el.className='tile'+(on?'':' off');el.dataset.id=id;el.style.background=b.bg;el.style.color=b.fg;
+  el.innerHTML=`<span class="n">${i+1}</span><div class="l">${b.n}</div><div class="t">${cur(id).name}</div><span class="led" data-led="1"><i style="background:${on?'#4cdc7a':'#3a3f46'};box-shadow:${on?'0 0 8px #4cdc7a':'none'}"></i></span><div class="st">${on?'ON':'OFF'}</div>`;
+  attachTile(el);c.appendChild(el)})}
+function attachTile(el){let t=null,drag=false,sx=0,sy=0,moved=false;const c=$('#chain');
+ const hit=(x,y,skip)=>[...c.children].find(k=>k!==skip&&(r=>x>r.left&&x<r.right&&y>r.top&&y<r.bottom)(k.getBoundingClientRect()));
+ el.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;drag=false;moved=false;t=setTimeout(()=>{drag=true;el.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(_){};navigator.vibrate&&navigator.vibrate(15)},350)});
+ el.addEventListener('pointermove',e=>{if(!drag){if(Math.hypot(e.clientX-sx,e.clientY-sy)>8){clearTimeout(t);moved=true}return}
+  el.style.transform=`translate(${e.clientX-sx}px,${e.clientY-sy}px) scale(1.07) rotate(-2deg)`;
+  const o=hit(e.clientX,e.clientY,el); [...c.children].forEach(k=>k.style.outline=''); if(o)o.style.outline='2px dashed #ff6a2b'});
+ el.addEventListener('pointerup',e=>{clearTimeout(t);
+  if(drag){el.style.pointerEvents='none';const o=hit(e.clientX,e.clientY,el);el.style.pointerEvents='';
+   if(o){const a=ST.order.indexOf(el.dataset.id),b=ST.order.indexOf(o.dataset.id);ST.order.splice(b,0,ST.order.splice(a,1)[0])}render();return}
+  if(moved)return;
+  if(e.target.closest('[data-led]'))toggle(el.dataset.id); else{ST.sel=el.dataset.id;ST.view='detail';ST.open=false;render()}});
+ el.addEventListener('pointercancel',()=>{clearTimeout(t);if(drag)render()})}
+function knobSvg(v,fg){const a=-135+270*v/100;
+ const pt=(a,r)=>{const t=a*Math.PI/180;return [38+r*Math.sin(t),38-r*Math.cos(t)]};
+ let tk='';for(let i=0;i<=10;i++){const aa=-135+27*i,p=pt(aa,30),q=pt(aa,35);tk+=`M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}`}
+ return `<svg width="72" height="72" viewBox="0 0 76 76" overflow="visible"><path d="${tk}" stroke="${fg}" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+ <circle cx="38" cy="43" r="25" fill="#000" fill-opacity=".5" filter="url(#mxBlur)"/><circle cx="38" cy="38" r="25" fill="#1b1d20" stroke="#0a0b0d" stroke-width="1.5"/>
+ <circle cx="38" cy="38" r="25" fill="url(#mxSheen)"/><circle cx="38" cy="38" r="24.2" fill="none" stroke="url(#mxRim)" stroke-width="1.4"/>
+ <circle cx="38" cy="38" r="21" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-dasharray="1.2 1.8"/>
+ <g transform="rotate(${a} 38 38)"><rect x="36.5" y="15" width="3" height="13" rx="1.5" fill="#f4efe3"/></g></svg>`}
+function detailView(){
+ const id=ST.sel,b=B[id],l=list(id),c=cur(id),on=ST.on[id];
+ const knobs=knobsOf(id)||[];
+ let rows='';if(ST.open&&l)rows=`<div class="ddl" style="top:140px">${l.map((t,i)=>`<button class="${i===ST.type[id]?'on':''}" onclick="setType(${i})"><span>${t.name}</span><small>${t.cat||t.ref||''}</small></button>`).join('')}</div>`;
+ $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
+ ${l?`<div class="dd"><button class="arrow" onclick="step(-1)">${arrowSvg('M15 6l-6 6 6 6')}</button><button class="sel" onclick="ST.open=!ST.open;render()"><span style="flex:1;font-weight:800;letter-spacing:.06em;font-size:18px">${c.name}</span><span class="lbl">${l.length} tipos ▾</span></button><button class="arrow" onclick="step(1)">${arrowSvg('M9 6l6 6-6 6')}</button></div>
+ <div class="strip" id="strip">${l.map((t,i)=>`<button class="chip ${i===ST.type[id]?'on':''}" onclick="setType(${i})">${t.name}</button>`).join('')}</div>`:''}
+ <div class="pedal" style="background:${b.bg};color:${b.fg}">
+  <span class="scr" style="left:10px;top:10px"></span><span class="scr" style="right:10px;top:10px"></span>
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:0 8px"><h2>${l?c.name:b.fixed}</h2>
+  <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em">${on?'LIGADO':'DESLIGADO'}<i style="width:14px;height:14px;border-radius:50%;border:1px solid #0a0b0d;display:block;background:${on?'#4cdc7a':'#3a3f46'};box-shadow:${on?'0 0 10px #4cdc7a':'none'}"></i></div></div>
+  <div class="knobs">${knobs.map(k=>`<div class="knob" data-k="${k}">${knobSvg(val(id,k),b.fg)}<b>${k}</b><span>${val(id,k)}</span></div>`).join('')}</div>
+  <div class="sw"><button onclick="toggle('${id}')" aria-label="Ligar ou desligar">${FOOT}</button></div>
+ </div>
+ <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div>
+ <div class="hint">Os ajustes por enquanto ficam só no app: o envio dos tipos e knobs ao GT-1 entra depois de validarmos os endereços.${b.off?'':' Este bloco também ainda não liga/desliga o GT-1.'}</div></div>${rows}`;
+ document.querySelectorAll('.knob').forEach(el=>{let y0=0,v0=0,act=false;const k=el.dataset.k;
+  el.addEventListener('pointerdown',e=>{act=true;y0=e.clientY;v0=val(id,k);el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{if(!act)return;const v=Math.max(0,Math.min(100,Math.round(v0+(y0-e.clientY)/2)));ST.val[id+':'+k]=v;
+   el.querySelector('span').textContent=v;el.querySelector('svg').outerHTML=knobSvg(v,b.fg)});
+  el.addEventListener('pointerup',()=>act=false);el.addEventListener('pointercancel',()=>act=false)});
+ const s=$('#strip');if(s){const a=s.querySelector('.on');a&&s.scrollTo({left:a.offsetLeft-60})}}
+function setType(i){ST.type[ST.sel]=i;ST.open=false;render()}
+function step(d){const n=list(ST.sel).length;setType((ST.type[ST.sel]+d+n)%n)}
+render();
+</script></body></html>

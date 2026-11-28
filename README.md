@@ -1,0 +1,20 @@
+# GT-1 Pedalboard
+
+App Android (Kotlin + WebView) exclusivo para o Boss GT-1. Pode ser instalado junto do GT1Man (applicationId próprio: `br.axisogai.gt1pedalboard`).
+
+## Estado (v0.2)
+- Tela de edição por bloco: tipos (dropdown, setas ◀ ▶ e faixa horizontal), knobs arrastáveis, pedal de pisar cromado. Catálogo de tipos do guia do GT-1.
+- Tipos e knobs ainda só no app (sem envio SysEx).
+
+## v0.1 – teste de conexão
+- Tela da cadeia com 9 blocos, cores de pedal, toque liga/desliga, segurar e arrastar reordena (só visual).
+- Conexão MIDI por USB (OTG) e por Bluetooth (BLE-MIDI, **não testado**).
+- "Testar conexão" envia Identity Request; "Ler do GT-1" envia RQ1 dos blocos com endereço conhecido.
+- "Perguntar ao Claude" abre o app do Claude (compartilhar texto) ou o site, sem API.
+
+## Atenção: endereços SysEx
+Os endereços de liga/desliga (OD/DS, Preamp, FX1, Pedal, Reverb) vêm da tabela do GT1Man com base **assumida** `0x60000000`. Rode "Ler do GT-1" e confira o log. Delay, NS, FV, FX2 e ordem da cadeia ainda não têm endereço.
+
+## Compilar
+O GitHub Actions compila sozinho a cada push (aba Actions → artefato `gt1-pedalboard-debug`). Para publicar em Releases: `git tag v0.1.0 && git push --tags`.
+Local: `gradle :app:assembleDebug` (JDK 17 + Android SDK).
