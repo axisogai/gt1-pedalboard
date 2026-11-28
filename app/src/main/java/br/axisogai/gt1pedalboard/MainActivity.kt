@@ -30,8 +30,22 @@ class MainActivity : Activity() {
         web.loadUrl("file:///android_asset/index.html")
     }
 
-    private fun extractShared(i: Intent?): String? =
-        if (i?.action == Intent.ACTION_SEND && i.type?.startsWith("text/") == true) i.getStringExtra(Intent.EXTRA_TEXT) else null
+    private fun extractShared(i: Intent?): String? {
+        if (i?.action != Intent.ACTION_SEND) return null
+        val text = i.getStringExtra(Intent.EXTRA_TEXT)
+        if (!text.isNullOrBlank()) return text
+        @Suppress("DEPRECATION")
+        val uri: Uri? = i.getParcelableExtra(Intent.EXTRA_STREAM)
+        if (uri != null) {
+            try {
+                contentResolver.openInputStream(uri)?.use { ins ->
+                    val bytes = ins.readBytes()
+                    if (bytes.size <= 1_000_000) return String(bytes, Charsets.UTF_8)
+                }
+            } catch (e: Exception) { /* sem acesso ao arquivo */ }
+        }
+        return null
+    }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
