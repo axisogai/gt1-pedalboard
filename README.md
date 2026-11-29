@@ -2,7 +2,10 @@
 
 App Android (Kotlin + WebView) exclusivo para o Boss GT-1. Pode ser instalado junto do GT1Man (applicationId próprio: `br.axisogai.gt1pedalboard`).
 
-## Estado (v0.6)
+## Estado (v0.7)
+- USB direto pelo UsbManager (como o GT1Man): procura interface MIDI Streaming (classe 1/subclasse 3), pede permissão USB e fala USB-MIDI por conta própria. O caminho do MidiManager do Android continua como alternativa.
+
+## v0.6
 - Busca por IA rápida por padrão (sem pesquisa na web; opção de pesquisar).
 - Conexão MIDI: lista atualiza sozinha ao ligar/desligar, conecta automaticamente, botão Atualizar e diagnóstico de dispositivos.
 

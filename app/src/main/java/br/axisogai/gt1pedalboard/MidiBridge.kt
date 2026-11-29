@@ -1,13 +1,24 @@
 package br.axisogai.gt1pedalboard
 
 import android.annotation.SuppressLint
+import android.app.PendingIntent
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
 import android.bluetooth.le.ScanCallback
 import android.bluetooth.le.ScanFilter
 import android.bluetooth.le.ScanResult
 import android.bluetooth.le.ScanSettings
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.hardware.usb.UsbConstants
+import android.hardware.usb.UsbDevice
+import android.hardware.usb.UsbDeviceConnection
+import android.hardware.usb.UsbEndpoint
+import android.hardware.usb.UsbInterface
+import android.hardware.usb.UsbManager
+import android.os.Build
 import android.media.midi.MidiDevice
 import android.media.midi.MidiDeviceInfo
 import android.media.midi.MidiInputPort
@@ -33,7 +44,120 @@ class MidiBridge(private val ctx: Context, private val toJs: (String) -> Unit) {
     private val bleFound = LinkedHashMap<String, String>()
     private var scanCb: ScanCallback? = null
 
+    // ---- USB host direto (mesmo caminho do GT1Man): interface MIDI Streaming (classe 1, subclasse 3) ----
+    private val usb = ctx.getSystemService(Context.USB_SERVICE) as UsbManager
+    private val USB_BASE = 100000
+    private val ACTION_PERM = ctx.packageName + ".USB_PERMISSION"
+    private var usbConn: UsbDeviceConnection? = null
+    private var usbIface: UsbInterface? = null
+    private var usbOut: UsbEndpoint? = null
+    @Volatile private var usbRun = false
+
+    private val usbRx = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) {
+            when (i.action) {
+                ACTION_PERM -> {
+                    @Suppress("DEPRECATION")
+                    val d: UsbDevice? = i.getParcelableExtra(UsbManager.EXTRA_DEVICE)
+                    if (d != null && i.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)) openUsb(d)
+                    else status("Permissão USB negada")
+                }
+                UsbManager.ACTION_USB_DEVICE_DETACHED -> {
+                    closeUsb(); status("Desconectado: USB removido")
+                    toJs("window.onDevices && window.onDevices()")
+                }
+                UsbManager.ACTION_USB_DEVICE_ATTACHED -> toJs("window.onDevices && window.onDevices()")
+            }
+        }
+    }
+
+    private fun midiIface(d: UsbDevice): UsbInterface? {
+        for (i in 0 until d.interfaceCount) {
+            val f = d.getInterface(i)
+            if (f.interfaceClass == 1 && f.interfaceSubclass == 3) {
+                for (e in 0 until f.endpointCount) {
+                    if (f.getEndpoint(e).type == UsbConstants.USB_ENDPOINT_XFER_BULK) return f
+                }
+            }
+        }
+        return null
+    }
+
+    private fun connectUsb(id: Int) {
+        val d = usb.deviceList.values.firstOrNull { it.deviceId == id - USB_BASE } ?: return status("Dispositivo USB não encontrado")
+        if (usb.hasPermission(d)) { openUsb(d); return }
+        val flags = PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0)
+        val pi = PendingIntent.getBroadcast(ctx, 0, Intent(ACTION_PERM).setPackage(ctx.packageName), flags)
+        status("Aguardando permissão USB… (aceite o aviso do Android)")
+        usb.requestPermission(d, pi)
+    }
+
+    private fun openUsb(d: UsbDevice) {
+        val f = midiIface(d) ?: return status("Este dispositivo USB não tem interface MIDI")
+        val c = usb.openDevice(d) ?: return status("Falha ao abrir o dispositivo USB")
+        if (!c.claimInterface(f, true)) { c.close(); return status("Falha ao reivindicar a interface MIDI") }
+        var epIn: UsbEndpoint? = null
+        var epOut: UsbEndpoint? = null
+        for (k in 0 until f.endpointCount) {
+            val ep = f.getEndpoint(k)
+            if (ep.type == UsbConstants.USB_ENDPOINT_XFER_BULK) {
+                if (ep.direction == UsbConstants.USB_DIR_IN) epIn = ep else epOut = ep
+            }
+        }
+        close()
+        usbConn = c; usbIface = f; usbOut = epOut; usbRun = true
+        if (epIn != null) {
+            val ep = epIn
+            Thread {
+                val buf = ByteArray(maxOf(ep.maxPacketSize, 64))
+                while (usbRun) {
+                    val n = c.bulkTransfer(ep, buf, buf.size, 100)
+                    var o = 0
+                    while (n > 0 && o + 4 <= n) {
+                        val len = when (buf[o].toInt() and 0x0F) { 4, 7 -> 3; 6 -> 2; 5 -> 1; else -> 0 }
+                        if (len > 0) feed(buf, o + 1, len)
+                        o += 4
+                    }
+                }
+            }.start()
+        }
+        status("Conectado (USB): " + (d.productName ?: "MIDI") + " [" + String.format("%04X:%04X", d.vendorId, d.productId) + "]")
+    }
+
+    /** Converte SysEx (F0 ... F7) em pacotes USB-MIDI de 4 bytes e envia. */
+    private fun sendUsb(b: ByteArray) {
+        val c = usbConn ?: return status("Sem conexão")
+        val ep = usbOut ?: return status("Sem porta de saída USB")
+        val out = ByteArrayOutputStream()
+        var i = 0
+        while (i < b.size) {
+            val rem = b.size - i
+            val n = minOf(3, rem)
+            val cin = if (rem <= 3) 4 + n else 4
+            out.write(cin)
+            for (k in 0 until 3) out.write(if (k < n) b[i + k].toInt() and 0xFF else 0)
+            i += n
+        }
+        val data = out.toByteArray()
+        var off = 0
+        while (off < data.size) {
+            val n = minOf(64, data.size - off)
+            c.bulkTransfer(ep, data, off, n, 1000)
+            off += n
+        }
+    }
+
+    private fun closeUsb() {
+        usbRun = false
+        try { usbIface?.let { usbConn?.releaseInterface(it) }; usbConn?.close() } catch (_: Exception) {}
+        usbConn = null; usbIface = null; usbOut = null
+    }
+
     init {
+        val f = IntentFilter().apply {
+            addAction(ACTION_PERM); addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED); addAction(UsbManager.ACTION_USB_DEVICE_DETACHED)
+        }
+        if (Build.VERSION.SDK_INT >= 33) ctx.registerReceiver(usbRx, f, Context.RECEIVER_NOT_EXPORTED) else ctx.registerReceiver(usbRx, f)
         mgr.registerDeviceCallback(object : MidiManager.DeviceCallback() {
             override fun onDeviceAdded(info: MidiDeviceInfo) { toJs("window.onDevices && window.onDevices()") }
             override fun onDeviceRemoved(info: MidiDeviceInfo) {
@@ -47,6 +171,12 @@ class MidiBridge(private val ctx: Context, private val toJs: (String) -> Unit) {
 
     fun listDevices(): String {
         val arr = JSONArray()
+        for (d in usb.deviceList.values) {
+            if (midiIface(d) != null) {
+                arr.put(JSONObject().put("id", USB_BASE + d.deviceId).put("name", (d.productName ?: "USB MIDI") + " (USB)")
+                    .put("inputs", 1).put("outputs", 1))
+            }
+        }
         for (info in mgr.devices) {
             val name = info.properties.getString(MidiDeviceInfo.PROPERTY_NAME) ?: "MIDI"
             arr.put(JSONObject().put("id", info.id).put("name", name)
@@ -56,6 +186,7 @@ class MidiBridge(private val ctx: Context, private val toJs: (String) -> Unit) {
     }
 
     fun connect(id: Int) {
+        if (id >= USB_BASE) { connectUsb(id); return }
         val info = mgr.devices.firstOrNull { it.id == id } ?: return status("Dispositivo não encontrado")
         status("Abrindo " + (info.properties.getString(MidiDeviceInfo.PROPERTY_NAME) ?: "MIDI") + "…")
         mgr.openDevice(info, { dev -> if (dev == null) status("Falha ao abrir o dispositivo MIDI") else attach(dev) }, handler)
@@ -95,6 +226,7 @@ class MidiBridge(private val ctx: Context, private val toJs: (String) -> Unit) {
         val clean = hex.replace(" ", "")
         if (clean.length % 2 != 0) return status("Hex inválido")
         val bytes = ByteArray(clean.length / 2) { clean.substring(it * 2, it * 2 + 2).toInt(16).toByte() }
+        if (usbConn != null) { sendUsb(bytes); return }
         val p = inPort ?: return status("Sem conexão")
         p.send(bytes, 0, bytes.size)
     }
@@ -130,6 +262,7 @@ class MidiBridge(private val ctx: Context, private val toJs: (String) -> Unit) {
     }
 
     fun close() {
+        closeUsb()
         try { outPort?.close(); inPort?.close(); device?.close() } catch (_: Exception) {}
         outPort = null; inPort = null; device = null
     }
