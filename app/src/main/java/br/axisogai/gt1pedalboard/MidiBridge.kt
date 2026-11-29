@@ -71,16 +71,38 @@ class MidiBridge(private val ctx: Context, private val toJs: (String) -> Unit) {
         }
     }
 
-    private fun midiIface(d: UsbDevice): UsbInterface? {
+    private val VENDORS = setOf(1410, 1177, 2045, 5840, 944, 9615) // Roland, Yamaha, MOTU, ... (mesma lista do GT1Man)
+
+    private fun hasBulk(f: UsbInterface): Boolean {
+        for (e in 0 until f.endpointCount) if (f.getEndpoint(e).type == UsbConstants.USB_ENDPOINT_XFER_BULK) return true
+        return false
+    }
+
+    /** Interfaces candidatas a MIDI: MIDI Streaming (1/3) ou, em dispositivos Roland etc., qualquer interface com endpoints bulk (modo "vendor"). */
+    private fun midiIfaces(d: UsbDevice): List<UsbInterface> {
+        val out = ArrayList<UsbInterface>()
         for (i in 0 until d.interfaceCount) {
             val f = d.getInterface(i)
-            if (f.interfaceClass == 1 && f.interfaceSubclass == 3) {
-                for (e in 0 until f.endpointCount) {
-                    if (f.getEndpoint(e).type == UsbConstants.USB_ENDPOINT_XFER_BULK) return f
-                }
+            if (!hasBulk(f)) continue
+            if ((f.interfaceClass == 1 && f.interfaceSubclass == 3) || d.vendorId in VENDORS) out.add(f)
+        }
+        return out
+    }
+
+    private fun midiIface(d: UsbDevice): UsbInterface? = midiIfaces(d).firstOrNull()
+
+    fun usbInfo(): String {
+        val sb = StringBuilder()
+        for (d in usb.deviceList.values) {
+            sb.append(String.format("%04X:%04X %s", d.vendorId, d.productId, d.productName ?: "?")).append(" [perm=").append(usb.hasPermission(d)).append("]\n")
+            for (i in 0 until d.interfaceCount) {
+                val f = d.getInterface(i)
+                var bulk = 0
+                for (e in 0 until f.endpointCount) if (f.getEndpoint(e).type == UsbConstants.USB_ENDPOINT_XFER_BULK) bulk++
+                sb.append("  if").append(f.id).append(" cls=").append(f.interfaceClass).append("/").append(f.interfaceSubclass).append(" bulk=").append(bulk).append("\n")
             }
         }
-        return null
+        return if (sb.isEmpty()) "Nenhum dispositivo USB visto pelo Android" else sb.toString()
     }
 
     private fun connectUsb(id: Int) {
@@ -93,25 +115,36 @@ class MidiBridge(private val ctx: Context, private val toJs: (String) -> Unit) {
     }
 
     private fun openUsb(d: UsbDevice) {
-        val f = midiIface(d) ?: return status("Este dispositivo USB não tem interface MIDI")
+        val cands = midiIfaces(d)
+        if (cands.isEmpty()) return status("Este dispositivo USB não tem interface MIDI")
         val c = usb.openDevice(d) ?: return status("Falha ao abrir o dispositivo USB")
-        if (!c.claimInterface(f, true)) { c.close(); return status("Falha ao reivindicar a interface MIDI") }
         var epIn: UsbEndpoint? = null
         var epOut: UsbEndpoint? = null
-        for (k in 0 until f.endpointCount) {
-            val ep = f.getEndpoint(k)
-            if (ep.type == UsbConstants.USB_ENDPOINT_XFER_BULK) {
-                if (ep.direction == UsbConstants.USB_DIR_IN) epIn = ep else epOut = ep
+        var first: UsbInterface? = null
+        for (f in cands) {
+            var fi: UsbEndpoint? = null
+            var fo: UsbEndpoint? = null
+            for (k in 0 until f.endpointCount) {
+                val ep = f.getEndpoint(k)
+                if (ep.type != UsbConstants.USB_ENDPOINT_XFER_BULK) continue
+                if (ep.direction == UsbConstants.USB_DIR_IN) { if (fi == null) fi = ep } else { if (fo == null) fo = ep }
+            }
+            if ((epIn == null && fi != null) || (epOut == null && fo != null)) {
+                if (!c.claimInterface(f, true)) continue
+                if (first == null) first = f
+                if (epIn == null) epIn = fi
+                if (epOut == null) epOut = fo
             }
         }
+        if (first == null) { c.close(); return status("Falha ao reivindicar a interface MIDI") }
         close()
-        usbConn = c; usbIface = f; usbOut = epOut; usbRun = true
-        if (epIn != null) {
-            val ep = epIn
+        usbConn = c; usbIface = first; usbOut = epOut; usbRun = true
+        val inp = epIn
+        if (inp != null) {
             Thread {
-                val buf = ByteArray(maxOf(ep.maxPacketSize, 64))
+                val buf = ByteArray(maxOf(inp.maxPacketSize, 64))
                 while (usbRun) {
-                    val n = c.bulkTransfer(ep, buf, buf.size, 100)
+                    val n = c.bulkTransfer(inp, buf, buf.size, 100)
                     var o = 0
                     while (n > 0 && o + 4 <= n) {
                         val len = when (buf[o].toInt() and 0x0F) { 4, 7 -> 3; 6 -> 2; 5 -> 1; else -> 0 }
@@ -121,7 +154,7 @@ class MidiBridge(private val ctx: Context, private val toJs: (String) -> Unit) {
                 }
             }.start()
         }
-        status("Conectado (USB): " + (d.productName ?: "MIDI") + " [" + String.format("%04X:%04X", d.vendorId, d.productId) + "]")
+        status("Conectado (USB): " + (d.productName ?: "MIDI") + " [" + String.format("%04X:%04X", d.vendorId, d.productId) + "] ent=" + (inp != null) + " saí=" + (epOut != null))
     }
 
     /** Converte SysEx (F0 ... F7) em pacotes USB-MIDI de 4 bytes e envia. */

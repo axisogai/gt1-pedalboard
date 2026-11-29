@@ -66,6 +66,7 @@ class MainActivity : Activity() {
     inner class Bridge {
         @JavascriptInterface fun takeShared(): String { val t = shared ?: ""; shared = null; return t }
         @JavascriptInterface fun listDevices(): String = midi.listDevices()
+        @JavascriptInterface fun usbInfo(): String = midi.usbInfo()
         @JavascriptInterface fun connect(id: Int) = midi.connect(id)
         @JavascriptInterface fun scanBle() {
             if (Build.VERSION.SDK_INT >= 31) {

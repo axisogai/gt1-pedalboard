@@ -177,7 +177,8 @@ function connBar(){
  <div class="row" style="margin-top:8px"><button onclick="hasA&&Android.scanBle()">Bluetooth</button><select id="ble" style="flex:1;min-width:0">${ble||'<option value="">—</option>'}</select><button onclick="connBle()">Conectar</button></div>
  <div id="status">${ST.status||'Desconectado'}</div>
  ${d.length?'':'<div class="hint">Nenhum dispositivo MIDI visto pelo Android. Confira: cabo/adaptador OTG de dados, GT-1 ligado, e toque em Atualizar. Se o Android perguntar sobre o acessório USB, aceite.</div>'}
- <div class="hint">Dispositivos vistos: ${d.length?d.map(x=>esc(x.name)).join(', '):'nenhum'}</div></div>`}
+ <div class="hint">Dispositivos MIDI vistos: ${d.length?d.map(x=>esc(x.name)).join(', '):'nenhum'}</div>
+ <div class="lbl" style="margin-top:10px">USB VISTO PELO ANDROID (diagnóstico)</div><pre style="margin-top:4px;max-height:140px">${esc(hasA&&Android.usbInfo?Android.usbInfo():'—')}</pre></div>`}
 function refreshDevs(manual){const d=devList();ST.devs=d;
  if(!ST.connected){const g=d.find(x=>x.inputs>0&&x.outputs>0)||d.find(x=>x.outputs>0||x.inputs>0);
   if(g&&(ST.autoTry!==g.id||manual)){ST.autoTry=g.id;window.onStatus('Dispositivo encontrado: '+g.name+'. Conectando…');Android.connect(g.id)}
