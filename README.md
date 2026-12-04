@@ -2,7 +2,12 @@
 
 App Android (Kotlin + WebView) exclusivo para o Boss GT-1. Pode ser instalado junto do GT1Man (applicationId próprio: `br.axisogai.gt1pedalboard`).
 
-## Estado (v0.8)
+## Estado (v0.9)
+- Visual realista: pedais, amps (vários estilos), rack, wah e EQ gráfico, sem nomes originais nas faces; cadeia de efeitos estilo pedalboard com setas laranja e mini-cadeia na parte de baixo das telas de efeito.
+- Protocolo corrigido (não testado no hardware): ID de dispositivo 0x00 como o GT1Man, Identity + modo de edição ao conectar, endereços reais do mapa da GT-1 (tipos, knobs, liga/desliga, ordem da cadeia).
+- Presets: lê os 99 presets de usuário da GT-1, mostra lista para escolher e carrega efeitos, tipos e parâmetros no app. Knobs sem endereço mapeado (PRE-DELAY do reverb, FV, liga/desliga do NS) ficam só no app.
+
+## v0.8
 - USB: aceita interfaces "vendor" (bulk) de dispositivos Roland/Yamaha/etc., como o GT1Man faz; diagnóstico mostra todos os dispositivos USB e suas interfaces.
 
 ## v0.7
@@ -29,7 +34,7 @@ App Android (Kotlin + WebView) exclusivo para o Boss GT-1. Pode ser instalado ju
 - "Perguntar ao Claude" abre o app do Claude (compartilhar texto) ou o site, sem API.
 
 ## Atenção: endereços SysEx
-Os endereços de liga/desliga (OD/DS, Preamp, FX1, Pedal, Reverb) vêm da tabela do GT1Man com base **assumida** `0x60000000`. Rode "Ler do GT-1" e confira o log. Delay, NS, FV, FX2 e ordem da cadeia ainda não têm endereço.
+Os endereços vêm do mapa usado pelo GT1Man e **ainda não foram validados no hardware**. Ao testar, veja as linhas →/← do log em "Testar conexão" e reporte problemas.
 
 ## Compilar
 O GitHub Actions compila sozinho a cada push (aba Actions → artefato `gt1-pedalboard-debug`). Para publicar em Releases: `git tag v0.1.0 && git push --tags`.

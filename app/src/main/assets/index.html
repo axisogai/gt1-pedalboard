@@ -55,6 +55,89 @@ button,select{font:inherit;color:var(--txt);background:#1d2024;border:1px solid 
 pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap;max-height:160px;overflow:auto}
 .hint{color:var(--mut);font-size:12px;margin-top:8px}
 .back{height:44px;padding:0 12px;display:flex;align-items:center;gap:6px}
+:root{--noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+:root{--noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.pbar{display:flex;gap:8px;margin-top:6px}
+.pbar .psel{flex:1;min-width:0;height:54px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px;background:linear-gradient(180deg,#1f2327,#14171a)}
+.pbar .pn{font-weight:800;font-size:17px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar .arrow{height:54px}
+.stage{margin-top:10px;padding:12px 8px 10px;border-radius:18px;background:radial-gradient(120% 80% at 50% 0%,#1d2126,#0c0e10);border:1px solid #2a2f35;box-shadow:inset 0 0 40px rgba(0,0,0,.65)}
+.stage .lbl{margin:0 4px}
+.arr{color:#ff8a2b!important;filter:drop-shadow(0 0 5px rgba(255,120,30,.9))}
+.tile{background:linear-gradient(180deg,#252a30,#15181b)!important;color:#e8eaed!important;border:1px solid #3a4047!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 0 rgba(0,0,0,.45),0 12px 14px rgba(0,0,0,.45)!important}
+.tile .ic{height:46px;margin-top:8px}.tile .ic svg{width:60px;height:46px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}
+.tile .l{font-size:15px;margin-top:2px}.tile .t{opacity:.85}
+.tile .ac{position:absolute;left:0;right:0;top:0;height:4px;border-radius:14px 14px 0 0}
+.led2{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid #000;flex:none}
+.knobs .knob b{font-size:10.5px}
+.stomp{position:relative;margin-top:12px;border-radius:20px 20px 16px 16px;padding:14px 12px 14px;border:1px solid rgba(0,0,0,.7);overflow:hidden;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -8px 16px rgba(0,0,0,.35),0 8px 0 rgba(0,0,0,.5),0 26px 34px rgba(0,0,0,.65)}
+.stomp:before,.rack:before,.wah:before{content:"";position:absolute;inset:7px;border-radius:14px;border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);pointer-events:none}
+.stomp:after,.rack:after,.wah:after{content:"";position:absolute;inset:0;background:var(--noise);mix-blend-mode:multiply;opacity:.4;pointer-events:none}
+.gl{position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0));pointer-events:none}
+.jk{position:absolute;top:-1px;width:30px;height:12px;border-radius:0 0 6px 6px;background:linear-gradient(180deg,#e8ecef,#7d848c 60%,#3a3e44);box-shadow:0 1px 2px rgba(0,0,0,.6)}
+.jk.l{left:22px}.jk.r{right:22px}.jk.t{left:50%;margin-left:-15px}
+.ttl{position:relative;display:flex;justify-content:space-between;align-items:center;padding:2px 6px 0}
+.ttl .nm,.rt .nm{font:italic 800 22px "Trebuchet MS",system-ui,sans-serif;letter-spacing:.06em;text-shadow:0 1px 0 rgba(255,255,255,.25)}
+.stomp .knobs,.rack .knobs,.wah .knobs{position:relative;margin-top:6px}
+.pad{position:relative;display:block;width:100%;height:96px;margin-top:10px;border-radius:14px;border:1px solid #000;padding:0;background:linear-gradient(180deg,#2b2d31,#141517);box-shadow:inset 0 3px 8px rgba(0,0,0,.8),inset 0 -1px 0 rgba(255,255,255,.1),0 1px 0 rgba(255,255,255,.2)}
+.pad .rib{position:absolute;inset:0;border-radius:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 2px,transparent 2px 6px)}
+.pad .fsw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block}
+.stomp.wide{border-radius:14px}.stomp.round{border-radius:50% 50% 24px 24px/30% 30% 24px 24px}
+.faders{position:relative;display:flex;justify-content:space-between;gap:4px;padding:8px 4px 0}
+.fader{flex:1;display:flex;flex-direction:column;align-items:center}
+.fader .ft{position:relative;width:26px;height:120px;touch-action:none}
+.fader .ft:before{content:"";position:absolute;left:11px;top:2px;bottom:2px;width:4px;border-radius:2px;background:#0b0c0e;box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.35)}
+.fader .ft i{position:absolute;left:1px;width:24px;height:14px;margin-bottom:-7px;border-radius:3px;background:linear-gradient(180deg,#f4f4f2,#9ea4ab 60%,#4a4f57);box-shadow:0 2px 3px rgba(0,0,0,.6)}
+.fader b{font-size:9px;margin-top:4px;text-align:center}
+.rack{position:relative;margin-top:12px;border-radius:6px;padding:12px 28px 12px;border:1px solid #000;overflow:hidden;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -6px 14px rgba(0,0,0,.4),0 8px 0 rgba(0,0,0,.5),0 24px 30px rgba(0,0,0,.6)}
+.rack:before{border-radius:3px;inset:5px 20px}
+.rs{position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9aa0a8 45%,#2a2d32);box-shadow:0 1px 2px #000}
+.rs.a{left:7px;top:8px}.rs.b{right:7px;top:8px}.rs.c{left:7px;bottom:8px}.rs.d{right:7px;bottom:8px}
+.rt{position:relative;display:flex;justify-content:space-between;align-items:center;padding:0 4px;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:6px}
+.rb{position:relative;display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:0 4px}
+.rk{border:0;padding:0;background:transparent}
+.rk svg{width:56px;height:36px}
+.wah{position:relative;margin-top:12px;border-radius:26px 26px 18px 18px;padding:14px 14px 12px;border:1px solid #000;overflow:hidden;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -8px 16px rgba(0,0,0,.4),0 8px 0 rgba(0,0,0,.5),0 26px 34px rgba(0,0,0,.65)}
+.tre{position:relative;height:190px;margin:10px 18px 0;border-radius:18px 18px 40px 40px;border:1px solid #000;touch-action:none;background:linear-gradient(180deg,#d9dde2,#9aa1a9 55%,#4a4f57);box-shadow:inset 0 2px 0 #fff,inset 0 -10px 18px rgba(0,0,0,.45),0 10px 16px rgba(0,0,0,.6);transform-origin:50% 100%}
+.tre .tg{position:absolute;left:14px;right:14px;top:18px;bottom:18px;border-radius:12px;background:repeating-linear-gradient(180deg,#15171a 0 9px,#2c3036 9px 12px);box-shadow:inset 0 2px 6px #000}
+.tre .tpos{position:absolute;right:8px;top:4px;font:700 11px ui-monospace,monospace;color:#111}
+.head{margin-top:14px;position:relative;padding-top:16px}
+.hh{position:absolute;top:0;left:50%;width:150px;margin-left:-75px;height:22px;border-radius:12px 12px 3px 3px;background:linear-gradient(180deg,#4a4d52,#17181a 55%,#050506);box-shadow:0 3px 4px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35);z-index:1}
+.hb{position:relative;border-radius:9px;padding:12px;border:2px solid;box-shadow:0 8px 0 rgba(0,0,0,.45),0 24px 30px rgba(0,0,0,.65),inset 0 2px 0 rgba(255,255,255,.18),inset 0 -8px 16px rgba(0,0,0,.5)}
+.hb:after{content:"";position:absolute;inset:0;border-radius:9px;background:var(--noise);mix-blend-mode:multiply;opacity:.35;pointer-events:none}
+.cr{position:absolute;width:18px;height:18px;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.7),inset 0 0 0 1px rgba(0,0,0,.4);z-index:2}
+.hf{position:relative;height:96px;border-radius:5px;border:1px solid;margin-bottom:10px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.grl{position:absolute;inset:0;opacity:.55}
+.logo{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:italic 700 30px "Snell Roundhand","Segoe Script","Brush Script MT","URW Chancery L",cursive;text-shadow:0 2px 3px rgba(0,0,0,.6)}
+.pl{position:relative;border-radius:5px;padding:10px 6px 8px;border:1px solid rgba(0,0,0,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 6px rgba(0,0,0,.4),0 3px 6px rgba(0,0,0,.5);display:flex;align-items:center;gap:4px}
+.pl .brush{position:absolute;inset:0;border-radius:5px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.35) 28%,rgba(0,0,0,.1) 48%,rgba(255,255,255,.28) 70%,rgba(0,0,0,.2)),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
+.lamp{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:8px;font-weight:700;letter-spacing:.1em}
+.jewel{display:block;width:16px;height:16px;border-radius:50%}
+.aknobs{position:relative;flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.aknobs .knob b{font-size:7.5px;letter-spacing:0;margin-top:-6px}.aknobs .knob span{font-size:9px}
+.pl .rk{position:relative}.pl .rk svg{width:44px;height:28px}
+.feet{display:flex;justify-content:space-between;padding:0 28px}.feet i{display:block;width:36px;height:9px;border-radius:0 0 6px 6px;background:linear-gradient(180deg,#2a2b2e,#050506)}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(11,12,14,0),#0b0c0e 25%)}
+#nav .in{position:relative;max-width:520px;margin:0 auto;display:flex;gap:2px;padding:7px 5px;border-radius:14px;background:radial-gradient(120% 120% at 50% 0%,#1c2025,#0c0e10);border:1px solid #2d3136;box-shadow:0 -6px 20px rgba(0,0,0,.5)}
+#nav .wire{position:absolute;left:8px;right:8px;top:50%;height:3px;margin-top:-6px;border-radius:2px;background:#ff8a2b;box-shadow:0 0 8px #ff7a1a;opacity:.85}
+#nav .mt{position:relative;flex:1;min-width:0;height:58px;padding:2px 0 0;border-radius:8px;border:1px solid #343a41;background:linear-gradient(180deg,#252a30,#15181b);text-align:center;color:#e8eaed}
+#nav .mt svg{width:100%;height:30px;display:block}
+#nav .mt b{display:block;font-size:8.5px;letter-spacing:.02em}
+#nav .mt.sel{border-color:#ffb02b;box-shadow:0 0 0 1px #ffb02b,0 0 12px rgba(255,176,43,.7)}
+#nav .mt.off svg{opacity:.45}
+#nav .dot{position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%}
+#sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:flex-end}
+#sheet .sh{width:100%;max-width:520px;margin:0 auto;height:82vh;background:#14171a;border:1px solid #343a41;border-radius:20px 20px 0 0;display:flex;flex-direction:column;box-shadow:0 -12px 40px rgba(0,0,0,.7)}
+#sheet .shh{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 8px;font-size:17px}
+#sheet .shl{flex:1;overflow-y:auto;padding:0 8px 24px}
+#sheet .shl button{display:flex;width:100%;gap:12px;text-align:left;border:0;background:transparent;border-radius:10px;padding:11px 10px;align-items:center}
+#sheet .shl button.on{background:rgba(255,106,43,.18)}
+#sheet .no{font:700 12px ui-monospace,monospace;color:#ff8a55;width:34px}
+#sheet .nm{font-weight:600;letter-spacing:.03em}
+.tile{height:128px!important}
+.tile .t{margin-top:3px;font-size:10px}
+.tile .st{bottom:7px!important}
+.stomp.round{padding-top:34px}.stomp.round .ttl{justify-content:center;gap:12px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="mxChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#cfd4da"/><stop offset=".46" stop-color="#6b7078"/><stop offset=".5" stop-color="#2a2d31"/><stop offset=".56" stop-color="#8e949c"/><stop offset=".82" stop-color="#e3e6ea"/><stop offset="1" stop-color="#8a9098"/></linearGradient>
@@ -72,9 +155,41 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 <filter id="mxBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
 </defs></svg>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="kB" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#5d6169"/><stop offset=".28" stop-color="#2b2e33"/><stop offset="1" stop-color="#050506"/></radialGradient>
+<radialGradient id="kG" cx="36%" cy="30%" r="85%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".3" stop-color="#d9b25a"/><stop offset=".75" stop-color="#8a6a28"/><stop offset="1" stop-color="#4a3510"/></radialGradient>
+<radialGradient id="kC" cx="36%" cy="30%" r="85%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#c9ced4"/><stop offset=".8" stop-color="#6c727a"/><stop offset="1" stop-color="#2c3036"/></radialGradient>
+<radialGradient id="kW" cx="36%" cy="30%" r="85%"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#e4e0d2"/><stop offset="1" stop-color="#8a8676"/></radialGradient>
+</defs></svg>
 <div class="wrap" id="app"></div>
 <script>
 const CAT={"OD":[{"name":"MID BOOST","cat":"Booster","color":"#e9ecef","ref":"Booster","desc":"Booster com médios marcantes. Ligado antes do amp, serve bem para solos."},{"name":"CLEAN BST","cat":"Booster","color":"#c3c8ce","ref":"Clean Boost","desc":"Booster que também dá um timbre limpo e com punch, mesmo sozinho."},{"name":"TREBLE BST","cat":"Booster","color":"#9aa0a8","ref":"Treble Boost","desc":"Booster de timbre brilhante."},{"name":"CRUNCH","cat":"Overdrive","color":"#d9a441","ref":"Crunch","desc":"Crunch com um toque de distorção de amp."},{"name":"NATURAL OD","cat":"Overdrive","color":"#e6c673","ref":"Overdrive natural","desc":"Overdrive com distorção de resposta natural."},{"name":"WARM OD","cat":"Overdrive","color":"#e0883f","ref":"Overdrive quente","desc":"Overdrive quente."},{"name":"BLUES OD","cat":"Overdrive","color":"#5c96e6","ref":"BOSS BD-2","desc":"Crunch que reproduz com fidelidade os detalhes da palhetada."},{"name":"OD-1","cat":"Overdrive","color":"#f0d04a","ref":"BOSS OD-1","desc":"Modela o som do BOSS OD-1, com distorção doce e suave."},{"name":"T-SCREAM","cat":"Overdrive","color":"#58b04a","ref":"Ibanez TS-808","desc":"Modela um Ibanez TS-808, com drive suave e médios em destaque."},{"name":"TURBO OD","cat":"Overdrive","color":"#f2c230","ref":"BOSS OD-2","desc":"Overdrive de alto ganho do BOSS OD-2."},{"name":"FAT DS","cat":"Distorção","color":"#8f4a3a","ref":"Distorção grossa","desc":"Distorção com som grosso e encorpado."},{"name":"LEAD DS","cat":"Distorção","color":"#b0453a","ref":"Lead","desc":"Une a suavidade de um overdrive à profundidade de uma distorção."},{"name":"METAL DS","cat":"Distorção","color":"#4a4f57","ref":"Metal","desc":"Distorção ideal para riffs pesados."},{"name":"A-DIST","cat":"Distorção","color":"#6a5ad0","ref":"MDP","desc":"Distorção MDP, ideal em toda a faixa de notas da guitarra."},{"name":"DISTORTION","cat":"Distorção","color":"#d98a2b","ref":"Distorção clássica","desc":"Som básico e tradicional de distorção."},{"name":"RAT","cat":"Distorção","color":"#2b2d31","ref":"Proco RAT","desc":"Modela um Proco RAT."},{"name":"GUV DS","cat":"Distorção","color":"#c9a24e","ref":"Marshall GUV’NOR","desc":"Modela um Marshall GUV’NOR."},{"name":"DST+","cat":"Distorção","color":"#e8c23a","ref":"MXR Distortion+","desc":"Modela um MXR DISTORTION+."},{"name":"METAL ZONE","cat":"Distorção","color":"#34302d","ref":"BOSS MT-2","desc":"Do som antigo ao metal pesado, com ampla faixa de timbres."},{"name":"OCT FUZZ","cat":"Fuzz","color":"#7a5bd0","ref":"Octave fuzz","desc":"Fuzz com harmônicos ricos."},{"name":"60S FUZZ","cat":"Fuzz","color":"#e0483f","ref":"Fuzz Face","desc":"Modela um FUZZFACE, com fuzz grosso e encorpado."},{"name":"MUFF FUZZ","cat":"Fuzz","color":"#9aa0a8","ref":"EHX Big Muff π","desc":"Modela um Electro-Harmonix Big Muff π."}],"PRA":[{"name":"NATURAL CLEAN","ref":"Original BOSS · limpo neutro","look":"silver"},{"name":"FULL RANGE","ref":"Original BOSS · banda larga e plana","look":"silver"},{"name":"COMBO CRUNCH","ref":"Original BOSS · combo crunch","look":"tweed"},{"name":"STACK CRUNCH","ref":"Original BOSS · stack 4x12\" crunch","look":"gold"},{"name":"HiGAIN STACK","ref":"Original BOSS · estilo Marshall vintage","look":"gold"},{"name":"POWER DRIVE","ref":"Original BOSS · drive direto","look":"gold"},{"name":"EXTREME LEAD","ref":"Original BOSS · stack suavizado","look":"gold"},{"name":"CORE METAL","ref":"Original BOSS · stack para metal","look":"gold"},{"name":"JC-120","ref":"Roland JC-120","look":"jc"},{"name":"CLEAN TWIN","ref":"Fender Twin Reverb","look":"silver"},{"name":"PRO CRUNCH","ref":"Fender Pro Reverb","look":"silver"},{"name":"TWEED","ref":"Fender Bassman 4x10\"","look":"tweed"},{"name":"DELUXE CRUNCH","ref":"Fender Deluxe Reverb","look":"silver"},{"name":"VO DRIVE","ref":"VOX AC-30TB · drive","look":"vox"},{"name":"VO LEAD","ref":"VOX AC-30TB · lead","look":"vox"},{"name":"MATCH DRIVE","ref":"Matchless D/C-30","look":"vox"},{"name":"BG LEAD","ref":"MESA/Boogie combo · lead","look":"black"},{"name":"BG DRIVE","ref":"MESA/Boogie com Treble Shift","look":"black"},{"name":"MS1959 I","ref":"Marshall 1959 · entrada I","look":"gold"},{"name":"MS1959 I+II","ref":"Marshall 1959 · entradas I+II","look":"gold"},{"name":"R-FIER VINTAGE","ref":"MESA Dual Rectifier · Vintage","look":"black"},{"name":"R-FIER MODERN","ref":"MESA Dual Rectifier · Modern","look":"black"},{"name":"T-AMP LEAD","ref":"Hughes & Kettner Triamp AMP3","look":"black"},{"name":"SLDN","ref":"Soldano SLO-100","look":"black"},{"name":"5150 DRIVE","ref":"Peavey EVH 5150 · lead","look":"red"},{"name":"BGNR UB","ref":"Bogner Uberschall · alto ganho","look":"red"},{"name":"ORNG ROCK","ref":"Orange Rockerverb · canal sujo","look":"orange"}],"DLY":[{"name":"STANDARD","color":"#8fb6ff","desc":"Delay mono simples.","bg":"linear-gradient(160deg,#5b92de,#3f78c4 50%,#2d5a96)","fg":"#04101f"},{"name":"PAN","color":"#7fe0d2","desc":"Delay específico para saída estéreo. O tap time divide o tempo entre os canais L e R.","bg":"linear-gradient(160deg,#5fd0c2,#3fb0a2 50%,#2d8a7e)","fg":"#03201b"},{"name":"REVERSE","color":"#c3a8ff","desc":"O som é reproduzido de trás para frente.","bg":"linear-gradient(160deg,#9677e0,#7d5bd0 50%,#5f40a8)","fg":"#ffffff"},{"name":"ANALOG","color":"#9fe08a","desc":"Som de delay analógico suave. Tempo de 1 a 2000 ms.","bg":"linear-gradient(160deg,#7ccb6a,#58b04a 50%,#3f8a34)","fg":"#06160a"},{"name":"TAPE","color":"#ffd08a","desc":"Oscilação característica do eco de fita. Tempo de 1 a 2000 ms.","bg":"linear-gradient(160deg,#ecd3a1,#d8b676 50%,#b08e4e)","fg":"#2a1808"},{"name":"MODULATE","color":"#7fd8ff","desc":"Delay com uma oscilação agradável no som.","bg":"linear-gradient(160deg,#62c6ee,#3fa8d8 50%,#2a82ad)","fg":"#021822"},{"name":"TERA ECHO","color":"#ffb27f","desc":"Usa MDP para criar uma ambiência e um espaço que variam conforme a dinâmica da palhetada.","bg":"linear-gradient(160deg,#3b3f58,#272a3d 50%,#161826)","fg":"#fff1e8"}],"FX":[{"name":"COMPRESSOR","cat":"Dinâmica","desc":"Sustain longo, igualando o volume do sinal. Também serve como limitador. Tipos: BOSS (BOSS CS-3), HI-BAND, LIGHT, D-COMP (MXR DynaComp), ORANGE (Dan Armstrong Orange Squeezer), FAT, MILD, STEREO.","knobs":["SUSTAIN","ATTACK","TONE","LEVEL"]},{"name":"LIMITER","cat":"Dinâmica","desc":"Atenua níveis altos de entrada para evitar distorção. Tipos: BOSS (limitador estéreo), RACK 160D (dbx 160X), VTG RACK U (UREI 1178).","knobs":["ATTACK","THRESHOLD","RATIO","RELEASE","LEVEL"]},{"name":"T. WAH","cat":"Filtro / EQ","desc":"Wah em que o filtro muda conforme o nível da guitarra.","knobs":["SENS","FREQ","PEAK","LEVEL"]},{"name":"GRAPHIC EQ","cat":"Filtro / EQ","desc":"Equalizador gráfico de sete bandas.","knobs":["100 Hz","200 Hz","400 Hz","800 Hz","1.6 kHz","3.2 kHz","6.4 kHz","LEVEL"]},{"name":"PARA.EQ","cat":"Filtro / EQ","desc":"Equalizador paramétrico de quatro bandas.","knobs":["LOW GAIN","LM FREQ","LM Q","LM GAIN","HM FREQ","HM Q","HM GAIN","HIGH GAIN","LEVEL"]},{"name":"TONE MODIFY","cat":"Filtro / EQ","desc":"Muda o timbre da guitarra conectada. Tipos: FAT, PRESENCE, MILD, TIGHT, ENHANCE e RESO 1–3 (original BOSS).","knobs":["LOW","HIGH","RESONANCE","LEVEL"]},{"name":"GUITAR SIM","cat":"Simulação","desc":"Simula captadores e corpos diferentes para alternar tipos de guitarra usando uma só.","knobs":["LOW","HIGH","BODY","LEVEL"]},{"name":"AC.GTR SIM","cat":"Simulação","desc":"Simula o caráter tonal de um violão.","knobs":["LOW","HIGH","BODY","LEVEL"]},{"name":"AC.PROC","cat":"Simulação","desc":"Muda o som do captador de um violão eletroacústico, com timbre próximo ao de um microfone junto ao instrumento.","knobs":["BASS","MIDDLE","TREBLE","PRESENCE","LEVEL"]},{"name":"SLOW GEAR","cat":"Outros","desc":"Efeito de swell de volume, com som que lembra violino.","knobs":["SENS","RISE TIME","LEVEL"]},{"name":"OCTAVE","cat":"Pitch","desc":"Soma uma nota uma oitava abaixo e outra duas oitavas abaixo.","knobs":["-2 OCT","-1 OCT","DIRECT"]},{"name":"PITCH SHIFTER","cat":"Pitch","desc":"Muda a altura do som original em até duas oitavas, para cima ou para baixo.","knobs":["PITCH","FINE","PRE-DELAY","E.LEVEL","FEEDBACK","D.LEVEL"]},{"name":"HARMONIST","cat":"Pitch","desc":"Analisa a entrada e cria harmonia baseada em escalas diatônicas.","knobs":["HARMONY","PRE-DELAY","E.LEVEL","FEEDBACK","D.LEVEL"]},{"name":"OVERTONE","cat":"Pitch","desc":"Usa MDP para somar novos harmônicos, com ressonância e riqueza.","knobs":["DETUNE","TONE","UPPER","LOWER","D.LEVEL"]},{"name":"FEEDBACKER","cat":"Outros","desc":"Gera uma performance de microfonia (feedback).","knobs":["DEPTH","TRIGGER"]},{"name":"PHASER","cat":"Modulação","desc":"Soma partes com fase diferente ao som direto, com efeito de redemoinho.","knobs":["RATE","DEPTH","RESONANCE","MANUAL","LEVEL"]},{"name":"FLANGER","cat":"Modulação","desc":"Flanger com som torcido, de jato de avião.","knobs":["RATE","DEPTH","RESONANCE","MANUAL","LOW CUT","LEVEL"]},{"name":"TREMOLO","cat":"Modulação","desc":"Variação cíclica de volume.","knobs":["RATE","DEPTH","WAVE","LEVEL"]},{"name":"ROTARY","cat":"Modulação","desc":"Efeito de alto-falante rotativo.","knobs":["RATE SLOW","RATE FAST","TRANSITION","BALANCE","LEVEL"]},{"name":"UNI-V","cat":"Modulação","desc":"Modela um Uni-Vibe. Parece um phaser, mas com varredura que um phaser não produz.","knobs":["RATE","DEPTH","LEVEL"]},{"name":"VIBRATO","cat":"Modulação","desc":"Vibrato por leve modulação da altura.","knobs":["RATE","DEPTH","RISE TIME","LEVEL"]},{"name":"CHORUS","cat":"Modulação","desc":"Soma um som levemente desafinado, dando profundidade e amplitude.","knobs":["RATE","DEPTH","LOW CUT","HIGH CUT","E.LEVEL"]},{"name":"SUB DELAY","cat":"Outros","desc":"Delay de até 1.000 ms, útil para engordar o som.","knobs":["TIME","FEEDBACK","HIGH CUT","E.LEVEL","D.LEVEL"]}],"REV":[{"name":"AMBIENCE","ref":"Microfone ambiente","desc":"Simula um microfone de ambiência (distante da fonte). Em vez de enfatizar a reverberação, dá sensação de abertura e profundidade.","color":"#9fe08a"},{"name":"ROOM","ref":"Sala pequena","desc":"Reverberação de uma sala pequena, com reverberações quentes.","color":"#e0a35a"},{"name":"HALL 1","ref":"Sala de concerto","desc":"Reverberação de sala de concerto, clara e espaçosa.","color":"#7fb6ff"},{"name":"HALL 2","ref":"Sala de concerto","desc":"Reverberação de sala de concerto, suave.","color":"#5c8fe0"},{"name":"PLATE","ref":"Placa metálica","desc":"Simula reverb de placa: som metálico com agudos marcantes.","color":"#c3a8ff"},{"name":"SPRING","ref":"Mola de amp","desc":"Simula a reverb de mola embutida em amps de guitarra.","color":"#e0483f"},{"name":"MODULATE","ref":"Hall com ondulação","desc":"Soma a ondulação do hall reverb para um som extremamente agradável.","color":"#62c6ee"},{"name":"DELAY","ref":"Delay no reverb","desc":"Soma um som atrasado ao som direto, dando corpo ou efeitos especiais.","color":"#ffd08a"}],"PDL":[{"name":"CRY WAH","ref":"Cry Baby, anos 70","desc":"Modela o pedal de wah CRY BABY, popular nos anos 70.","color":"#c9d0d8"},{"name":"VO WAH","ref":"VOX V846","desc":"Modela o som do VOX V846.","color":"#d9b36a"},{"name":"FAT WAH","ref":"Timbre encorpado","desc":"Wah com timbre marcante e encorpado.","color":"#e0883f"},{"name":"LIGHT WAH","ref":"Refinado","desc":"Wah refinado, sem características incomuns.","color":"#9fe08a"},{"name":"7STR WAH","ref":"Para 7 cordas e barítonos","desc":"Wah expandido com faixa variável, compatível com guitarras de sete cordas e barítonos.","color":"#7fb6ff"},{"name":"RESO WAH","ref":"Ressonância de sintetizador","desc":"Efeito original que reforça as ressonâncias características de filtros de sintetizadores analógicos.","color":"#c3a8ff"},{"name":"PEDAL BEND","ref":"Pitch bend no pedal","desc":"Faz um pitch bend com o pedal. Como o som é analisado, não funciona com acordes (dois ou mais sons juntos).","color":"#e0483f"}]};
+const ROCK_ON=`<svg width="92" height="58" viewBox="0 0 92 58" aria-hidden="true" style="display:block;overflow:visible">
+<rect x="4" y="9" width="84" height="48" rx="9" fill="#000" fill-opacity=".55" filter="url(#mxBlur)"/>
+<rect x="3" y="3" width="86" height="50" rx="9" fill="url(#mxBlack)" stroke="#000" stroke-width="1.5"/>
+<rect x="4.5" y="4.5" width="83" height="47" rx="8" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1"/>
+<polygon points="14,12 46,8 46,48 14,44" fill="#d9ddd9" stroke="#000" stroke-opacity=".5"/>
+<polygon points="46,8 78,16 78,40 46,48" fill="#8a2a22" stroke="#000" stroke-opacity=".6"/>
+<polygon points="14,12 46,8 46,16 14,20" fill="#fff" fill-opacity=".55"/>
+<polygon points="46,8 78,16 78,22 46,14" fill="#fff" fill-opacity=".35"/>
+<polygon points="46,40 78,34 78,40 46,48" fill="#000" fill-opacity=".35"/>
+<rect x="44.5" y="8" width="3" height="40" fill="#000" fill-opacity=".35"/>
+<text x="62" y="35" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="15" font-weight="700" fill="#ffd9d4" fill-opacity=".9">I</text>
+<circle cx="30" cy="30" r="4" fill="#4cdc7a" stroke="#0a3a1c" stroke-width=".8"/><circle cx="30" cy="30" r="7" fill="#4cdc7a" fill-opacity=".25" filter="url(#mxBlur)"/><circle cx="28.8" cy="28.6" r="1.4" fill="#fff" fill-opacity=".85"/>
+</svg>`;
+const ROCK_OFF=`<svg width="92" height="58" viewBox="0 0 92 58" aria-hidden="true" style="display:block;overflow:visible">
+<rect x="4" y="9" width="84" height="48" rx="9" fill="#000" fill-opacity=".55" filter="url(#mxBlur)"/>
+<rect x="3" y="3" width="86" height="50" rx="9" fill="url(#mxBlack)" stroke="#000" stroke-width="1.5"/>
+<rect x="4.5" y="4.5" width="83" height="47" rx="8" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1"/>
+<polygon points="14,16 46,8 46,48 14,40" fill="#7d817d" stroke="#000" stroke-opacity=".6"/>
+<polygon points="46,8 78,12 78,44 46,48" fill="#c8302a" stroke="#000" stroke-opacity=".5"/>
+<polygon points="46,8 78,12 78,18 46,14" fill="#fff" fill-opacity=".45"/>
+<polygon points="14,16 46,8 46,14 14,22" fill="#fff" fill-opacity=".25"/>
+<polygon points="14,34 46,42 46,48 14,40" fill="#000" fill-opacity=".35"/>
+<rect x="44.5" y="8" width="3" height="40" fill="#000" fill-opacity=".35"/>
+<circle cx="30" cy="28" r="6" fill="none" stroke="#e8e8e4" stroke-opacity=".8" stroke-width="2"/>
+<circle cx="62" cy="30" r="3" fill="#3a3f46" stroke="#000" stroke-opacity=".5"/>
+</svg>`;
 const FOOT=`<svg width="66" height="66" viewBox="0 0 84 84" aria-hidden="true" style="display:block;overflow:visible">
 <ellipse cx="42" cy="70" rx="31" ry="9" fill="#000" fill-opacity=".6" filter="url(#mxBlur)"/>
 <polygon points="42,9 69,25 69,57 42,73 15,57 15,25" fill="url(#mxChrome)" stroke="#15171a" stroke-width="1.5"/>
@@ -106,24 +221,116 @@ const ST={order:['FX1','PDL','OD','PRA','NS','DLY','FV','FX2','REV'],on:{},type:
 Object.keys(B).forEach(id=>{ST.on[id]=['OD','PRA','NS','DLY','REV'].includes(id); const b=B[id]; ST.type[id]=b.cat?Math.max(0,CAT[b.cat].findIndex(t=>t.name===b.def)):0});
 const list=id=>B[id].cat?CAT[B[id].cat]:null;
 const cur=id=>{const l=list(id);return l?l[ST.type[id]]:{name:B[id].fixed,ref:''}};
-const knobsOf=id=>{const b=B[id]; if(b.knobs) return b.knobs; if(b.cat==='FX'){const k=cur(id).knobs||[];return k.slice(0,6)} return KN[b.cat]};
+const knobsOf=id=>{const b=B[id]; if(b.knobs) return b.knobs; if(b.cat==='FX'){const k=cur(id).knobs||[];return k.slice(0,9)} return KN[b.cat]};
 const val=(id,k)=>{const key=id+':'+k; return ST.val[key]===undefined?50:ST.val[key]};
+const GTM={"fam":{"Compressor":{"len":5,"p":{"Type":[0,1,7],"Sustain":[1,1,100],"Level":[4,1,100],"Attack":[2,1,100],"Tone":[3,1,100]}},"Limiter":{"len":6,"p":{"Type":[0,1,2],"Attack":[1,1,100],"Threshold":[2,1,100],"Ratio":[3,1,17],"Release":[4,1,100],"Level":[5,1,100]}},"TWah":{"len":7,"p":{"Mode":[0,1,1],"Polarity":[1,1,1],"Sens":[2,1,100],"Freq":[3,1,100],"Peak":[4,1,100],"Effect Level":[6,1,100]}},"GraphicEQ":{"len":11,"p":{"100Hz":[0,1,40],"200Hz":[1,1,40],"400Hz":[2,1,40],"800Hz":[3,1,40],"1.6kHz":[4,1,40],"3.2kHz":[5,1,40],"6.4kHz":[6,1,40],"Level":[10,1,40]}},"ParametricEQ":{"len":11,"p":{"Low Gain":[0,1,40],"Low-Mid Freq":[1,1,27],"Low-Mid Q":[2,1,5],"Low-Mid Gain":[3,1,40],"High-Mid Freq":[4,1,27],"High-Mid Q":[5,1,5],"High-Mid Gain":[6,1,40],"High Gain":[7,1,40],"Level":[9,1,40]}},"ToneModify":{"len":5,"p":{"Type":[0,1,7],"High":[3,1,100],"Level":[4,1,100],"Low":[2,1,100],"Resonance":[1,1,100]}},"GuitarSim":{"len":5,"p":{"Type":[0,1,7],"Low":[1,1,100],"High":[2,1,100],"Level":[3,1,100],"Body":[4,1,100]}},"ACGuitarSim":{"len":5,"p":{"Body":[1,1,100],"Low":[2,1,100],"High":[0,1,100],"Level":[4,1,100]}},"SlowGear":{"len":3,"p":{"Sens":[0,1,100],"Rise Time":[1,1,100],"Level":[2,1,100]}},"Octave":{"len":3,"p":{"-1 Oct":[0,1,100],"-2 Oct":[1,1,100],"Direct Level":[2,1,100]}},"PitchShifter":{"len":15,"p":{"Pitch":[0,1,48],"Fine":[1,1,100],"Level":[4,1,100],"Pre-Delay":[2,2,300],"Feedback":[11,1,100],"Direct Mix":[12,1,100]}},"Harmonist":{"len":12,"p":{"Harmony":[1,1,28],"Master Key":[11,1,11],"Direct Level":[10,1,100],"Pre-Delay":[2,2,300],"Feedback":[9,1,100],"Effect Level":[4,1,100]}},"OverTone":{"len":5,"p":{"Lower":[3,1,100],"Upper":[2,1,100],"Direct Level":[4,1,100],"Detune":[0,1,100],"Tone":[1,1,100]}},"FeedBacker":{"len":8,"p":{"Trigger":[7,1,1],"Depth":[0,1,100]}},"ACProcessor":{"len":7,"p":{"Type":[0,1,3],"Bass":[1,1,100],"Middle":[2,1,100],"Treble":[4,1,100],"Presence":[5,1,100],"Level":[6,1,100]}},"Phaser":{"len":8,"p":{"Stage":[0,1,3],"Rate":[1,1,100],"Depth":[2,1,100],"Manual":[3,1,100],"Reso":[4,1,100],"Step Rate":[5,1,100],"Effect Level":[6,1,100],"Direct Mix":[7,1,100]}},"Flanger":{"len":7,"p":{"Rate":[0,1,100],"Depth":[1,1,100],"Manual":[2,1,100],"Resonance":[3,1,100],"Low Cut":[5,1,10],"Effect Level":[6,1,100]}},"Tremolo":{"len":4,"p":{"Rate":[1,1,73],"Depth":[2,1,100],"Wave":[0,1,100],"Effect Level":[3,1,100]}},"Rotary":{"len":8,"p":{"Speed":[1,1,1],"Rate Slow":[2,1,100],"Rate Fast":[3,1,100],"Transition":[4,1,100],"B/H Balance":[0,1,100],"Effect Level":[7,1,100]}},"Uni-V":{"len":3,"p":{"Rate":[0,1,100],"Depth":[1,1,100],"Effect Level":[2,1,100]}},"Vibrato":{"len":5,"p":{"Rate":[0,1,100],"Depth":[1,1,100],"Effect Level":[4,1,100],"Trigger":[2,1,1],"RiseTime":[3,1,100]}},"Chorus":{"len":7,"p":{"Mode":[0,1,2],"Rate":[1,1,113],"Depth":[2,1,100],"Low Cut":[4,1,17],"High Cut":[5,1,14],"Effect Level":[6,1,100]}},"SubDelay":{"len":8,"p":{"Time":[1,2,1007],"Feedback":[3,1,100],"Type":[0,1,1],"Tap Time":[7,1,100],"High Cut":[4,1,14],"Effect Level":[5,1,100],"Direct Level":[6,1,100]}},"NoiseSuppress":{"len":3,"p":{"Threshold":[0,1,100],"Release":[1,1,100],"Detect":[2,1,2]}},"ODDS":{"len":8,"p":{"Type":[0,1,21],"Drive":[1,1,100],"Bottom":[2,1,100],"Tone":[3,1,100],"Effect Level":[6,1,100],"Direct Mix":[7,1,100],"Solo":[4,1,1],"Solo Level":[5,1,100]}},"PreAmp":{"len":13,"p":{"Bright":[8,1,1],"Type":[0,1,26],"Gain":[1,1,120],"Level":[7,1,100],"Bass":[3,1,100],"Middle":[4,1,100],"Treble":[5,1,100],"Presence":[6,1,100],"Spk Type":[12,1,8],"Solo":[10,1,1],"Solo Level":[11,1,100]}},"Reverb":{"len":10,"p":{"Type":[0,1,7],"Time":[1,1,99],"Low Cut":[4,1,17],"High Cut":[5,1,14],"Level":[7,1,100],"Spring":[9,1,100]}},"Delay":{"len":20,"p":{"Type":[0,1,6],"Time":[1,2,2000],"Feedback":[3,1,100],"Effect Level":[5,1,100],"High Cut":[4,1,14],"Tap Time":[7,1,100],"Mod Rate":[18,1,100],"Mod Depth":[19,1,100]}},"ReverbDelay":{"len":6,"p":{"Time":[0,2,650],"Effect Level":[4,1,100],"Feedback":[2,1,100],"High Cut":[3,1,14],"Direct Level":[5,1,100]}},"TeraEcho":{"len":6,"p":{"Time":[0,1,100],"Feedback":[1,1,100],"Effect Level":[3,1,100],"Tone":[2,1,100],"Hold":[5,1,1],"D.Level":[4,1,100]}},"PedalWah":{"len":5,"p":{"Type":[0,1,6],"Pedal Position":[1,1,100],"Pedal Min":[2,1,100],"Pedal Max":[3,1,100],"Effect Level":[4,1,100]}},"PedalBend":{"len":3,"p":{"Pedal Position":[1,1,100],"Pitch":[0,1,48],"Effect Level":[2,1,100]}}},"fx":[[227,495],[233,501],[204,472],[240,508],[253,521],[264,532],[270,538],[2064,2079],[276,544],[305,573],[311,579],[325,593],[2111,2103],[2118,2136],[365,633],[373,641],[382,650],[391,659],[2070,2085],[404,672],[421,689],[2126,2144],[451,719]]};
 // ---------- SysEx ----------
-const BASE=[0x60,0x00], HDR=[0x41,0x10,0x00,0x00,0x00,0x30];
+// Mapa baseado no que o GT1Man usa com a GT-1: cabeçalho F0 41 <id> 00 00 00 30, memória do patch em 0x60000000 (editável) e 0x10 nn 00 00 (usuário nn)
+let DEVID=0;
+const HDR=()=>[0x41,DEVID,0x00,0x00,0x00,0x30];
 const cks=a=>{let s=0;a.forEach(x=>s+=x);return (128-(s%128))%128};
 const hex=a=>a.map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
-const dt1=(ad,d)=>{const b=[...ad,...d];return [0xF0,...HDR,0x12,...b,cks(b),0xF7]};
-const rq1=(ad,sz)=>{const b=[...ad,0,0,0,sz];return [0xF0,...HDR,0x11,...b,cks(b),0xF7]};
-const addr=o=>[BASE[0],BASE[1],o[0],o[1]];
+const dt1=(ad,d)=>{const b=[...ad,...d];return [0xF0,...HDR(),0x12,...b,cks(b),0xF7]};
+const szb=n=>[(n>>21)&127,(n>>14)&127,(n>>7)&127,n&127];
+const rq1=(ad,sz)=>{const b=[...ad,...szb(sz)];return [0xF0,...HDR(),0x11,...b,cks(b),0xF7]};
+const A=l=>[0x60,0x00,(l>>7)&127,l&127];
 const hasA=typeof Android!=='undefined';
 const logs=[]; const log=m=>{logs.unshift(m); if(logs.length>40)logs.pop(); const e=document.getElementById('log'); if(e)e.textContent=logs.join('\n')};
-function send(a){const h=hex(a);log('→ '+h); if(hasA)Android.sendSysex(h)}
-window.onStatus=s=>{ST.status=s;if(/^Conectado/.test(s))ST.connected=true;if(/Falha|Sem conexão|não encontrado/i.test(s))ST.connected=false;const e=document.getElementById('status');if(e)e.textContent=s;log(s)};
+function send(a){const h=hex(a);log('→ '+h.slice(0,64)+(h.length>64?'…':'')); if(hasA)Android.sendSysex(h)}
+// fila para envios em lote (a GT-1 não gosta de rajadas)
+const Q=[];let Qt=null;
+function qsend(m){Q.push(m);if(!Qt)Qt=setInterval(()=>{const x=Q.shift();if(!x){clearInterval(Qt);Qt=null;return}send(x)},30)}
+const SW={OD:48,PRA:80,FX1:192,FX2:460,DLY:736,REV:784,PDL:800};
+const TP={OD:49,PRA:81,FX1:193,FX2:461,DLY:737,REV:785,PDL:806};
+const CHID={PRA:2,FX1:5,FX2:6,DLY:7,REV:9,PDL:11,FV:12,NS:13,OD:15};
+const CHLIN=928+7;
+const OD_ORDER=['MID BOOST','CLEAN BST','TREBLE BST','CRUNCH','NATURAL OD','WARM OD','FAT DS','LEAD DS','METAL DS','OCT FUZZ','A-DIST','BLUES OD','OD-1','T-SCREAM','TURBO OD','DISTORTION','RAT','GUV DS','DST+','METAL ZONE','60S FUZZ','MUFF FUZZ'];
+const FXN=['Compressor','Limiter','TWah','GraphicEQ','ParametricEQ','ToneModify','GuitarSim','ACGuitarSim','SlowGear','Octave','PitchShifter','Harmonist','OverTone','FeedBacker','ACProcessor','Phaser','Flanger','Tremolo','Rotary','Uni-V','Vibrato','Chorus','SubDelay'];
+const FXCAT={'COMPRESSOR':0,'LIMITER':1,'T. WAH':2,'GRAPHIC EQ':3,'PARA.EQ':4,'TONE MODIFY':5,'GUITAR SIM':6,'AC.GTR SIM':7,'SLOW GEAR':8,'OCTAVE':9,'PITCH SHIFTER':10,'HARMONIST':11,'OVERTONE':12,'FEEDBACKER':13,'AC.PROC':14,'PHASER':15,'FLANGER':16,'TREMOLO':17,'ROTARY':18,'UNI-V':19,'VIBRATO':20,'CHORUS':21,'SUB DELAY':22};
+const GEN={'LEVEL':['Level','Effect Level'],'E.LEVEL':['Effect Level','Level'],'D.LEVEL':['Direct Level','Direct Mix'],'DIRECT':['Direct Level'],'RESONANCE':['Resonance','Reso'],'BALANCE':['B/H Balance'],'LM FREQ':['Low-Mid Freq'],'LM Q':['Low-Mid Q'],'LM GAIN':['Low-Mid Gain'],'HM FREQ':['High-Mid Freq'],'HM Q':['High-Mid Q'],'HM GAIN':['High-Mid Gain'],'RISE TIME':['Rise Time','RiseTime'],'PEDAL POS':['Pedal Position'],'MIN':['Pedal Min'],'MAX':['Pedal Max']};
+const typeByte=(id,i)=>{const n=CAT[B[id].cat][i].name;if(id==='OD')return OD_ORDER.indexOf(n);if(B[id].cat==='FX')return FXCAT[n];return i};
+const typeIdx=(id,t)=>{if(id==='OD'){const n=OD_ORDER[t];return CAT.OD.findIndex(x=>x.name===n)}if(B[id].cat==='FX')return CAT.FX.findIndex(x=>FXCAT[x.name]===t);return t<CAT[B[id].cat].length?t:-1};
+const nz=s=>String(s).toLowerCase().replace(/[ .]/g,'');
+function findP(fam,k,al){const f=GTM.fam[fam];if(!f)return null;for(const x of (al[k]||[k])){for(const p in f.p){if(nz(p)===nz(x))return f.p[p]}}return null}
+// parâmetros mapeados de um bloco: {knob:{lin,w,max}}, endereço base e tamanho do trecho (para reler depois de trocar o tipo)
+function pmap(id){
+ const nm=cur(id).name,t=ST.type[id],m={};let lin0=0,len=0;
+ const add=(fam,base,al)=>{lin0=base;len=GTM.fam[fam].len;(knobsOf(id)||[]).forEach(k=>{const r=findP(fam,k,al);if(r)m[k]={lin:base+r[0],w:r[1],max:r[2]}})};
+ if(id==='OD')add('ODDS',49,GEN);
+ else if(id==='PRA')add('PreAmp',81,GEN);
+ else if(id==='DLY')nm==='TERA ECHO'?add('TeraEcho',2154,Object.assign({},GEN,{'HIGH CUT':['Tone']})):add('Delay',737,GEN);
+ else if(id==='REV')nm==='DELAY'?add('ReverbDelay',2160,GEN):add('Reverb',785,GEN);
+ else if(id==='NS')add('NoiseSuppress',868,GEN);
+ else if(id==='PDL')t<6?add('PedalWah',806,GEN):add('PedalBend',802,GEN);
+ else if(B[id].cat==='FX'){const f=FXCAT[nm];if(f!==undefined)add(FXN[f],GTM.fx[f][id==='FX2'?1:0],GEN)}
+ return {m,lin0,len}}
+const k2r=(k,max)=>Math.round(k*max/100);
+const r2k=(r,max)=>Math.max(0,Math.min(100,Math.round(r*100/max)));
+function pushKnob(id,k){const m=pmap(id).m[k];if(!m)return;const r=k2r(val(id,k),m.max);send(dt1(A(m.lin),m.w===2?[r>>7,r&127]:[r]))}
+const KT={};
+function pushKnobT(id,k){const key=id+':'+k;if(KT[key]){KT[key].dirty=true;return}pushKnob(id,k);KT[key]={dirty:false};setTimeout(()=>{const d=KT[key].dirty;delete KT[key];if(d)pushKnob(id,k)},70)}
+function pushType(id){if(TP[id]===undefined)return;send(dt1(A(TP[id]),[typeByte(id,ST.type[id])]));
+ if(['FX1','FX2','DLY','REV','PDL'].includes(id))setTimeout(()=>{const p=pmap(id);if(p.len)send(rq1(A(p.lin0),p.len))},160)}
+function pushOrder(){send(dt1(A(CHLIN),ST.order.map(id=>CHID[id])))}
+function pushAll(){if(!ST.connected)return;
+ Object.keys(SW).forEach(id=>qsend(dt1(A(SW[id]),[ST.on[id]?1:0])));
+ Object.keys(TP).forEach(id=>qsend(dt1(A(TP[id]),[typeByte(id,ST.type[id])])));
+ Object.keys(B).forEach(id=>{const p=pmap(id);Object.keys(p.m).forEach(k=>{const m=p.m[k],r=k2r(val(id,k),m.max);qsend(dt1(A(m.lin),m.w===2?[r>>7,r&127]:[r]))})});
+ qsend(dt1(A(CHLIN),ST.order.map(id=>CHID[id])))}
+// leitura de patch completo (2410 bytes em 10 blocos de 241)
+const PB={buf:new Uint8Array(2410),got:new Uint8Array(2410),src:null,sig:0};
+function readPatch(src){
+ PB.src=src;PB.got.fill(0);PB.buf.fill(0);const sig=PB.sig=Date.now();ST.reading=true;ST.pmsg='Lendo o preset da GT-1…';render();
+ const pre=src==='temp'?[0x60,0x00]:[0x10,src];
+ [[0,0],[1,113],[3,98],[5,83],[7,68],[9,53],[11,38],[13,23],[15,8],[16,121]].forEach((b,i)=>setTimeout(()=>send(rq1([...pre,...b],241)),i*100));
+ setTimeout(()=>finishRead(sig),1000+2600)}
+function gotCount(){let n=0;for(let i=0;i<2410;i++)n+=PB.got[i];return n}
+function finishRead(sig){if(sig!==PB.sig||!ST.reading)return;const n=gotCount();ST.reading=false;
+ if(n>=2410){applyPatch(PB.buf.slice());ST.pmsg='Preset carregado da GT-1'}
+ else{ST.pmsg=n?`Leitura incompleta (${n}/2410 bytes). Toque em Ler para tentar de novo.`:'A GT-1 não respondeu. Veja o log no fim da tela.';render()}}
+function applyPatch(P){
+ ST.P=P;ST.pname=String.fromCharCode(...P.slice(0,16)).replace(/[^\x20-\x7E]/g,'').trim();
+ Object.keys(SW).forEach(id=>{ST.on[id]=P[SW[id]]===1});
+ Object.keys(TP).forEach(id=>{const i=typeIdx(id,P[TP[id]]);if(i>=0)ST.type[id]=i});
+ Object.keys(B).forEach(id=>{const p=pmap(id);Object.keys(p.m).forEach(k=>{const m=p.m[k];const raw=m.w===2?P[m.lin]*128+P[m.lin+1]:P[m.lin];ST.val[id+':'+k]=r2k(raw,m.max)})});
+ ST.on.NS=P[868]>0;
+ const ids=Object.keys(CHID),ord=[];for(let i=0;i<9;i++){const v=P[CHLIN+i];const id=ids.find(x=>CHID[x]===v);if(id&&!ord.includes(id))ord.push(id)}
+ if(ord.length===9)ST.order=ord;
+ if(ST.pname&&ST.preset!=null&&ST.preset>=0&&!NM.names[ST.preset])NM.names[ST.preset]=ST.pname;
+ render()}
+// nomes dos 99 presets de usuário
+const NM={names:[],busy:false,i:0,wait:-1,to:null};
+try{NM.names=JSON.parse(localStorage.getItem('gt1names')||'[]')}catch(e){}
+function saveNames(){try{localStorage.setItem('gt1names',JSON.stringify(NM.names))}catch(e){}}
+function readNames(){if(!ST.connected){ST.pmsg='Conecte a GT-1 para ler os presets';render();return}NM.busy=true;NM.i=0;nextName()}
+function nextName(){if(NM.i>=99){NM.busy=false;saveNames();render();return}NM.wait=NM.i;send(rq1([0x10,NM.i,0,0],16));
+ clearTimeout(NM.to);NM.to=setTimeout(()=>{NM.i++;nextName()},450);if(NM.i%3===0)render()}
+// eventos MIDI de entrada
+let liveT=null;
+window.onMidi=h=>{log('← '+h.slice(0,64)+(h.length>64?'…':''));
+ const b=h.match(/../g).map(x=>parseInt(x,16));
+ if(b[0]===0xF0&&b[1]===0x7E&&b[3]===6&&b[4]===2){ST.ident={dev:b[2],model:b[6]};ST.idMsg='GT-1 respondeu à identificação (modelo 0x'+b[6].toString(16)+(b[6]===0x30?', GT-1':'')+')';const e=document.getElementById('status');if(e)e.textContent=ST.idMsg;return}
+ if(b[0]!==0xF0||b[1]!==0x41||b[6]!==0x30||b[7]!==0x12)return;
+ const a=b.slice(8,12),d=b.slice(12,-2);
+ if(a[0]===0&&a[1]===1&&a[2]===0&&a[3]===0&&d.length>=2){const n=d[0]*128+d[1];if(n<99){ST.preset=n;render()}return}
+ if(NM.busy&&a[0]===0x10&&a[1]===NM.wait&&a[2]===0&&a[3]===0&&d.length===16){clearTimeout(NM.to);NM.names[a[1]]=String.fromCharCode(...d).replace(/[^\x20-\x7E]/g,'').trim()||'(vazio)';NM.i++;setTimeout(nextName,40);return}
+ const lin=a[2]*128+a[3];
+ if(ST.reading&&((PB.src==='temp'&&a[0]===0x60&&a[1]===0)||(PB.src!=='temp'&&a[0]===0x10&&a[1]===PB.src))){
+  d.forEach((x,i)=>{if(lin+i<2410){PB.buf[lin+i]=x;PB.got[lin+i]=1}});if(gotCount()>=2410)finishRead(PB.sig);return}
+ if(a[0]===0x60&&a[1]===0&&ST.P){d.forEach((x,i)=>{if(lin+i<2410)ST.P[lin+i]=x});clearTimeout(liveT);liveT=setTimeout(()=>applyPatch(ST.P),150)}};
+function onConnected(){setTimeout(()=>send([0xF0,0x7E,0x7F,0x06,0x01,0xF7]),200);
+ setTimeout(()=>send(dt1([0x7F,0,0,1],[1])),450);
+ setTimeout(()=>send(rq1([0,1,0,0],2)),700);
+ setTimeout(()=>readPatch('temp'),1000);
+ if(!NM.names.length)setTimeout(readNames,5200)}
+window.onStatus=s=>{const was=ST.connected;ST.status=s;if(/^Conectado/.test(s))ST.connected=true;if(/Falha|Sem conexão|não encontrado|Desconectado/i.test(s))ST.connected=false;const e=document.getElementById('status');if(e)e.textContent=s;log(s);if(ST.connected&&!was)onConnected()};
 window.onBle=l=>{ST.ble=l;if(ST.view==='chain')render()};
-window.onMidi=h=>{log('← '+h); if(h.startsWith('F0411000000030')&&h.substr(14,2)==='12'){const b=h.match(/../g).map(x=>parseInt(x,16));const a=b.slice(8,12),d=b.slice(12,-2);
- Object.keys(B).forEach(id=>{const o=B[id].off;if(o&&a[2]===o[0]&&a[3]===o[1]){ST.on[id]=d[0]===1;render()}})}};
-function toggle(id){ST.on[id]=!ST.on[id];const o=B[id].off;if(o)send(dt1(addr(o),[ST.on[id]?1:0]));render()}
-function readAll(){Object.keys(B).forEach(id=>{if(B[id].off)send(rq1(addr(B[id].off),1))})}
+function toggle(id){ST.on[id]=!ST.on[id];if(SW[id]!==undefined)send(dt1(A(SW[id]),[ST.on[id]?1:0]));render()}
+function readAll(){readPatch('temp')}
+function loadPreset(n){ST.preset=n;if(!ST.connected){ST.pmsg='Conecte a GT-1 para carregar o preset';render();return}
+ send(dt1([0,1,0,0],[n>>7,n&127]));setTimeout(()=>readPatch(n),250)}
+function stepPreset(d){const n=((ST.preset==null?-1:ST.preset)+d+99)%99;loadPreset(n)}
+function pickPreset(i){closeSheet();loadPreset(i)}
 const SONG_RE=/^\s*\S.*\S\s+[-–—]\s+\S.*\S\s*$|^\s*\S\s+[-–—]\s+\S\s*$/;
 function allowed(){return Object.keys(B).map(id=>{const b=B[id];const types=b.cat?CAT[b.cat].map(t=>t.name):[b.fixed];
  const kn=b.knobs||(b.cat==='FX'?'depende do tipo (use os nomes do guia do GT-1)':KN[b.cat]);return '- '+id+': tipos = '+types.join(' | ')+'; knobs = '+(Array.isArray(kn)?kn.join(', '):kn)}).join('\n')}
@@ -160,13 +367,12 @@ function importPatch(text){
  Object.keys(B).forEach(id=>{if(!order.includes(id))order.push(id)});
  ST.order=order;ST.loaded={song:j.song||'',notes:j.notes||'',fid:j.fidelity||'',gear:Array.isArray(j.gear)?j.gear:[],tips:Array.isArray(j.tips)?j.tips:[],src:Array.isArray(j.sources)?j.sources:[],warn};ST.view='chain';
  return {ok:true}}
-function doImport(text){const r=importPatch(text);ST.importMsg=r.ok?'':r.msg;render()}
+function doImport(text){const r=importPatch(text);ST.importMsg=r.ok?'':r.msg;render();if(r.ok)pushAll()}
 window.onShared=()=>{if(!hasA)return;const t=Android.takeShared();if(t)doImport(t)};
 // ---------- UI ----------
 const $=s=>document.querySelector(s);
 const esc=x=>String(x==null?'':x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const arrowSvg=d=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-function render(){ST.view==='chain'?chainView():detailView()}
 function devList(){try{return hasA?JSON.parse(Android.listDevices()):[]}catch(e){return []}}
 function connBar(){
  const d=devList();ST.devs=d;
@@ -209,7 +415,7 @@ function loadedCard(){const L=ST.loaded;
  return `<div class="card"><div class="lbl">TIMBRE CARREGADO</div><div style="font-weight:700;margin-top:4px">${esc(L.song)}</div><div class="desc" style="margin-top:4px">${esc(L.notes)}</div>${gear}${fid}${tips}${src}${L.warn.length?`<div class="hint">Ignorado: ${L.warn.map(esc).join(' · ')}</div>`:''}</div>`}
 function chainView(){
  $('#app').innerHTML=`<div class="top"><div class="brand">GT-1 PEDALBOARD</div><button onclick="readAll()">Ler</button></div>
- <div class="lbl" style="margin:10px 2px 0">CADEIA · TOQUE PARA EDITAR · SEGURE E ARRASTE PARA MOVER</div><div class="io"><span>ENTRADA ▶</span></div><div id="chain"></div><div class="io"><span></span><span>▶ SAÍDA</span></div>
+ ${presetBar()}<div class="stage"><div class="lbl">CADEIA · TOQUE PARA EDITAR · SEGURE E ARRASTE PARA MOVER</div><div class="io"><span>ENTRADA ▶</span></div><div id="chain"></div><div class="io"><span></span><span>▶ SAÍDA</span></div></div>
  ${ST.loaded?loadedCard():''}
  <div class="card"><div class="lbl">TIMBRE POR IA (CLAUDE)</div>
   <input id="song" value="${(ST.song||'').replace(/"/g,'&quot;')}" placeholder="Artista - Música" autocomplete="off" style="user-select:text;-webkit-user-select:text;width:100%;margin-top:8px;height:46px;border-radius:12px;border:1px solid ${ST.songErr?'#e5484d':'#2d3136'};background:#101214;color:#e8eaed;padding:0 12px;font:inherit">
@@ -226,9 +432,9 @@ function chainView(){
  [0,1,2].forEach(r=>{const dir=r%2?'l':'r';arrow(dir,2,1+2*r);arrow(dir,4,1+2*r)});
  arrow('d',5,2);arrow('d',1,4);
  ST.order.forEach((id,i)=>{const b=B[id],on=ST.on[id],el=document.createElement('div'),p=pos(i);
-  el.className='tile'+(on?'':' off');el.dataset.id=id;el.style.background=b.bg;el.style.color=b.fg;
+  el.className='tile'+(on?'':' off');el.dataset.id=id;
   el.style.gridColumn=1+2*p.k;el.style.gridRow=1+2*p.r;
-  el.innerHTML=`<span class="n">${i+1}</span><div class="ic">${iconOf(id)}</div><div class="l">${b.n}</div><div class="t">${cur(id).name}</div><span class="led" data-led="1"><i style="background:${on?'#4cdc7a':'#3a3f46'};box-shadow:${on?'0 0 8px #4cdc7a':'none'}"></i></span><div class="st">${on?'ON':'OFF'}</div>`;
+  el.innerHTML=`<i class="ac" style="background:${midCol(id)}"></i><span class="n">${i+1}</span><div class="ic">${miniSvg(id)}</div><div class="l">${b.n}</div><div class="t">${cur(id).name}</div><span class="led" data-led="1"><i style="background:${on?'#4cdc7a':'#3a3f46'};box-shadow:${on?'0 0 8px #4cdc7a':'none'}"></i></span><div class="st">${on?'ON':'OFF'}</div>`;
   attachTile(el);c.appendChild(el)})}
 function attachTile(el){let t=null,drag=false,sx=0,sy=0,moved=false;const c=$('#chain');
  const hit=(x,y,skip)=>[...c.children].find(k=>k!==skip&&(r=>x>r.left&&x<r.right&&y>r.top&&y<r.bottom)(k.getBoundingClientRect()));
@@ -238,42 +444,160 @@ function attachTile(el){let t=null,drag=false,sx=0,sy=0,moved=false;const c=$('#
   const o=hit(e.clientX,e.clientY,el); [...c.children].forEach(k=>k.style.outline=''); if(o)o.style.outline='2px dashed #ff6a2b'});
  el.addEventListener('pointerup',e=>{clearTimeout(t);
   if(drag){el.style.pointerEvents='none';const o=hit(e.clientX,e.clientY,el);el.style.pointerEvents='';
-   if(o){const a=ST.order.indexOf(el.dataset.id),b=ST.order.indexOf(o.dataset.id);ST.order.splice(b,0,ST.order.splice(a,1)[0])}render();return}
+   if(o){const a=ST.order.indexOf(el.dataset.id),b=ST.order.indexOf(o.dataset.id);ST.order.splice(b,0,ST.order.splice(a,1)[0]);pushOrder()}render();return}
   if(moved)return;
   if(e.target.closest('[data-led]'))toggle(el.dataset.id); else{ST.sel=el.dataset.id;ST.view='detail';ST.open=false;render()}});
  el.addEventListener('pointercancel',()=>{clearTimeout(t);if(drag)render()})}
-function knobSvg(v,fg){const a=-135+270*v/100;
+// ---------- visual realista (sem marcas nem nomes originais nas faces) ----------
+const KCOL={b:{fill:'url(#kB)',ptr:'#f4f1e6',rim:'#000'},g:{fill:'url(#kG)',ptr:'#2a1c06',rim:'#3a2808'},c:{fill:'url(#kC)',ptr:'#111',rim:'#1b1d20'},w:{fill:'url(#kW)',ptr:'#1a1a1a',rim:'#8a8a84'}};
+function knobSvg(v,fg,sz,st){sz=sz||72;const K=KCOL[st||'b'];const a=-135+270*v/100;
  const pt=(a,r)=>{const t=a*Math.PI/180;return [38+r*Math.sin(t),38-r*Math.cos(t)]};
- let tk='';for(let i=0;i<=10;i++){const aa=-135+27*i,p=pt(aa,30),q=pt(aa,35);tk+=`M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}`}
- return `<svg width="72" height="72" viewBox="0 0 76 76" overflow="visible"><path d="${tk}" stroke="${fg}" stroke-width="1.8" stroke-linecap="round" fill="none"/>
- <circle cx="38" cy="43" r="25" fill="#000" fill-opacity=".5" filter="url(#mxBlur)"/><circle cx="38" cy="38" r="25" fill="#1b1d20" stroke="#0a0b0d" stroke-width="1.5"/>
- <circle cx="38" cy="38" r="25" fill="url(#mxSheen)"/><circle cx="38" cy="38" r="24.2" fill="none" stroke="url(#mxRim)" stroke-width="1.4"/>
- <circle cx="38" cy="38" r="21" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-dasharray="1.2 1.8"/>
- <g transform="rotate(${a} 38 38)"><rect x="36.5" y="15" width="3" height="13" rx="1.5" fill="#f4efe3"/></g></svg>`}
+ let tk='';for(let i=0;i<=10;i++){const aa=-135+27*i,p=pt(aa,29),q=pt(aa,35);tk+=`M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}`}
+ return `<svg width="${sz}" height="${sz}" viewBox="0 0 76 76" overflow="visible"><path d="${tk}" stroke="${fg}" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".9"/>
+ <circle cx="38" cy="42" r="24" fill="#000" opacity=".5" filter="url(#mxBlur)"/>
+ <circle cx="38" cy="38" r="24" fill="${K.fill}" stroke="${K.rim}" stroke-width="1.4"/>
+ <circle cx="38" cy="38" r="20.5" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+ <circle cx="38" cy="38" r="14" fill="${K.fill}"/><circle cx="38" cy="38" r="14" fill="none" stroke="#000" stroke-opacity=".4"/>
+ <g transform="rotate(${a} 38 38)"><rect x="36.4" y="14" width="3.2" height="16" rx="1.6" fill="${K.ptr}"/></g></svg>`}
+const knobHtml=(id,k,fg,sz,st)=>`<div class="knob" data-k="${k}" data-fg="${fg}" data-sz="${sz}" data-st="${st}">${knobSvg(val(id,k),fg,sz,st)}<b>${esc(k)}</b><span>${val(id,k)}</span></div>`;
+const led=on=>`<i class="led2" style="background:${on?'#ff3b2f':'#3a1a18'};box-shadow:${on?'0 0 10px #ff3b2f,0 0 2px #fff inset':'none'}"></i>`;
+// [cor1, cor2, tinta, formato, estilo do knob, faixa de rótulo]
+const SK={
+ OD:{'MID BOOST':['#8d949c','#5f666e','#10151a','std','b'],'CLEAN BST':['#8ec5e8','#4f95c4','#07202f','std','b'],'TREBLE BST':['#e8e2cf','#b9b199','#1a1710','std','b'],
+  'CRUNCH':['#f0a03a','#c4701a','#1d1004','std','b'],'NATURAL OD':['#f2d34a','#c9a523','#1a1503','std','b'],'WARM OD':['#e46a2a','#a9420f','#210d03','std','b'],
+  'BLUES OD':['#4a8fe0','#2b62b0','#04142c','std','b'],'OD-1':['#e8c54a','#c19a1c','#241a03','std','b'],'T-SCREAM':['#4fb85a','#2f8a3a','#05160a','std','b'],
+  'TURBO OD':['#e8892a','#b9600c','#241003','std','b'],'FAT DS':['#d6403a','#9b2520','#fff1ee','std','b'],'LEAD DS':['#f0c040','#c89414','#1c1403','std','b'],
+  'METAL DS':['#e07a1f','#a8500a','#1d0e02','std','b'],'A-DIST':['#2f3338','#15181b','#f0e6c8','std','c'],'DISTORTION':['#f39a2a','#c06f10','#1d1003','std','b'],
+  'RAT':['#2a2c30','#101113','#ececec','std','c'],'GUV DS':['#1d1f22','#0a0b0c','#e6c66a','std','g'],'DST+':['#f2d23a','#c8a418','#1c1503','std','b'],
+  'METAL ZONE':['#2a2c30','#0f1012','#ff8a2b','wide','b'],'OCT FUZZ':['#7a3b22','#4a210f','#f4e2c4','std','b'],'60S FUZZ':['#c9ced4','#7e858d','#1a1d20','round','b'],
+  'MUFF FUZZ':['#e9e6dc','#aaa597','#1a1a18','wide','b']},
+ FX:{'COMPRESSOR':['#c8362e','#8e211b','#fff0ee','std','b'],'LIMITER':['#2c3036','#121417','#e8eaed','rack','b'],'T. WAH':['#6f4ea8','#46307a','#f4eeff','std','b'],
+  'GRAPHIC EQ':['#d8dce1','#9ea5ad','#12151a','eq','b'],'PARA.EQ':['#26292e','#0e1012','#e8eaed','rack','b'],'TONE MODIFY':['#3fa38f','#25705f','#04201a','std','b'],
+  'GUITAR SIM':['#b8884a','#7c5624','#1d1203','std','b'],'AC.GTR SIM':['#d9b878','#a78445','#241904','std','b'],'AC.PROC':['#e8e2cf','#b3ab92','#1c1a12','std','b'],
+  'SLOW GEAR':['#e8d24a','#bf9f1c','#1c1503','std','b'],'OCTAVE':['#c4442c','#8a2a18','#fff0e8','std','b'],'PITCH SHIFTER':['#3a6fc4','#234a8e','#eef4ff','std','b'],
+  'HARMONIST':['#2d3a8e','#1a2260','#eef0ff','std','b'],'OVERTONE':['#6a8a3a','#435c1e','#0e1604','std','b'],'FEEDBACKER':['#2a2c30','#0f1012','#ff6a2b','std','b'],
+  'PHASER':['#f08a2c','#c06410','#1d0d02','std','b'],'FLANGER':['#8b57c6','#5b3490','#f8eeff','std','b'],'TREMOLO':['#2fa8a0','#1b756f','#02201e','std','b'],
+  'ROTARY':['#8a5a32','#5a3618','#f6e6cc','std','c'],'UNI-V':['#6b4f9c','#42306e','#f2ecff','wide','c'],'VIBRATO':['#4f9bd0','#2d6c99','#04202f','std','b'],
+  'CHORUS':['#4a7fd0','#2c5099','#eef4ff','std','b'],'SUB DELAY':['#2c3036','#121417','#e8eaed','rack','b']},
+ DLY:{'STANDARD':['#2b3036','#0e1113','#e8eaed','rack','b'],'PAN':['#4a4f57','#1e2126','#e8eaed','rack','b'],'REVERSE':['#5a2d6b','#2c1236','#f4e8ff','rack','b'],
+  'ANALOG':['#3f6fc0','#24468a','#eef4ff','rack','b'],'TAPE':['#6b4a2a','#3a2410','#f6e6cc','rack','c'],'MODULATE':['#2f7f8a','#164a52','#e8fcff','rack','b'],'TERA ECHO':['#8a2a2a','#4e1212','#ffecec','rack','b']},
+ REV:{'AMBIENCE':['#3a8a6a','#1d5240','#e8fff6','rack','b'],'ROOM':['#6a8a3a','#3a521a','#f4ffe0','rack','b'],'HALL 1':['#4a5fc0','#2a3a85','#eef0ff','rack','b'],
+  'HALL 2':['#6a4ac0','#3a2a85','#f2eeff','rack','b'],'PLATE':['#8a8f98','#4a4f57','#12151a','rack','b'],'SPRING':['#2a2c30','#0f1012','#e8eaed','rack','c'],
+  'MODULATE':['#2f7f8a','#164a52','#e8fcff','rack','b'],'DELAY':['#8a2a5a','#4e1230','#ffecf4','rack','b']},
+ PDL:{'CRY WAH':['#2a2c30','#0c0d0f','#e8eaed'],'VO WAH':['#b9bfc6','#6c737b','#12151a'],'FAT WAH':['#8a1f1f','#4a0e0e','#ffecec'],'LIGHT WAH':['#d9dde2','#8e949c','#12151a'],
+  '7STR WAH':['#2f5fa8','#183868','#eef4ff'],'RESO WAH':['#3a3f46','#14171a','#e8eaed'],'PEDAL BEND':['#6a4a2a','#33220f','#f6e6cc']},
+ NS:['#2c3036','#0d0f11','#e8eaed','rack','b'],FV:['#cfd4da','#8e949c','#12151a','rack','b']};
+const skin=id=>{const b=B[id];let s=null;if(b.cat&&b.cat!=='PRA'&&SK[b.cat])s=SK[b.cat][cur(id).name];else if(id==='NS')s=SK.NS;else if(id==='FV')s=SK.FV;
+ return s||['#8d949c','#5f666e','#10151a','std','b']};
+const midCol=id=>{if(B[id].cat==='PRA')return '#d3ae5a';return skin(id)[0]};
+// aparelho "pedal" (caixa de aço pintada, com textura)
+function stompHtml(id,c,knobs,on){const s=skin(id),shape=s[3],ink=s[2];
+ const lbl=(c.cat||B[id].n);
+ if(shape==='eq')return eqHtml(id,c,knobs,on,s);
+ const sz=knobs.length>4?52:60,cols=knobs.length>=4?3:Math.max(2,knobs.length);
+ return `<div class="stomp ${shape}" style="background:linear-gradient(165deg,${s[0]},${s[1]});color:${ink}"><i class="gl"></i>
+ <span class="jk l"></span><span class="jk r"></span><span class="jk t"></span>
+ <div class="ttl"><span class="nm">${esc(lbl)}</span>${led(on)}</div>
+ <div class="knobs" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${knobs.map(k=>knobHtml(id,k,ink,sz,s[4])).join('')}</div>
+ <button class="pad" onclick="toggle('${id}')" aria-label="Ligar ou desligar"><span class="rib"></span><span class="fsw">${FOOT}</span></button></div>`}
+// equalizador gráfico em pedal: faders verticais
+function eqHtml(id,c,knobs,on,s){return `<div class="stomp eq" style="background:linear-gradient(165deg,${s[0]},${s[1]});color:${s[2]}"><i class="gl"></i><span class="jk l"></span><span class="jk r"></span>
+ <div class="ttl"><span class="nm">EQ</span>${led(on)}</div>
+ <div class="faders">${knobs.map(k=>`<div class="fader" data-k="${k}"><div class="ft"><i style="bottom:${val(id,k)}%"></i></div><b>${esc(k.replace(' Hz','').replace(' kHz','k'))}</b></div>`).join('')}</div>
+ <button class="pad" onclick="toggle('${id}')" aria-label="Ligar ou desligar"><span class="rib"></span><span class="fsw">${FOOT}</span></button></div>`}
+// módulo de rack (delay, reverb, gate, volume)
+function rackHtml(id,c,knobs,on){const s=skin(id),ink=s[2],cols=knobs.length>4?3:2;
+ return `<div class="rack" style="background:linear-gradient(180deg,${s[0]},${s[1]});color:${ink}"><i class="gl"></i>
+ <span class="rs a"></span><span class="rs b"></span><span class="rs c"></span><span class="rs d"></span>
+ <div class="rt"><span class="nm">${esc(c.cat||B[id].n)}</span><span class="rl">${led(on)}</span></div>
+ <div class="knobs" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${knobs.map(k=>knobHtml(id,k,ink,64,s[4])).join('')}</div>
+ <div class="rb"><span class="lbl" style="color:${ink};opacity:.7">POWER</span><button class="rk" onclick="toggle('${id}')" aria-label="Ligar ou desligar">${on?ROCK_ON:ROCK_OFF}</button></div></div>`}
+// pedal de wah / pitch: pedal de expressão com o pedal inclinado conforme a posição
+function wahHtml(id,c,knobs,on){const s=SK.PDL[c.name]||SK.PDL['CRY WAH'],ink=s[2],pos=val(id,'PEDAL POS'),tilt=((pos-50)*.3).toFixed(1);
+ const rest=knobs.filter(k=>k!=='PEDAL POS');
+ return `<div class="wah" style="background:linear-gradient(170deg,${s[0]},${s[1]});color:${ink}"><i class="gl"></i>
+ <div class="ttl"><span class="nm">${esc(c.cat||'PEDAL')}</span>${led(on)}</div>
+ <div class="knobs" style="grid-template-columns:repeat(${Math.max(1,rest.length)},minmax(0,1fr))">${rest.map(k=>knobHtml(id,k,ink,52,'b')).join('')}</div>
+ <div class="tre" data-k="PEDAL POS" style="transform:perspective(560px) rotateX(${tilt}deg)"><span class="tg"></span><span class="tpos">${pos}</span></div>
+ <div class="rb"><span class="lbl" style="color:${ink};opacity:.7">PEDAL ${pos}</span><button class="rk" onclick="toggle('${id}')" aria-label="Ligar ou desligar">${on?ROCK_ON:ROCK_OFF}</button></div></div>`}
+// amplificador (cabeçote): tolex, alça, cantoneiras, painel com knobs, lâmpada e chave
+const AMP={
+ silver:{tol:'#15171a',pipe:'#c3c8ce',pan:['#e4e8ec','#b6bcc4','#8f969f'],ink:'#15181b',kn:'b',cor:'c',gr:'#242830',pat:'dots',logo:'#f2f4f6'},
+ tweed:{tol:'#c9b27c',pipe:'#5a3a1e',pan:['#7a5230','#573719','#3a230e'],ink:'#f6ead0',kn:'g',cor:'c',gr:'#8a6a3a',pat:'wick',logo:'#4a2f14'},
+ gold:{tol:'#111214',pipe:'#c9a24c',pan:['#ecd083','#d3ae5a','#a5833a'],ink:'#1a1205',kn:'g',cor:'c',gr:'#1a1b1d',pat:'wick',logo:'#f0d890'},
+ jc:{tol:'#1b1d20',pipe:'#a9afb6',pan:['#4c5058','#2f3237','#1c1e22'],ink:'#eceff2',kn:'c',cor:'c',gr:'#2c3036',pat:'dots',logo:'#e6e9ec'},
+ vox:{tol:'#201c17',pipe:'#d9b36a',pan:['#4a4238','#2c261f','#16130f'],ink:'#f3e6c8',kn:'g',cor:'g',gr:'#c7a26a',pat:'dia',logo:'#f3e6c8'},
+ black:{tol:'#111214',pipe:'#3a3e44',pan:['#33363b','#1d1f22','#0d0e10'],ink:'#ecd9a0',kn:'g',cor:'c',gr:'#15171a',pat:'wick',logo:'#ecd9a0'},
+ red:{tol:'#8a2118',pipe:'#e8d9b0',pan:['#efe3c6','#d8c9a2','#b3a37a'],ink:'#2a1a10',kn:'b',cor:'c',gr:'#2a1212',pat:'wick',logo:'#f6ecd2'},
+ orange:{tol:'#df6d1a',pipe:'#f3e3c0',pan:['#f6ead0','#dccaa0','#b09a68'],ink:'#2a1a10',kn:'b',cor:'c',gr:'#4a3020',pat:'wick',logo:'#1a1008'}};
+const GPAT={dots:'radial-gradient(circle,rgba(255,255,255,.35) 1px,transparent 1.5px) 0 0/6px 6px',
+ wick:'repeating-linear-gradient(45deg,rgba(0,0,0,.45) 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,rgba(255,255,255,.10) 0 2px,transparent 2px 5px)',
+ dia:'repeating-linear-gradient(45deg,rgba(0,0,0,.5) 0 1.5px,transparent 1.5px 9px),repeating-linear-gradient(-45deg,rgba(0,0,0,.5) 0 1.5px,transparent 1.5px 9px)'};
+function ampHtml(id,c,knobs,on){const L=AMP[c.look]||AMP.black,K=L.kn;
+ const tex=c.look==='tweed'?'repeating-linear-gradient(90deg,rgba(90,60,20,.4) 0 2px,transparent 2px 9px),':'repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),';
+ const cc=L.cor==='g'?'linear-gradient(135deg,#fff3c4,#c9a24c 50%,#5a4010)':'linear-gradient(135deg,#fff,#8e949c 50%,#34373c)';
+ return `<div class="head"><div class="hh"></div>
+ <div class="hb" style="background:${tex}${L.tol};border-color:${L.pipe}">
+  <span class="cr" style="left:-5px;top:-5px;background:${cc}"></span><span class="cr" style="right:-5px;top:-5px;background:${cc}"></span><span class="cr" style="left:-5px;bottom:-5px;background:${cc}"></span><span class="cr" style="right:-5px;bottom:-5px;background:${cc}"></span>
+  <div class="hf" style="border-color:${L.pipe}"><div class="grl" style="background:${GPAT[L.pat]},${L.gr}"></div><div class="logo" style="color:${L.logo}">${esc(c.name.toLowerCase())}</div></div>
+  <div class="pl" style="background:linear-gradient(180deg,${L.pan[0]},${L.pan[1]} 55%,${L.pan[2]});color:${L.ink}"><i class="brush"></i>
+   <div class="lamp"><i class="jewel" style="background:${on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)'};box-shadow:${on?'0 0 12px #ff3b2f,':''}0 0 0 2px ${L.pipe},0 1px 2px #000"></i><span>POWER</span></div>
+   <div class="aknobs">${knobs.map(k=>knobHtml(id,k,L.ink,44,K)).join('')}</div>
+   <button class="rk" onclick="toggle('${id}')" aria-label="Ligar ou desligar o preamp">${on?ROCK_ON:ROCK_OFF}</button>
+  </div></div><div class="feet"><i></i><i></i></div></div>`}
+// miniaturas para a cadeia e a barra inferior
+function miniSvg(id){const col=midCol(id),b=B[id];
+ if(b.cat==='PRA'){const L=AMP[cur(id).look]||AMP.black;return `<svg viewBox="0 0 60 46"><rect x="6" y="2" width="48" height="4" rx="2" fill="#777"/><rect x="4" y="6" width="52" height="34" rx="3" fill="${L.tol}" stroke="${L.pipe}" stroke-width="1"/><rect x="8" y="9" width="44" height="12" rx="1.5" fill="${L.gr}"/><rect x="8" y="23" width="44" height="13" rx="1.5" fill="${L.pan[1]}"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${14+i*6.4}" cy="29.5" r="2.4" fill="${L.kn==='g'?'#c9a24c':L.kn==='c'?'#cfd4da':'#111'}" stroke="#000" stroke-width=".4"/>`).join('')}<rect x="10" y="40" width="8" height="3" rx="1" fill="#111"/><rect x="42" y="40" width="8" height="3" rx="1" fill="#111"/></svg>`}
+ if(b.cat==='PDL')return `<svg viewBox="0 0 60 46"><path d="M22 4h16l8 38H14z" fill="${col}" stroke="#000" stroke-opacity=".6"/><path d="M24 12h12M23 17h14M22 22h16M21 27h18M20 32h20" stroke="#000" stroke-opacity=".45" stroke-width="1.6"/><circle cx="30" cy="40" r="2" fill="#ff3b2f"/></svg>`;
+ const sh=skin(id)[3];
+ if(sh==='rack')return `<svg viewBox="0 0 60 46"><rect x="2" y="9" width="56" height="28" rx="2" fill="${col}" stroke="#000" stroke-opacity=".6"/>${[[6,13],[54,13],[6,33],[54,33]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.4" fill="#222"/>`).join('')}${[0,1,2].map(i=>`<circle cx="${16+i*14}" cy="23" r="5" fill="#16181b" stroke="#000"/><path d="M${16+i*14} 23l0-4" stroke="#fff" stroke-width="1.3"/>`).join('')}</svg>`;
+ if(sh==='round')return `<svg viewBox="0 0 60 46"><ellipse cx="30" cy="26" rx="17" ry="17" fill="${col}" stroke="#000" stroke-opacity=".6"/><circle cx="24" cy="20" r="3.5" fill="#16181b"/><circle cx="36" cy="20" r="3.5" fill="#16181b"/><circle cx="30" cy="31" r="4.5" fill="#cfd4da" stroke="#333"/></svg>`;
+ const wd=sh==='wide';return `<svg viewBox="0 0 60 46"><rect x="${wd?7:13}" y="3" width="${wd?46:34}" height="40" rx="4" fill="${col}" stroke="#000" stroke-opacity=".6"/><circle cx="${wd?20:24}" cy="13" r="4.4" fill="#16181b"/><path d="M${wd?20:24} 13v-3.6" stroke="#fff" stroke-width="1.3"/><circle cx="${wd?40:36}" cy="13" r="4.4" fill="#16181b"/><path d="M${wd?40:36} 13v-3.6" stroke="#fff" stroke-width="1.3"/><rect x="${wd?12:18}" y="22" width="${wd?36:24}" height="13" rx="2" fill="#1c1e21"/><circle cx="30" cy="29" r="4" fill="#cfd4da" stroke="#333"/></svg>`}
+const NAV_PAD='padding-bottom:96px';
+function navBar(sel){return `<div id="nav"><div class="in"><i class="wire"></i>${ST.order.map(id=>{const on=ST.on[id];
+ return `<button class="mt${id===sel?' sel':''}${on?'':' off'}" onclick="goBlock('${id}')" aria-label="${B[id].n}">${miniSvg(id)}<b>${B[id].n}</b><i class="dot" style="background:${on?'#4cdc7a':'#3a3f46'};box-shadow:${on?'0 0 5px #4cdc7a':'none'}"></i></button>`}).join('')}</div></div>`}
+function goBlock(id){ST.sel=id;ST.open=false;render();window.scrollTo(0,0)}
+// ---------- visão de detalhe ----------
 function detailView(){
  const id=ST.sel,b=B[id],l=list(id),c=cur(id),on=ST.on[id];
  const knobs=knobsOf(id)||[];
  let rows='';if(ST.open&&l)rows=`<div class="ddl" style="top:140px">${l.map((t,i)=>`<button class="${i===ST.type[id]?'on':''}" onclick="setType(${i})"><span>${t.name}</span><small>${t.cat||t.ref||''}</small></button>`).join('')}</div>`;
+ const eq=b.cat==='PRA'?ampHtml(id,c,knobs,on):id==='PDL'?wahHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
+ const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
  ${l?`<div class="dd"><button class="arrow" onclick="step(-1)">${arrowSvg('M15 6l-6 6 6 6')}</button><button class="sel" onclick="ST.open=!ST.open;render()"><span style="flex:1;font-weight:800;letter-spacing:.06em;font-size:18px">${c.name}</span><span class="lbl">${l.length} tipos ▾</span></button><button class="arrow" onclick="step(1)">${arrowSvg('M9 6l6 6-6 6')}</button></div>
  <div class="strip" id="strip">${l.map((t,i)=>`<button class="chip ${i===ST.type[id]?'on':''}" onclick="setType(${i})">${t.name}</button>`).join('')}</div>`:''}
- <div class="pedal" style="background:${b.bg};color:${b.fg}">
-  <span class="scr" style="left:10px;top:10px"></span><span class="scr" style="right:10px;top:10px"></span>
-  <div style="display:flex;justify-content:space-between;align-items:center;padding:0 8px"><h2>${l?c.name:b.fixed}</h2>
-  <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em">${on?'LIGADO':'DESLIGADO'}<i style="width:14px;height:14px;border-radius:50%;border:1px solid #0a0b0d;display:block;background:${on?'#4cdc7a':'#3a3f46'};box-shadow:${on?'0 0 10px #4cdc7a':'none'}"></i></div></div>
-  <div class="knobs">${knobs.map(k=>`<div class="knob" data-k="${k}">${knobSvg(val(id,k),b.fg)}<b>${k}</b><span>${val(id,k)}</span></div>`).join('')}</div>
-  <div class="sw"><button onclick="toggle('${id}')" aria-label="Ligar ou desligar">${FOOT}</button></div>
- </div>
- <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div>
- <div class="hint">Os ajustes por enquanto ficam só no app: o envio dos tipos e knobs ao GT-1 entra depois de validarmos os endereços.${b.off?'':' Este bloco também ainda não liga/desliga o GT-1.'}</div></div>${rows}`;
+ ${eq}
+ <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
  document.querySelectorAll('.knob').forEach(el=>{let y0=0,v0=0,act=false;const k=el.dataset.k;
+  const upd=v=>{ST.val[id+':'+k]=v;el.querySelector('span').textContent=v;el.querySelector('svg').outerHTML=knobSvg(v,el.dataset.fg,+el.dataset.sz,el.dataset.st);pushKnobT(id,k)};
   el.addEventListener('pointerdown',e=>{act=true;y0=e.clientY;v0=val(id,k);el.setPointerCapture(e.pointerId)});
-  el.addEventListener('pointermove',e=>{if(!act)return;const v=Math.max(0,Math.min(100,Math.round(v0+(y0-e.clientY)/2)));ST.val[id+':'+k]=v;
-   el.querySelector('span').textContent=v;el.querySelector('svg').outerHTML=knobSvg(v,b.fg)});
-  el.addEventListener('pointerup',()=>act=false);el.addEventListener('pointercancel',()=>act=false)});
+  el.addEventListener('pointermove',e=>{if(!act)return;const v=Math.max(0,Math.min(100,Math.round(v0+(y0-e.clientY)/2)));if(v!==val(id,k))upd(v)});
+  el.addEventListener('pointerup',()=>{if(act)pushKnob(id,k);act=false});el.addEventListener('pointercancel',()=>act=false)});
+ document.querySelectorAll('.fader').forEach(el=>{const k=el.dataset.k,ft=el.querySelector('.ft');
+  const set=e=>{const r=ft.getBoundingClientRect(),v=Math.max(0,Math.min(100,Math.round(100*(r.bottom-e.clientY)/r.height)));ST.val[id+':'+k]=v;el.querySelector('i').style.bottom=v+'%';pushKnobT(id,k)};
+  let act=false;ft.addEventListener('pointerdown',e=>{act=true;ft.setPointerCapture(e.pointerId);set(e)});ft.addEventListener('pointermove',e=>{if(act)set(e)});ft.addEventListener('pointerup',()=>{if(act)pushKnob(id,k);act=false})});
+ const tr=document.querySelector('.tre');if(tr){let act=false;const set=e=>{const r=tr.parentElement.getBoundingClientRect(),v=Math.max(0,Math.min(100,Math.round(100*(e.clientY-r.top-r.height*.3)/(r.height*.6))));
+   ST.val[id+':PEDAL POS']=100-v;tr.style.transform=`perspective(560px) rotateX(${((100-v-50)*.3).toFixed(1)}deg)`;tr.querySelector('.tpos').textContent=100-v;pushKnobT(id,'PEDAL POS')};
+  tr.addEventListener('pointerdown',e=>{act=true;tr.setPointerCapture(e.pointerId);set(e)});tr.addEventListener('pointermove',e=>{if(act)set(e)});tr.addEventListener('pointerup',()=>{if(act)pushKnob(id,'PEDAL POS');act=false})}
  const s=$('#strip');if(s){const a=s.querySelector('.on');a&&s.scrollTo({left:a.offsetLeft-60})}}
-function setType(i){ST.type[ST.sel]=i;ST.open=false;render()}
+function setType(i){ST.type[ST.sel]=i;ST.open=false;pushType(ST.sel);render()}
 function step(d){const n=list(ST.sel).length;setType((ST.type[ST.sel]+d+n)%n)}
+// ---------- presets ----------
+const pad2=n=>String(n).padStart(2,'0');
+function presetBar(){const n=ST.preset,nm=n!=null?(NM.names[n]||ST.pname||''):(ST.pname||'');
+ const t=n!=null?`U${pad2(n+1)} · ${esc(nm||'—')}`:(nm?esc(nm):'Escolher preset');
+ return `<div class="pbar"><button class="arrow" onclick="stepPreset(-1)" aria-label="Preset anterior">${arrowSvg('M15 6l-6 6 6 6')}</button><button class="psel" onclick="openPresets()"><span class="lbl">PRESET DA GT-1</span><span class="pn">${t}</span></button><button class="arrow" onclick="stepPreset(1)" aria-label="Próximo preset">${arrowSvg('M9 6l6 6-6 6')}</button></div>${ST.pmsg?`<div class="hint" style="margin:4px 4px 0">${esc(ST.pmsg)}</div>`:''}`}
+function openPresets(){ST.sheet=true;sheetView();setTimeout(()=>{const e=document.querySelector('#sheet .on');e&&e.scrollIntoView({block:'center'})},30)}
+function closeSheet(){ST.sheet=false;const e=document.getElementById('sheet');e&&e.remove()}
+function sheetView(){let el=document.getElementById('sheet');if(!el){el=document.createElement('div');el.id='sheet';document.body.appendChild(el)}
+ const old=el.querySelector('.shl'),top=old?old.scrollTop:0,n=NM.names;
+ el.innerHTML=`<div class="sh"><div class="shh"><b>Presets da GT-1</b><button onclick="closeSheet()" aria-label="Fechar">✕</button></div>
+ <div class="row" style="padding:0 14px 10px"><button onclick="readNames()">${NM.busy?'Lendo '+NM.i+'/99…':'Ler da GT-1'}</button><span class="hint" style="margin:0">${ST.connected?'Toque num preset para carregar':'Conecte a GT-1 para ler'}</span></div>
+ <div class="shl">${Array.from({length:99},(_,i)=>`<button class="${i===ST.preset?'on':''}" onclick="pickPreset(${i})"><span class="no">U${pad2(i+1)}</span><span class="nm">${esc(n[i]||'—')}</span></button>`).join('')}</div></div>`;
+ const nl=el.querySelector('.shl');if(nl)nl.scrollTop=top}
+function render(){ST.view==='chain'?chainView():detailView();if(ST.sheet)sheetView()}
 render();
 setTimeout(()=>{window.onShared&&window.onShared();hasA&&refreshDevs(false)},80);
 </script></body></html>
