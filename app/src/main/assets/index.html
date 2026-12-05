@@ -394,6 +394,9 @@ function importPatch(text){
 function doImport(text){const r=importPatch(text);ST.importMsg=r.ok?'':r.msg;render();if(r.ok)pushAll()}
 window.onShared=()=>{if(!hasA)return;const t=Android.takeShared();if(!t)return;
  if(t.startsWith('__ARTWORK_IMPORTED__:')){const n=Number(t.split(':')[1])||0;ST.importMsg=n?'Imagens vetoriais importadas: '+n:'Nenhuma imagem PNG foi encontrada no arquivo compartilhado.';render();return}
+ if(t==='__SHARED_FILE_READ_FAILED__'){ST.importMsg='Não foi possível abrir o arquivo compartilhado. No app de origem, compartilhe o arquivo .json (não a mensagem/descrição).';render();return}
+ if(t==='__SHARED_FILE_TOO_LARGE__'){ST.importMsg='O arquivo compartilhado excede o limite de 1 MB.';render();return}
+ if(t==='__SHARED_FILE_EMPTY__'){ST.importMsg='O arquivo compartilhado está vazio.';render();return}
  doImport(t)};
 // ---------- UI ----------
 const $=s=>document.querySelector(s);
