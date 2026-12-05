@@ -65,11 +65,11 @@ class MainActivity : Activity() {
                                     if (n <= 0) break
                                     written += n
                                     total += n
-                                    if (written > 8L * 1024L * 1024L || total > 40L * 1024L * 1024L) break
+                                    if (written > 8L * 1024L * 1024L || total > 100L * 1024L * 1024L) break
                                     out.write(buffer, 0, n)
                                 }
                             }
-                            if (written in 1..(8L * 1024L * 1024L) && total <= 40L * 1024L * 1024L) count++
+                            if (written in 1..(8L * 1024L * 1024L) && total <= 100L * 1024L * 1024L) count++
                             else target.delete()
                         }
                     }
