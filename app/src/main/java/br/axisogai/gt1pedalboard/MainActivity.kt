@@ -101,28 +101,44 @@ class MainActivity : Activity() {
 
     private fun extractShared(i: Intent?): String? {
         if (i?.action != Intent.ACTION_SEND) return null
-        val text = i.getStringExtra(Intent.EXTRA_TEXT)
-        if (!text.isNullOrBlank()) return text
+
+        // Prioriza o arquivo compartilhado (EXTRA_STREAM). Alguns apps, como
+        // clientes de IA, também enviam EXTRA_TEXT com uma descrição iniciada
+        // por "Generated..." ou pelo nome do arquivo; esse texto não é o JSON.
         @Suppress("DEPRECATION")
         val uri: Uri? = i.getParcelableExtra(Intent.EXTRA_STREAM)
         if (uri != null) {
             try {
                 val name = displayName(uri)
-                val isZip = name.lowercase().endsWith(".zip") || i.type == "application/zip" || i.type == "application/x-zip-compressed"
+                val lowerName = name.lowercase()
+                val mime = (i.type ?: "").lowercase()
+                val isZip = lowerName.endsWith(".zip") || mime == "application/zip" || mime == "application/x-zip-compressed"
                 if (isZip) {
-                    val count = importArtwork(uri, if (name.lowercase().endsWith(".zip")) name else "$name.zip")
+                    val count = importArtwork(uri, if (lowerName.endsWith(".zip")) name else "$name.zip")
                     return "__ARTWORK_IMPORTED__:$count"
                 }
-                if (name.lowercase().endsWith(".png") || i.type == "image/png") {
-                    val count = importArtwork(uri, if (name.lowercase().endsWith(".png")) name else "$name.png")
+                if (lowerName.endsWith(".png") || mime == "image/png") {
+                    val count = importArtwork(uri, if (lowerName.endsWith(".png")) name else "$name.png")
                     return "__ARTWORK_IMPORTED__:$count"
                 }
+
+                // Para arquivos JSON/texto, lê os bytes do URI antes de considerar EXTRA_TEXT.
                 contentResolver.openInputStream(uri)?.use { ins ->
                     val bytes = ins.readBytes()
-                    if (bytes.size <= 1_000_000) return String(bytes, Charsets.UTF_8)
+                    if (bytes.size <= 1_000_000) {
+                        val content = String(bytes, Charsets.UTF_8).removePrefix("\uFEFF").trim()
+                        if (content.isNotEmpty()) return content
+                    } else {
+                        return "__SHARED_FILE_TOO_LARGE__"
+                    }
                 }
-            } catch (e: Exception) { /* sem acesso ao arquivo */ }
+            } catch (e: Exception) {
+                // Se o provedor não permitir ler o arquivo, tenta o texto abaixo.
+            }
         }
+
+        val text = i.getStringExtra(Intent.EXTRA_TEXT)
+        if (!text.isNullOrBlank()) return text
         return null
     }
 
