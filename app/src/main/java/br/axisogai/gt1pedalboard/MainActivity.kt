@@ -2,14 +2,20 @@ package br.axisogai.gt1pedalboard
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.Intent
+import android.database.Cursor
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.OpenableColumns
+import android.util.Base64
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.app.Activity
+import java.io.File
+import java.io.FileOutputStream
+import java.util.zip.ZipInputStream
 
 class MainActivity : Activity() {
     private lateinit var web: WebView
@@ -30,6 +36,69 @@ class MainActivity : Activity() {
         web.loadUrl("file:///android_asset/index.html")
     }
 
+    private fun displayName(uri: Uri): String {
+        var name = uri.lastPathSegment ?: "arquivo"
+        contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c: Cursor ->
+            if (c.moveToFirst()) name = c.getString(0) ?: name
+        }
+        return name
+    }
+
+    // Importa PNGs individuais ou um ZIP de vetores para o armazenamento privado do app.
+    private fun importArtwork(uri: Uri, name: String): Int {
+        val dir = File(filesDir, "equipment").apply { mkdirs() }
+        if (name.lowercase().endsWith(".zip")) {
+            var count = 0
+            var total = 0L
+            ZipInputStream(contentResolver.openInputStream(uri) ?: return 0).use { zip ->
+                var entry = zip.nextEntry
+                while (entry != null && count < 100 && total < 100L * 1024L * 1024L) {
+                    if (!entry.isDirectory && entry.name.lowercase().endsWith(".png")) {
+                        val filename = entry.name.substringAfterLast('/').substringAfterLast('\\')
+                        if (filename.isNotBlank() && !filename.startsWith(".")) {
+                            val target = File(dir, filename)
+                            var written = 0L
+                            FileOutputStream(target).use { out ->
+                                val buffer = ByteArray(8192)
+                                while (true) {
+                                    val n = zip.read(buffer)
+                                    if (n <= 0) break
+                                    written += n
+                                    total += n
+                                    if (written > 8L * 1024L * 1024L || total > 100L * 1024L * 1024L) break
+                                    out.write(buffer, 0, n)
+                                }
+                            }
+                            if (written in 1..(8L * 1024L * 1024L) && total <= 100L * 1024L * 1024L) count++
+                            else target.delete()
+                        }
+                    }
+                    zip.closeEntry()
+                    entry = zip.nextEntry
+                }
+            }
+            return count
+        }
+        if (!name.lowercase().endsWith(".png")) return 0
+        val filename = name.substringAfterLast('/').substringAfterLast('\\')
+        if (filename.isBlank() || filename.startsWith(".")) return 0
+        val target = File(dir, filename)
+        contentResolver.openInputStream(uri)?.use { input ->
+            FileOutputStream(target).use { output ->
+                val buffer = ByteArray(8192)
+                var total = 0L
+                while (true) {
+                    val n = input.read(buffer)
+                    if (n <= 0) break
+                    total += n
+                    if (total > 8L * 1024L * 1024L) { target.delete(); return 0 }
+                    output.write(buffer, 0, n)
+                }
+            }
+        } ?: return 0
+        return if (target.length() > 0) 1 else 0
+    }
+
     private fun extractShared(i: Intent?): String? {
         if (i?.action != Intent.ACTION_SEND) return null
         val text = i.getStringExtra(Intent.EXTRA_TEXT)
@@ -38,6 +107,16 @@ class MainActivity : Activity() {
         val uri: Uri? = i.getParcelableExtra(Intent.EXTRA_STREAM)
         if (uri != null) {
             try {
+                val name = displayName(uri)
+                val isZip = name.lowercase().endsWith(".zip") || i.type == "application/zip" || i.type == "application/x-zip-compressed"
+                if (isZip) {
+                    val count = importArtwork(uri, if (name.lowercase().endsWith(".zip")) name else "$name.zip")
+                    return "__ARTWORK_IMPORTED__:$count"
+                }
+                if (name.lowercase().endsWith(".png") || i.type == "image/png") {
+                    val count = importArtwork(uri, if (name.lowercase().endsWith(".png")) name else "$name.png")
+                    return "__ARTWORK_IMPORTED__:$count"
+                }
                 contentResolver.openInputStream(uri)?.use { ins ->
                     val bytes = ins.readBytes()
                     if (bytes.size <= 1_000_000) return String(bytes, Charsets.UTF_8)
@@ -49,6 +128,7 @@ class MainActivity : Activity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        setIntent(intent)
         shared = extractShared(intent)
         if (shared != null) web.evaluateJavascript("window.onShared && window.onShared()", null)
     }
@@ -65,6 +145,13 @@ class MainActivity : Activity() {
 
     inner class Bridge {
         @JavascriptInterface fun takeShared(): String { val t = shared ?: ""; shared = null; return t }
+        @JavascriptInterface fun artworkDataUrl(name: String): String {
+            val safe = name.substringAfterLast('/').substringAfterLast('\\')
+            if (!safe.lowercase().endsWith(".png")) return ""
+            val file = File(File(filesDir, "equipment"), safe)
+            if (!file.isFile || file.length() <= 0 || file.length() > 8L * 1024L * 1024L) return ""
+            return try { "data:image/png;base64," + Base64.encodeToString(file.readBytes(), Base64.NO_WRAP) } catch (_: Exception) { "" }
+        }
         @JavascriptInterface fun listDevices(): String = midi.listDevices()
         @JavascriptInterface fun usbInfo(): String = midi.usbInfo()
         @JavascriptInterface fun connect(id: Int) = midi.connect(id)
@@ -87,7 +174,6 @@ class MainActivity : Activity() {
             try {
                 startActivity(send)
             } catch (e: Exception) {
-                // App do Claude não instalado: abre o site; o texto vai para a área de transferência.
                 val cm = getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager
                 cm.setPrimaryClip(android.content.ClipData.newPlainText("pergunta", text))
                 startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://claude.ai/new")))
