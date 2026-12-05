@@ -69,7 +69,7 @@ class MainActivity : Activity() {
                                     out.write(buffer, 0, n)
                                 }
                             }
-                            if (written in 1..(8L * 1024L * 1024L)) count++
+                            if (written in 1..(8L * 1024L * 1024L) && total <= 40L * 1024L * 1024L) count++
                             else target.delete()
                         }
                     }
@@ -108,12 +108,13 @@ class MainActivity : Activity() {
         if (uri != null) {
             try {
                 val name = displayName(uri)
-                if (name.lowercase().endsWith(".zip") || i.type == "application/zip" || i.type == "application/x-zip-compressed") {
-                    val count = importArtwork(uri, name)
+                val isZip = name.lowercase().endsWith(".zip") || i.type == "application/zip" || i.type == "application/x-zip-compressed"
+                if (isZip) {
+                    val count = importArtwork(uri, if (name.lowercase().endsWith(".zip")) name else "$name.zip")
                     return "__ARTWORK_IMPORTED__:$count"
                 }
                 if (name.lowercase().endsWith(".png") || i.type == "image/png") {
-                    val count = importArtwork(uri, name)
+                    val count = importArtwork(uri, if (name.lowercase().endsWith(".png")) name else "$name.png")
                     return "__ARTWORK_IMPORTED__:$count"
                 }
                 contentResolver.openInputStream(uri)?.use { ins ->
