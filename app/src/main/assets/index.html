@@ -369,7 +369,9 @@ function importPatch(text){
  ST.order=order;ST.loaded={song:j.song||'',notes:j.notes||'',fid:j.fidelity||'',gear:Array.isArray(j.gear)?j.gear:[],tips:Array.isArray(j.tips)?j.tips:[],src:Array.isArray(j.sources)?j.sources:[],warn};ST.view='chain';
  return {ok:true}}
 function doImport(text){const r=importPatch(text);ST.importMsg=r.ok?'':r.msg;render();if(r.ok)pushAll()}
-window.onShared=()=>{if(!hasA)return;const t=Android.takeShared();if(t)doImport(t)};
+window.onShared=()=>{if(!hasA)return;const t=Android.takeShared();if(!t)return;
+ if(t.startsWith('__ARTWORK_IMPORTED__:')){const n=Number(t.split(':')[1])||0;ST.importMsg=n?'Imagens vetoriais importadas: '+n:'Nenhuma imagem PNG foi encontrada no arquivo compartilhado.';render();return}
+ doImport(t)};
 // ---------- UI ----------
 const $=s=>document.querySelector(s);
 const esc=x=>String(x==null?'':x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -424,7 +426,7 @@ function chainView(){
   <label class="hint" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="web" ${ST.web?'checked':''}> Pesquisar na web (mais preciso, bem mais lento)</label>
   <div class="row" style="margin-top:8px"><button onclick="askClaude()" style="background:#2f6f4f;border-color:#3d8d65">Pedir ao Claude</button><button onclick="ST.paste=!ST.paste;render()">Colar JSON</button></div>
   ${ST.paste?`<textarea id="pj" placeholder="Cole aqui o JSON recebido" style="user-select:text;-webkit-user-select:text;width:100%;height:110px;margin-top:8px;border-radius:12px;border:1px solid #2d3136;background:#101214;color:#e8eaed;padding:10px;font:12px ui-monospace,monospace"></textarea><button style="margin-top:8px" onclick="ST.paste=false;doImport($('#pj').value)">Carregar</button>`:''}
-  ${ST.importMsg?`<div class="hint" style="color:#ff8f8f">${ST.importMsg}</div>`:''}
+  ${ST.importMsg?`<div class="hint" style="color:${ST.importMsg.startsWith('Imagens vetoriais')?'#83d6a0':'#ff8f8f'}">${ST.importMsg}</div>`:''}
   <div class="hint">Por padrão o Claude responde rápido, sem pesquisar. Ele gera um arquivo .json. Toque em Compartilhar no arquivo e escolha este app: o timbre é carregado sozinho.</div></div>
  <div class="card"><div class="row"><button onclick="send([0xF0,0x7E,0x7F,0x06,0x01,0xF7])">Testar conexão</button></div><div style="height:8px"></div><pre id="log">${logs.join('\n')}</pre></div>`+connBar();
  const c=$('#chain');
@@ -582,7 +584,8 @@ const ART_BY_REF={
 function artPreviewHtml(id,c){
  const ref=c.ref||'',file=ART_BY_REF[ref];
  if(!file)return '';
- const src='equipment/'+encodeURIComponent(file);
+ let src='equipment/'+encodeURIComponent(file);
+ if(hasA){try{const local=Android.artworkDataUrl(file);if(local)src=local}catch(e){}}
  return '<div class="art-preview"><div class="lbl">EQUIPAMENTO DE REFERÊNCIA</div><img loading="lazy" alt="'+esc(ref)+'" src="'+src+'" onerror="this.closest(\'.art-preview\').remove()"><small>'+esc(ref)+' · imagem vetorial local</small></div>';
 }
 // ---------- visão de detalhe ----------
