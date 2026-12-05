@@ -130,6 +130,8 @@ class MainActivity : Activity() {
                     val content = String(bytes, Charsets.UTF_8).removePrefix("\uFEFF").trim()
                     return if (content.isNotEmpty()) content else "__SHARED_FILE_EMPTY__"
                 }
+            } catch (e: Exception) {
+                return "__SHARED_FILE_READ_FAILED__"
             }
         }
 
