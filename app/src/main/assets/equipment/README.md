@@ -26,6 +26,7 @@ Os nomes precisam ser mantidos exatamente como abaixo. Formatos PNG com transpar
 - VOX AC-30TB · drive vetorial.png
 - VOX AC-30TB · lead vetorial.png
 - Bogner Uberschall · alto ganho vetorial.png
+- Peavey EVH 5150 · lead vetorial.png
 
 ## Pedais e processadores
 
@@ -49,6 +50,8 @@ Os nomes precisam ser mantidos exatamente como abaixo. Formatos PNG com transpar
 ## Observações
 
 - A coleção está originalmente no Dropbox, em `/GT1`.
-- Este commit adiciona o mecanismo de associação por referência e a área de prévia, mas não copia os binários do Dropbox para o GitHub.
+- Os PNGs não precisam ser adicionados ao APK nem ao GitHub. O app aceita receber um ZIP com as imagens por Compartilhar e as guarda no armazenamento privado do Android.
+- Para importar em lote: compacte a pasta `/GT1` do Dropbox em um ZIP, transfira o ZIP para o aparelho Android, use Compartilhar/Abrir com e escolha GT-1 Pedalboard. O app extrai apenas PNGs, limita o total a 40 MiB e até 100 imagens, ignorando diretórios e caminhos internos do ZIP.
+- Também é possível compartilhar um PNG individual diretamente com o app.
 - A prévia é complementar aos controles editáveis atuais. Nenhuma imagem é usada para simular ou substituir controles MIDI.
-- Antes de publicar uma versão de instalação, copie os PNGs para esta pasta e valide enquadramento, transparência e resolução em um aparelho Android.
+- A imagem é carregada localmente do armazenamento privado; não há dependência de links temporários do Dropbox nem acesso à internet.
