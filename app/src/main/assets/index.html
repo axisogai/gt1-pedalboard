@@ -139,7 +139,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .tile .t{margin-top:3px;font-size:10px}
 .tile .st{bottom:7px!important}
 .stomp.round{padding-top:34px}.stomp.round .ttl{justify-content:center;gap:12px}
-</style></head><body>
+.art-preview{margin-top:12px;padding:10px;border:1px solid #30363d;border-radius:16px;background:linear-gradient(180deg,#1d2024,#111316);overflow:hidden}.art-preview img{display:block;width:100%;max-height:230px;object-fit:contain;margin:8px auto 2px;pointer-events:none}.art-preview small{display:block;text-align:center;color:var(--mut);font-size:10px;margin-top:4px;letter-spacing:.04em}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="mxChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#cfd4da"/><stop offset=".46" stop-color="#6b7078"/><stop offset=".5" stop-color="#2a2d31"/><stop offset=".56" stop-color="#8e949c"/><stop offset=".82" stop-color="#e3e6ea"/><stop offset="1" stop-color="#8a9098"/></linearGradient>
 <linearGradient id="mxChromeR" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#cfd4da"/><stop offset=".46" stop-color="#6b7078"/><stop offset=".5" stop-color="#2a2d31"/><stop offset=".56" stop-color="#8e949c"/><stop offset=".82" stop-color="#e3e6ea"/><stop offset="1" stop-color="#8a9098"/></linearGradient>
@@ -558,6 +558,32 @@ const NAV_PAD='padding-bottom:96px';
 function navBar(sel){return `<div id="nav"><div class="in"><i class="wire"></i>${ST.order.map(id=>{const on=ST.on[id];
  return `<button class="mt${id===sel?' sel':''}${on?'':' off'}" onclick="goBlock('${id}')" aria-label="${B[id].n}">${miniSvg(id)}<b>${B[id].n}</b><i class="dot" style="background:${on?'#4cdc7a':'#3a3f46'};box-shadow:${on?'0 0 5px #4cdc7a':'none'}"></i></button>`}).join('')}</div></div>`}
 function goBlock(id){ST.sel=id;ST.open=false;render();window.scrollTo(0,0)}
+// Referências vetoriais locais. Os PNGs ficam em assets/equipment/; a interface continua funcional sem eles.
+const ART_BY_REF={
+ 'BOSS BD-2':'BOSS BD-2 vetorial.png','BOSS OD-1':'BOSS OD-1 vetorial.png','BOSS OD-2':'BOSS OD-2 vetorial.png',
+ 'BOSS CS-3':'BOSS CS-3 vetorial.png','BOSS MT-2':'BOSS MT-2 vetorial.png','EHX Big Muff π':'EHX Big Muff vetorial.png',
+ 'Proco RAT':'Proco RAT vetorial.png','Marshall GUV’NOR':'Marshall GUVNOR vetorial.png','Ibanez TS-808':'Ibanez TS-808 vetorial.png',
+ 'Fuzz Face':'Fuzz Face vetorial a.png','Octave fuzz':'Octave fuzz vetorial.png','Uni vibe':'Uni vibe vetorial.png',
+ 'Dan Armstrong Orange Squeezer':'Dan Armstrong Orange Squeezer vetorial.png','UREI 1178':'UREI 1178 vetorial.png',
+ 'dbx 160X':'dbx 160X vetorial.png','TERA ECHO':'TERA ECHO vetorial.png',
+ 'Roland JC-120':'Roland JC-120 vetorial.png','Fender Twin Reverb':'Fender Twin Reverb.png',
+ 'Fender Pro Reverb':'Fender Pro Reverb vetorial.png','Fender Bassman 4x10"':'Fender Bassman 4x10 vetorial.png',
+ 'Fender Deluxe Reverb':'Fender Deluxe Reverb vetorial.png','VOX AC-30TB · drive':'VOX AC-30TB · drive vetorial.png',
+ 'VOX AC-30TB · lead':'VOX AC-30TB · lead vetorial.png','Matchless D/C-30':'Matchless D-C-30 VETORIAL.png',
+ 'MESA/Boogie combo · lead':'MESA Boogie combo · lead vetorial.png',
+ 'Marshall 1959 · entrada I':'Marshall 1959 · entrada I vetorial.png',
+ 'Marshall 1959 · entradas I+II':'Marshall 1959 · entradas I+II vetorial.png',
+ 'MESA Dual Rectifier · Modern':'MESA Dual Rectifier · Modern vetorial.png',
+ 'MESA Dual Rectifier · Vintage':'MESA Dual Rectifier · Vintage vetorial.png',
+ 'Soldano SLO-100':'Soldano SLO-100 vetorial.png','Orange Rockerverb · canal sujo':'Orange Rockerverb · canal sujo vetorial.png',
+ 'Hughes & Kettner Triamp AMP3':'Hughes & Kettner Triamp AMP3 vetorial.png'
+};
+function artPreviewHtml(id,c){
+ const ref=c.ref||'',file=ART_BY_REF[ref];
+ if(!file)return '';
+ const src='equipment/'+encodeURIComponent(file);
+ return '<div class="art-preview"><div class="lbl">EQUIPAMENTO DE REFERÊNCIA</div><img loading="lazy" alt="'+esc(ref)+'" src="'+src+'" onerror="this.closest(\'.art-preview\').remove()"><small>'+esc(ref)+' · imagem vetorial local</small></div>';
+}
 // ---------- visão de detalhe ----------
 function detailView(){
  const id=ST.sel,b=B[id],l=list(id),c=cur(id),on=ST.on[id];
@@ -569,7 +595,7 @@ function detailView(){
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
  ${l?`<div class="dd"><button class="arrow" onclick="step(-1)">${arrowSvg('M15 6l-6 6 6 6')}</button><button class="sel" onclick="ST.open=!ST.open;render()"><span style="flex:1;font-weight:800;letter-spacing:.06em;font-size:18px">${c.name}</span><span class="lbl">${l.length} tipos ▾</span></button><button class="arrow" onclick="step(1)">${arrowSvg('M9 6l6 6-6 6')}</button></div>
  <div class="strip" id="strip">${l.map((t,i)=>`<button class="chip ${i===ST.type[id]?'on':''}" onclick="setType(${i})">${t.name}</button>`).join('')}</div>`:''}
- ${eq}
+ ${artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
  document.querySelectorAll('.knob').forEach(el=>{let y0=0,v0=0,act=false;const k=el.dataset.k;
   const upd=v=>{ST.val[id+':'+k]=v;el.querySelector('span').textContent=v;el.querySelector('svg').outerHTML=knobSvg(v,el.dataset.fg,+el.dataset.sz,el.dataset.st);pushKnobT(id,k)};
