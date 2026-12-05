@@ -52,7 +52,7 @@ class MainActivity : Activity() {
             var total = 0L
             ZipInputStream(contentResolver.openInputStream(uri) ?: return 0).use { zip ->
                 var entry = zip.nextEntry
-                while (entry != null && count < 100 && total < 40L * 1024L * 1024L) {
+                while (entry != null && count < 100 && total < 100L * 1024L * 1024L) {
                     if (!entry.isDirectory && entry.name.lowercase().endsWith(".png")) {
                         val filename = entry.name.substringAfterLast('/').substringAfterLast('\\')
                         if (filename.isNotBlank() && !filename.startsWith(".")) {
