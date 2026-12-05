@@ -123,17 +123,13 @@ class MainActivity : Activity() {
                 }
 
                 // Para arquivos JSON/texto, lê os bytes do URI antes de considerar EXTRA_TEXT.
-                contentResolver.openInputStream(uri)?.use { ins ->
+                val input = contentResolver.openInputStream(uri) ?: return "__SHARED_FILE_READ_FAILED__"
+                input.use { ins ->
                     val bytes = ins.readBytes()
-                    if (bytes.size <= 1_000_000) {
-                        val content = String(bytes, Charsets.UTF_8).removePrefix("\uFEFF").trim()
-                        if (content.isNotEmpty()) return content
-                    } else {
-                        return "__SHARED_FILE_TOO_LARGE__"
-                    }
+                    if (bytes.size > 1_000_000) return "__SHARED_FILE_TOO_LARGE__"
+                    val content = String(bytes, Charsets.UTF_8).removePrefix("\uFEFF").trim()
+                    return if (content.isNotEmpty()) content else "__SHARED_FILE_EMPTY__"
                 }
-            } catch (e: Exception) {
-                // Se o provedor não permitir ler o arquivo, tenta o texto abaixo.
             }
         }
 
