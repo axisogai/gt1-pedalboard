@@ -100,19 +100,36 @@ class MainActivity : Activity() {
     }
 
     private fun extractShared(i: Intent?): String? {
-        if (i?.action != Intent.ACTION_SEND) return null
+        if (i == null || (i.action != Intent.ACTION_SEND && i.action != Intent.ACTION_SEND_MULTIPLE)) return null
 
-        // Prioriza o arquivo compartilhado (EXTRA_STREAM). Alguns apps, como
-        // clientes de IA, também enviam EXTRA_TEXT com uma descrição iniciada
-        // por "Generated..." ou pelo nome do arquivo; esse texto não é o JSON.
+        // Alguns compartilhadores usam ACTION_SEND_MULTIPLE mesmo para um único ZIP.
+        // EXTRA_STREAM é prioritário; ClipData cobre provedores que só preenchem esse campo.
         @Suppress("DEPRECATION")
-        val uri: Uri? = i.getParcelableExtra(Intent.EXTRA_STREAM)
+        val streamUri: Uri? = if (i.action == Intent.ACTION_SEND_MULTIPLE) {
+            i.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)?.firstOrNull()
+        } else {
+            i.getParcelableExtra(Intent.EXTRA_STREAM)
+        }
+        val uri = streamUri ?: i.clipData?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.uri
+
         if (uri != null) {
             try {
                 val name = displayName(uri)
                 val lowerName = name.lowercase()
                 val mime = (i.type ?: "").lowercase()
-                val isZip = lowerName.endsWith(".zip") || mime == "application/zip" || mime == "application/x-zip-compressed"
+
+                // Não confia apenas na extensão/MIME: Google Drive e outros provedores
+                // podem compartilhar ZIP como application/octet-stream ou sem extensão.
+                val zipSignature = contentResolver.openInputStream(uri)?.use { input ->
+                    val sig = ByteArray(4)
+                    val n = input.read(sig)
+                    n == 4 && sig[0] == 0x50.toByte() && sig[1] == 0x4B.toByte() &&
+                        ((sig[2] == 0x03.toByte() && sig[3] == 0x04.toByte()) ||
+                         (sig[2] == 0x05.toByte() && sig[3] == 0x06.toByte()) ||
+                         (sig[2] == 0x07.toByte() && sig[3] == 0x08.toByte()))
+                } ?: false
+                val isZip = lowerName.endsWith(".zip") || mime == "application/zip" ||
+                    mime == "application/x-zip-compressed" || zipSignature
                 if (isZip) {
                     val count = importArtwork(uri, if (lowerName.endsWith(".zip")) name else "$name.zip")
                     return "__ARTWORK_IMPORTED__:$count"
