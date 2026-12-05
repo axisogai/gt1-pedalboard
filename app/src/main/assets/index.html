@@ -343,7 +343,7 @@ function buildPrompt(song,web){return `Crie um timbre para o meu Boss GT-1 que s
 Blocos do GT-1 (ordem padrão: FX1, PDL, OD, PRA, NS, DLY, FV, FX2, REV):
 ${allowed()}
 
-3) Gere um ARQUIVO chamado gt1-${song.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}.json com este conteúdo (knobs de 0 a 100; nomes de tipo e de knob exatamente como acima; "chain" com os 9 blocos na ordem desejada):
+3) Gere um ARQUIVO chamado gt1-${song.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}.json. O conteúdo do arquivo deve ser SOMENTE um objeto JSON válido (sem Markdown, sem cercas \`json, sem comentários, sem texto antes/depois, sem vírgulas finais). Confira que ele pode ser aberto por JSON.parse. Use knobs de 0 a 100; nomes de tipo e de knob exatamente como acima; "chain" com os 9 blocos na ordem desejada:
 {"schema":"gt1-pedalboard/1","song":"${song}","notes":"resumo curto do timbre","fidelity":"o que é confirmado e o que é estimativa","gear":[{"original":"equipamento original","gt1":"modelo do GT-1","note":"observação"}],"tips":["ajuste de ouvido 1","ajuste de ouvido 2"],"sources":["fonte 1","fonte 2"],"chain":[{"block":"OD","on":true,"type":"T-SCREAM","knobs":{"DRIVE":40,"TONE":55,"E.LEVEL":50}}]}
 
 4) Na resposta, mostre: uma tabela Original → Modelo do GT-1 → Observação; a fidelidade das fontes; como usar (abrir o arquivo com o app GT-1 Pedalboard pelo botão Compartilhar); ajustes de ouvido; e as fontes. Diga que você não ouviu o resultado no equipamento.
@@ -353,10 +353,33 @@ function askClaude(){const el=$('#song');const v=el?el.value:'';
  ST.songErr=false;ST.song=v.trim();ST.web=!!($('#web')&&$('#web').checked);const t=buildPrompt(ST.song,ST.web);
  if(hasA)Android.askClaude(t);else{navigator.clipboard&&navigator.clipboard.writeText(t);log('Prompt copiado')}}
 function norm(x){return String(x||'').trim().toUpperCase()}
+function extractPatchJson(text){
+ const raw=String(text||'').replace(/^\\uFEFF/,'').trim();
+ if(!raw)throw new Error('arquivo vazio');
+ let lastError=null;
+ const tryParse=candidate=>{try{const value=JSON.parse(candidate);if(value&&value.schema==='gt1-pedalboard/1'&&Array.isArray(value.chain))return value}catch(e){lastError=e}return null};
+ let parsed=tryParse(raw);if(parsed)return parsed;
+ // Aceita JSON dentro de bloco Markdown, texto introdutório ou resposta do Claude.
+ // Varre objetos balanceados respeitando aspas e caracteres escapados; não usa regex gulosa.
+ let start=-1,depth=0,inString=false,escaped=false;
+ for(let i=0;i<raw.length;i++){
+  const ch=raw[i];
+  if(start<0){if(ch==='{'){start=i;depth=1;inString=false;escaped=false}continue}
+  if(inString){if(escaped)escaped=false;else if(ch==='\\\\')escaped=true;else if(ch==='"')inString=false;continue}
+  if(ch==='"'){inString=true;continue}
+  if(ch==='{')depth++;
+  else if(ch==='}'){
+   depth--;
+   if(depth===0){parsed=tryParse(raw.slice(start,i+1));if(parsed)return parsed;start=-1}
+  }
+ }
+ if(lastError)throw lastError;
+ throw new Error('não foi encontrado um objeto JSON completo com schema gt1-pedalboard/1 e chain');
+}
 function importPatch(text){
  const warn=[];let j;
- try{const m=String(text).match(/\{[\s\S]*\}/);if(!m)throw new Error('nenhum JSON encontrado');j=JSON.parse(m[0])}catch(e){return {ok:false,msg:'JSON inválido: '+e.message}}
- if(j.schema!=='gt1-pedalboard/1'||!Array.isArray(j.chain))return {ok:false,msg:'Formato não reconhecido (esperado schema gt1-pedalboard/1).'};
+ try{j=extractPatchJson(text)}catch(e){return {ok:false,msg:'JSON inválido: '+e.message}}
+ if(!j||j.schema!=='gt1-pedalboard/1'||!Array.isArray(j.chain))return {ok:false,msg:'Formato não reconhecido (esperado schema gt1-pedalboard/1).'};
  const order=[];
  j.chain.forEach(it=>{const id=norm(it.block);const b=B[id];if(!b){warn.push('Bloco desconhecido: '+it.block);return}
   if(order.includes(id))return;order.push(id);
