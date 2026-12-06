@@ -149,7 +149,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .pedal-art>img{position:absolute;max-width:none;width:auto;height:auto;object-fit:fill;pointer-events:none;visibility:hidden}
 .art-knob-hit{position:absolute;transform:translate(-50%,-50%);width:clamp(50px,14vw,68px);height:clamp(50px,14vw,68px);border:0;border-radius:50%;padding:0;background:transparent;pointer-events:auto;touch-action:none;cursor:grab;z-index:3}
 .art-knob-hit:active{cursor:grabbing}
-.art-knob-pointer{position:absolute;left:50%;top:13%;width:3px;height:38%;border-radius:3px;background:linear-gradient(90deg,#f7f8fa,#aeb5bd 55%,#454b53);box-shadow:0 0 2px #000,0 0 4px rgba(255,255,255,.25);transform-origin:50% 100%;pointer-events:none}
+.art-rotor{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .art-foot-hit{position:absolute;transform:translate(-50%,-50%);width:48%;height:20%;border:0;border-radius:18px;background:transparent;pointer-events:auto;touch-action:manipulation;z-index:2}
 .art-led{position:absolute;transform:translate(-50%,-50%);width:clamp(9px,3vw,14px);height:clamp(9px,3vw,14px);border-radius:50%;border:1px solid #111;box-shadow:0 0 5px #000;pointer-events:none;z-index:4}
 .art-knob-values{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:8px 2px 0}
@@ -654,9 +654,47 @@ function artControlPositions(ref,n){
  return Array.from({length:n},(_,i)=>known[i]||generic[i]||[50,28]);
 }
 const ART_BOUNDS_CACHE=new Map();
+const ART_PIXEL_CACHE=new Map();
+function pedalSourceCanvas(img,ref){
+ const key=ref+'|'+img.naturalWidth+'x'+img.naturalHeight;
+ if(ART_PIXEL_CACHE.has(key))return ART_PIXEL_CACHE.get(key);
+ const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+ const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);
+ ART_PIXEL_CACHE.set(key,c);return c;
+}
+function renderPedalRotors(stage,img){
+ const canvas=stage.querySelector('.art-rotor');if(!canvas||!img||!img.naturalWidth)return;
+ const sw=stage.clientWidth,sh=stage.clientHeight,dpr=Math.min(3,window.devicePixelRatio||1);
+ canvas.width=Math.round(sw*dpr);canvas.height=Math.round(sh*dpr);
+ const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,sw,sh);
+ const left=parseFloat(img.style.left)||0,top=parseFloat(img.style.top)||0,rw=parseFloat(img.style.width)||0,rh=parseFloat(img.style.height)||0;
+ ctx.drawImage(img,left,top,rw,rh);
+ const ref=stage.dataset.artRef||'',bounds=ART_BOUNDS_CACHE.get(ref+'|'+img.naturalWidth+'x'+img.naturalHeight)||[0,0,img.naturalWidth,img.naturalHeight];
+ const [x0,y0,x1,y1]=bounds,bw=x1-x0,bh=y1-y0,scale=Math.min(sw*.88/bw,sh*.90/bh),visW=bw*scale,visH=bh*scale;
+ const srcCanvas=pedalSourceCanvas(img,ref),src=srcCanvas.getContext('2d',{willReadFrequently:true});
+ const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
+ hits.forEach((el,i)=>{
+  const p=positions[i],sx=x0+(p[0]/100)*bw,sy=y0+(p[1]/100)*bh;
+  const cx=sw/2+(p[0]/100-.5)*visW,cy=sh/2+(p[1]/100-.5)*visH;
+  const rs=Math.max(12,Math.min(bw*.047,bh*.035)),rd=rs*scale;
+  let rr=0,gg=0,bb=0,n=0;
+  for(let a=0;a<32;a++){
+   const t=a*Math.PI*2/32;
+   for(const f of [1.18,1.30]){
+    const px=Math.max(0,Math.min(img.naturalWidth-1,Math.round(sx+Math.cos(t)*rs*f)));
+    const py=Math.max(0,Math.min(img.naturalHeight-1,Math.round(sy+Math.sin(t)*rs*f)));
+    const q=src.getImageData(px,py,1,1).data;if(q[3]>180){rr+=q[0];gg+=q[1];bb+=q[2];n++}
+   }
+  }
+  if(n){ctx.save();ctx.fillStyle='rgb('+Math.round(rr/n)+','+Math.round(gg/n)+','+Math.round(bb/n)+')';ctx.beginPath();ctx.arc(cx,cy,rd*1.16,0,Math.PI*2);ctx.fill();ctx.restore()}
+  const angle=(-135+270*val(stage.dataset.pedalId||'',el.dataset.artKnob)/100)*Math.PI/180;
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd,0,Math.PI*2);ctx.clip();
+  ctx.drawImage(img,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
+ });
+}
 function layoutPedalArt(img){
  const stage=img.parentElement;if(!stage||!img.naturalWidth||!img.naturalHeight)return;
- const ref=stage.dataset.artRef||'',cfg=PEDAL_LAYOUT[ref]||{};
+ const ref=stage.dataset.artRef||'',cfg=PEDAL_LAYOUT[ref]||{};stage.dataset.pedalId=stage.dataset.pedalId||'';
  let x0=0,y0=0,x1=img.naturalWidth,y1=img.naturalHeight;
  const boundsKey=ref+'|'+img.naturalWidth+'x'+img.naturalHeight;
  const cached=ART_BOUNDS_CACHE.get(boundsKey);
@@ -679,16 +717,17 @@ function layoutPedalArt(img){
  stage.querySelectorAll('.art-knob-hit').forEach((el,i)=>place(el,positions[i]));
  place(stage.querySelector('.art-led'),cfg.led);
  place(stage.querySelector('.art-foot-hit'),cfg.foot||[50,84]);
- img.style.visibility='visible';
+ renderPedalRotors(stage,img);
+ img.style.visibility='hidden';
 }
 function pedalArtHtml(id,c,knobs,on,file){
  const ref=c.ref||'',pos=artControlPositions(ref,knobs.length);
- const hot=knobs.map((k,i)=>{const a=-135+270*val(id,k)/100;return '<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Ajustar '+esc(k)+'"><span class="art-knob-pointer" style="transform:translateX(-50%) rotate('+a+'deg)"></span></button>'}).join('');
+ const hot=knobs.map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Girar '+esc(k)+'"></button>').join('');
  const values='<div class="art-knob-values">'+knobs.map(k=>'<span>'+esc(k)+' <b>'+val(id,k)+'</b></span>').join('')+'</div>'; 
  // A arte original já contém o LED físico. Não sobrepomos um LED sintético
  // até que a posição tenha sido calibrada para a imagem exata do modelo.
  const led='';
- return '<div class="art-device pedal-art" data-art-ref="'+esc(ref)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer">'+hot+led+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
+ return '<div class="art-device pedal-art" data-art-ref="'+esc(ref)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+led+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
 }
 function ampArtHtml(id,c,knobs,on,file){
  const L=AMP[c.look]||AMP.black;
@@ -698,7 +737,7 @@ function wireArtControls(id){
  document.querySelectorAll('.art-knob-hit').forEach(el=>{
   let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.artKnob;
   const angle=e=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;return Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI};
-  const upd=v=>{ST.val[id+':'+k]=v;const label=[...document.querySelectorAll('.art-knob-values span')].find(x=>x.textContent.trim().startsWith(k+' '));if(label)label.innerHTML=esc(k)+' <b>'+v+'</b>';const pointer=el.querySelector('.art-knob-pointer');if(pointer)pointer.style.transform='translateX(-50%) rotate('+(-135+270*v/100)+'deg)';pushKnobT(id,k)};
+  const upd=v=>{ST.val[id+':'+k]=v;const label=[...document.querySelectorAll('.art-knob-values span')].find(x=>x.textContent.trim().startsWith(k+' '));if(label)label.innerHTML=esc(k)+' <b>'+v+'</b>';const stage=el.closest('.art-device');if(stage){stage.dataset.pedalId=id;renderPedalRotors(stage,stage.querySelector('img'))}pushKnobT(id,k)};
   el.addEventListener('pointerdown',e=>{
    e.preventDefault();e.stopPropagation();act=true;lastAngle=angle(e);accum=0;startValue=val(id,k);el.setPointerCapture(e.pointerId);
   });
