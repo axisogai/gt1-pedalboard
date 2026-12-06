@@ -189,9 +189,24 @@ class MainActivity : Activity() {
                 lower.endsWith(".webp") -> "image/webp"
                 else -> return ""
             }
-            val file = File(File(filesDir, "equipment"), safe)
-            if (!file.isFile || file.length() <= 0 || file.length() > 8L * 1024L * 1024L) return ""
-            return try { "data:$mime;base64," + Base64.encodeToString(file.readBytes(), Base64.NO_WRAP) } catch (_: Exception) { "" }
+            val dir = File(filesDir, "equipment")
+            val alternate = when {
+                lower.endsWith(".png") -> safe.dropLast(4) + ".webp"
+                lower.endsWith(".webp") -> safe.dropLast(5) + ".png"
+                else -> safe
+            }
+            // Localiza também nomes com diferença apenas de maiúsculas/minúsculas
+            // e aceita a extensão alternativa quando o pacote contém PNG em vez de WebP.
+            val file = listOf(safe, alternate).asSequence()
+                .map { File(dir, it) }
+                .firstOrNull { it.isFile && it.length() in 1..(8L * 1024L * 1024L) }
+                ?: dir.listFiles()?.firstOrNull {
+                    it.name.equals(safe, ignoreCase = true) ||
+                    it.name.equals(alternate, ignoreCase = true)
+                }?.takeIf { it.length() in 1..(8L * 1024L * 1024L) }
+                ?: return ""
+            val actualMime = if (file.name.lowercase().endsWith(".webp")) "image/webp" else "image/png"
+            return try { "data:$actualMime;base64," + Base64.encodeToString(file.readBytes(), Base64.NO_WRAP) } catch (_: Exception) { "" }
         }
         @JavascriptInterface fun listDevices(): String = midi.listDevices()
         @JavascriptInterface fun usbInfo(): String = midi.usbInfo()
