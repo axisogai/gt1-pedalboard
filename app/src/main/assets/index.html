@@ -720,7 +720,7 @@ function detailView(){
  const knobs=knobsOf(id)||[];
  let rows='';if(ST.open&&l)rows=`<div class="ddl" style="top:140px">${l.map((t,i)=>`<button class="${i===ST.type[id]?'on':''}" onclick="setType(${i})"><span>${t.name}</span><small>${t.cat||t.ref||''}</small></button>`).join('')}</div>`;
  const artFile=ART_BY_REF[c.ref||''];
- const isPedalArt=artFile&&PEDAL_ART_REFS.has(c.ref||'');
+ const isPedalArt=!!artFile&&b.cat!=='PRA';
  const eq=artFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,artFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile):b.cat==='PRA'?ampHtml(id,c,knobs,on):id==='PDL'?wahHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
