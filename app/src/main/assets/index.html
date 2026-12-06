@@ -677,18 +677,23 @@ function renderPedalRotors(stage,img){
  hits.forEach((el,i)=>{
   const p=positions[i],sx=x0+(p[0]/100)*bw,sy=y0+(p[1]/100)*bh;
   const cx=sw/2+(p[0]/100-.5)*visW,cy=sh/2+(p[1]/100-.5)*visH;
-  const rs=Math.max(12,Math.min(bw*.047,bh*.035)),rd=rs*scale;
+  // O knob é extraído da própria imagem em um recorte circular amplo o bastante
+  // para preservar aro, corpo e indicador originais. O recorte gira inteiro;
+  // nenhum ponteiro artificial é desenhado por cima.
+  const rs=Math.max(18,Math.min(bw*.072,bh*.048)),rd=rs*scale;
   const colorKey=ref+'|'+Math.round(sx)+'|'+Math.round(sy)+'|'+Math.round(rs);let fill=ART_PATCH_COLOR_CACHE.get(colorKey);
   if(fill===undefined){let rr=0,gg=0,bb=0,n=0;
-   for(let a=0;a<32;a++){const t=a*Math.PI*2/32;for(const f of [1.18,1.30]){
+   for(let a=0;a<48;a++){const t=a*Math.PI*2/48;for(const f of [1.10,1.18,1.26]){
     const px=Math.max(0,Math.min(img.naturalWidth-1,Math.round(sx+Math.cos(t)*rs*f)));
     const py=Math.max(0,Math.min(img.naturalHeight-1,Math.round(sy+Math.sin(t)*rs*f)));
     const q=src.getImageData(px,py,1,1).data;if(q[3]>180){rr+=q[0];gg+=q[1];bb+=q[2];n++}
    }}fill=n?'rgb('+Math.round(rr/n)+','+Math.round(gg/n)+','+Math.round(bb/n)+')':null;ART_PATCH_COLOR_CACHE.set(colorKey,fill)}
-  if(fill){ctx.save();ctx.fillStyle=fill;ctx.beginPath();ctx.arc(cx,cy,rd*1.16,0,Math.PI*2);ctx.fill();ctx.restore()}
+  // Apaga o knob estático sem tocar no restante da arte.
+  if(fill){ctx.save();ctx.fillStyle=fill;ctx.beginPath();ctx.arc(cx,cy,rd*1.08,0,Math.PI*2);ctx.fill();ctx.restore()}
   const angle=(-135+270*val(stage.dataset.pedalId||'',el.dataset.artKnob)/100)*Math.PI/180;
+  // Recorte vindo do bitmap original (não SVG, CSS ou ponteiro desenhado).
   ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd,0,Math.PI*2);ctx.clip();
-  ctx.drawImage(img,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
+  ctx.drawImage(srcCanvas,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
  });
 }
 function layoutPedalArt(img){
