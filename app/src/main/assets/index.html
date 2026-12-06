@@ -66,7 +66,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .stage .lbl{margin:0 4px}
 .arr{color:#ff8a2b!important;filter:drop-shadow(0 0 5px rgba(255,120,30,.9))}
 .tile{background:linear-gradient(180deg,#252a30,#15181b)!important;color:#e8eaed!important;border:1px solid #3a4047!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 0 rgba(0,0,0,.45),0 12px 14px rgba(0,0,0,.45)!important}
-.tile .ic{height:46px;margin-top:8px}.tile .ic svg{width:60px;height:46px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}.tile .ic img{display:block;max-width:88px;max-height:44px;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}
+.tile .ic{height:46px;margin-top:8px}.tile .ic svg{width:60px;height:46px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}.tile .ic img{display:block;max-width:88px;max-height:44px;width:auto;height:auto;object-fit:contain;filter:none!important;transform:none!important;}
 .tile .l{font-size:15px;margin-top:2px}.tile .t{opacity:.85}
 .tile .ac{position:absolute;left:0;right:0;top:0;height:4px;border-radius:14px 14px 0 0}
 .led2{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid #000;flex:none}
@@ -500,7 +500,7 @@ function attachTile(el){let t=null,drag=false,sx=0,sy=0,moved=false;const c=$('#
   if(drag){el.style.pointerEvents='none';const o=hit(e.clientX,e.clientY,el);el.style.pointerEvents='';
    if(o){const a=ST.order.indexOf(el.dataset.id),b=ST.order.indexOf(o.dataset.id);ST.order.splice(b,0,ST.order.splice(a,1)[0]);pushOrder()}render();return}
   if(moved)return;
-  if(e.target.closest('[data-led]'))toggle(el.dataset.id); else{ST.sel=el.dataset.id;ST.view='detail';ST.open=false;render()}});
+  if(e.target.closest('[data-led]'))toggle(el.dataset.id); else{const thumb=el.querySelector('.ic img');if(thumb){thumb.style.display='none';thumb.removeAttribute('src')}ST.sel=el.dataset.id;ST.view='detail';ST.open=false;render()}});
  el.addEventListener('pointercancel',()=>{clearTimeout(t);if(drag)render()})}
 // ---------- visual realista (sem marcas nem nomes originais nas faces) ----------
 const KCOL={b:{fill:'url(#kB)',ptr:'#f4f1e6',rim:'#000'},g:{fill:'url(#kG)',ptr:'#2a1c06',rim:'#3a2808'},c:{fill:'url(#kC)',ptr:'#111',rim:'#1b1d20'},w:{fill:'url(#kW)',ptr:'#1a1a1a',rim:'#8a8a84'}};
