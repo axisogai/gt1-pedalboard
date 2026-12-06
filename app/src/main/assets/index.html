@@ -144,7 +144,8 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .art-device{position:relative;width:100%;margin-top:12px;border:1px solid #30363d;border-radius:16px;background:#090b0d;overflow:hidden;box-shadow:0 12px 26px rgba(0,0,0,.45)}
 .art-device>img{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none}
 .art-layer{position:absolute;inset:0;pointer-events:none}
-.art-knob-hit{position:absolute;transform:translate(-50%,-50%);width:clamp(34px,10vw,48px);height:clamp(34px,10vw,48px);border:0;border-radius:50%;padding:0;background:transparent;pointer-events:auto;touch-action:none;cursor:ns-resize}
+.art-knob-hit{position:absolute;transform:translate(-50%,-50%);width:clamp(38px,11vw,54px);height:clamp(38px,11vw,54px);border:0;border-radius:50%;padding:0;background:transparent;pointer-events:auto;touch-action:none;cursor:grab}
+.art-knob-hit:active{cursor:grabbing}
 .art-foot-hit{position:absolute;left:50%;top:84%;transform:translate(-50%,-50%);width:48%;height:25%;border:0;border-radius:18px;background:transparent;pointer-events:auto;touch-action:manipulation}
 .art-led{position:absolute;left:50%;top:11%;transform:translate(-50%,-50%);width:clamp(9px,3vw,14px);height:clamp(9px,3vw,14px);border-radius:50%;border:1px solid #111;box-shadow:0 0 5px #000;pointer-events:none}
 .art-knob-values{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:8px 2px 0}
@@ -651,10 +652,21 @@ function ampArtHtml(id,c,knobs,on,file){
  return '<div class="art-device amp-art"><img alt="'+esc(c.ref||c.name)+'" src="'+artSource(file)+'"></div><div class="amp-controls-only"><div class="aknobs">'+knobs.map(k=>knobHtml(id,k,L.ink,44,L.kn)).join('')+'</div><div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
 }
 function wireArtControls(id){
- document.querySelectorAll('.art-knob-hit').forEach(el=>{let y0=0,v0=0,act=false;const k=el.dataset.artKnob;
+ document.querySelectorAll('.art-knob-hit').forEach(el=>{
+  let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.artKnob;
+  const angle=e=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;return Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI};
   const upd=v=>{ST.val[id+':'+k]=v;const label=[...document.querySelectorAll('.art-knob-values span')].find(x=>x.textContent.trim().startsWith(k+' '));if(label)label.innerHTML=esc(k)+' <b>'+v+'</b>';pushKnobT(id,k)};
-  el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();act=true;y0=e.clientY;v0=val(id,k);el.setPointerCapture(e.pointerId)});
-  el.addEventListener('pointermove',e=>{if(!act)return;const v=Math.max(0,Math.min(100,Math.round(v0+(y0-e.clientY)/2)));if(v!==val(id,k))upd(v)});
+  el.addEventListener('pointerdown',e=>{
+   e.preventDefault();e.stopPropagation();act=true;lastAngle=angle(e);accum=0;startValue=val(id,k);el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener('pointermove',e=>{
+   if(!act)return;
+   let now=angle(e),delta=now-lastAngle;
+   if(delta>180)delta-=360;if(delta< -180)delta+=360;
+   lastAngle=now;accum+=delta;
+   const v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/270))));
+   if(v!==val(id,k))upd(v);
+  });
   el.addEventListener('pointerup',e=>{e.stopPropagation();if(act)pushKnob(id,k);act=false});
   el.addEventListener('pointercancel',()=>act=false);
  });
