@@ -632,6 +632,7 @@ const ART_BY_REF={
  'Bogner Uberschall · alto ganho':'Bogner Uberschall · alto ganho vetorial.png','Orange Rockerverb · canal sujo':'Orange Rockerverb · canal sujo vetorial.png',
  'Hughes & Kettner Triamp AMP3':'Hughes & Kettner Triamp AMP3 vetorial.png'
 };
+const PEDAL_ART_REFS=new Set(['BOSS BD-2','BOSS OD-1','BOSS OD-2','BOSS CS-3','BOSS MT-2','EHX Big Muff π','Proco RAT','Marshall GUV’NOR','Ibanez TS-808','Fuzz Face','Octave fuzz','Uni vibe','Dan Armstrong Orange Squeezer','TERA ECHO']);
 function artSource(file){let src='equipment/'+encodeURIComponent(file);if(hasA){try{const local=Android.artworkDataUrl(file);if(local)src=local}catch(e){}}return src}
 function artControlPositions(n){
  if(n<=1)return [[50,29]];
@@ -672,15 +673,16 @@ function detailView(){
  const knobs=knobsOf(id)||[];
  let rows='';if(ST.open&&l)rows=`<div class="ddl" style="top:140px">${l.map((t,i)=>`<button class="${i===ST.type[id]?'on':''}" onclick="setType(${i})"><span>${t.name}</span><small>${t.cat||t.ref||''}</small></button>`).join('')}</div>`;
  const artFile=ART_BY_REF[c.ref||''];
- const eq=artFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,artFile):artFile&&(b.cat==='OD'||b.cat==='FX')?pedalArtHtml(id,c,knobs,on,artFile):b.cat==='PRA'?ampHtml(id,c,knobs,on):id==='PDL'?wahHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const isPedalArt=artFile&&PEDAL_ART_REFS.has(c.ref||'');
+ const eq=artFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,artFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile):b.cat==='PRA'?ampHtml(id,c,knobs,on):id==='PDL'?wahHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
  ${l?`<div class="dd"><button class="arrow" onclick="step(-1)">${arrowSvg('M15 6l-6 6 6 6')}</button><button class="sel" onclick="ST.open=!ST.open;render()"><span style="flex:1;font-weight:800;letter-spacing:.06em;font-size:18px">${c.name}</span><span class="lbl">${l.length} tipos ▾</span></button><button class="arrow" onclick="step(1)">${arrowSvg('M9 6l6 6-6 6')}</button></div>
  <div class="strip" id="strip">${l.map((t,i)=>`<button class="chip ${i===ST.type[id]?'on':''}" onclick="setType(${i})">${t.name}</button>`).join('')}</div>`:''}
- ${artFile?'':artPreviewHtml(id,c)}${eq}
+ ${artFile&&(b.cat==='PRA'||isPedalArt)?'':artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
- if(artFile&&(b.cat==='PRA'||b.cat==='OD'||b.cat==='FX'))wireArtControls(id);
+ if(artFile&&(b.cat==='PRA'||isPedalArt))wireArtControls(id);
  document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{let y0=0,v0=0,act=false;const k=el.dataset.k;
   const upd=v=>{ST.val[id+':'+k]=v;el.querySelector('span').textContent=v;el.querySelector('svg').outerHTML=knobSvg(v,el.dataset.fg,+el.dataset.sz,el.dataset.st);pushKnobT(id,k)};
   el.addEventListener('pointerdown',e=>{act=true;y0=e.clientY;v0=val(id,k);el.setPointerCapture(e.pointerId)});
