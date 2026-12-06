@@ -144,14 +144,12 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .art-device{position:relative;width:100%;margin-top:12px;border:1px solid #30363d;border-radius:16px;background:#090b0d;overflow:hidden;box-shadow:0 12px 26px rgba(0,0,0,.45)}
 .art-device>img{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none}
 .art-layer{position:absolute;inset:0;pointer-events:none}
-.art-knob{position:absolute;transform:translate(-50%,-50%);width:clamp(40px,13vw,58px);height:clamp(40px,13vw,58px);display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:none;border-radius:50%;background:rgba(5,8,10,.16);outline:1px solid rgba(255,255,255,.32);box-shadow:0 1px 5px #0008}
-.art-knob svg{width:100%!important;height:100%!important;filter:drop-shadow(0 1px 2px #000)}
-.art-knob b,.art-knob span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-shadow:0 1px 3px #000;font-size:9px!important;color:#fff;background:#090b0dcc;border-radius:4px;padding:1px 3px}
-.art-knob b{bottom:-13px}.art-knob span{top:-13px}
+.art-knob-hit{position:absolute;transform:translate(-50%,-50%);width:clamp(34px,10vw,48px);height:clamp(34px,10vw,48px);border:0;border-radius:50%;padding:0;background:transparent;pointer-events:auto;touch-action:none;cursor:ns-resize}
+.art-foot-hit{position:absolute;left:50%;top:84%;transform:translate(-50%,-50%);width:48%;height:25%;border:0;border-radius:18px;background:transparent;pointer-events:auto;touch-action:manipulation}
 .art-led{position:absolute;left:50%;top:11%;transform:translate(-50%,-50%);width:clamp(9px,3vw,14px);height:clamp(9px,3vw,14px);border-radius:50%;border:1px solid #111;box-shadow:0 0 5px #000;pointer-events:none}
-.art-switch{position:absolute;left:50%;top:84%;transform:translate(-50%,-50%);width:clamp(48px,16vw,72px);height:clamp(48px,16vw,72px);padding:0;border:0;background:transparent;pointer-events:auto;touch-action:manipulation;filter:drop-shadow(0 2px 3px #000)}
-.art-switch svg{width:100%;height:100%}
-.art-device .art-state{position:absolute;right:8px;bottom:6px;padding:3px 7px;border-radius:6px;background:#080a0dcc;color:#fff;font-size:10px;font-weight:800;letter-spacing:.1em;pointer-events:none}
+.art-knob-values{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:8px 2px 0}
+.art-knob-values span{font-size:10px;color:var(--mut);padding:4px 7px;border:1px solid #343a41;border-radius:6px;background:#15191d}
+.art-knob-values b{color:var(--txt);margin-left:4px}
 .amp-controls-only{margin-top:10px;padding:12px;border:1px solid #343a41;border-radius:14px;background:linear-gradient(180deg,#252a30,#111417)}
 .amp-controls-only .aknobs{min-height:86px;gap:4px}
 .amp-controls-only .amp-power{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
@@ -643,22 +641,24 @@ function artControlPositions(n){
  return [[18,24],[39,24],[61,24],[82,24],[33,48],[67,48]];
 }
 function pedalArtHtml(id,c,knobs,on,file){
- const pos=artControlPositions(knobs.length),hot=knobs.map((k,i)=>'<div class="knob art-knob" data-k="'+esc(k)+'" data-fg="#fff" data-sz="44" data-st="b" style="left:'+pos[i][0]+'%;top:'+pos[i][1]+'%">'+knobSvg(val(id,k),'#fff',44,'b')+'<b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div>').join('');
- return '<div class="art-device pedal-art"><img alt="'+esc(c.ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer">'+hot+'<i class="art-led" style="background:'+(on?'#4cdc7a':'#26352b')+';box-shadow:'+(on?'0 0 12px #4cdc7a':'none')+'"></i><button class="art-switch" type="button" data-art-switch="1" aria-label="Ligar ou desligar">'+FOOT+'</button></div><span class="art-state">'+(on?'ON':'OFF')+'</span></div>';
+ const pos=artControlPositions(knobs.length);
+ const hot=knobs.map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Ajustar '+esc(k)+'" style="left:'+pos[i][0]+'%;top:'+pos[i][1]+'%"></button>').join('');
+ const values='<div class="art-knob-values">'+knobs.map(k=>'<span>'+esc(k)+' <b>'+val(id,k)+'</b></span>').join('')+'</div>';
+ return '<div class="art-device pedal-art"><img alt="'+esc(c.ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer">'+hot+'<i class="art-led" style="background:'+(on?'#4cdc7a':'#26352b')+';box-shadow:'+(on?'0 0 12px #4cdc7a':'none')+'"></i><button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
 }
 function ampArtHtml(id,c,knobs,on,file){
  const L=AMP[c.look]||AMP.black;
  return '<div class="art-device amp-art"><img alt="'+esc(c.ref||c.name)+'" src="'+artSource(file)+'"></div><div class="amp-controls-only"><div class="aknobs">'+knobs.map(k=>knobHtml(id,k,L.ink,44,L.kn)).join('')+'</div><div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
 }
 function wireArtControls(id){
- document.querySelectorAll('.art-knob').forEach(el=>{let y0=0,v0=0,act=false;const k=el.dataset.k;
-  const upd=v=>{ST.val[id+':'+k]=v;el.querySelector('span').textContent=v;el.querySelector('svg').outerHTML=knobSvg(v,el.dataset.fg,+el.dataset.sz,el.dataset.st);pushKnobT(id,k)};
+ document.querySelectorAll('.art-knob-hit').forEach(el=>{let y0=0,v0=0,act=false;const k=el.dataset.artKnob;
+  const upd=v=>{ST.val[id+':'+k]=v;const label=[...document.querySelectorAll('.art-knob-values span')].find(x=>x.textContent.trim().startsWith(k+' '));if(label)label.innerHTML=esc(k)+' <b>'+v+'</b>';pushKnobT(id,k)};
   el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();act=true;y0=e.clientY;v0=val(id,k);el.setPointerCapture(e.pointerId)});
   el.addEventListener('pointermove',e=>{if(!act)return;const v=Math.max(0,Math.min(100,Math.round(v0+(y0-e.clientY)/2)));if(v!==val(id,k))upd(v)});
   el.addEventListener('pointerup',e=>{e.stopPropagation();if(act)pushKnob(id,k);act=false});
   el.addEventListener('pointercancel',()=>act=false);
  });
- const sw=document.querySelector('[data-art-switch]');if(sw)sw.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
+ const foot=document.querySelector('[data-art-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
 function artPreviewHtml(id,c){
  const ref=c.ref||'',file=ART_BY_REF[ref];
