@@ -146,7 +146,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .art-layer{position:absolute;inset:0;pointer-events:none}
 /* Pedais usam uma moldura comum; o conteúdo transparente é normalizado sem alterar o arquivo original. */
 .pedal-art{aspect-ratio:.56;max-width:520px;margin-left:auto;margin-right:auto}
-.pedal-art>img{position:absolute;max-width:none;width:auto;height:auto;object-fit:fill;pointer-events:none}
+.pedal-art>img{position:absolute;max-width:none;width:auto;height:auto;object-fit:fill;pointer-events:none;visibility:hidden}
 .art-knob-hit{position:absolute;transform:translate(-50%,-50%);width:clamp(50px,14vw,68px);height:clamp(50px,14vw,68px);border:0;border-radius:50%;padding:0;background:transparent;pointer-events:auto;touch-action:none;cursor:grab;z-index:3}
 .art-knob-hit:active{cursor:grabbing}
 .art-foot-hit{position:absolute;transform:translate(-50%,-50%);width:48%;height:20%;border:0;border-radius:18px;background:transparent;pointer-events:auto;touch-action:manipulation;z-index:2}
@@ -674,6 +674,7 @@ function layoutPedalArt(img){
  stage.querySelectorAll('.art-knob-hit').forEach((el,i)=>place(el,positions[i]));
  place(stage.querySelector('.art-led'),cfg.led);
  place(stage.querySelector('.art-foot-hit'),cfg.foot||[50,84]);
+ img.style.visibility='visible';
 }
 function pedalArtHtml(id,c,knobs,on,file){
  const ref=c.ref||'',pos=artControlPositions(ref,knobs.length);
