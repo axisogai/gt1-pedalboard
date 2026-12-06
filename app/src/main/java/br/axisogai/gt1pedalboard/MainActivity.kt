@@ -53,7 +53,7 @@ class MainActivity : Activity() {
             ZipInputStream(contentResolver.openInputStream(uri) ?: return 0).use { zip ->
                 var entry = zip.nextEntry
                 while (entry != null && count < 100 && total < 100L * 1024L * 1024L) {
-                    if (!entry.isDirectory && entry.name.lowercase().endsWith(".png")) {
+                    if (!entry.isDirectory && (entry.name.lowercase().endsWith(".png") || entry.name.lowercase().endsWith(".webp"))) {
                         val filename = entry.name.substringAfterLast('/').substringAfterLast('\\')
                         if (filename.isNotBlank() && !filename.startsWith(".")) {
                             val target = File(dir, filename)
@@ -79,7 +79,7 @@ class MainActivity : Activity() {
             }
             return count
         }
-        if (!name.lowercase().endsWith(".png")) return 0
+        if (!name.lowercase().endsWith(".png") && !name.lowercase().endsWith(".webp")) return 0
         val filename = name.substringAfterLast('/').substringAfterLast('\\')
         if (filename.isBlank() || filename.startsWith(".")) return 0
         val target = File(dir, filename)
@@ -134,8 +134,13 @@ class MainActivity : Activity() {
                     val count = importArtwork(uri, if (lowerName.endsWith(".zip")) name else "$name.zip")
                     return "__ARTWORK_IMPORTED__:$count"
                 }
-                if (lowerName.endsWith(".png") || mime == "image/png") {
-                    val count = importArtwork(uri, if (lowerName.endsWith(".png")) name else "$name.png")
+                if (lowerName.endsWith(".png") || lowerName.endsWith(".webp") || mime == "image/png" || mime == "image/webp") {
+                    val artworkName = when {
+                        lowerName.endsWith(".png") || lowerName.endsWith(".webp") -> name
+                        mime == "image/webp" -> "$name.webp"
+                        else -> "$name.png"
+                    }
+                    val count = importArtwork(uri, artworkName)
                     return "__ARTWORK_IMPORTED__:$count"
                 }
 
@@ -178,10 +183,15 @@ class MainActivity : Activity() {
         @JavascriptInterface fun takeShared(): String { val t = shared ?: ""; shared = null; return t }
         @JavascriptInterface fun artworkDataUrl(name: String): String {
             val safe = name.substringAfterLast('/').substringAfterLast('\\')
-            if (!safe.lowercase().endsWith(".png")) return ""
+            val lower = safe.lowercase()
+            val mime = when {
+                lower.endsWith(".png") -> "image/png"
+                lower.endsWith(".webp") -> "image/webp"
+                else -> return ""
+            }
             val file = File(File(filesDir, "equipment"), safe)
             if (!file.isFile || file.length() <= 0 || file.length() > 8L * 1024L * 1024L) return ""
-            return try { "data:image/png;base64," + Base64.encodeToString(file.readBytes(), Base64.NO_WRAP) } catch (_: Exception) { "" }
+            return try { "data:$mime;base64," + Base64.encodeToString(file.readBytes(), Base64.NO_WRAP) } catch (_: Exception) { "" }
         }
         @JavascriptInterface fun listDevices(): String = midi.listDevices()
         @JavascriptInterface fun usbInfo(): String = midi.usbInfo()
