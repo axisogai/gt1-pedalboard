@@ -655,6 +655,7 @@ function artControlPositions(ref,n){
 }
 const ART_BOUNDS_CACHE=new Map();
 const ART_PIXEL_CACHE=new Map();
+const ART_PATCH_COLOR_CACHE=new Map();
 function pedalSourceCanvas(img,ref){
  const key=ref+'|'+img.naturalWidth+'x'+img.naturalHeight;
  if(ART_PIXEL_CACHE.has(key))return ART_PIXEL_CACHE.get(key);
@@ -665,7 +666,7 @@ function pedalSourceCanvas(img,ref){
 function renderPedalRotors(stage,img){
  const canvas=stage.querySelector('.art-rotor');if(!canvas||!img||!img.naturalWidth)return;
  const sw=stage.clientWidth,sh=stage.clientHeight,dpr=Math.min(3,window.devicePixelRatio||1);
- canvas.width=Math.round(sw*dpr);canvas.height=Math.round(sh*dpr);
+ const cw=Math.round(sw*dpr),ch=Math.round(sh*dpr);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
  const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,sw,sh);
  const left=parseFloat(img.style.left)||0,top=parseFloat(img.style.top)||0,rw=parseFloat(img.style.width)||0,rh=parseFloat(img.style.height)||0;
  ctx.drawImage(img,left,top,rw,rh);
@@ -677,16 +678,14 @@ function renderPedalRotors(stage,img){
   const p=positions[i],sx=x0+(p[0]/100)*bw,sy=y0+(p[1]/100)*bh;
   const cx=sw/2+(p[0]/100-.5)*visW,cy=sh/2+(p[1]/100-.5)*visH;
   const rs=Math.max(12,Math.min(bw*.047,bh*.035)),rd=rs*scale;
-  let rr=0,gg=0,bb=0,n=0;
-  for(let a=0;a<32;a++){
-   const t=a*Math.PI*2/32;
-   for(const f of [1.18,1.30]){
+  const colorKey=ref+'|'+Math.round(sx)+'|'+Math.round(sy)+'|'+Math.round(rs);let fill=ART_PATCH_COLOR_CACHE.get(colorKey);
+  if(fill===undefined){let rr=0,gg=0,bb=0,n=0;
+   for(let a=0;a<32;a++){const t=a*Math.PI*2/32;for(const f of [1.18,1.30]){
     const px=Math.max(0,Math.min(img.naturalWidth-1,Math.round(sx+Math.cos(t)*rs*f)));
     const py=Math.max(0,Math.min(img.naturalHeight-1,Math.round(sy+Math.sin(t)*rs*f)));
     const q=src.getImageData(px,py,1,1).data;if(q[3]>180){rr+=q[0];gg+=q[1];bb+=q[2];n++}
-   }
-  }
-  if(n){ctx.save();ctx.fillStyle='rgb('+Math.round(rr/n)+','+Math.round(gg/n)+','+Math.round(bb/n)+')';ctx.beginPath();ctx.arc(cx,cy,rd*1.16,0,Math.PI*2);ctx.fill();ctx.restore()}
+   }}fill=n?'rgb('+Math.round(rr/n)+','+Math.round(gg/n)+','+Math.round(bb/n)+')':null;ART_PATCH_COLOR_CACHE.set(colorKey,fill)}
+  if(fill){ctx.save();ctx.fillStyle=fill;ctx.beginPath();ctx.arc(cx,cy,rd*1.16,0,Math.PI*2);ctx.fill();ctx.restore()}
   const angle=(-135+270*val(stage.dataset.pedalId||'',el.dataset.artKnob)/100)*Math.PI/180;
   ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd,0,Math.PI*2);ctx.clip();
   ctx.drawImage(img,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
