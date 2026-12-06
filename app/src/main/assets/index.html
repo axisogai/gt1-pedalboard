@@ -66,7 +66,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .stage .lbl{margin:0 4px}
 .arr{color:#ff8a2b!important;filter:drop-shadow(0 0 5px rgba(255,120,30,.9))}
 .tile{background:linear-gradient(180deg,#252a30,#15181b)!important;color:#e8eaed!important;border:1px solid #3a4047!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 0 rgba(0,0,0,.45),0 12px 14px rgba(0,0,0,.45)!important}
-.tile .ic{height:46px;margin-top:8px}.tile .ic svg{width:60px;height:46px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}
+.tile .ic{height:46px;margin-top:8px}.tile .ic svg{width:60px;height:46px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}.tile .ic img{display:block;max-width:88px;max-height:44px;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}
 .tile .l{font-size:15px;margin-top:2px}.tile .t{opacity:.85}
 .tile .ac{position:absolute;left:0;right:0;top:0;height:4px;border-radius:14px 14px 0 0}
 .led2{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid #000;flex:none}
@@ -464,6 +464,12 @@ function chainView(){
   el.className='tile'+(on?'':' off');el.dataset.id=id;
   el.style.gridColumn=1+2*p.k;el.style.gridRow=1+2*p.r;
   el.innerHTML=`<i class="ac" style="background:${midCol(id)}"></i><span class="n">${i+1}</span><div class="ic">${miniSvg(id)}</div><div class="l">${b.n}</div><div class="t">${cur(id).name}</div><span class="led" data-led="1"><i style="background:${on?'#4cdc7a':'#3a3f46'};box-shadow:${on?'0 0 8px #4cdc7a':'none'}"></i></span><div class="st">${on?'ON':'OFF'}</div>`;
+  const artFile=ART_BY_REF[cur(id).ref];
+  if(artFile){
+   let artSrc='equipment/'+encodeURIComponent(artFile);
+   if(hasA){try{const local=Android.artworkDataUrl(artFile);if(local)artSrc=local}catch(_){}}
+   const artImg=new Image();artImg.alt=cur(id).ref;artImg.onload=()=>{const slot=el.querySelector('.ic');if(slot)slot.replaceChildren(artImg)};artImg.src=artSrc;
+  }
   attachTile(el);c.appendChild(el)})}
 function attachTile(el){let t=null,drag=false,sx=0,sy=0,moved=false;const c=$('#chain');
  const hit=(x,y,skip)=>[...c.children].find(k=>k!==skip&&(r=>x>r.left&&x<r.right&&y>r.top&&y<r.bottom)(k.getBoundingClientRect()));
