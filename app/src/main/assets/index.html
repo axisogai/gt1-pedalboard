@@ -484,10 +484,9 @@ function chainView(){
  ST.order.forEach((id,i)=>{const b=B[id],on=ST.on[id],el=document.createElement('div'),p=pos(i);
   el.className='tile'+(on?'':' off');el.dataset.id=id;
   el.style.gridColumn=1+2*p.k;el.style.gridRow=1+2*p.r;
-  const artFile=ART_BY_REF[cur(id).ref];
-  let artSrc='';
-  if(artFile){artSrc='equipment/'+encodeURIComponent(artFile);if(hasA){try{const local=Android.artworkDataUrl(artFile);if(local)artSrc=local}catch(_){}}}
-  const iconHtml=artFile?'<img src="'+artSrc+'" alt="'+esc(cur(id).ref)+'" draggable="false">':miniSvg(id);
+  // A cadeia usa miniaturas SVG leves. A arte vetorial original é carregada
+  // somente na tela de edição, evitando a sobreposição/ghosting na transição.
+  const iconHtml=miniSvg(id);
   el.innerHTML=`<i class="ac" style="background:${midCol(id)}"></i><span class="n">${i+1}</span><div class="ic">${iconHtml}</div><div class="l">${b.n}</div><div class="t">${cur(id).name}</div><span class="led" data-led="1"><i style="background:${on?'#4cdc7a':'#3a3f46'};box-shadow:${on?'0 0 8px #4cdc7a':'none'}"></i></span><div class="st">${on?'ON':'OFF'}</div>`;
   attachTile(el);c.appendChild(el)})}
 function attachTile(el){let t=null,drag=false,sx=0,sy=0,moved=false;const c=$('#chain');
@@ -500,7 +499,7 @@ function attachTile(el){let t=null,drag=false,sx=0,sy=0,moved=false;const c=$('#
   if(drag){el.style.pointerEvents='none';const o=hit(e.clientX,e.clientY,el);el.style.pointerEvents='';
    if(o){const a=ST.order.indexOf(el.dataset.id),b=ST.order.indexOf(o.dataset.id);ST.order.splice(b,0,ST.order.splice(a,1)[0]);pushOrder()}render();return}
   if(moved)return;
-  if(e.target.closest('[data-led]'))toggle(el.dataset.id); else{const thumb=el.querySelector('.ic img');if(thumb){thumb.style.display='none';thumb.removeAttribute('src')}ST.sel=el.dataset.id;ST.view='detail';ST.open=false;render()}});
+  if(e.target.closest('[data-led]'))toggle(el.dataset.id); else{ST.sel=el.dataset.id;ST.view='detail';ST.open=false;render()}});
  el.addEventListener('pointercancel',()=>{clearTimeout(t);if(drag)render()})}
 // ---------- visual realista (sem marcas nem nomes originais nas faces) ----------
 const KCOL={b:{fill:'url(#kB)',ptr:'#f4f1e6',rim:'#000'},g:{fill:'url(#kG)',ptr:'#2a1c06',rim:'#3a2808'},c:{fill:'url(#kC)',ptr:'#111',rim:'#1b1d20'},w:{fill:'url(#kW)',ptr:'#1a1a1a',rim:'#8a8a84'}};
