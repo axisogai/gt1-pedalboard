@@ -695,10 +695,12 @@ function detailView(){
  ${artFile&&(b.cat==='PRA'||isPedalArt)?'':artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
  if(artFile&&(b.cat==='PRA'||isPedalArt))wireArtControls(id);
- document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{let y0=0,v0=0,act=false;const k=el.dataset.k;
+ document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.k;
+  const face=()=>el.querySelector('svg')||el;
+  const angle=e=>{const r=face().getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI};
   const upd=v=>{ST.val[id+':'+k]=v;el.querySelector('span').textContent=v;el.querySelector('svg').outerHTML=knobSvg(v,el.dataset.fg,+el.dataset.sz,el.dataset.st);pushKnobT(id,k)};
-  el.addEventListener('pointerdown',e=>{act=true;y0=e.clientY;v0=val(id,k);el.setPointerCapture(e.pointerId)});
-  el.addEventListener('pointermove',e=>{if(!act)return;const v=Math.max(0,Math.min(100,Math.round(v0+(y0-e.clientY)/2)));if(v!==val(id,k))upd(v)});
+  el.addEventListener('pointerdown',e=>{e.preventDefault();act=true;lastAngle=angle(e);accum=0;startValue=val(id,k);el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{if(!act)return;let now=angle(e),delta=now-lastAngle;if(delta>180)delta-=360;if(delta< -180)delta+=360;lastAngle=now;accum+=delta;const v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/270))));if(v!==val(id,k))upd(v)});
   el.addEventListener('pointerup',()=>{if(act)pushKnob(id,k);act=false});el.addEventListener('pointercancel',()=>act=false)});
  document.querySelectorAll('.fader').forEach(el=>{const k=el.dataset.k,ft=el.querySelector('.ft');
   const set=e=>{const r=ft.getBoundingClientRect(),v=Math.max(0,Math.min(100,Math.round(100*(r.bottom-e.clientY)/r.height)));ST.val[id+':'+k]=v;el.querySelector('i').style.bottom=v+'%';pushKnobT(id,k)};
