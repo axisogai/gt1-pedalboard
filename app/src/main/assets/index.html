@@ -637,15 +637,15 @@ const ART_DATA_CACHE=new Map();
 function artSource(file){if(ART_DATA_CACHE.has(file))return ART_DATA_CACHE.get(file);let src='equipment/'+encodeURIComponent(file);if(hasA){try{const local=Android.artworkDataUrl(file);if(local){src=local;ART_DATA_CACHE.set(file,local)}}catch(e){}}return src}
 // Artes genéricas aprovadas: imagens reais sempre têm prioridade.
 const GENERIC_ART_FILES={
- black:'boss black.webp',blue:'boss blue.webp',green:'boss green.webp',
- orange:'boss orange.webp',pink:'boss pink.webp',purple:'boss purple.webp',
- yellow:'boss yellow.webp',white:'BackgroundEraser_20261207_073512031.webp',
- grey2:'BackgroundEraser_20261207_073405464.webp',
- white3:'BackgroundEraser_20261207_073512031.webp',
- grey4:'BackgroundEraser_20261207_073602422.webp',
- white4:'BackgroundEraser_20261207_073628233.webp',
- white2:'BackgroundEraser_20261207_073647693.webp',
- grey3:'BackgroundEraser_20261207_073945313.webp'
+ black:'boss black.png',blue:'boss blue.png',green:'boss green.png',
+ orange:'boss orange.png',pink:'boss pink.png',purple:'boss purple.png',
+ yellow:'boss yellow.png',white:'BackgroundEraser_20261207_073512031.png',
+ grey2:'BackgroundEraser_20261207_073405464.png',
+ white3:'BackgroundEraser_20261207_073512031.png',
+ grey4:'BackgroundEraser_20261207_073602422.png',
+ white4:'BackgroundEraser_20261207_073628233.png',
+ white2:'BackgroundEraser_20261207_073647693.png',
+ grey3:'BackgroundEraser_20261207_073945313.png'
 };
 const GENERIC_ART_LAYOUT={
  '__GENERIC_2':{knobs:[[29,13.5,150],[76,13.5,150]],led:[50,8],foot:[50,97]},
