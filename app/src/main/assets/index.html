@@ -649,7 +649,8 @@ const GENERIC_ART_FILES={
 };
 const GENERIC_ART_LAYOUT={
  '__GENERIC_2':{knobs:[[29,13.5,150],[76,13.5,150]],led:[50,8],foot:[50,97]},
- '__GENERIC_3':{knobs:[[23,14.5,135],[50,14.5,135],[77,14.5,135]],led:[50,8],foot:[50,97]},
+ '__GENERIC_3':{knobs:[[26,12,150],[74,12,150],[50,22,150]],led:[50,6.5],foot:[50,97]},
+ '__GENERIC_COLOR_3':{knobs:[[27.5,14,70],[73,14,70],[50,25,70]],led:[50,6.5],foot:[50,97]},
  '__GENERIC_4':{knobs:[[16,16.5,112],[38.5,16.5,112],[61.5,16.5,112],[84,16.5,112]],led:[50,8],foot:[50,97]}
 };
 function genericArtFor(id,b,c,knobs){
@@ -665,7 +666,7 @@ function genericArtFor(id,b,c,knobs){
  else if(cat.includes('booster'))color='white';
  if(n===3){
   const file=GENERIC_ART_FILES[color]||GENERIC_ART_FILES.black;
-  return {file,layout:'__GENERIC_3',label:'Pedal genérico '+color};
+  return {file,layout:color==='white'?'__GENERIC_3':'__GENERIC_COLOR_3',label:'Pedal genérico '+color};
  }
  // Para 2 e 4 knobs, usar a arte neutra com a quantidade física correta.
  const file=n===2?(color==='white'?GENERIC_ART_FILES.white2:GENERIC_ART_FILES.grey2)
