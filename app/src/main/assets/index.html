@@ -739,7 +739,7 @@ function renderPedalRotors(stage,img){
 }
 function layoutPedalArt(img){
  const stage=img.parentElement;if(!stage||!img.naturalWidth||!img.naturalHeight)return;
- const ref=stage.dataset.artRef||'',cfg=PEDAL_LAYOUT[ref]||{};stage.dataset.pedalId=stage.dataset.pedalId||'';
+ const ref=stage.dataset.artRef||'',cfg=PEDAL_LAYOUT[ref]||GENERIC_ART_LAYOUT[ref]||{};stage.dataset.pedalId=stage.dataset.pedalId||'';
  let x0=0,y0=0,x1=img.naturalWidth,y1=img.naturalHeight;
  const boundsKey=ref+'|'+img.naturalWidth+'x'+img.naturalHeight;
  const cached=ART_BOUNDS_CACHE.get(boundsKey);
