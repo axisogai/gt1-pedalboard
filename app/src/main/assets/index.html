@@ -635,6 +635,43 @@ const ART_BY_REF={
 const PEDAL_ART_REFS=new Set(['BOSS BD-2','BOSS OD-1','BOSS OD-2','BOSS CS-3','BOSS MT-2','EHX Big Muff π','Proco RAT','Marshall GUV’NOR','Ibanez TS-808','Fuzz Face','Octave fuzz','Uni vibe','Dan Armstrong Orange Squeezer','TERA ECHO']);
 const ART_DATA_CACHE=new Map();
 function artSource(file){if(ART_DATA_CACHE.has(file))return ART_DATA_CACHE.get(file);let src='equipment/'+encodeURIComponent(file);if(hasA){try{const local=Android.artworkDataUrl(file);if(local){src=local;ART_DATA_CACHE.set(file,local)}}catch(e){}}return src}
+// Artes genéricas aprovadas: imagens reais sempre têm prioridade.
+const GENERIC_ART_FILES={
+ black:'boss black.webp',blue:'boss blue.webp',green:'boss green.webp',
+ orange:'boss orange.webp',pink:'boss pink.webp',purple:'boss purple.webp',
+ yellow:'boss yellow.webp',
+ grey2:'BackgroundEraser_20261207_073405464.webp',
+ white3:'BackgroundEraser_20261207_073512031.webp',
+ grey4:'BackgroundEraser_20261207_073602422.webp',
+ white4:'BackgroundEraser_20261207_073628233.webp',
+ white2:'BackgroundEraser_20261207_073647693.webp',
+ grey3:'BackgroundEraser_20261207_073945313.webp'
+};
+const GENERIC_ART_LAYOUT={
+ '__GENERIC_2':{knobs:[[29,13.5,150],[76,13.5,150]],led:[50,8],foot:[50,97]},
+ '__GENERIC_3':{knobs:[[23,14.5,135],[50,14.5,135],[77,14.5,135]],led:[50,8],foot:[50,97]},
+ '__GENERIC_4':{knobs:[[16,16.5,112],[38.5,16.5,112],[61.5,16.5,112],[84,16.5,112]],led:[50,8],foot:[50,97]}
+};
+function genericArtFor(id,b,c,knobs){
+ const n=knobs.length;if(![2,3,4].includes(n))return null;
+ const name=(c.name||'').toUpperCase(),cat=(c.cat||'').toLowerCase();
+ let color='black';
+ if(id==='DLY'||cat.includes('delay')||name.includes('DELAY'))color='pink';
+ else if(name.includes('PHASER'))color='green';
+ else if(name.includes('FLANGER'))color='purple';
+ else if(cat.includes('modula'))color='blue';
+ else if(cat.includes('overdrive'))color='yellow';
+ else if(cat.includes('distor'))color='orange';
+ else if(cat.includes('booster'))color='white';
+ if(n===3){
+  const file=GENERIC_ART_FILES[color]||GENERIC_ART_FILES.black;
+  return {file,layout:'__GENERIC_3',label:'Pedal genérico '+color};
+ }
+ // Para 2 e 4 knobs, usar a arte neutra com a quantidade física correta.
+ const file=n===2?(color==='white'?GENERIC_ART_FILES.white2:GENERIC_ART_FILES.grey2)
+                 :(color==='white'?GENERIC_ART_FILES.white4:GENERIC_ART_FILES.grey4);
+ return {file,layout:n===2?'__GENERIC_2':'__GENERIC_4',label:'Pedal genérico'};
+}
 const PEDAL_LAYOUT={
  // Coordenadas percentuais relativas à área visível da imagem; raio em pixels da imagem-fonte.
  // Cada pedal tem geometria própria. Não usar fallback genérico.
@@ -652,7 +689,7 @@ const PEDAL_LAYOUT={
  'Dan Armstrong Orange Squeezer':{knobs:[],led:null,foot:[25,20]}
 };
 function artControlPositions(ref,n){
- const known=PEDAL_LAYOUT[ref]?.knobs||[];
+ const known=(PEDAL_LAYOUT[ref]||GENERIC_ART_LAYOUT[ref])?.knobs||[];
  return known.length===n?known:[];
 }
 const ART_BOUNDS_CACHE=new Map();
@@ -728,14 +765,14 @@ function layoutPedalArt(img){
  renderPedalRotors(stage,img);
  img.style.visibility='hidden';
 }
-function pedalArtHtml(id,c,knobs,on,file){
- const ref=c.ref||'',pos=artControlPositions(ref,knobs.length);
+function pedalArtHtml(id,c,knobs,on,file,layoutRef){
+ const ref=c.ref||'',artRef=layoutRef||ref;
  const hot=knobs.map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Girar '+esc(k)+'"></button>').join('');
  const values='<div class="art-knob-values">'+knobs.map(k=>'<span>'+esc(k)+' <b>'+val(id,k)+'</b></span>').join('')+'</div>'; 
  // A arte original já contém o LED físico. Não sobrepomos um LED sintético
  // até que a posição tenha sido calibrada para a imagem exata do modelo.
  const led='';
- return '<div class="art-device pedal-art" data-art-ref="'+esc(ref)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+led+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
+ return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+led+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
 }
 function ampArtHtml(id,c,knobs,on,file){
  const L=AMP[c.look]||AMP.black;
@@ -773,9 +810,12 @@ function detailView(){
  const id=ST.sel,b=B[id],l=list(id),c=cur(id),on=ST.on[id];
  const knobs=knobsOf(id)||[];
  let rows='';if(ST.open&&l)rows=`<div class="ddl" style="top:140px">${l.map((t,i)=>`<button class="${i===ST.type[id]?'on':''}" onclick="setType(${i})"><span>${t.name}</span><small>${t.cat||t.ref||''}</small></button>`).join('')}</div>`;
- const artFile=ART_BY_REF[c.ref||''];
+ const realArtFile=ART_BY_REF[c.ref||''];
+ const genericArt=!realArtFile&&b.cat!=='PRA'?genericArtFor(id,b,c,knobs):null;
+ const artFile=realArtFile||genericArt?.file||null;
  const isPedalArt=!!artFile&&b.cat!=='PRA';
- const eq=artFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,artFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile):b.cat==='PRA'?ampHtml(id,c,knobs,on):id==='PDL'?wahHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const artLayoutRef=genericArt?.layout||null;
+ const eq=realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):id==='PDL'?wahHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
