@@ -636,22 +636,24 @@ const PEDAL_ART_REFS=new Set(['BOSS BD-2','BOSS OD-1','BOSS OD-2','BOSS CS-3','B
 const ART_DATA_CACHE=new Map();
 function artSource(file){if(ART_DATA_CACHE.has(file))return ART_DATA_CACHE.get(file);let src='equipment/'+encodeURIComponent(file);if(hasA){try{const local=Android.artworkDataUrl(file);if(local){src=local;ART_DATA_CACHE.set(file,local)}}catch(e){}}return src}
 const PEDAL_LAYOUT={
- 'BOSS BD-2':{knobs:[[25,15],[75,15],[50,31]],led:[50,7],foot:[50,85]},
- 'BOSS OD-1':{knobs:[[27,15],[73,15]],led:[50,7],foot:[50,84]},
- 'BOSS OD-2':{knobs:[[17,9],[39,9],[61,9],[83,9]],led:[50,4],foot:[50,85]},
- 'BOSS CS-3':{knobs:[[17,16],[39,16],[61,16],[83,16]],led:[50,6],foot:[50,84]},
- 'BOSS MT-2':{knobs:[[17,16],[39,16],[61,16],[83,16]],led:[50,5],foot:[50,85]},
- 'EHX Big Muff π':{knobs:[[24,18],[50,18],[78,18]],led:[50,43],foot:[50,76]},
- 'Marshall GUV’NOR':{knobs:[[15,14],[37,14],[63,14],[86,14]],led:[50,8],foot:[50,75]},
- 'Ibanez TS-808':{knobs:[[25,15],[75,15],[50,31]],led:[50,5],foot:[50,80]},
- 'Fuzz Face':{knobs:[[30,23],[70,23]],led:null,foot:[50,72]},
- 'Octave fuzz':{knobs:[[25,20],[75,20]],led:[50,70],foot:[50,84]},
+ // Coordenadas percentuais relativas à área visível da imagem; raio em pixels da imagem-fonte.
+ // Cada pedal tem geometria própria. Não usar fallback genérico.
+ 'BOSS BD-2':{knobs:[[25.9,12.0,145],[72.7,12.0,145],[42.0,22.9,108]],led:[50,5],foot:[50,85]},
+ 'BOSS OD-1':{knobs:[[27.3,13.7,132],[72.9,13.7,132]],led:[50,5],foot:[50,84]},
+ 'BOSS OD-2':{knobs:[[18.7,16.1,57],[39.6,16.1,57],[60.4,16.1,57],[81.3,16.1,57]],led:[50,6.5],foot:[50,85]},
+ 'BOSS CS-3':{knobs:[[17.1,14.6,72],[39.0,14.6,72],[60.7,14.6,72],[82.8,14.6,72]],led:[50,6],foot:[50,84]},
+ 'BOSS MT-2':{knobs:[[15.6,13.0,105],[38.9,13.0,88],[62.0,13.0,88],[85.3,13.0,105]],led:[50,5],foot:[50,85]},
+ 'Ibanez TS-808':{knobs:[[21.5,10.7,132],[62.3,10.7,132],[41.9,21.6,132]],led:[50,5],foot:[50,80]},
+ 'EHX Big Muff π':{knobs:[],led:[50,43],foot:[50,76]},
+ 'Marshall GUV’NOR':{knobs:[],led:[50,8],foot:[50,75]},
+ 'Proco RAT':{knobs:[],led:null,foot:[50,84]},
+ 'Fuzz Face':{knobs:[],led:null,foot:[50,72]},
+ 'Octave fuzz':{knobs:[],led:[50,70],foot:[50,84]},
  'Dan Armstrong Orange Squeezer':{knobs:[],led:null,foot:[25,20]}
 };
 function artControlPositions(ref,n){
  const known=PEDAL_LAYOUT[ref]?.knobs||[];
- const generic=n<=1?[[50,29]]:n===2?[[35,28],[65,28]]:n===3?[[25,27],[50,27],[75,27]]:n===4?[[18,27],[39,27],[61,27],[82,27]]:n===5?[[16,25],[33,25],[50,25],[67,25],[84,25]]:[[18,24],[39,24],[61,24],[82,24],[33,48],[67,48]];
- return Array.from({length:n},(_,i)=>known[i]||generic[i]||[50,28]);
+ return known.length===n?known:[];
 }
 const ART_BOUNDS_CACHE=new Map();
 const ART_PIXEL_CACHE=new Map();
@@ -674,24 +676,26 @@ function renderPedalRotors(stage,img){
  const [x0,y0,x1,y1]=bounds,bw=x1-x0,bh=y1-y0,scale=Math.min(sw*.88/bw,sh*.90/bh),visW=bw*scale,visH=bh*scale;
  const srcCanvas=pedalSourceCanvas(img,ref),src=srcCanvas.getContext('2d',{willReadFrequently:true});
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
+ if(!positions.length)return;
  hits.forEach((el,i)=>{
-  const p=positions[i],sx=x0+(p[0]/100)*bw,sy=y0+(p[1]/100)*bh;
+  const p=positions[i];if(!p)return;
+  const sx=x0+(p[0]/100)*bw,sy=y0+(p[1]/100)*bh,rs=p[2],rd=rs*scale;
   const cx=sw/2+(p[0]/100-.5)*visW,cy=sh/2+(p[1]/100-.5)*visH;
-  // O knob é extraído da própria imagem em um recorte circular amplo o bastante
-  // para preservar aro, corpo e indicador originais. O recorte gira inteiro;
-  // nenhum ponteiro artificial é desenhado por cima.
-  const rs=Math.max(18,Math.min(bw*.072,bh*.048)),rd=rs*scale;
-  const colorKey=ref+'|'+Math.round(sx)+'|'+Math.round(sy)+'|'+Math.round(rs);let fill=ART_PATCH_COLOR_CACHE.get(colorKey);
-  if(fill===undefined){let rr=0,gg=0,bb=0,n=0;
-   for(let a=0;a<48;a++){const t=a*Math.PI*2/48;for(const f of [1.10,1.18,1.26]){
+  const colorKey=ref+'|'+Math.round(sx)+'|'+Math.round(sy)+'|'+Math.round(rs);
+  let fill=ART_PATCH_COLOR_CACHE.get(colorKey);
+  if(fill===undefined){
+   let rr=0,gg=0,bb=0,n=0;
+   for(let a=0;a<64;a++){const t=a*Math.PI*2/64;for(const f of [1.04,1.10,1.16]){
     const px=Math.max(0,Math.min(img.naturalWidth-1,Math.round(sx+Math.cos(t)*rs*f)));
     const py=Math.max(0,Math.min(img.naturalHeight-1,Math.round(sy+Math.sin(t)*rs*f)));
     const q=src.getImageData(px,py,1,1).data;if(q[3]>180){rr+=q[0];gg+=q[1];bb+=q[2];n++}
-   }}fill=n?'rgb('+Math.round(rr/n)+','+Math.round(gg/n)+','+Math.round(bb/n)+')':null;ART_PATCH_COLOR_CACHE.set(colorKey,fill)}
-  // Apaga o knob estático sem tocar no restante da arte.
-  if(fill){ctx.save();ctx.fillStyle=fill;ctx.beginPath();ctx.arc(cx,cy,rd*1.08,0,Math.PI*2);ctx.fill();ctx.restore()}
+   }}
+   fill=n?'rgb('+Math.round(rr/n)+','+Math.round(gg/n)+','+Math.round(bb/n)+')':null;
+   ART_PATCH_COLOR_CACHE.set(colorKey,fill);
+  }
+  // Limpa a posição exata do knob parado; desenha somente o recorte calibrado do bitmap original.
+  if(fill){ctx.save();ctx.fillStyle=fill;ctx.beginPath();ctx.arc(cx,cy,rd*1.04,0,Math.PI*2);ctx.fill();ctx.restore()}
   const angle=(-135+270*val(stage.dataset.pedalId||'',el.dataset.artKnob)/100)*Math.PI/180;
-  // Recorte vindo do bitmap original (não SVG, CSS ou ponteiro desenhado).
   ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd,0,Math.PI*2);ctx.clip();
   ctx.drawImage(srcCanvas,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
  });
@@ -717,8 +721,8 @@ function layoutPedalArt(img){
  img.style.left=(sw/2-(x0+bw/2)*scale)+'px';img.style.top=(sh/2-(y0+bh/2)*scale)+'px';
  const bx=sw/2,by=sh/2,visW=bw*scale,visH=bh*scale;
  const place=(el,p)=>{if(!el||!p)return;el.style.left=(bx+(p[0]/100-.5)*visW)+'px';el.style.top=(by+(p[1]/100-.5)*visH)+'px'};
- const positions=artControlPositions(ref,stage.querySelectorAll('.art-knob-hit').length);
- stage.querySelectorAll('.art-knob-hit').forEach((el,i)=>place(el,positions[i]));
+ const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
+ hits.forEach((el,i)=>{if(positions.length)place(el,positions[i]);else{el.style.display='none';el.style.pointerEvents='none'}});
  place(stage.querySelector('.art-led'),cfg.led);
  place(stage.querySelector('.art-foot-hit'),cfg.foot||[50,84]);
  renderPedalRotors(stage,img);
