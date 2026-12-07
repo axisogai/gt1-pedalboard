@@ -197,16 +197,31 @@ class MainActivity : Activity() {
             }
             // Localiza também nomes com diferença apenas de maiúsculas/minúsculas
             // e aceita a extensão alternativa quando o pacote contém PNG em vez de WebP.
-            val file = listOf(safe, alternate).asSequence()
+            val candidates = listOf(safe, alternate)
+            val localFile = candidates.asSequence()
                 .map { File(dir, it) }
                 .firstOrNull { it.isFile && it.length() in 1..(8L * 1024L * 1024L) }
                 ?: dir.listFiles()?.firstOrNull {
                     it.name.equals(safe, ignoreCase = true) ||
                     it.name.equals(alternate, ignoreCase = true)
                 }?.takeIf { it.length() in 1..(8L * 1024L * 1024L) }
-                ?: return ""
-            val actualMime = if (file.name.lowercase().endsWith(".webp")) "image/webp" else "image/png"
-            return try { "data:$actualMime;base64," + Base64.encodeToString(file.readBytes(), Base64.NO_WRAP) } catch (_: Exception) { "" }
+            return try {
+                val bytes = if (localFile != null) {
+                    localFile.readBytes()
+                } else {
+                    // Arte incorporada no APK tem prioridade como fallback; importações do usuário continuam substituindo-a.
+                    val bundledName = candidates.firstOrNull { candidate ->
+                        try {
+                            assets.open("equipment/$candidate").use { it.read() >= 0 }
+                        } catch (_: Exception) { false }
+                    } ?: return ""
+                    assets.open("equipment/$bundledName").use { it.readBytes() }
+                }
+                if (bytes.isEmpty() || bytes.size > 8 * 1024 * 1024) return ""
+                val actualName = localFile?.name ?: candidates.firstOrNull { it.endsWith(".png") || it.endsWith(".webp") } ?: safe
+                val actualMime = if (actualName.lowercase().endsWith(".webp")) "image/webp" else "image/png"
+                "data:$actualMime;base64," + Base64.encodeToString(bytes, Base64.NO_WRAP)
+            } catch (_: Exception) { "" }
         }
         @JavascriptInterface fun listDevices(): String = midi.listDevices()
         @JavascriptInterface fun usbInfo(): String = midi.usbInfo()
