@@ -165,7 +165,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .art-led{position:absolute;transform:translate(-50%,-50%);width:clamp(9px,3vw,14px);height:clamp(9px,3vw,14px);border-radius:50%;border:1px solid #111;box-shadow:0 0 5px #000;pointer-events:none;z-index:4}
 .art-led.is-on{background:#ff3028;box-shadow:0 0 7px 3px rgba(255,35,25,.85),0 0 2px #fff inset}.art-led:not(.is-on){background:#35100f;opacity:.8}
 .art-knob-x{position:absolute;transform:translate(-50%,-50%);z-index:5;color:#ff6262;font-weight:1000;font-size:18px;text-shadow:0 1px 3px #000;pointer-events:none}
-.generic-effect-name{position:absolute;left:12%;right:12%;bottom:22%;z-index:5;text-align:center;color:#f4f4f4;font-family:'Arial Narrow','Roboto Condensed',sans-serif;font-stretch:condensed;font-weight:1000;letter-spacing:.04em;text-transform:uppercase;font-size:clamp(11px,3.6vw,18px);text-shadow:0 2px 3px #000;pointer-events:none}
+.generic-effect-name{position:absolute;left:10%;right:10%;bottom:22%;z-index:5;text-align:center;color:#f4f4f4;font-family:'Arial Narrow','Roboto Condensed',sans-serif;font-stretch:condensed;font-weight:1000;font-style:italic;letter-spacing:.015em;text-transform:uppercase;font-size:clamp(11px,3.6vw,18px);text-shadow:0 2px 3px #000;pointer-events:none}
 .art-knob-values{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:8px 2px 0}
 .art-knob-values span{font-size:10px;color:var(--mut);padding:4px 7px;border:1px solid #343a41;border-radius:6px;background:#15191d}
 .art-knob-values b{color:var(--txt);margin-left:4px}
@@ -805,7 +805,7 @@ function pedalArtHtml(id,c,knobs,on,file,layoutRef){
  const hot=knobs.slice(0,positions.length).map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Girar '+esc(k)+'"></button>').join('');
  const used=Math.min(knobs.length,known.length);
  const unused=known.slice(used).map(p=>'<span class="art-knob-x" data-x="'+p[0]+','+p[1]+'">X</span>').join('');
- const values='<div class="art-knob-values">'+knobs.map(k=>'<span>'+esc(k)+' <b>'+val(id,k)+'</b></span>').join('')+'</div>';
+ const values='<div class="art-knob-values">'+knobs.map(k=>{const shown=(['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL')?'OUTPUT':k;return '<span>'+esc(shown)+' <b>'+val(id,k)+'</b></span>'}).join('')+'</div>';
  const led='<i class="art-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>';
  const label=artRef.startsWith('GEN_')?'<div class="generic-effect-name">'+esc(c.name||c.ref||'EFEITO')+'</div>':'';
  return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+unused+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
