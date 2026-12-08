@@ -522,7 +522,7 @@ function knobSvg(v,fg,sz,st){sz=sz||72;const K=KCOL[st||'b'];const a=-135+270*v/
  <circle cx="38" cy="38" r="20.5" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
  <circle cx="38" cy="38" r="14" fill="${K.fill}"/><circle cx="38" cy="38" r="14" fill="none" stroke="#000" stroke-opacity=".4"/>
  <g transform="rotate(${a} 38 38)"><rect x="36.4" y="14" width="3.2" height="16" rx="1.6" fill="${K.ptr}"/></g></svg>`}
-const knobHtml=(id,k,fg,sz,st)=>{const shown=(cur(id).name==='BLUE BOX'&&k==='LEVEL')?'OUTPUT':k;return `<div class="knob" data-k="${k}" data-fg="${fg}" data-sz="${sz}" data-st="${st}">${knobSvg(val(id,k),fg,sz,st)}<b>${esc(shown)}</b><span>${val(id,k)}</span></div>`};
+const knobHtml=(id,k,fg,sz,st)=>{const shown=(['BLUE BOX','BLUES OD'].includes(cur(id).name)&&k==='LEVEL')?'OUTPUT':k;return `<div class="knob" data-k="${k}" data-fg="${fg}" data-sz="${sz}" data-st="${st}">${knobSvg(val(id,k),fg,sz,st)}<b>${esc(shown)}</b><span>${val(id,k)}</span></div>`};
 const led=on=>`<i class="led2" style="background:${on?'#ff3b2f':'#3a1a18'};box-shadow:${on?'0 0 10px #ff3b2f,0 0 2px #fff inset':'none'}"></i>`;
 // [cor1, cor2, tinta, formato, estilo do knob, faixa de rótulo]
 const SK={
