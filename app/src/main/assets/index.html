@@ -85,6 +85,17 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .pad .fsw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block}
 .stomp.wide{border-radius:14px}.stomp.round{border-radius:50% 50% 24px 24px/30% 30% 24px 24px}
 .faders{position:relative;display:flex;justify-content:space-between;gap:4px;padding:8px 4px 0}
+.graphic-eq{margin:12px 0;padding:14px 8px;border:1px solid #41474f;border-radius:14px;background:linear-gradient(180deg,#292f36,#111519);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.geq-title{text-align:center;font-weight:900;letter-spacing:.12em;color:#dce3eb;font-size:14px;margin:0 0 12px}
+.geq-faders{gap:2px;align-items:flex-end}
+.geq-band{min-width:0}
+.geq-band .ft{height:142px;width:28px}
+.geq-band b{font-size:9px;white-space:nowrap}
+.geq-band span{font:10px ui-monospace,monospace;color:#d7dde5}
+.geq-level{display:flex;justify-content:center;margin-top:10px;padding-top:9px;border-top:1px solid #3d444c}
+.geq-level .fader .ft{height:90px}
+.geq-status{display:flex;justify-content:flex-end;margin-top:8px;font-size:10px;color:#cbd2da}
+.geq-status .jewel{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#4a2a26}
 .fader{flex:1;display:flex;flex-direction:column;align-items:center}
 .fader .ft{position:relative;width:26px;height:120px;touch-action:none}
 .fader .ft:before{content:"";position:absolute;left:11px;top:2px;bottom:2px;width:4px;border-radius:2px;background:#0b0c0e;box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.35)}
@@ -796,6 +807,12 @@ function pedalArtHtml(id,c,knobs,on,file,layoutRef){
  const label=artRef.startsWith('GEN_')?'<div class="generic-effect-name">'+esc(c.name||c.ref||'EFEITO')+'</div>':'';
  return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+unused+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
 }
+function graphicEqHtml(id,knobs,on){
+ const bands=knobs.filter(k=>k!=='LEVEL'),level=knobs.includes('LEVEL')?['LEVEL']:[];
+ const sliders=bands.map(k=>'<div class="fader geq-band" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div>').join('');
+ const master=level.map(k=>'<div class="geq-level"><div class="fader" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div></div>').join('');
+ return '<div class="graphic-eq"><div class="geq-title">GRAPHIC EQ · FX1</div><div class="faders geq-faders">'+sliders+'</div>'+master+'<div class="geq-status"><span class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
+}
 function ampArtHtml(id,c,knobs,on,file){
  const L=AMP[c.look]||AMP.black,voxTB=(c.ref||'').includes('VOX AC-30TB');
  const controls=voxTB?'<div class="faders">'+knobs.map(k=>'<div class="fader" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div>').join('')+'</div>':'<div class="aknobs">'+knobs.map(k=>knobHtml(id,k,L.ink,44,L.kn)).join('')+'</div>';
@@ -848,7 +865,7 @@ function detailView(){
  const artFile=realArtFile||genericArt?.file||null;
  const isPedalArt=!!artFile&&b.cat!=='PRA';
  const artLayoutRef=genericArt?.layout||null;
- const eq=id==='PDL'?wahArtHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const eq=id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
