@@ -706,7 +706,7 @@ const PEDAL_LAYOUT={
 };
 function artControlPositions(ref,n){
  const known=(PEDAL_LAYOUT[ref]||GENERIC_ART_LAYOUT[ref])?.knobs||[];
- if(ref==='Fuzz Face'&&n>=2)return known;
+ if((ref==='Fuzz Face'||ref==='Octave fuzz')&&n>=2)return known;
  if(known.length===n)return known;
  if(ref.startsWith('GEN_BOSS_')||ref==='GEN_NEUTRAL_WHITE_3'){
   if(n<known.length)return known.slice(0,n);
