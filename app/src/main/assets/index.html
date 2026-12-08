@@ -648,11 +648,20 @@ const GENERIC_ART_FILES={
  grey3:'BackgroundEraser_20261207_073945313.png'
 };
 const GENERIC_ART_LAYOUT={
- '__GENERIC_2':{knobs:[[29,13.5,150],[76,13.5,150]],led:[50,8],foot:[50,97]},
- '__GENERIC_3':{knobs:[[26,12,150],[74,12,150],[50,22,150]],led:[50,6.5],foot:[50,97]},
- '__GENERIC_COLOR_3':{knobs:[[27.5,14,70],[73,14,70],[50,25,70]],led:[50,6.5],foot:[50,97]},
- '__GENERIC_COLOR_BLUE_3':{knobs:[[27.5,16,70],[73,16,70],[50,27,70]],led:[50,9],foot:[50,97]},
- '__GENERIC_4':{knobs:[[16,16.5,112],[38.5,16.5,112],[61.5,16.5,112],[84,16.5,112]],led:[50,8],foot:[50,97]}
+ // Calibração individual por arquivo: coordenadas percentuais relativas ao recorte visível.
+ 'GEN_BOSS_BLACK':{knobs:[[27.0,13.4,76],[72.4,13.4,76],[49.8,24.2,55]],led:[50,5.5],foot:[50,97]},
+ 'GEN_BOSS_BLUE':{knobs:[[27.5,16.0,76],[72.5,16.0,76],[49.8,26.9,39]],led:[50,9.2],foot:[50,97]},
+ 'GEN_BOSS_GREEN':{knobs:[[27.0,13.4,76],[72.4,13.4,76],[49.8,24.2,55]],led:[50,5.5],foot:[50,97]},
+ 'GEN_BOSS_ORANGE':{knobs:[[27.0,13.4,76],[72.4,13.4,76],[49.8,24.2,55]],led:[50,5.5],foot:[50,97]},
+ 'GEN_BOSS_PINK':{knobs:[[27.0,13.4,76],[72.4,13.4,76],[49.8,24.2,55]],led:[50,5.5],foot:[50,97]},
+ 'GEN_BOSS_PURPLE':{knobs:[[27.0,13.4,76],[72.4,13.4,76],[49.8,24.2,55]],led:[50,5.5],foot:[50,97]},
+ 'GEN_BOSS_YELLOW':{knobs:[[27.0,13.4,76],[72.4,13.4,76],[49.8,24.2,55]],led:[50,5.5],foot:[50,97]},
+ 'GEN_NEUTRAL_GREY_2':{knobs:[[26.0,11.8,172],[72.3,12.0,173]],led:[50,5.5],foot:[50,97]},
+ 'GEN_NEUTRAL_WHITE_2':{knobs:[[27.6,13.9,172],[71.2,14.1,173]],led:[50,5.5],foot:[50,97]},
+ 'GEN_NEUTRAL_GREY_3':{knobs:[[50.0,6.6,29],[20.0,18.5,136],[82.3,18.6,137]],led:[50,6.6],foot:[50,97]},
+ 'GEN_NEUTRAL_WHITE_3':{knobs:[[27.5,13.9,172],[71.2,14.1,173],[49.7,23.7,124]],led:[50,5.5],foot:[50,97]},
+ 'GEN_NEUTRAL_GREY_4':{knobs:[[19.8,18.5,130],[41.0,18.7,134],[61.7,18.6,135],[82.3,18.6,132]],led:[50,5.5],foot:[50,97]},
+ 'GEN_NEUTRAL_WHITE_4':{knobs:[[19.6,18.5,122],[39.1,18.5,122],[59.4,18.6,122],[79.0,18.7,121]],led:[50,5.5],foot:[50,97]}
 };
 function genericArtFor(id,b,c,knobs){
  const n=knobs.length;if(![2,3,4].includes(n))return null;
@@ -667,12 +676,15 @@ function genericArtFor(id,b,c,knobs){
  else if(cat.includes('booster'))color='white';
  if(n===3){
   const file=GENERIC_ART_FILES[color]||GENERIC_ART_FILES.black;
-  return {file,layout:color==='white'?'__GENERIC_3':color==='blue'?'__GENERIC_COLOR_BLUE_3':'__GENERIC_COLOR_3',label:'Pedal genérico '+color};
+  const key=({black:'GEN_BOSS_BLACK',blue:'GEN_BOSS_BLUE',green:'GEN_BOSS_GREEN',orange:'GEN_BOSS_ORANGE',pink:'GEN_BOSS_PINK',purple:'GEN_BOSS_PURPLE',yellow:'GEN_BOSS_YELLOW',white:'GEN_NEUTRAL_WHITE_3'})[color]||'GEN_BOSS_BLACK';
+  return {file,layout:key,label:'Pedal genérico '+color};
  }
- // Para 2 e 4 knobs, usar a arte neutra com a quantidade física correta.
+ // Os neutros mantêm o número real de controles e cada imagem recebe seu próprio mapa.
  const file=n===2?(color==='white'?GENERIC_ART_FILES.white2:GENERIC_ART_FILES.grey2)
                  :(color==='white'?GENERIC_ART_FILES.white4:GENERIC_ART_FILES.grey4);
- return {file,layout:n===2?'__GENERIC_2':'__GENERIC_4',label:'Pedal genérico'};
+ const key=n===2?(color==='white'?'GEN_NEUTRAL_WHITE_2':'GEN_NEUTRAL_GREY_2')
+                :(color==='white'?'GEN_NEUTRAL_WHITE_4':'GEN_NEUTRAL_GREY_4');
+ return {file,layout:key,label:'Pedal genérico'};
 }
 const PEDAL_LAYOUT={
  // Coordenadas percentuais relativas à área visível da imagem; raio em pixels da imagem-fonte.
