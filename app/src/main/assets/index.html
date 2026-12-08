@@ -710,7 +710,12 @@ const PEDAL_LAYOUT={
 function artKnownPositions(ref){return (PEDAL_LAYOUT[ref]||GENERIC_ART_LAYOUT[ref])?.knobs||[]}
 function artControlPositions(ref,n){
  const known=artKnownPositions(ref),out=known.slice(0,Math.min(n,known.length));
- if(n>3&&out.length){const factor=.68;for(const p of out)p[5]=factor}
+ if((ref.startsWith('GEN_BOSS_')||ref==='GEN_NEUTRAL_WHITE_3')&&n>3){
+  const cols=Math.min(5,n),rows=Math.ceil(n/cols),size=known.length?Math.min(...known.map(p=>p[2])):48,grid=[];
+  for(let i=0;i<n;i++){const row=Math.floor(i/cols),col=i%cols,x=cols===1?50:12+col*(76/(cols-1)),y=12+row*(22/Math.max(1,rows-1)),src=known[i%Math.max(1,known.length)]||[50,20,size];grid.push([x,y,size,src[0],src[1],.68])}
+  return grid;
+ }
+ if(n>3&&out.length){for(const p of out)p[5]=.68}
  if(n<=known.length)return out;
  const rows=[[24,34],[50,34],[76,34],[24,46],[50,46],[76,46],[24,58],[50,58],[76,58]];
  const src=known[0]||[50,20,48],size=known.length?Math.min(...known.map(p=>p[2])):48;
