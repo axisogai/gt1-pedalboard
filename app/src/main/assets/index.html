@@ -761,9 +761,12 @@ function layoutPedalArt(img){
  if(cached){[x0,y0,x1,y1]=cached}else try{
   const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
   const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
-  const d=ctx.getImageData(0,0,c.width,c.height).data;let minX=c.width,minY=c.height,maxX=-1,maxY=-1;
-  for(let y=0;y<c.height;y+=4)for(let x=0;x<c.width;x+=4)if(d[(y*c.width+x)*4+3]>20){if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y}
-  if(maxX>=minX&&maxY>=minY){x0=minX;y0=minY;x1=Math.min(c.width,maxX+4);y1=Math.min(c.height,maxY+4)}
+  const d=ctx.getImageData(0,0,c.width,c.height).data;
+  const cols=new Uint16Array(Math.ceil(c.width/4)),rows=new Uint16Array(Math.ceil(c.height/4));
+  for(let y=0;y<c.height;y+=4)for(let x=0;x<c.width;x+=4)if(d[(y*c.width+x)*4+3]>20){cols[Math.floor(x/4)]++;rows[Math.floor(y/4)]++}
+  const ci=[];for(let i=0;i<cols.length;i++)if(cols[i]>=3)ci.push(i);
+  const ri=[];for(let i=0;i<rows.length;i++)if(rows[i]>=3)ri.push(i);
+  if(ci.length&&ri.length){x0=ci[0]*4;y0=ri[0]*4;x1=Math.min(c.width,(ci[ci.length-1]+1)*4);y1=Math.min(c.height,(ri[ri.length-1]+1)*4)}
   ART_BOUNDS_CACHE.set(boundsKey,[x0,y0,x1,y1]);
  }catch(_){}
  const sw=stage.clientWidth,sh=stage.clientHeight,bw=x1-x0,bh=y1-y0;
@@ -863,7 +866,7 @@ function detailView(){
   el.addEventListener('pointermove',e=>{if(!act)return;let now=angle(e),delta=now-lastAngle;if(delta>180)delta-=360;if(delta< -180)delta+=360;lastAngle=now;accum+=delta;const v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/270))));if(v!==val(id,k))upd(v)});
   el.addEventListener('pointerup',()=>{if(act)pushKnob(id,k);act=false});el.addEventListener('pointercancel',()=>act=false)});
  document.querySelectorAll('.fader').forEach(el=>{const k=el.dataset.k,ft=el.querySelector('.ft');
-  const set=e=>{const r=ft.getBoundingClientRect(),v=Math.max(0,Math.min(100,Math.round(100*(r.bottom-e.clientY)/r.height)));ST.val[id+':'+k]=v;el.querySelector('i').style.bottom=v+'%';pushKnobT(id,k)};
+  const set=e=>{const r=ft.getBoundingClientRect(),v=Math.max(0,Math.min(100,Math.round(100*(r.bottom-e.clientY)/r.height)));ST.val[id+':'+k]=v;el.querySelector('i').style.bottom=v+'%';const out=el.querySelector('span');if(out)out.textContent=v;pushKnobT(id,k)};
   let act=false;ft.addEventListener('pointerdown',e=>{act=true;ft.setPointerCapture(e.pointerId);set(e)});ft.addEventListener('pointermove',e=>{if(act)set(e)});ft.addEventListener('pointerup',()=>{if(act)pushKnob(id,k);act=false})});
  const tr=document.querySelector('.tre');if(tr){let act=false;const set=e=>{const r=tr.parentElement.getBoundingClientRect(),v=Math.max(0,Math.min(100,Math.round(100*(e.clientY-r.top-r.height*.3)/(r.height*.6))));
    ST.val[id+':PEDAL POS']=100-v;tr.style.transform=`perspective(560px) rotateX(${((100-v-50)*.3).toFixed(1)}deg)`;tr.querySelector('.tpos').textContent=100-v;pushKnobT(id,'PEDAL POS')};
