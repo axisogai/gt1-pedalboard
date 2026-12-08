@@ -711,27 +711,30 @@ const PEDAL_LAYOUT={
  'BOSS CS-3':{knobs:[[17.1,14.6,72],[39.0,14.6,72],[60.7,14.6,72],[82.8,14.6,72]],led:[50,6],foot:[50,84]},
  'BOSS MT-2':{knobs:[[15.6,13.0,105],[38.9,13.0,88],[62.0,13.0,88],[85.3,13.0,105]],led:[50,5],foot:[50,85]},
  'Ibanez TS-808':{knobs:[[25.5,12.3,109],[74.5,12.3,107],[50.0,25.4,109]],led:[50,5],foot:[50,80]},
- 'EHX Big Muff π':{knobs:[[19.2,17.5,94],[50.0,17.5,94],[80.2,17.5,94]],led:[50,33.5],foot:[50,63]},
+ 'EHX Big Muff π':{knobs:[[19.2,17.5,62],[50.0,17.5,62],[80.2,17.5,62]],led:[50,33.5],foot:[50,63]},
  'Marshall GUV’NOR':{knobs:[[17.0,15.0,78],[39.0,15.0,78],[62.0,15.0,78],[84.0,15.0,78]],led:[51,7.8],foot:[50,78]},
- 'Proco RAT':{knobs:[[19.3,27.3,92],[49.3,27.3,92],[79.2,27.3,92]],led:null,foot:[50,84]},
- 'Fuzz Face':{knobs:[[30.5,22.5,62],[70.0,22.5,62]],led:null,foot:[50,72]},
+ 'Proco RAT':{knobs:[[19.3,27.3,58],[49.3,27.3,58],[79.2,27.3,58]],led:null,foot:[50,84]},
+ 'Fuzz Face':{knobs:[[30.5,22.5,43],[70.0,22.5,43]],led:null,foot:[50,72]},
  'Octave fuzz':{knobs:[[28.8,18.8,125],[71.2,18.8,125]],led:[50,70],foot:[50,84]},
  'Dan Armstrong Orange Squeezer':{knobs:[],led:null,foot:[25,20]}
 };
 function artKnownPositions(ref){return (PEDAL_LAYOUT[ref]||GENERIC_ART_LAYOUT[ref])?.knobs||[]}
 function artControlPositions(ref,n){
- const known=artKnownPositions(ref),out=known.slice(0,Math.min(n,known.length));
- if((ref.startsWith('GEN_BOSS_')||ref==='GEN_NEUTRAL_WHITE_3')&&n>3){
-  const cols=Math.min(5,n),rows=Math.ceil(n/cols),size=known.length?Math.min(...known.map(p=>p[2])):48,grid=[];
-  for(let i=0;i<n;i++){const row=Math.floor(i/cols),col=i%cols,x=cols===1?50:12+col*(76/(cols-1)),y=12+row*(22/Math.max(1,rows-1)),src=known[i%Math.max(1,known.length)]||[50,20,size];grid.push([x,y,size,src[0],src[1],.68])}
+ const known=artKnownPositions(ref);
+ if(!known.length||n<=0)return [];
+ if(ref.startsWith('GEN_BOSS_')||ref.startsWith('GEN_NEUTRAL_')){
+  if(n<=3)return known.slice(0,n);
+  const cols=Math.min(5,n),rows=Math.ceil(n/cols),size=Math.min(...known.map(p=>p[2]))*.68,grid=[];
+  for(let i=0;i<n;i++){
+   const row=Math.floor(i/cols),col=i%cols;
+   const x=cols===1?50:12+col*(76/(cols-1));
+   const y=rows===1?18:13+row*(24/(rows-1));
+   const src=known[i%known.length];
+   grid.push([x,y,size,src[0],src[1],.68]);
+  }
   return grid;
  }
- if(n>3&&out.length){for(const p of out)p[5]=.68}
- if(n<=known.length)return out;
- const rows=[[24,34],[50,34],[76,34],[24,46],[50,46],[76,46],[24,58],[50,58],[76,58]];
- const src=known[0]||[50,20,48],size=known.length?Math.min(...known.map(p=>p[2])):48;
- for(let i=known.length;i<n;i++){const q=rows[i-known.length]||[50,68];out.push([q[0],q[1],size,src[0],src[1],.68])}
- return out;
+ return known.slice(0,Math.min(n,known.length));
 }
 const ART_BOUNDS_CACHE=new Map();
 const ART_PIXEL_CACHE=new Map();
