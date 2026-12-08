@@ -706,6 +706,7 @@ const PEDAL_LAYOUT={
 };
 function artControlPositions(ref,n){
  const known=(PEDAL_LAYOUT[ref]||GENERIC_ART_LAYOUT[ref])?.knobs||[];
+ if(ref==='Fuzz Face'&&n>=2)return known;
  if(known.length===n)return known;
  if(ref.startsWith('GEN_BOSS_')||ref==='GEN_NEUTRAL_WHITE_3'){
   if(n<known.length)return known.slice(0,n);
@@ -718,7 +719,7 @@ function artControlPositions(ref,n){
   }
   return known.concat(extra);
  }
- return known.length===n?known:[];
+ return [];
 }
 const ART_BOUNDS_CACHE=new Map();
 const ART_PIXEL_CACHE=new Map();
@@ -777,20 +778,20 @@ function layoutPedalArt(img){
  const bx=sw/2,by=sh/2,visW=bw*scale,visH=bh*scale;
  const place=(el,p)=>{if(!el||!p)return;el.style.left=(bx+(p[0]/100-.5)*visW)+'px';el.style.top=(by+(p[1]/100-.5)*visH)+'px'};
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
- hits.forEach((el,i)=>{if(positions.length)place(el,positions[i]);else{el.style.display='none';el.style.pointerEvents='none'}});
+ hits.forEach((el,i)=>{if(positions[i])place(el,positions[i]);else{el.style.display='none';el.style.pointerEvents='none'}});
  place(stage.querySelector('.art-led'),cfg.led);
  place(stage.querySelector('.art-foot-hit'),cfg.foot||[50,84]);
  renderPedalRotors(stage,img);
  img.style.visibility='hidden';
 }
 function pedalArtHtml(id,c,knobs,on,file,layoutRef){
- const ref=c.ref||'',artRef=layoutRef||ref;
- const hot=knobs.map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Girar '+esc(k)+'"></button>').join('');
- const values='<div class="art-knob-values">'+knobs.map(k=>'<span>'+esc(k)+' <b>'+val(id,k)+'</b></span>').join('')+'</div>'; 
- // A arte original já contém o LED físico. Não sobrepomos um LED sintético
- // até que a posição tenha sido calibrada para a imagem exata do modelo.
+ const ref=c.ref||'',artRef=layoutRef||ref,positions=artControlPositions(artRef,knobs.length);
+ const artKnobs=knobs.slice(0,positions.length),extraKnobs=knobs.slice(positions.length);
+ const hot=artKnobs.map(k=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Girar '+esc(k)+'"></button>').join('');
+ const values='<div class="art-knob-values">'+knobs.map(k=>'<span>'+esc(k)+' <b>'+val(id,k)+'</b></span>').join('')+'</div>';
+ const extras=extraKnobs.length?'<div class="knobs">'+extraKnobs.map(k=>knobHtml(id,k,"#e8eaed",44,"b")).join('')+'</div>':'';
  const led='';
- return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+led+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
+ return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+led+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+extras+values;
 }
 function ampArtHtml(id,c,knobs,on,file){
  const L=AMP[c.look]||AMP.black,voxTB=(c.ref||'').includes('VOX AC-30TB');
