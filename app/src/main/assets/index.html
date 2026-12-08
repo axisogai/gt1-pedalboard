@@ -838,7 +838,7 @@ function graphicEqHtml(id,knobs,on){
 function ampArtHtml(id,c,knobs,on,file){
  const L=AMP[c.look]||AMP.black;
  const controls='<div class="aknobs">'+knobs.map(k=>knobHtml(id,k,L.ink,44,L.kn)).join('')+'</div>';
- return '<div class="art-device amp-art"><img alt="'+esc(c.ref||c.name)+'" src="'+artSource(file)+'"></div><div class="amp-controls-only">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\\''+id+'\\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
+ return '<div class="art-device amp-art"><img alt="'+esc(c.ref||c.name)+'" src="'+artSource(file)+'"></div><div class="amp-controls-only">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
 }
 function wahArtHtml(id,c,knobs,on){
  const rest=knobs.filter(k=>k!=='PEDAL POS');
