@@ -763,6 +763,20 @@ function renderPedalRotors(stage,img){
   const rs=p[2],rd=rs*scale*(p[5]||1);
   const sx=x0+((p[3]===undefined?p[0]:p[3])/100)*bw,sy=y0+((p[4]===undefined?p[1]:p[4])/100)*bh;
   const cx=sw/2+(p[0]/100-.5)*visW,cy=sh/2+(p[1]/100-.5)*visH;
+  // Remove o knob estático da imagem-base antes de desenhar sua cópia rotacionada.
+  // Sem esta limpeza, o knob original fica visível por baixo e cria a impressão
+  // de que a rotação ocorre fora do eixo.
+  const ringRadius=Math.max(2,rs*.88),samples=24;let rr=0,gg=0,bb=0,aa=0,count=0;
+  for(let j=0;j<samples;j++){
+   const a=2*Math.PI*j/samples,px=Math.round(sx+Math.cos(a)*ringRadius),py=Math.round(sy+Math.sin(a)*ringRadius);
+   if(px<0||py<0||px>=img.naturalWidth||py>=img.naturalHeight)continue;
+   const q=src.getImageData(px,py,1,1).data;if(q[3]<16)continue;
+   rr+=q[0];gg+=q[1];bb+=q[2];aa+=q[3];count++;
+  }
+  if(count){
+   ctx.save();ctx.beginPath();ctx.arc(cx,cy,rd*.94,0,Math.PI*2);
+   ctx.fillStyle='rgba('+Math.round(rr/count)+','+Math.round(gg/count)+','+Math.round(bb/count)+','+(aa/count/255).toFixed(3)+')';ctx.fill();ctx.restore();
+  }
   const angle=(-135+270*val(stage.dataset.pedalId||'',el.dataset.artKnob)/100)*Math.PI/180;
   ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*.94,0,Math.PI*2);ctx.clip();
   ctx.drawImage(srcCanvas,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
