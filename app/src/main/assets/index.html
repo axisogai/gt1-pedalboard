@@ -710,10 +710,11 @@ const PEDAL_LAYOUT={
 function artKnownPositions(ref){return (PEDAL_LAYOUT[ref]||GENERIC_ART_LAYOUT[ref])?.knobs||[]}
 function artControlPositions(ref,n){
  const known=artKnownPositions(ref),out=known.slice(0,Math.min(n,known.length));
+ if(n>3&&out.length){const factor=.68;for(const p of out)p[5]=factor}
  if(n<=known.length)return out;
  const rows=[[24,34],[50,34],[76,34],[24,46],[50,46],[76,46],[24,58],[50,58],[76,58]];
- const size=known.length?Math.min(...known.map(p=>p[2]))*.62:48;
- for(let i=known.length;i<n;i++){const q=rows[i-known.length]||[50,68];out.push([q[0],q[1],size,q[0],q[1]])}
+ const src=known[0]||[50,20,48],size=known.length?Math.min(...known.map(p=>p[2])):48;
+ for(let i=known.length;i<n;i++){const q=rows[i-known.length]||[50,68];out.push([q[0],q[1],size,src[0],src[1],.68])}
  return out;
 }
 const ART_BOUNDS_CACHE=new Map();
@@ -740,7 +741,7 @@ function renderPedalRotors(stage,img){
  if(!positions.length)return;
  hits.forEach((el,i)=>{
   const p=positions[i];if(!p)return;
-  const rs=p[2],rd=rs*scale;
+  const rs=p[2],rd=rs*scale*(p[5]||1);
   const sx=x0+((p[3]===undefined?p[0]:p[3])/100)*bw,sy=y0+((p[4]===undefined?p[1]:p[4])/100)*bh;
   const cx=sw/2+(p[0]/100-.5)*visW,cy=sh/2+(p[1]/100-.5)*visH;
   const angle=(-135+270*val(stage.dataset.pedalId||'',el.dataset.artKnob)/100)*Math.PI/180;
@@ -773,7 +774,7 @@ function layoutPedalArt(img){
  const bx=sw/2,by=sh/2,visW=bw*scale,visH=bh*scale;
  const place=(el,p)=>{if(!el||!p)return;el.style.left=(bx+(p[0]/100-.5)*visW)+'px';el.style.top=(by+(p[1]/100-.5)*visH)+'px'};
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
- hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const diameter=Math.max(34,Math.min(66,p[2]*2*scale));el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
+ hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const diameter=Math.max(30,Math.min(66,p[2]*2*scale*(p[5]||1)));el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
  stage.querySelectorAll('.art-knob-x').forEach(el=>{const p=el.dataset.x.split(',').map(Number);place(el,p)});
  const ledEl=stage.querySelector('.art-led');if(cfg.led){place(ledEl,cfg.led);if(ledEl)ledEl.style.display='block'}else if(ledEl)ledEl.style.display='none';
  place(stage.querySelector('.art-foot-hit'),cfg.foot||[50,84]);
