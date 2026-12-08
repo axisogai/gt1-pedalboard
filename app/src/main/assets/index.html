@@ -810,7 +810,11 @@ function layoutPedalArt(img){
  hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const diameter=Math.max(30,Math.min(66,p[2]*2*scale*(p[5]||1)));el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
  stage.querySelectorAll('.art-knob-x').forEach(el=>{const p=el.dataset.x.split(',').map(Number);place(el,p)});
  const ledEl=stage.querySelector('.art-led');if(cfg.led){place(ledEl,cfg.led);if(ledEl)ledEl.style.display='block'}else if(ledEl)ledEl.style.display='none';
- place(stage.querySelector('.art-foot-hit'),cfg.foot||[50,84]);
+ const foot=stage.querySelector('.art-foot-hit');
+ if(foot&&(ref.startsWith('BOSS ')||ref.startsWith('GEN_BOSS_'))){
+  // Toda a área preta inferior do pedal BOSS funciona como acionamento.
+  foot.style.left='50%';foot.style.top='77%';foot.style.width='88%';foot.style.height='42%';foot.style.borderRadius='14px';
+ }else place(foot,cfg.foot||[50,84]);
  renderPedalRotors(stage,img);
  img.style.visibility='hidden';
 }
