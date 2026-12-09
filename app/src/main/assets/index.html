@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>GT-1 Pedalboard</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&display=swap');
 :root{--bg:#0b0c0e;--panel:#16181b;--line:#2d3136;--txt:#e8eaed;--mut:#a3aab3;--acc:#ff6a2b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 body{margin:0;background:radial-gradient(120% 50% at 50% 0%,#23262b 0%,#0b0c0e 62%) no-repeat #0b0c0e;color:var(--txt);font:15px system-ui,sans-serif;min-height:100vh}
@@ -165,7 +166,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .art-led{position:absolute;transform:translate(-50%,-50%);width:clamp(9px,3vw,14px);height:clamp(9px,3vw,14px);border-radius:50%;border:1px solid #111;box-shadow:0 0 5px #000;pointer-events:none;z-index:4}
 .art-led.is-on{background:#ff3028;box-shadow:0 0 7px 3px rgba(255,35,25,.85),0 0 2px #fff inset}.art-led:not(.is-on){background:#35100f;opacity:.8}
 .art-knob-x{position:absolute;transform:translate(-50%,-50%);z-index:5;color:#ff6262;font-weight:1000;font-size:18px;text-shadow:0 1px 3px #000;pointer-events:none}
-.generic-effect-name{position:absolute;left:10%;right:10%;bottom:39%;z-index:5;text-align:center;color:#171717;font-family:'Trebuchet MS',system-ui,sans-serif;font-weight:800;font-style:italic;letter-spacing:.06em;text-transform:uppercase;font-size:clamp(11px,3.6vw,18px);text-shadow:0 1px 1px rgba(255,255,255,.45);pointer-events:none}
+.generic-effect-name{position:absolute;left:10%;right:10%;bottom:39%;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;color:#171717;font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-style:normal;letter-spacing:.045em;text-transform:uppercase;font-size:clamp(11px,3.6vw,18px);line-height:1.1;text-shadow:0 1px 1px rgba(255,255,255,.45);pointer-events:none}
 .wah-art-name{position:absolute;left:12%;right:12%;top:8%;z-index:4;text-align:center;color:#171717;font:italic 800 clamp(12px,4vw,20px) 'Trebuchet MS',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 1px rgba(255,255,255,.65);pointer-events:none}
 .art-knob-values{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:8px 2px 0}
 .art-knob-values span{font-size:10px;color:var(--mut);padding:4px 7px;border:1px solid #343a41;border-radius:6px;background:#15191d}
