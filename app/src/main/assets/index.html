@@ -151,6 +151,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .tile .t{margin-top:3px;font-size:10px}
 .tile .st{bottom:7px!important}
 .stomp.round{padding-top:34px}.stomp.round .ttl{justify-content:center;gap:12px}
+.eq-reference-art{margin:10px auto 14px;padding:8px;border:1px solid #30363d;border-radius:14px;background:linear-gradient(180deg,#202328,#101215);max-width:620px;overflow:hidden}.eq-reference-art img{display:block;width:100%;height:auto;max-height:270px;object-fit:contain;pointer-events:none}.eq-reference-art small{display:block;margin-top:5px;text-align:center;color:var(--mut);font-size:10px;letter-spacing:.06em}.eq-reference-secondary{display:flex;justify-content:center;gap:8px;margin-top:8px}.eq-reference-secondary img{width:46%;max-height:120px;object-fit:contain;opacity:.82}
 .art-preview{margin-top:12px;padding:10px;border:1px solid #30363d;border-radius:16px;background:linear-gradient(180deg,#1d2024,#111316);overflow:hidden}.art-preview img{display:block;width:100%;max-height:230px;object-fit:contain;margin:8px auto 2px;pointer-events:none}.art-preview small{display:block;text-align:center;color:var(--mut);font-size:10px;margin-top:4px;letter-spacing:.04em}
 /* Controles diretamente sobre a arte vetorial do equipamento */
 .art-device{position:relative;width:100%;margin-top:12px;border:1px solid #30363d;border-radius:16px;background:#090b0d;overflow:hidden;box-shadow:0 12px 26px rgba(0,0,0,.45)}
@@ -830,11 +831,12 @@ function pedalArtHtml(id,c,knobs,on,file,layoutRef){
  const label=artRef.startsWith('GEN_')?'<div class="generic-effect-name">'+esc(c.name||c.ref||'EFEITO')+'</div>':'';
  return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+unused+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
 }
+function eqReferenceArtHtml(file,label,secondary){return '<div class="eq-reference-art"><img src="'+artSource(file)+'" alt="'+esc(label)+'" loading="lazy">'+(secondary?'<div class="eq-reference-secondary"><img src="'+artSource(secondary.file)+'" alt="'+esc(secondary.label)+'" loading="lazy"></div>':'')+'<small>'+esc(label)+'</small></div>';}
 function graphicEqHtml(id,knobs,on){
  const bands=knobs.filter(k=>k!=='LEVEL'),level=knobs.includes('LEVEL')?['LEVEL']:[];
  const sliders=bands.map(k=>'<div class="fader geq-band" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div>').join('');
  const master=level.map(k=>'<div class="geq-level"><div class="fader" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div></div>').join('');
- return '<div class="graphic-eq"><div class="geq-title">GRAPHIC EQ · FX1</div><div class="faders geq-faders">'+sliders+'</div>'+master+'<div class="geq-status"><span class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
+ return eqReferenceArtHtml('BOSS GE-7 Equalizer.png','BOSS GE-7 · referência visual')+'<div class="graphic-eq"><div class="geq-title">GRAPHIC EQ · FX1</div><div class="faders geq-faders">'+sliders+'</div>'+master+'<div class="geq-status"><span class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
 }
 function ampArtHtml(id,c,knobs,on,file){
  const L=AMP[c.look]||AMP.black;
@@ -888,7 +890,7 @@ function detailView(){
  const artFile=realArtFile||genericArt?.file||null;
  const isPedalArt=!!artFile&&b.cat!=='PRA';
  const artLayoutRef=genericArt?.layout||null;
- const eq=id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const eq=id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?eqReferenceArtHtml('BOSS EQ-200 Equalizer.png','BOSS EQ-200 · referência visual',{file:'BOSS EQ-20 Graphic Equalizer.png',label:'BOSS EQ-20'} )+stompHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
