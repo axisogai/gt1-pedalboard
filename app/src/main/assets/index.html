@@ -902,7 +902,7 @@ function artPreviewHtml(id,c){
  }
  if(!file)return '';
  let src=artSource(file);
- return '<div class="art-preview"><div class="lbl">EQUIPAMENTO DE REFERÊNCIA</div><img loading="lazy" alt="'+esc(label)+'" src="'+src+'" onerror="this.closest(\\'.art-preview\\').remove()"><small>'+esc(label)+' · imagem vetorial local</small></div>';
+ return '<div class="art-preview"><div class="lbl">EQUIPAMENTO DE REFERÊNCIA</div><img loading="lazy" alt="'+esc(label)+'" src="'+src+'" onerror="this.closest(\'.art-preview\').remove()"><small>'+esc(label)+' · imagem vetorial local</small></div>';
 }
 // ---------- visão de detalhe ----------
 function detailView(){
