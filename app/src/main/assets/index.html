@@ -737,6 +737,9 @@ function artControlPositions(ref,n){
  const known=artKnownPositions(ref);
  if(!known.length||n<=0)return [];
  if(ref.startsWith('GEN_BOSS_')||ref.startsWith('GEN_NEUTRAL_')){
+  // Quando a arte tem uma geometria específica para a quantidade de knobs, usar
+  // as coordenadas calibradas; só gerar grade para layouts genéricos antigos.
+  if(known.length>=n)return known.slice(0,n);
   if(n<=3)return known.slice(0,n);
   const cols=Math.min(5,n),rows=Math.ceil(n/cols),size=Math.min(...known.map(p=>p[2]))*.68,grid=[];
   for(let i=0;i<n;i++){
