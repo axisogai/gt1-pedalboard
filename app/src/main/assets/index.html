@@ -891,7 +891,7 @@ function wireArtControls(id){
 }
 function tWahArtHtml(id,c,knobs,on){
  const s=skin(id),ink=s[2];
- return '<div class="art-device wah-art"><img class="wah-art-base" alt="Pedal wah BOSS marrom" src="'+artSource('boss wah.png')+'"></div><div class="knobs" style="grid-template-columns:repeat('+Math.min(3,knobs.length)+',minmax(0,1fr))">'+knobs.map(k=>knobHtml(id,k,ink,48,s[4])).join('')+'</div><div class="row" style="justify-content:center;margin-top:10px"><button class="rk" type="button" onclick="toggle(\\''+id+'\\')">'+(on?'DESLIGAR':'LIGAR')+'</button></div>';
+ return '<div class="art-device wah-art"><img class="wah-art-base" alt="Pedal wah BOSS marrom" src="'+artSource('boss wah.png')+'"></div><div class="knobs" style="grid-template-columns:repeat('+Math.min(3,knobs.length)+',minmax(0,1fr))">'+knobs.map(k=>knobHtml(id,k,ink,48,s[4])).join('')+'</div><div class="row" style="justify-content:center;margin-top:10px"><button class="rk" type="button" data-id="'+id+'" onclick="toggle(this.dataset.id)">'+(on?'DESLIGAR':'LIGAR')+'</button></div>';
 }
 function artPreviewHtml(id,c){
  const ref=c.ref||'';let file=ART_BY_REF[ref],label=ref;
