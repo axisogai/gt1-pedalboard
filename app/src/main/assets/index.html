@@ -308,7 +308,7 @@ function pmap(id){
  else if(id==='REV')nm==='DELAY'?add('ReverbDelay',2160,GEN):add('Reverb',785,GEN);
  else if(id==='NS')add('NoiseSuppress',868,GEN);
  else if(id==='PDL')t<6?add('PedalWah',806,GEN):add('PedalBend',802,GEN);
- else if(B[id].cat==='FX'){const f=FXCAT[nm];if(f!==undefined)add(FXN[f],GTM.fx[f][id==='FX2'?1:0],GEN)}
+ else if(B[id].cat==='FX'){const f=FXCAT[nm];if(f!==undefined){const fam=FXN[f];add(fam,GTM.fx[f][id==='FX2'?1:0],GEN);if(fam==='Compressor'||fam==='Limiter'){const tr=findP(fam,'Type',GEN);if(tr)m.Type={lin:lin0+tr[0],w:tr[1],max:tr[2]}}}}
  return {m,lin0,len}}
 const k2r=(k,max)=>Math.round(k*max/100);
 const r2k=(r,max)=>Math.max(0,Math.min(100,Math.round(r*100/max)));
@@ -889,10 +889,20 @@ function wireArtControls(id){
  const foot=document.querySelector('[data-art-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
 function artPreviewHtml(id,c){
- const ref=c.ref||'',file=ART_BY_REF[ref];
+ const ref=c.ref||'';let file=ART_BY_REF[ref],label=ref;
+ if(B[id].cat==='FX'&&FX_MODEL_OPTIONS[c.name]){
+  const model=FX_MODEL_OPTIONS[c.name][fxModelIndex(id)];
+  if(c.name==='COMPRESSOR'){
+   const models={BOSS:['BOSS CS-3','BOSS CS-3 vetorial.png'],'D-COMP':['MXR DynaComp','MXR Dyna Comp vetorial.png'],ORANGE:['Dan Armstrong Orange Squeezer','Dan Armstrong Orange Squeezer vetorial.png']};
+   if(models[model]){label=models[model][0];file=models[model][1]}
+  }else if(c.name==='LIMITER'){
+   const models={'RACK 160D':['dbx 160X','dbx 160X vetorial.png'],'VTG RACK U':['UREI 1178','UREI 1178 vetorial.png']};
+   if(models[model]){label=models[model][0];file=models[model][1]}
+  }
+ }
  if(!file)return '';
  let src=artSource(file);
- return '<div class="art-preview"><div class="lbl">EQUIPAMENTO DE REFERÊNCIA</div><img loading="lazy" alt="'+esc(ref)+'" src="'+src+'" onerror="this.closest(\'.art-preview\').remove()"><small>'+esc(ref)+' · imagem vetorial local</small></div>';
+ return '<div class="art-preview"><div class="lbl">EQUIPAMENTO DE REFERÊNCIA</div><img loading="lazy" alt="'+esc(label)+'" src="'+src+'" onerror="this.closest(\\'.art-preview\\').remove()"><small>'+esc(label)+' · imagem vetorial local</small></div>';
 }
 // ---------- visão de detalhe ----------
 function detailView(){
@@ -910,6 +920,7 @@ function detailView(){
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
  ${l?`<div class="dd"><button class="arrow" onclick="step(-1)">${arrowSvg('M15 6l-6 6 6 6')}</button><button class="sel" onclick="ST.open=!ST.open;render()"><span style="flex:1;font-weight:800;letter-spacing:.06em;font-size:18px">${c.name}</span><span class="lbl">${l.length} tipos ▾</span></button><button class="arrow" onclick="step(1)">${arrowSvg('M9 6l6 6-6 6')}</button></div>
  <div class="strip" id="strip">${l.map((t,i)=>`<button class="chip ${i===ST.type[id]?'on':''}" onclick="setType(${i})">${t.name}</button>`).join('')}</div>`:''}
+ ${fxModelSelectorHtml(id,c)}
  ${artFile&&(b.cat==='PRA'||isPedalArt)?'':artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
  if(id==='PDL')wireWahArt(id);
@@ -930,6 +941,23 @@ function detailView(){
  const s=$('#strip');if(s){const a=s.querySelector('.on');a&&s.scrollTo({left:a.offsetLeft-60})}
  if(id==='PDL'){const base=document.querySelector('.wah-art-base'),plate=document.querySelector('.wah-art-plate');if(base&&plate){const sync=()=>{plate.style.width=base.style.width;plate.style.height=base.style.height;plate.style.left=base.style.left;plate.style.top=base.style.top};if(base.complete)sync();else base.addEventListener('load',sync,{once:true})}}
  }
+const FX_MODEL_OPTIONS={
+ COMPRESSOR:['BOSS','HI-BAND','LIGHT','D-COMP','ORANGE','FAT','MILD','STEREO'],
+ LIMITER:['BOSS','RACK 160D','VTG RACK U']
+};
+function fxModelIndex(id){
+ const m=pmap(id).m.Type;if(!m)return 0;
+ const v=ST.val[id+':Type'];return v===undefined?0:Math.max(0,Math.min(m.max,Math.round(k2r(v,m.max))));
+}
+function setFxModel(i){
+ const id=ST.sel,m=pmap(id).m.Type;if(!m)return;
+ ST.val[id+':Type']=r2k(i,m.max);pushKnob(id,'Type');render();
+}
+function fxModelSelectorHtml(id,c){
+ const opts=FX_MODEL_OPTIONS[c.name];if(!opts)return '';
+ const current=fxModelIndex(id);
+ return '<div class="lbl" style="margin:10px 4px 5px">MODELO · '+esc(c.name)+'</div><div class="strip fx-model-strip">'+opts.map((name,i)=>'<button class="chip '+(i===current?'on':'')+'" onclick="setFxModel('+i+')">'+esc(name)+'</button>').join('')+'</div>';
+}
 function setType(i){ST.type[ST.sel]=i;ST.open=false;pushType(ST.sel);render()}
 function step(d){const n=list(ST.sel).length;setType((ST.type[ST.sel]+d+n)%n)}
 // ---------- presets ----------
