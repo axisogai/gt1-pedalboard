@@ -889,6 +889,11 @@ function wireArtControls(id){
  });
  const foot=document.querySelector('[data-art-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
+function fvWahArtHtml(id,c,knobs,on){
+ const ink=skin(id)[2],cols=Math.min(3,Math.max(1,knobs.length));
+ const controls=knobs.length?'<div class="knobs" style="grid-template-columns:repeat('+cols+',minmax(0,1fr));max-width:520px;margin:14px auto 0">'+knobs.map(k=>knobHtml(id,k,ink,48,'b')).join('')+'</div>':'';
+ return '<div class="art-device" style="max-width:430px;margin:12px auto 0"><img loading="lazy" alt="Pedal wah BOSS marrom · referência visual" src="'+artSource('boss wah.png')+'"></div>'+controls;
+}
 function tWahArtHtml(id,c,knobs,on){
  const s=skin(id),ink=s[2];
  return '<div class="art-device wah-art"><img class="wah-art-base" alt="Pedal wah BOSS marrom" src="'+artSource('boss wah.png')+'"></div><div class="knobs" style="grid-template-columns:repeat('+Math.min(3,knobs.length)+',minmax(0,1fr))">'+knobs.map(k=>knobHtml(id,k,ink,48,s[4])).join('')+'</div><div class="row" style="justify-content:center;margin-top:10px"><button class="rk" type="button" data-id="'+id+'" onclick="toggle(this.dataset.id)">'+(on?'DESLIGAR':'LIGAR')+'</button></div>';
@@ -920,7 +925,7 @@ function detailView(){
  const artFile=realArtFile||genericArt?.file||null;
  const isPedalArt=!!artFile&&b.cat!=='PRA';
  const artLayoutRef=genericArt?.layout||null;
- const eq=id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?eqReferenceArtHtml('BOSS EQ-200 Equalizer.png','BOSS EQ-200 · referência visual')+stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'?tWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const eq=id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?eqReferenceArtHtml('BOSS EQ-200 Equalizer.png','BOSS EQ-200 · referência visual')+stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
