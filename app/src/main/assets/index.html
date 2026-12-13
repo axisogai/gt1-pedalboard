@@ -665,7 +665,7 @@ const ART_BY_REF={
  'Bogner Uberschall · alto ganho':'Bogner Uberschall · alto ganho vetorial.png','Orange Rockerverb · canal sujo':'Orange Rockerverb · canal sujo vetorial.png',
  'Hughes & Kettner Triamp AMP3':'Hughes & Kettner Triamp AMP3 vetorial.png'
 };
-const PEDAL_ART_REFS=new Set(['BOSS BD-2','BOSS OD-1','BOSS OD-2','BOSS CS-3','BOSS MT-2','BOSS ML-2','BOSS DS-1','BOSS NS-2','BOSS BF-3','BOSS DD-7','BOSS PH-3','BOSS RV-6','BOSS TE-2','BOSS TR-2','BOSS VB-2','BOSS SL-2','EHX Big Muff π','Proco RAT','Marshall GUV’NOR','Ibanez TS-808','Fuzz Face','Octave fuzz','Uni vibe','Dan Armstrong Orange Squeezer','TERA ECHO']);
+const PEDAL_ART_REFS=new Set(['BOSS BD-2','BOSS OD-1','BOSS OD-2','BOSS CS-3','BOSS MT-2','BOSS ML-2','BOSS DS-1','BOSS NS-2','BOSS BF-3','BOSS DD-7','BOSS PH-3','BOSS RV-6','BOSS TE-2','BOSS TR-2','BOSS VB-2','BOSS SL-20','EHX Big Muff π','Proco RAT','Marshall GUV’NOR','Ibanez TS-808','Fuzz Face','Octave fuzz','Uni vibe','Dan Armstrong Orange Squeezer','TERA ECHO']);
 const ART_DATA_CACHE=new Map();
 function artSource(file){if(ART_DATA_CACHE.has(file))return ART_DATA_CACHE.get(file);let src='equipment/'+encodeURIComponent(file);if(hasA){try{const local=Android.artworkDataUrl(file);if(local){src=local;ART_DATA_CACHE.set(file,local)}}catch(e){}}return src}
 // Artes genéricas aprovadas: imagens reais sempre têm prioridade.
