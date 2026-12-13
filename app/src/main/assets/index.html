@@ -965,7 +965,7 @@ function tWahArtHtml(id,c,knobs,on){
 function artPreviewHtml(id,c){
  const ref=c.ref||'';
  let file=ART_BY_EFFECT[c.name]||ART_BY_REF[ref],label=ART_BY_EFFECT[c.name]?'BOSS · referência visual':ref;
- const labels={'A-DIST':'BOSS DA-2 · referência visual (A-DIST/MDP)','T. WAH':'BOSS AW-3 · referência visual','60S FUZZ':'BOSS FZ-2 · referência visual','LIMITER':'BOSS LM-2 · referência visual','OVERTONE':'BOSS MO-2 · referência visual','OCTAVE':'BOSS OC-3 · referência visual','PITCH SHIFTER':'BOSS PS-6 · referência visual','SLOW GEAR':'BOSS SG-1 · referência visual','AC.PROC':'BOSS AC-3 · referência visual','FEEDBACKER':'BOSS FB-2 · referência visual'};
+ const labels={'A-DIST':'BOSS DA-2 · referência visual (A-DIST/MDP)','T. WAH':'BOSS AW-3 · referência visual','60S FUZZ':'BOSS FZ-2 · referência visual','LIMITER':'BOSS LM-2 · referência visual','OVERTONE':'BOSS MO-2 · referência visual','OCTAVE':'BOSS OC-3 · referência visual','PITCH SHIFTER':'BOSS PS-5 · referência visual','HARMONIST':'BOSS PS-6 · referência visual','SLOW GEAR':'BOSS SG-1 · referência visual','AC.PROC':'BOSS AC-3 · referência visual','FEEDBACKER':'BOSS FB-2 · referência visual'};
  if(labels[c.name])label=labels[c.name];
  if(B[id].cat==='FX'&&FX_MODEL_OPTIONS[c.name]){
   const model=FX_MODEL_OPTIONS[c.name][fxModelIndex(id)];
