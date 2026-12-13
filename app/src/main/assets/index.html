@@ -898,8 +898,29 @@ function wahArtHtml(id,c,knobs,on){
 }
 function wireWahArt(id){
  const stage=document.querySelector('.wah-art');if(!stage)return;
- const hit=stage.querySelector('.wah-art-hit');
- hit.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const r=hit.getBoundingClientRect(),upper=(e.clientY-r.top)<r.height/2;if(upper){if(!ST.on[id])toggle(id)}else if(ST.on[id])toggle(id)});
+ const hit=stage.querySelector('.wah-art-hit'),readout=stage.querySelector('.wah-art-position');
+ let active=false,moved=false,startY=0,startX=0,lastY=0;
+ const setPosition=e=>{
+  const r=hit.getBoundingClientRect(),v=Math.max(0,Math.min(100,Math.round(100*(r.bottom-e.clientY)/r.height)));
+  ST.val[id+':PEDAL POS']=v;if(readout)readout.textContent=v;pushKnobT(id,'PEDAL POS');
+ };
+ hit.addEventListener('pointerdown',e=>{
+  e.preventDefault();e.stopPropagation();active=true;moved=false;startY=lastY=e.clientY;startX=e.clientX;
+  if(hit.setPointerCapture)hit.setPointerCapture(e.pointerId);
+ });
+ hit.addEventListener('pointermove',e=>{
+  if(!active)return;
+  if(Math.abs(e.clientY-startY)>5||Math.abs(e.clientX-startX)>5)moved=true;
+  if(moved&&Math.abs(e.clientY-lastY)>0){lastY=e.clientY;setPosition(e)}
+ });
+ hit.addEventListener('pointerup',e=>{
+  if(!active)return;
+  e.preventDefault();e.stopPropagation();
+  if(moved)pushKnob(id,'PEDAL POS');
+  else{const r=hit.getBoundingClientRect(),upper=(e.clientY-r.top)<r.height/2;if(upper){if(!ST.on[id])toggle(id)}else if(ST.on[id])toggle(id)}
+  active=false;
+ });
+ hit.addEventListener('pointercancel',()=>{active=false;moved=false});
 }
 function wireArtControls(id){
  const stage=document.querySelector('.pedal-art');if(!stage)return;
