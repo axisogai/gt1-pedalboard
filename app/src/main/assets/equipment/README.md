@@ -61,8 +61,8 @@ Os arquivos abaixo estão versionados, mas sua presença no diretório não sign
 | `BOSS GE-7 Equalizer.png` | BOSS GE-7 | GRAPHIC EQ | Apresentação especial do equalizador. |
 | `BOSS EQ-20 Graphic Equalizer.png` | BOSS EQ-20 | PARA.EQ | Referência visual; não substituir nem renomear os parâmetros nativos. |
 | `Shin-ei - Uni-Vibe vectorial.png` | Shin-ei Uni-Vibe | UNI-V | Referência visual integrada ao tipo nativo. |
-| `boss ps6_nobg.png` | BOSS PS-6 | HARMONIST | Referência visual integrada; parâmetros nativos preservados. |
-| `Boss ps5.png` | BOSS PS-5 | PITCH SHIFTER | A associação está no catálogo atual; a confirmação mais recente do usuário contém uma divergência PS-5/PS-6 e precisa ser resolvida antes de qualquer alteração. |
+| `boss ps6_nobg.png` | BOSS PS-6 | HARMONIST | Confirmação explícita do usuário; parâmetros nativos preservados. |
+| `Boss ps5.png` | BOSS PS-5 | PITCH SHIFTER | Confirmação explícita do usuário; parâmetros nativos preservados. |
 | `boss ch1_transparent.png` | BOSS CH-1 | CHORUS | Referência visual integrada. |
 | `cry_baby_v2.png` | Cry Baby V2 | PEDAL FX → CRY WAH | Referência visual integrada. |
 | `Vox V846.png` | VOX V846 | PEDAL FX → VO WAH | Referência visual integrada. |
