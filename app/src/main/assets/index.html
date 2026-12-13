@@ -832,6 +832,9 @@ function renderPedalRotors(stage,img){
   ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*.94,0,Math.PI*2);ctx.clip();
   ctx.drawImage(srcCanvas,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
  });
+ // Os patches já estão em cache; liberar os ImageData completos da arte para
+ // evitar manter uma segunda cópia RGBA de cada pedal na memória do celular.
+ ART_SOURCE_DATA_CACHE.delete(ref+'|'+img.naturalWidth+'x'+img.naturalHeight);
 }
 function layoutPedalArt(img){
  const stage=img.parentElement;if(!stage||!img.naturalWidth||!img.naturalHeight)return;
