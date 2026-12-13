@@ -668,7 +668,6 @@ const ART_BY_REF={
 };
 const PEDAL_ART_REFS=new Set(['BOSS BD-2','BOSS DA-2','BOSS OD-1','BOSS OD-2','BOSS CS-3','MXR Dyna Comp','BOSS GE-7','BOSS DM-2','BOSS OS-2','BOSS amp','BOSS PS-6','BOSS CH-1','Shin-ei Uni-Vibe','Cry Baby V2','RMC Real McCoy','VOX V846','BOSS MT-2','BOSS ML-2','BOSS DS-1','BOSS NS-2','BOSS BF-3','BOSS DD-7','BOSS PH-3','BOSS RV-6','BOSS TE-2','BOSS TR-2','BOSS VB-2','BOSS SL-20','EHX Big Muff π','Proco RAT','Marshall GUV’NOR','Ibanez TS-808','Fuzz Face','Octave fuzz','Uni vibe','Dan Armstrong Orange Squeezer','TERA ECHO']);
 const ART_DATA_CACHE=new Map();
-const ART_SOURCE_DATA_CACHE=new Map();
 function artSource(file){if(ART_DATA_CACHE.has(file))return ART_DATA_CACHE.get(file);let src='equipment/'+encodeURIComponent(file);if(hasA){try{const local=Android.artworkDataUrl(file);if(local){src=local;ART_DATA_CACHE.set(file,local)}}catch(e){}}return src}
 // Artes genéricas aprovadas: imagens reais sempre têm prioridade.
 const GENERIC_ART_LAYOUT={
@@ -798,21 +797,22 @@ function renderPedalRotors(stage,img){
   const patchKey=ref+'|'+img.naturalWidth+'x'+img.naturalHeight+'|'+[sx,sy,rs].join(',');
   let patch=ART_PATCH_COLOR_CACHE.get(patchKey);
   if(!patch){
-   const sourceKey=ref+'|'+img.naturalWidth+'x'+img.naturalHeight;
-   let sourceData=ART_SOURCE_DATA_CACHE.get(sourceKey);
-   if(!sourceData){sourceData=src.getImageData(0,0,img.naturalWidth,img.naturalHeight);ART_SOURCE_DATA_CACHE.set(sourceKey,sourceData)}
    const pw=Math.max(1,Math.ceil(rs*2)),ph=pw,pc=document.createElement('canvas');pc.width=pw;pc.height=ph;
-   const pctx=pc.getContext('2d'),pd=pctx.createImageData(pw,ph),sd=sourceData.data,swp=img.naturalWidth;
-   const radius=rs*.96,sampleRadius=rs*1.075;
+   const pctx=pc.getContext('2d'),pd=pctx.createImageData(pw,ph);
+   const radius=rs*.96,sampleRadius=rs*1.075,margin=Math.ceil(sampleRadius)+2;
+   const rx=Math.max(0,Math.floor(sx)-margin),ry=Math.max(0,Math.floor(sy)-margin);
+   const rw=Math.min(img.naturalWidth,Math.ceil(sx)+margin+1)-rx,rh=Math.min(img.naturalHeight,Math.ceil(sy)+margin+1)-ry;
+   const sampleData=src.getImageData(rx,ry,rw,rh).data;
+   const sample=(x,y)=>{const ix=Math.max(0,Math.min(img.naturalWidth-1,Math.round(x)))-rx,iy=Math.max(0,Math.min(img.naturalHeight-1,Math.round(y)))-ry;return (iy*rw+ix)*4};
    for(let py=0;py<ph;py++)for(let px=0;px<pw;px++){
     const dx=(px+.5)-rs,dy=(py+.5)-rs,dist=Math.hypot(dx,dy),di=(py*pw+px)*4;
     const ox=Math.round(sx+dx),oy=Math.round(sy+dy);
     if(ox<0||oy<0||ox>=img.naturalWidth||oy>=img.naturalHeight)continue;
-    const oi=(oy*swp+ox)*4;
+    const oi=sample(ox,oy);
     if(dist<=radius){
-     const a=Math.atan2(dy,dx),qx=Math.max(0,Math.min(img.naturalWidth-1,Math.round(sx+Math.cos(a)*sampleRadius))),qy=Math.max(0,Math.min(img.naturalHeight-1,Math.round(sy+Math.sin(a)*sampleRadius))),qi=(qy*swp+qx)*4;
-     pd.data[di]=sd[qi];pd.data[di+1]=sd[qi+1];pd.data[di+2]=sd[qi+2];pd.data[di+3]=sd[qi+3];
-    }else{pd.data[di]=sd[oi];pd.data[di+1]=sd[oi+1];pd.data[di+2]=sd[oi+2];pd.data[di+3]=sd[oi+3]}
+     const a=Math.atan2(dy,dx),qi=sample(sx+Math.cos(a)*sampleRadius,sy+Math.sin(a)*sampleRadius);
+     pd.data[di]=sampleData[qi];pd.data[di+1]=sampleData[qi+1];pd.data[di+2]=sampleData[qi+2];pd.data[di+3]=sampleData[qi+3];
+    }else{pd.data[di]=sampleData[oi];pd.data[di+1]=sampleData[oi+1];pd.data[di+2]=sampleData[oi+2];pd.data[di+3]=sampleData[oi+3]}
    }
    pctx.putImageData(pd,0,0);patch=pc;ART_PATCH_COLOR_CACHE.set(patchKey,patch);
   }
@@ -821,9 +821,6 @@ function renderPedalRotors(stage,img){
   ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*.94,0,Math.PI*2);ctx.clip();
   ctx.drawImage(srcCanvas,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
  });
- // Os patches já estão em cache; liberar os ImageData completos da arte para
- // evitar manter uma segunda cópia RGBA de cada pedal na memória do celular.
- ART_SOURCE_DATA_CACHE.delete(ref+'|'+img.naturalWidth+'x'+img.naturalHeight);
 }
 function layoutPedalArt(img){
  const stage=img.parentElement;if(!stage||!img.naturalWidth||!img.naturalHeight)return;
