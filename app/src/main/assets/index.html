@@ -765,15 +765,7 @@ function artControlPositions(ref,n){
  return known.slice(0,Math.min(n,known.length));
 }
 const ART_BOUNDS_CACHE=new Map();
-const ART_PIXEL_CACHE=new Map();
 const ART_PATCH_COLOR_CACHE=new Map();
-function pedalSourceCanvas(img,ref){
- const key=ref+'|'+img.naturalWidth+'x'+img.naturalHeight;
- if(ART_PIXEL_CACHE.has(key))return ART_PIXEL_CACHE.get(key);
- const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
- const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);
- ART_PIXEL_CACHE.set(key,c);return c;
-}
 function renderPedalRotors(stage,img){
  const canvas=stage.querySelector('.art-rotor');if(!canvas||!img||!img.naturalWidth)return;
  const sw=stage.clientWidth,sh=stage.clientHeight,dpr=Math.min(3,window.devicePixelRatio||1);
@@ -783,7 +775,7 @@ function renderPedalRotors(stage,img){
  ctx.drawImage(img,left,top,rw,rh);
  const ref=stage.dataset.artRef||'',bounds=ART_BOUNDS_CACHE.get(ref+'|'+img.naturalWidth+'x'+img.naturalHeight)||[0,0,img.naturalWidth,img.naturalHeight];
  const [x0,y0,x1,y1]=bounds,bw=x1-x0,bh=y1-y0,scale=Math.min(sw*.88/bw,sh*.90/bh),visW=bw*scale,visH=bh*scale;
- const srcCanvas=pedalSourceCanvas(img,ref),src=srcCanvas.getContext('2d',{willReadFrequently:true});
+ const src=img;
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
  if(!positions.length)return;
  hits.forEach((el,i)=>{
@@ -802,7 +794,9 @@ function renderPedalRotors(stage,img){
    const radius=rs*.96,sampleRadius=rs*1.075,margin=Math.ceil(sampleRadius)+2;
    const rx=Math.max(0,Math.floor(sx)-margin),ry=Math.max(0,Math.floor(sy)-margin);
    const rw=Math.min(img.naturalWidth,Math.ceil(sx)+margin+1)-rx,rh=Math.min(img.naturalHeight,Math.ceil(sy)+margin+1)-ry;
-   const sampleData=src.getImageData(rx,ry,rw,rh).data;
+   const sampleCanvas=document.createElement('canvas');sampleCanvas.width=rw;sampleCanvas.height=rh;
+    const sampleCtx=sampleCanvas.getContext('2d',{willReadFrequently:true});sampleCtx.drawImage(img,rx,ry,rw,rh,0,0,rw,rh);
+    const sampleData=sampleCtx.getImageData(0,0,rw,rh).data;
    const sample=(x,y)=>{const ix=Math.max(0,Math.min(img.naturalWidth-1,Math.round(x)))-rx,iy=Math.max(0,Math.min(img.naturalHeight-1,Math.round(y)))-ry;return (iy*rw+ix)*4};
    for(let py=0;py<ph;py++)for(let px=0;px<pw;px++){
     const dx=(px+.5)-rs,dy=(py+.5)-rs,dist=Math.hypot(dx,dy),di=(py*pw+px)*4;
@@ -819,7 +813,7 @@ function renderPedalRotors(stage,img){
   ctx.drawImage(patch,0,0,patch.width,patch.height,cx-rd,cy-rd,rd*2,rd*2);
   const angle=(-135+270*val(stage.dataset.pedalId||'',el.dataset.artKnob)/100)*Math.PI/180;
   ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*.94,0,Math.PI*2);ctx.clip();
-  ctx.drawImage(srcCanvas,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
+  ctx.drawImage(img,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
  });
 }
 function layoutPedalArt(img){
