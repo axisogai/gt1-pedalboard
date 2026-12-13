@@ -14,7 +14,7 @@ Esta matriz registra as referências de equipamentos fornecidas pelo usuário pa
 
 | Equipamento / referência | Nome no visor |
 |---|---|
-| Roland JC-120 | JC CLEAN (referência visual BOSS confirmada posteriormente pelo usuário) |
+| Roland JC-120 | — (não confundir com JC CLEAN, confirmado como amp original BOSS) |
 | Fender Twin Reverb | CLEAN TWIN |
 | Fender Pro Reverb | PR CRUNCH |
 | Fender Bassman (4x10) | TWEED |
@@ -39,8 +39,6 @@ Esta matriz registra as referências de equipamentos fornecidas pelo usuário pa
 | Original BOSS — amp | POWER DRIVE |
 | Original BOSS — amp | EXTREME LEAD |
 | Original BOSS — amp | CORE METAL |
-| Original BOSS — amp | JC CLEAN |
-| Original BOSS — amp | BG LEAD |
 | Original BOSS — amp | JC CLEAN |
 | Original BOSS — amp | BG LEAD |
 
