@@ -643,7 +643,7 @@ const ART_BY_EFFECT={
 };
 const ART_BY_REF={
  'BOSS BD-2':'BOSS BD-2 vetorial.png','BOSS OD-1':'BOSS OD-1 vetorial.png','BOSS OD-2':'BOSS OD-2 vetorial.png',
- 'BOSS CS-3':'BOSS CS-3 vetorial.png','MXR Dyna Comp':'MXR Dyna Comp vetorial.png','BOSS GE-7':'BOSS GE-7 Equalizer.png','BOSS DM-2':'Boss - DM2 vectorial.png','BOSS OS-2':'boss os2_nobg.png','BOSS amp':'boss amp.png','BOSS PS-6':'boss ps6_nobg.png','BOSS PS-5':'Boss ps5.png','BOSS CH-1':'boss ch1_transparent.png','Shin-ei Uni-Vibe':'Shin-ei - Uni-Vibe vectorial.png','Cry Baby V2':'cry_baby_v2.png','RMC Real McCoy':'RMC - Real McCoy 1 vetorial.png','VOX V846':'Vox V846.png','Roland RE-201':'Roland - RE-101 Space Echo vectorial.png','BOSS MT-2':'BOSS MT-2 vetorial.png','BOSS ML-2':'boss ml2_nobg.png','BOSS DA-2':'boss da2_nobg.png',
+ 'BOSS CS-3':'BOSS CS-3 vetorial.png','MXR Dyna Comp':'MXR Dyna Comp vetorial.png','BOSS GE-7':'BOSS GE-7 Equalizer.png','BOSS DM-2':'Boss - DM2 vectorial.png','BOSS OS-2':'boss os2_nobg.png','BOSS amp':'boss amp.png','BOSS PS-6':'boss ps6_nobg.png','BOSS PS-5':'Boss ps5.png','BOSS CH-1':'boss ch1_transparent.png','Shin-ei Uni-Vibe':'Shin-ei - Uni-Vibe vectorial.png','Cry Baby V2':'Arbiter - Cry Baby vetorial.png','RMC Real McCoy':'RMC - Real McCoy 1 vetorial.png','VOX V846':'Vox V846.png','Roland RE-201':'Roland - RE-101 Space Echo vectorial.png','BOSS MT-2':'BOSS MT-2 vetorial.png','BOSS ML-2':'boss ml2_nobg.png','BOSS DA-2':'boss da2_nobg.png',
  'MXR Distortion+':'mxr distorion_nobg.png',
  'BOSS DS-1':'boss ds1_nobg.png','BOSS NS-2':'boss ns2_nobg.png','BOSS BF-3':'boss bf3_nobg.png','BOSS DD-7':'boss dd7_nobg.png',
  'BOSS PH-3':'boss ph3_nobg.png','BOSS RV-6':'boss rv6_nobg.png','BOSS TE-2':'boss te2_nobg.png',
@@ -668,6 +668,7 @@ const ART_BY_REF={
 };
 const PEDAL_ART_REFS=new Set(['BOSS BD-2','BOSS DA-2','BOSS OD-1','BOSS OD-2','BOSS CS-3','MXR Dyna Comp','BOSS GE-7','BOSS DM-2','BOSS OS-2','BOSS amp','BOSS PS-6','BOSS CH-1','Shin-ei Uni-Vibe','Cry Baby V2','RMC Real McCoy','VOX V846','BOSS MT-2','BOSS ML-2','BOSS DS-1','BOSS NS-2','BOSS BF-3','BOSS DD-7','BOSS PH-3','BOSS RV-6','BOSS TE-2','BOSS TR-2','BOSS VB-2','BOSS SL-20','EHX Big Muff π','Proco RAT','Marshall GUV’NOR','Ibanez TS-808','Fuzz Face','Octave fuzz','Uni vibe','Dan Armstrong Orange Squeezer','TERA ECHO']);
 const ART_DATA_CACHE=new Map();
+const ART_SOURCE_DATA_CACHE=new Map();
 function artSource(file){if(ART_DATA_CACHE.has(file))return ART_DATA_CACHE.get(file);let src='equipment/'+encodeURIComponent(file);if(hasA){try{const local=Android.artworkDataUrl(file);if(local){src=local;ART_DATA_CACHE.set(file,local)}}catch(e){}}return src}
 // Artes genéricas aprovadas: imagens reais sempre têm prioridade.
 const GENERIC_ART_FILES={
@@ -802,20 +803,31 @@ function renderPedalRotors(stage,img){
   const rs=p[2],rd=rs*scale*(p[5]||1);
   const sx=x0+((p[3]===undefined?p[0]:p[3])/100)*bw,sy=y0+((p[4]===undefined?p[1]:p[4])/100)*bh;
   const cx=sw/2+(p[0]/100-.5)*visW,cy=sh/2+(p[1]/100-.5)*visH;
-  // Remove o knob estático da imagem-base antes de desenhar sua cópia rotacionada.
-  // Sem esta limpeza, o knob original fica visível por baixo e cria a impressão
-  // de que a rotação ocorre fora do eixo.
-  const ringRadius=Math.max(2,rs*.88),samples=24;let rr=0,gg=0,bb=0,aa=0,count=0;
-  for(let j=0;j<samples;j++){
-   const a=2*Math.PI*j/samples,px=Math.round(sx+Math.cos(a)*ringRadius),py=Math.round(sy+Math.sin(a)*ringRadius);
-   if(px<0||py<0||px>=img.naturalWidth||py>=img.naturalHeight)continue;
-   const q=src.getImageData(px,py,1,1).data;if(q[3]<16)continue;
-   rr+=q[0];gg+=q[1];bb+=q[2];aa+=q[3];count++;
+  // Reconstrói o fundo sob o knob amostrando o anel externo na mesma direção
+  // de cada pixel. Isso preserva gradientes e transparência, evitando o disco
+  // de cor média que deixava o knob original visível como um halo.
+  const patchKey=ref+'|'+img.naturalWidth+'x'+img.naturalHeight+'|'+[sx,sy,rs].join(',');
+  let patch=ART_PATCH_COLOR_CACHE.get(patchKey);
+  if(!patch){
+   const sourceKey=ref+'|'+img.naturalWidth+'x'+img.naturalHeight;
+   let sourceData=ART_SOURCE_DATA_CACHE.get(sourceKey);
+   if(!sourceData){sourceData=src.getImageData(0,0,img.naturalWidth,img.naturalHeight);ART_SOURCE_DATA_CACHE.set(sourceKey,sourceData)}
+   const pw=Math.max(1,Math.ceil(rs*2)),ph=pw,pc=document.createElement('canvas');pc.width=pw;pc.height=ph;
+   const pctx=pc.getContext('2d'),pd=pctx.createImageData(pw,ph),sd=sourceData.data,swp=img.naturalWidth;
+   const radius=rs*.96,sampleRadius=rs*1.075;
+   for(let py=0;py<ph;py++)for(let px=0;px<pw;px++){
+    const dx=(px+.5)-rs,dy=(py+.5)-rs,dist=Math.hypot(dx,dy),di=(py*pw+px)*4;
+    const ox=Math.round(sx+dx),oy=Math.round(sy+dy);
+    if(ox<0||oy<0||ox>=img.naturalWidth||oy>=img.naturalHeight)continue;
+    const oi=(oy*swp+ox)*4;
+    if(dist<=radius){
+     const a=Math.atan2(dy,dx),qx=Math.max(0,Math.min(img.naturalWidth-1,Math.round(sx+Math.cos(a)*sampleRadius))),qy=Math.max(0,Math.min(img.naturalHeight-1,Math.round(sy+Math.sin(a)*sampleRadius))),qi=(qy*swp+qx)*4;
+     pd.data[di]=sd[qi];pd.data[di+1]=sd[qi+1];pd.data[di+2]=sd[qi+2];pd.data[di+3]=sd[qi+3];
+    }else{pd.data[di]=sd[oi];pd.data[di+1]=sd[oi+1];pd.data[di+2]=sd[oi+2];pd.data[di+3]=sd[oi+3]}
+   }
+   pctx.putImageData(pd,0,0);patch=pc;ART_PATCH_COLOR_CACHE.set(patchKey,patch);
   }
-  if(count){
-   ctx.save();ctx.beginPath();ctx.arc(cx,cy,rd*.94,0,Math.PI*2);
-   ctx.fillStyle='rgba('+Math.round(rr/count)+','+Math.round(gg/count)+','+Math.round(bb/count)+','+(aa/count/255).toFixed(3)+')';ctx.fill();ctx.restore();
-  }
+  ctx.drawImage(patch,0,0,patch.width,patch.height,sx-rs,sy-rs,rs*2,rs*2,cx-rd,cy-rd,rd*2,rd*2);
   const angle=(-135+270*val(stage.dataset.pedalId||'',el.dataset.artKnob)/100)*Math.PI/180;
   ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*.94,0,Math.PI*2);ctx.clip();
   ctx.drawImage(srcCanvas,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
