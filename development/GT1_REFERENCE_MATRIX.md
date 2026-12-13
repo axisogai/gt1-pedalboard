@@ -25,6 +25,7 @@ Esta matriz registra as referências de equipamentos fornecidas pelo usuário pa
 | Marshall 1959 Super Lead (Input I) | MS1959 I |
 | Marshall 1959 Super Lead (Inputs I+II) | MS1959 I+II |
 | Soldano SLO-100 | SLDN |
+| MESA/Boogie Mark II-C+ — canal Drive | BG DRIVE |
 | Peavey EVH 5150 | 5150 DRV |
 | MESA/Boogie Dual Rectifier (Vintage) | R-FIER VTG |
 | MESA/Boogie Dual Rectifier (Modern) | R-FIER MDN |
@@ -134,11 +135,11 @@ Estas definições prevalecem sobre as associações visuais anteriores:
 |---|---|
 | COMPRESSOR — tipo BOSS | BOSS CS-3. Usar os quatro controles do próprio CS-3 (Sustain, Attack, Tone e Level), mantendo a correspondência com os controles apresentados na parte inferior do pedal. |
 | GRAPHIC EQ | BOSS GE-7 |
-| PARA.EQ | BOSS EQ-20 ou BOSS EQ-200 (referências visuais alternativas; não alterar os parâmetros nativos do bloco). |
+| PARA.EQ | BOSS EQ-20 (única referência visual; não alterar os parâmetros nativos do bloco). |
 | UNI-V | Shin-ei Uni-Vibe |
 | HARMONIST | BOSS PS-6 |
-| PITCH SHIFTER | BOSS PS-6 |
-| CHORUS | BOSS CH-1 |
+| PITCH SHIFTER | BOSS PS-5 |
+| CHORUS | BOSS CH-1 (imagem atualizada no repositório) |
 | PEDAL FX — CRY WAH | Cry Baby V2 |
 | PEDAL FX — VO WAH | VOX V846 |
 | PEDAL FX — FAT WAH | RMC Real McCoy |
