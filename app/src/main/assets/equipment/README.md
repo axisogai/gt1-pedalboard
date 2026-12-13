@@ -34,11 +34,27 @@ As associações abaixo usam os nomes reais dos tipos exibidos pela GT-1. O nome
 | `BOSS GE-7 Equalizer.png` | BOSS GE-7 | FX1/FX2 → GRAPHIC EQ | Associado na visualização especial do equalizador |
 | `boss sl2_nobg.png` | BOSS SL-2 Slicer | Sem tipo SLICER nativo na lista de efeitos GT-1 implementada | Arquivo catalogado, aguardando uma tela de referência que não crie um efeito fictício |
 
-### Referências da lista que ainda não têm imagem correspondente no catálogo
+### Imagens já presentes, mas ainda sem associação funcional calibrada
 
-OD/DS: BOSS OS-2, DA-2 e FZ-2/FZ-3. Dinâmica/filtros/pitch: BOSS LM-2, AW-3, SG-1, AC-2/AC-3, OC-2/OC-3, PS-5/PS-6, MO-2 e FB-2. Modulação: CE-1/CE-2/CH-1 e DC-2. Delays/reverbs: DM-2 e Roland RE-201.
+Os seguintes arquivos já estão versionados em `app/src/main/assets/equipment/`, mas ainda não devem ser considerados associados apenas por existirem no diretório:
 
-Essas referências não devem receber uma imagem de outro modelo por aproximação silenciosa. Quando não houver arte real correspondente, o app mantém a arte genérica aprovada ou a visualização funcional própria da categoria.
+| Arquivo | Referência pretendida | Tipo GT-1 indicado na matriz | Pendência |
+|---|---|---|---|
+| `boss da2_nobg.png` | BOSS DA-2 | A-DIST | Calibrar controles e registrar a referência visual sem alterar o modelo nativo MDP |
+| `boss aw3_nobg.png` | BOSS AW-3 | T. WAH | Calibrar controles; o catálogo nativo usa T. WAH |
+| `boss fz2_nobg.png` | BOSS FZ-2 | 60S FUZZ | Confirmar a associação visual e calibrar controles |
+| `boss lm2_nobg.png` | BOSS LM-2 | LIMITER | Integrar como opção visual BOSS, sem substituir as opções RACK |
+| `boss mo2_nobg.png` | BOSS MO-2 | OVERTONE | Calibrar controles |
+| `boss oc3_nobg.png` | BOSS OC-3 | OCTAVE | Calibrar controles |
+| `boss os2_nobg.png` | BOSS OS-2 | OD/DS | Não há tipo OD/DS no catálogo nativo atual; não criar bloco fictício |
+| `boss ps6_nobg.png` | BOSS PS-6 | PITCH SHIFTER | Calibrar controles; HARMONIST permanece separado |
+| `boss sg1_nobg.png` | BOSS SG-1 | SLOW GEAR | Calibrar controles |
+| `boss ac3_nobg.png` | BOSS AC-3 | AC.PROC | Calibrar controles; manter o nome nativo AC.PROC |
+| `boss fb2_nobg.png` | BOSS FB-2 | FEEDBACKER | Calibrar controles |
+
+A matriz também cita modelos para os quais não foi localizada arte correspondente neste diretório: FZ-3, AC-2, OC-2, PS-5, CE-1/CE-2/CH-1, DC-2, DM-2 e Roland RE-201. O arquivo `Boss - DM2 vectorial.png` e a arte `Roland - RE-101 Space Echo vectorial.png` existem no catálogo, mas não devem ser renomeados nem associados automaticamente sem conferir se representam a referência desejada.
+
+As associações acima são referências visuais propostas, não declarações de equivalência eletrônica ou de algoritmo. A calibração das posições dos knobs, LED e footswitch precisa ser feita por imagem antes de ativar controles sobre cada arte.
 
 **Precisão dos nomes:** na GT-1, a distorção associada visualmente ao ML-2 aparece como `METAL DS`, não `METAL CORE`; `CORE METAL` é um tipo de PREAMP. O compressor CS-3 é uma opção de modelo dentro de COMPRESSOR. O equalizador GE-7 é uma referência visual para GRAPHIC EQ. O SL-2 não autoriza criar um bloco SLICER que não exista na lista nativa de efeitos da GT-1.
 
