@@ -124,3 +124,37 @@ Esta matriz registra as referências de equipamentos fornecidas pelo usuário pa
 3. A matriz associa `LOUD` e `LEAD` a variações originais BOSS DA-2; manter distintas de `A-DIST`, que é o nome de efeito nativo e atualmente usa DA-2 como referência visual.
 4. A tabela menciona referências externas que não devem ser confundidas com tipos selecionáveis separados. Exemplos: variantes do compressor, chorus, delay e wah são variantes internas de blocos existentes.
 5. A disponibilidade de uma imagem no diretório de assets não autoriza, por si só, associá-la a um modelo. Usar somente correspondências visuais identificadas com segurança.
+
+
+## Correções e referências visuais confirmadas pelo usuário — 13/12/2026
+
+Estas definições prevalecem sobre as associações visuais anteriores:
+
+| Bloco / tipo nativo | Equipamento de referência confirmado |
+|---|---|
+| COMPRESSOR — tipo BOSS | BOSS CS-3. Usar os quatro controles do próprio CS-3 (Sustain, Attack, Tone e Level), mantendo a correspondência com os controles apresentados na parte inferior do pedal. |
+| GRAPHIC EQ | BOSS GE-7 |
+| PARA.EQ | BOSS EQ-20 ou BOSS EQ-200 (referências visuais alternativas; não alterar os parâmetros nativos do bloco). |
+| UNI-V | Shin-ei Uni-Vibe |
+| HARMONIST | BOSS PS-6 |
+| PITCH SHIFTER | BOSS PS-6 |
+| CHORUS | BOSS CH-1 |
+| PEDAL FX — CRY WAH | Cry Baby V2 |
+| PEDAL FX — VO WAH | VOX V846 |
+| PEDAL FX — FAT WAH | RMC Real McCoy |
+| DELAY — TAPE | Roland RE-201 Space Echo |
+| DELAY — ANALOG | BOSS DM-2 |
+| DELAY — STANDARD / PAN (e variações estéreo equivalentes) | BOSS DD-3 ou BOSS DD-7 |
+| Todos os tipos do bloco REVERB | BOSS RV-6 |
+| FV | Pedal de expressão BOSS |
+| NATURAL OD, WARM OD, CRUNCH, MID BOOST, CLEAN BST, TREBLE BST | BOSS OS-2 |
+| NATRL CLN, FULL RANGE, COMBO CRUNCH, STACK CRUNCH, HiGAIN STACK, POWER DRIVE, EXTREME LEAD, CORE METAL, JC CLEAN e BG LEAD | Amplificador BOSS (referência visual genérica BOSS amp) |
+
+### Implementação visual e limites
+
+- O CS-3 já possui imagem vetorial no repositório e o bloco BOSS COMPRESSOR mantém seus quatro parâmetros nativos.
+- GRAPHIC EQ usa a imagem do GE-7; PARA.EQ pode exibir EQ-200 e EQ-20 como referências alternativas, sem converter o bloco paramétrico em equalizador gráfico.
+- PS-6 é a referência visual tanto de HARMONIST quanto de PITCH SHIFTER.
+- O arquivo de imagem disponível para Space Echo no diretório atual está nomeado como RE-101, não RE-201. Ele **não** foi associado automaticamente ao RE-201 para evitar identificação visual incorreta; a referência textual RE-201 permanece registrada até existir imagem confirmada.
+- O catálogo de PREAMP atual contém NATURAL CLEAN e JC-120, mas não um item nativo separado chamado JC CLEAN. Não criar um novo tipo nem alterar índices SysEx por causa dessa diferença de nomenclatura. A associação visual BOSS genérica deve ser aplicada somente aos tipos nativos confirmados.
+- Essas associações são referências visuais fornecidas pelo usuário, não afirmações de equivalência eletrônica ou de modelagem oficial.
