@@ -23,7 +23,7 @@ O app também mantém suporte opcional para importar imagens adicionais por comp
 | `boss tr2_nobg.png` | BOSS TR-2 | Associado a TREMOLO |
 | `boss vb2_nobg.png` | BOSS VB-2 | Associado a VIBRATO |
 | `boss ns2_nobg.png` | BOSS NS-2 | Associado ao bloco Noise Suppressor (NS), com controles THRESHOLD e RELEASE |
-| `boss sl2_nobg.png` | BOSS SL-2 | Asset recebido; requer apresentação horizontal própria e não foi associado a um efeito GT-1 sem equivalência direta |
+| `boss sl2_nobg.png` | BOSS SL-2 | Referência visual do efeito SLICER; pedal dedicado a padrões rítmicos de corte. Não representa um tipo nativo da GT-1, conforme o Parameter Guide oficial |
 
 ## Regras de uso
 
