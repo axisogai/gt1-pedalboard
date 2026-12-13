@@ -62,7 +62,7 @@ Os arquivos abaixo estão versionados, mas sua presença no diretório não sign
 | `boss ps6_nobg.png` | BOSS PS-6 | HARMONIST | Confirmação explícita do usuário; parâmetros nativos preservados. |
 | `Boss ps5.png` | BOSS PS-5 | PITCH SHIFTER | Confirmação explícita do usuário; parâmetros nativos preservados. |
 | `Boss ch1.png` | BOSS CH-1 | CHORUS | Imagem indicada pelo usuário; referência visual integrada. |
-| `cry_baby_v2.png` | Cry Baby V2 | PEDAL FX → CRY WAH | Referência visual integrada. |
+| `Arbiter - Cry Baby vetorial.png` | Cry Baby V2 | PEDAL FX → CRY WAH | Arquivo efetivamente usado pelo app como referência visual do Cry Baby V2; `cry_baby_v2.png` permanece no catálogo como alternativa não ativa. |
 | `Vox V846.png` | VOX V846 | PEDAL FX → VO WAH | Referência visual integrada. |
 | `RMC - Real McCoy 1 vetorial.png` | RMC Real McCoy | PEDAL FX → FAT WAH | Referência visual integrada. |
 | `Roland - RE-101 Space Echo vectorial.png` | Roland RE-201 Space Echo | DELAY → TAPE | Representação visual autorizada do RE-201. |
