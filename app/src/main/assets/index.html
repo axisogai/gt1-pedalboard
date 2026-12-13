@@ -671,17 +671,6 @@ const ART_DATA_CACHE=new Map();
 const ART_SOURCE_DATA_CACHE=new Map();
 function artSource(file){if(ART_DATA_CACHE.has(file))return ART_DATA_CACHE.get(file);let src='equipment/'+encodeURIComponent(file);if(hasA){try{const local=Android.artworkDataUrl(file);if(local){src=local;ART_DATA_CACHE.set(file,local)}}catch(e){}}return src}
 // Artes genéricas aprovadas: imagens reais sempre têm prioridade.
-const GENERIC_ART_FILES={
- black:'boss black.png',blue:'boss blue.png',green:'boss green.png',
- orange:'boss orange.png',pink:'boss pink.png',purple:'boss purple.png',
- yellow:'boss yellow.png',white:'BackgroundEraser_20261207_073512031.png',
- grey2:'BackgroundEraser_20261207_073405464.png',
- white3:'BackgroundEraser_20261207_073512031.png',
- grey4:'BackgroundEraser_20261207_073602422.png',
- white4:'BackgroundEraser_20261207_073628233.png',
- white2:'BackgroundEraser_20261207_073647693.png',
- grey3:'boss white 3.png'
-};
 const GENERIC_ART_LAYOUT={
  // Calibração individual por arquivo: coordenadas percentuais relativas ao recorte visível.
  'GEN_BOSS_BLACK':{knobs:[[27.0,13.4,76],[72.4,13.4,76],[49.8,24.2,55]],led:[50,5.5],foot:[50,97]},
@@ -709,9 +698,9 @@ const GENERIC_ART_VARIANTS={
  green:{2:'boss green 2_nobg.png',3:'boss green 3.png',4:'boss green 4_nobg.png',5:'boss green 5.png',6:'boss green 6.png'},
  orange:{2:'boss orange 2_nobg.png',3:'boss orange 3.png',4:'boss orange 4.png',5:'boss orange 5.png',6:'boss orange 6.png'},
  pink:{2:'boss hot pink 2.png',3:'boss pink 3.png',4:'boss hot pink 4.png',5:'boss pink 5.png',6:'boss hot pink 6.png'},
- purple:{2:'boss purple 2.png',3:'boss purple 3.png',4:'boss purple 4_nobg.png',5:'boss purple 5.png',6:'boss purple 6.png'},
+ purple:{2:'boss purple 2.png',3:'boss purple 3.png',4:'boss purple 4.png',5:'boss purple 5.png',6:'boss purple 6.png'},
  yellow:{2:'boss yellow 2.png',3:'boss yellow 3.png',4:'boss yellow 4.png',5:'boss yellow 5.png',6:'boss yellow 6.png'},
- white:{2:'boss white 2_nobg.png',3:'boss white 3.png',4:'boss white 4_nobg.png',5:'boss white 5.png',6:'boss white 6.png'}
+ white:{2:'boss white 2.png',3:'boss white 3.png',4:'boss white 4.png',5:'boss white 5.png',6:'boss white 6.png'}
 };
 function genericArtFor(id,b,c,knobs){
  const n=knobs.length;if(n<2||n>6)return null;
