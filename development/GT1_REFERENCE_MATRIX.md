@@ -115,7 +115,7 @@ Esta matriz registra as referências de equipamentos fornecidas pelo usuário pa
 
 | Categoria | Equipamento / referência | Nome no visor |
 |---|---|---|
-| Reverb | BOSS RV-5 / RV-6 | REVERB (ROOM / HALL / PLATE / SPRING / MOD) |
+| Reverb | BOSS RV-6 | Todos os tipos nativos do bloco REVERB |
 | Redutor de ruído | BOSS NS-2 (Noise Suppressor) | NS (NOISE SUPPRESSOR) |
 
 ## Notas de integração
@@ -135,7 +135,7 @@ Estas definições prevalecem sobre as associações visuais anteriores:
 |---|---|
 | COMPRESSOR — tipo BOSS | BOSS CS-3. Usar os quatro controles do próprio CS-3 (Sustain, Attack, Tone e Level), mantendo a correspondência com os controles apresentados na parte inferior do pedal. |
 | GRAPHIC EQ | BOSS GE-7 |
-| PARA.EQ | BOSS EQ-20 (única referência visual; não alterar os parâmetros nativos do bloco). |
+| PARA.EQ | BOSS EQ-20 ou BOSS EQ-200 (a interface atualmente exibe o EQ-20; não alterar os parâmetros nativos do bloco). |
 | UNI-V | Shin-ei Uni-Vibe |
 | HARMONIST | BOSS PS-6 |
 | PITCH SHIFTER | BOSS PS-5 |
@@ -154,7 +154,7 @@ Estas definições prevalecem sobre as associações visuais anteriores:
 ### Implementação visual e limites
 
 - O CS-3 já possui imagem vetorial no repositório e o bloco BOSS COMPRESSOR mantém seus quatro parâmetros nativos.
-- GRAPHIC EQ usa a imagem do GE-7; PARA.EQ exibe exclusivamente a imagem do BOSS EQ-20. O EQ-200 não faz parte da apresentação visual atual; o bloco permanece paramétrico.
+- GRAPHIC EQ usa a imagem do GE-7; PARA.EQ exibe atualmente a imagem do BOSS EQ-20, com o BOSS EQ-200 também aprovado como referência alternativa. O bloco permanece paramétrico.
 - PS-6 é a referência visual de HARMONIST; PITCH SHIFTER usa a referência BOSS PS-5 (`Boss ps5.png`).
 - DELAY TAPE mantém a referência Roland RE-201 e usa, como representação visual autorizada, o arquivo `Roland - RE-101 Space Echo vectorial.png`.
 - O catálogo de PREAMP foi alinhado aos rótulos fornecidos: `NATRL CLN` e `JC CLEAN`. Ambos, assim como `BG LEAD`, usam a referência visual genérica BOSS. A correção renomeia itens nas posições existentes e não insere novos índices de tipo SysEx.
