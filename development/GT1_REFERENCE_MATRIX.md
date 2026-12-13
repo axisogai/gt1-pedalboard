@@ -156,6 +156,18 @@ Estas definições prevalecem sobre as associações visuais anteriores:
 - O CS-3 já possui imagem vetorial no repositório e o bloco BOSS COMPRESSOR mantém seus quatro parâmetros nativos.
 - GRAPHIC EQ usa a imagem do GE-7; PARA.EQ pode exibir EQ-200 e EQ-20 como referências alternativas, sem converter o bloco paramétrico em equalizador gráfico.
 - PS-6 é a referência visual tanto de HARMONIST quanto de PITCH SHIFTER.
-- O arquivo de imagem disponível para Space Echo no diretório atual está nomeado como RE-101, não RE-201. Ele **não** foi associado automaticamente ao RE-201 para evitar identificação visual incorreta; a referência textual RE-201 permanece registrada até existir imagem confirmada.
+- DELAY TAPE mantém a referência textual Roland RE-201; a imagem representativa do Space Echo só deve ser associada conforme a autorização visual registrada pelo usuário.
 - O catálogo de PREAMP foi alinhado aos rótulos fornecidos: `NATRL CLN` e `JC CLEAN`. Ambos, assim como `BG LEAD`, usam a referência visual genérica BOSS. A correção renomeia itens nas posições existentes e não insere novos índices de tipo SysEx.
 - Essas associações são referências visuais fornecidas pelo usuário, não afirmações de equivalência eletrônica ou de modelagem oficial.
+
+### Imagens dos amplificadores — associação atual no aplicativo
+
+| Tipo no aplicativo | Equipamento / imagem no repositório |
+|---|---|
+| VO DRIVE | VOX AC-30TB — `VOX AC-30TB · drive vetorial.png` |
+| VO LEAD | VOX AC-30TB — `VOX AC-30TB · lead vetorial.png` |
+| SLDN | Soldano SLO-100 — `Soldano SLO-100 vetorial.png` |
+| 5150 DRIVE (rótulo compacto na matriz: 5150 DRV) | Peavey EVH 5150 — `Peavey EVH 5150 · lead vetorial.png` |
+| BG DRIVE | Mesa Boogie Mark II-C+ — canal Drive, `Mesa Boogie - Drive channel of Mark II-C+.png` |
+
+As duas entradas Vox estão separadas por variante/canal no catálogo, mas os dois arquivos atualmente possuem o mesmo conteúdo binário; portanto, a apresentação visual é a mesma imagem do AC-30TB, sem distinção gráfica entre Normal e Top Boost. Isso não altera os tipos ou parâmetros nativos da GT-1.
