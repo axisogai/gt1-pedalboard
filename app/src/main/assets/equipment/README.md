@@ -47,7 +47,8 @@ Os seguintes arquivos já estão versionados em `app/src/main/assets/equipment/`
 | `boss mo2_nobg.png` | BOSS MO-2 | OVERTONE | Calibrar controles |
 | `boss oc3_nobg.png` | BOSS OC-3 | OCTAVE | Calibrar controles |
 | `boss os2_nobg.png` | BOSS OS-2 | OD/DS | Não há tipo OD/DS no catálogo nativo atual; não criar bloco fictício |
-| `boss ps6_nobg.png` | BOSS PS-6 | PITCH SHIFTER | Calibrar controles; HARMONIST permanece separado |
+| `Boss ps5.png` | BOSS PS-5 | PITCH SHIFTER | Associado como referência visual; parâmetros nativos preservados |
+| `boss ps6_nobg.png` | BOSS PS-6 | HARMONIST | Associado como referência visual; parâmetros nativos preservados |
 | `boss sg1_nobg.png` | BOSS SG-1 | SLOW GEAR | Calibrar controles |
 | `boss ac3_nobg.png` | BOSS AC-3 | AC.PROC | Calibrar controles; manter o nome nativo AC.PROC |
 | `boss fb2_nobg.png` | BOSS FB-2 | FEEDBACKER | Calibrar controles |
