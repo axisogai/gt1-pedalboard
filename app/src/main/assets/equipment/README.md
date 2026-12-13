@@ -46,7 +46,7 @@ Os seguintes arquivos já estão versionados em `app/src/main/assets/equipment/`
 | `boss lm2_nobg.png` | BOSS LM-2 | LIMITER | Integrar como opção visual BOSS, sem substituir as opções RACK |
 | `boss mo2_nobg.png` | BOSS MO-2 | OVERTONE | Calibrar controles |
 | `boss oc3_nobg.png` | BOSS OC-3 | OCTAVE | Calibrar controles |
-| `boss os2_nobg.png` | BOSS OS-2 | OD/DS | Não há tipo OD/DS no catálogo nativo atual; não criar bloco fictício |
+| `boss os2_nobg.png` | BOSS OS-2 | NATURAL OD, WARM OD, CRUNCH, MID BOOST, CLEAN BST e TREBLE BST | Referência visual confirmada; preservar os seis tipos e parâmetros nativos distintos |
 | `Boss ps5.png` | BOSS PS-5 | PITCH SHIFTER | Associado como referência visual; parâmetros nativos preservados |
 | `boss ps6_nobg.png` | BOSS PS-6 | HARMONIST | Associado como referência visual; parâmetros nativos preservados |
 | `boss sg1_nobg.png` | BOSS SG-1 | SLOW GEAR | Calibrar controles |
@@ -55,7 +55,7 @@ Os seguintes arquivos já estão versionados em `app/src/main/assets/equipment/`
 
 A referência visual do SLICER é o **BOSS SL-20** (Loop Station). O asset anteriormente nomeado `boss sl2_nobg.png` foi renomeado para `boss sl20_nobg.png` conforme identificação do usuário. O nome do arquivo e a referência visual não criam um bloco SLICER fictício na cadeia nativa da GT-1.
 
-A matriz também cita modelos para os quais não foi localizada arte correspondente neste diretório: FZ-3, AC-2, OC-2, PS-5, CE-1/CE-2/CH-1, DC-2, DM-2 e Roland RE-201. O arquivo `Boss - DM2 vectorial.png` e a arte `Roland - RE-101 Space Echo vectorial.png` existem no catálogo, mas não devem ser renomeados nem associados automaticamente sem conferir se representam a referência desejada.
+A matriz de referência foi atualizada em 13/12/2026 e prevalece sobre as pendências históricas desta seção. PS-5, CH-1, DM-2 e a representação autorizada do RE-201 já possuem arquivos no catálogo. Para DELAY TAPE, manter o nome Roland RE-201 como referência e usar `Roland - RE-101 Space Echo vectorial.png` como representação visual autorizada. A presença de um arquivo não autoriza criar um novo tipo de efeito nem alterar os parâmetros nativos.
 
 As associações acima são referências visuais propostas, não declarações de equivalência eletrônica ou de algoritmo. A calibração das posições dos knobs, LED e footswitch precisa ser feita por imagem antes de ativar controles sobre cada arte.
 
