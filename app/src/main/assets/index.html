@@ -975,7 +975,6 @@ function detailView(){
    ST.val[id+':PEDAL POS']=100-v;tr.style.transform=`perspective(560px) rotateX(${((100-v-50)*.3).toFixed(1)}deg)`;tr.querySelector('.tpos').textContent=100-v;pushKnobT(id,'PEDAL POS')};
   tr.addEventListener('pointerdown',e=>{act=true;tr.setPointerCapture(e.pointerId);set(e)});tr.addEventListener('pointermove',e=>{if(act)set(e)});tr.addEventListener('pointerup',()=>{if(act)pushKnob(id,'PEDAL POS');act=false})}
  const s=$('#strip');if(s){const a=s.querySelector('.on');a&&s.scrollTo({left:a.offsetLeft-60})}
- if(id==='PDL'){const base=document.querySelector('.wah-art-base'),plate=document.querySelector('.wah-art-plate');if(base&&plate){const sync=()=>{plate.style.width=base.style.width;plate.style.height=base.style.height;plate.style.left=base.style.left;plate.style.top=base.style.top};if(base.complete)sync();else base.addEventListener('load',sync,{once:true})}}
  }
 const FX_MODEL_OPTIONS={
  COMPRESSOR:['BOSS','HI-BAND','LIGHT','D-COMP','ORANGE','FAT','MILD','STEREO'],
