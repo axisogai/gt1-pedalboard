@@ -857,7 +857,7 @@ function layoutPedalArt(img){
  img.style.visibility='hidden';
 }
 function pedalArtHtml(id,c,knobs,on,file,layoutRef){
- const ref=c.ref||'',artRef=layoutRef||ref,positions=artControlPositions(artRef,knobs.length),known=artKnownPositions(artRef);
+ const ref=c.ref||'',artRef=layoutRef||ref,positions=artControlPositions(artRef,knobs.length);
  const hot=knobs.slice(0,positions.length).map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Girar '+esc(k)+'"></button>').join('');
  // Controles físicos sem parâmetro mapeado permanecem apenas na arte;
  // não sobrepor um X vermelho sobre o componente original.
