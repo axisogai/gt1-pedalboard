@@ -32,7 +32,7 @@ As associações abaixo usam os nomes reais dos tipos exibidos pela GT-1. O nome
 | `boss rv6_nobg.png` | BOSS RV-6 | REV → SPRING | Associado |
 | `boss ns2_nobg.png` | BOSS NS-2 | Bloco dedicado NS | Associado; controles THRESHOLD e RELEASE |
 | `BOSS GE-7 Equalizer.png` | BOSS GE-7 | FX1/FX2 → GRAPHIC EQ | Associado na visualização especial do equalizador |
-| `boss sl2_nobg.png` | BOSS SL-2 | Não utilizar como referência do SLICER | Arte corresponde ao SL-2, não ao SL-20 solicitado; manter sem associação |
+| `boss sl20_nobg.png` | BOSS SL-20 | Referência visual do SLICER | Arquivo renomeado conforme identificação do usuário; não cria efeito SLICER nativo na GT-1 |
 
 ### Imagens já presentes, mas ainda sem associação funcional calibrada
 
@@ -52,7 +52,7 @@ Os seguintes arquivos já estão versionados em `app/src/main/assets/equipment/`
 | `boss ac3_nobg.png` | BOSS AC-3 | AC.PROC | Calibrar controles; manter o nome nativo AC.PROC |
 | `boss fb2_nobg.png` | BOSS FB-2 | FEEDBACKER | Calibrar controles |
 
-A referência visual correta solicitada para SLICER é o **BOSS SL-20** (Loop Station). O arquivo `boss sl2_nobg.png` representa o SL-2 e não deve ser usado nem rotulado como SL-20; a associação visual do SLICER fica pendente até existir uma imagem correta do SL-20. Não criar um efeito SLICER fictício na cadeia nativa da GT-1.
+A referência visual do SLICER é o **BOSS SL-20** (Loop Station). O asset anteriormente nomeado `boss sl2_nobg.png` foi renomeado para `boss sl20_nobg.png` conforme identificação do usuário. O nome do arquivo e a referência visual não criam um bloco SLICER fictício na cadeia nativa da GT-1.
 
 A matriz também cita modelos para os quais não foi localizada arte correspondente neste diretório: FZ-3, AC-2, OC-2, PS-5, CE-1/CE-2/CH-1, DC-2, DM-2 e Roland RE-201. O arquivo `Boss - DM2 vectorial.png` e a arte `Roland - RE-101 Space Echo vectorial.png` existem no catálogo, mas não devem ser renomeados nem associados automaticamente sem conferir se representam a referência desejada.
 
