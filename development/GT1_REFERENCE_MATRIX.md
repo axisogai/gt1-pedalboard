@@ -155,7 +155,7 @@ Estas definições prevalecem sobre as associações visuais anteriores:
 
 - O CS-3 já possui imagem vetorial no repositório e o bloco BOSS COMPRESSOR mantém seus quatro parâmetros nativos.
 - GRAPHIC EQ usa a imagem do GE-7; PARA.EQ exibe exclusivamente a imagem do BOSS EQ-20. O EQ-200 não faz parte da apresentação visual atual; o bloco permanece paramétrico.
-- PS-6 é a referência visual tanto de HARMONIST quanto de PITCH SHIFTER.
+- PS-6 é a referência visual de HARMONIST; PITCH SHIFTER usa a referência BOSS PS-5 (`Boss ps5.png`).
 - DELAY TAPE mantém a referência Roland RE-201 e usa, como representação visual autorizada, o arquivo `Roland - RE-101 Space Echo vectorial.png`.
 - O catálogo de PREAMP foi alinhado aos rótulos fornecidos: `NATRL CLN` e `JC CLEAN`. Ambos, assim como `BG LEAD`, usam a referência visual genérica BOSS. A correção renomeia itens nas posições existentes e não insere novos índices de tipo SysEx.
 - Essas associações são referências visuais fornecidas pelo usuário, não afirmações de equivalência eletrônica ou de modelagem oficial.
