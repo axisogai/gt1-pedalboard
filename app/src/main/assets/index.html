@@ -635,6 +635,13 @@ function navBar(sel){return `<div id="nav"><div class="in"><i class="wire"></i>$
  return `<button class="mt${id===sel?' sel':''}${on?'':' off'}" onclick="goBlock('${id}')" aria-label="${B[id].n}">${miniSvg(id)}<b>${B[id].n}</b><i class="dot" style="background:${on?'#4cdc7a':'#3a3f46'};box-shadow:${on?'0 0 5px #4cdc7a':'none'}"></i></button>`}).join('')}</div></div>`}
 function goBlock(id){ST.sel=id;ST.open=false;render();window.scrollTo(0,0)}
 // Referências vetoriais locais. Os PNGs ficam em assets/equipment/; a interface continua funcional sem eles.
+// Referências visuais adicionais por efeito nativo; não alteram o algoritmo GT-1.
+const ART_BY_EFFECT={
+ 'A-DIST':'boss da2_nobg.png','T. WAH':'boss aw3_nobg.png','60S FUZZ':'boss fz2_nobg.png',
+ 'LIMITER':'boss lm2_nobg.png','OVERTONE':'boss mo2_nobg.png','OCTAVE':'boss oc3_nobg.png',
+ 'PITCH SHIFTER':'boss ps6_nobg.png','SLOW GEAR':'boss sg1_nobg.png','AC.PROC':'boss ac3_nobg.png',
+ 'FEEDBACKER':'boss fb2_nobg.png'
+};
 const ART_BY_REF={
  'BOSS BD-2':'BOSS BD-2 vetorial.png','BOSS OD-1':'BOSS OD-1 vetorial.png','BOSS OD-2':'BOSS OD-2 vetorial.png',
  'BOSS CS-3':'BOSS CS-3 vetorial.png','BOSS MT-2':'BOSS MT-2 vetorial.png','BOSS ML-2':'boss ml2_nobg.png',
@@ -912,7 +919,10 @@ function tWahArtHtml(id,c,knobs,on){
  return '<div class="art-device wah-art"><img class="wah-art-base" alt="Pedal wah BOSS marrom" src="'+artSource('boss wah.png')+'"></div><div class="knobs" style="grid-template-columns:repeat('+Math.min(3,knobs.length)+',minmax(0,1fr))">'+knobs.map(k=>knobHtml(id,k,ink,48,s[4])).join('')+'</div><div class="row" style="justify-content:center;margin-top:10px"><button class="rk" type="button" data-id="'+id+'" onclick="toggle(this.dataset.id)">'+(on?'DESLIGAR':'LIGAR')+'</button></div>';
 }
 function artPreviewHtml(id,c){
- const ref=c.ref||'';let file=ART_BY_REF[ref],label=ref;
+ const ref=c.ref||'';
+ let file=ART_BY_EFFECT[c.name]||ART_BY_REF[ref],label=ART_BY_EFFECT[c.name]?'BOSS · referência visual':ref;
+ const labels={'A-DIST':'BOSS DA-2 · referência visual (A-DIST/MDP)','T. WAH':'BOSS AW-3 · referência visual','60S FUZZ':'BOSS FZ-2 · referência visual','LIMITER':'BOSS LM-2 · referência visual','OVERTONE':'BOSS MO-2 · referência visual','OCTAVE':'BOSS OC-3 · referência visual','PITCH SHIFTER':'BOSS PS-6 · referência visual','SLOW GEAR':'BOSS SG-1 · referência visual','AC.PROC':'BOSS AC-3 · referência visual','FEEDBACKER':'BOSS FB-2 · referência visual'};
+ if(labels[c.name])label=labels[c.name];
  if(B[id].cat==='FX'&&FX_MODEL_OPTIONS[c.name]){
   const model=FX_MODEL_OPTIONS[c.name][fxModelIndex(id)];
   if(c.name==='COMPRESSOR'){
@@ -938,7 +948,7 @@ function detailView(){
  const artFile=realArtFile||genericArt?.file||null;
  const isPedalArt=!!artFile&&b.cat!=='PRA';
  const artLayoutRef=genericArt?.layout||null;
- const eq=id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?eqReferenceArtHtml('BOSS EQ-200 Equalizer.png','BOSS EQ-200 · referência visual')+stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const eq=id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?eqReferenceArtHtml('BOSS EQ-200 Equalizer.png','BOSS EQ-200 · referência visual')+stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'&&ART_BY_EFFECT[c.name]?stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
@@ -967,7 +977,7 @@ function detailView(){
  }
 const FX_MODEL_OPTIONS={
  COMPRESSOR:['BOSS','HI-BAND','LIGHT','D-COMP','ORANGE','FAT','MILD','STEREO'],
- LIMITER:['BOSS','RACK 160D','VTG RACK U']
+ LIMITER:['BOSS (LM-2)','RACK 160D','VTG RACK U']
 };
 function fxModelIndex(id){
  const m=pmap(id).m.Type;if(!m)return 0;
