@@ -14,7 +14,7 @@ Esta matriz registra as referências de equipamentos fornecidas pelo usuário pa
 
 | Equipamento / referência | Nome no visor |
 |---|---|
-| Roland JC-120 | JC-120 |
+| Roland JC-120 | JC CLEAN (referência visual BOSS confirmada posteriormente pelo usuário) |
 | Fender Twin Reverb | CLEAN TWIN |
 | Fender Pro Reverb | PR CRUNCH |
 | Fender Bassman (4x10) | TWEED |
@@ -39,6 +39,8 @@ Esta matriz registra as referências de equipamentos fornecidas pelo usuário pa
 | Original BOSS — amp | POWER DRIVE |
 | Original BOSS — amp | EXTREME LEAD |
 | Original BOSS — amp | CORE METAL |
+| Original BOSS — amp | JC CLEAN |
+| Original BOSS — amp | BG LEAD |
 | Original BOSS — amp | JC CLEAN |
 | Original BOSS — amp | BG LEAD |
 
@@ -120,7 +122,7 @@ Esta matriz registra as referências de equipamentos fornecidas pelo usuário pa
 ## Notas de integração
 
 1. A matriz do usuário usa rótulos compactos como `PR CRUNCH`, `DxCRUNCH`, `MATCH DRV`, `R-FIER VTG`, `R-FIER MDN` e `T-AMP LD`. O catálogo atual do app contém algumas grafias expandidas (por exemplo, `PRO CRUNCH`, `DELUXE CRUNCH`, `MATCH DRIVE`, `R-FIER VINTAGE`, `R-FIER MODERN`, `T-AMP LEAD`). Tratar isso como alias/documentação até conferência do visor/manual; não substituir nomes internos às cegas.
-2. A tabela associa `BG LEAD` a um amp original BOSS, enquanto o catálogo atual também usa esse rótulo para a referência MESA/Boogie combo. Resolver a divergência antes de mudar a arte ou a referência do item.
+2. O usuário confirmou que `BG LEAD` é um tipo original BOSS; a referência visual do app foi corrigida para `boss amp.png`.
 3. A matriz associa `LOUD` e `LEAD` a variações originais BOSS DA-2; manter distintas de `A-DIST`, que é o nome de efeito nativo e atualmente usa DA-2 como referência visual.
 4. A tabela menciona referências externas que não devem ser confundidas com tipos selecionáveis separados. Exemplos: variantes do compressor, chorus, delay e wah são variantes internas de blocos existentes.
 5. A disponibilidade de uma imagem no diretório de assets não autoriza, por si só, associá-la a um modelo. Usar somente correspondências visuais identificadas com segurança.
@@ -156,5 +158,5 @@ Estas definições prevalecem sobre as associações visuais anteriores:
 - GRAPHIC EQ usa a imagem do GE-7; PARA.EQ pode exibir EQ-200 e EQ-20 como referências alternativas, sem converter o bloco paramétrico em equalizador gráfico.
 - PS-6 é a referência visual tanto de HARMONIST quanto de PITCH SHIFTER.
 - O arquivo de imagem disponível para Space Echo no diretório atual está nomeado como RE-101, não RE-201. Ele **não** foi associado automaticamente ao RE-201 para evitar identificação visual incorreta; a referência textual RE-201 permanece registrada até existir imagem confirmada.
-- O catálogo de PREAMP atual contém NATURAL CLEAN e JC-120, mas não um item nativo separado chamado JC CLEAN. Não criar um novo tipo nem alterar índices SysEx por causa dessa diferença de nomenclatura. A associação visual BOSS genérica deve ser aplicada somente aos tipos nativos confirmados.
+- O catálogo de PREAMP foi alinhado aos rótulos fornecidos: `NATRL CLN` e `JC CLEAN`. Ambos, assim como `BG LEAD`, usam a referência visual genérica BOSS. A correção renomeia itens nas posições existentes e não insere novos índices de tipo SysEx.
 - Essas associações são referências visuais fornecidas pelo usuário, não afirmações de equivalência eletrônica ou de modelagem oficial.
