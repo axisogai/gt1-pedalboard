@@ -170,4 +170,4 @@ Estas definições prevalecem sobre as associações visuais anteriores:
 | 5150 DRIVE (rótulo compacto na matriz: 5150 DRV) | Peavey EVH 5150 — `Peavey EVH 5150 · lead vetorial.png` |
 | BG DRIVE | Mesa Boogie Mark II-C+ — canal Drive, `Mesa Boogie - Drive channel of Mark II-C+.png` |
 
-As duas entradas Vox estão separadas por variante/canal no catálogo, mas os dois arquivos atualmente possuem o mesmo conteúdo binário; portanto, a apresentação visual é a mesma imagem do AC-30TB, sem distinção gráfica entre Normal e Top Boost. Isso não altera os tipos ou parâmetros nativos da GT-1.
+As duas entradas Vox estão separadas por variante/canal no catálogo, mas os dois arquivos atualmente possuem o mesmo conteúdo binário; portanto, a apresentação visual é a mesma imagem do AC-30TB, sem distinção gráfica entre Normal e Top Boost. Isso não altera os tipos ou parâmetros nativos da GT-1. As imagens de `MS1959 I` e `MS1959 I+II` também possuem o mesmo conteúdo binário, o que é coerente com as duas configurações de entrada do mesmo amplificador; os nomes dos arquivos permanecem distintos para documentar as variantes.
