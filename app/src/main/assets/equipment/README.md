@@ -1,57 +1,38 @@
-# Imagens vetoriais locais — GT1 Pedalboard
+# Catálogo de imagens locais — GT1 Pedalboard
 
-O app procura as imagens nesta pasta, relativa ao HTML do WebView:
+## Origem e armazenamento
+
+Os assets oficiais deste projeto ficam versionados neste repositório, em:
 
 `app/src/main/assets/equipment/`
 
-Os nomes precisam ser mantidos exatamente como abaixo. Formatos PNG com transparência são aceitos. A interface esconde automaticamente a prévia quando o arquivo ainda não foi instalado; os controles e a comunicação MIDI continuam funcionando.
+Eles são empacotados com o aplicativo Android e carregados localmente pelo WebView. O funcionamento das imagens catalogadas não depende do Dropbox, de links temporários ou de acesso à internet.
 
-## Amplificadores
+O app também mantém suporte opcional para importar imagens adicionais por compartilhamento de PNG ou ZIP no Android. Essa importação é complementar: não é necessária para os assets já versionados aqui.
 
-- BOSS não possui arquivo nesta coleção ainda; mantém o desenho vetorial gerado pelo app.
-- Fender Bassman 4x10 vetorial.png
-- Fender Deluxe Reverb vetorial.png
-- Fender Pro Reverb vetorial.png
-- Fender Twin Reverb.png
-- Hughes & Kettner Triamp AMP3 vetorial.png
-- Marshall 1959 · entrada I vetorial.png
-- Marshall 1959 · entradas I+II vetorial.png
-- Matchless D-C-30 VETORIAL.png
-- MESA Boogie combo · lead vetorial.png
-- MESA Dual Rectifier · Modern vetorial.png
-- MESA Dual Rectifier · Vintage vetorial.png
-- Orange Rockerverb · canal sujo vetorial.png
-- Roland JC-120 vetorial.png
-- Soldano SLO-100 vetorial.png
-- VOX AC-30TB · drive vetorial.png
-- VOX AC-30TB · lead vetorial.png
-- Bogner Uberschall · alto ganho vetorial.png
-- Peavey EVH 5150 · lead vetorial.png
+## Pedais BOSS adicionados em dezembro de 2026
 
-## Pedais e processadores
+| Arquivo | Modelo | Situação no catálogo |
+|---|---|---|
+| `boss ds1_nobg.png` | BOSS DS-1 | Associado a DISTORTION |
+| `boss bf3_nobg.png` | BOSS BF-3 | Associado a FLANGER |
+| `boss dd7_nobg.png` | BOSS DD-7 | Associado a STANDARD DELAY |
+| `boss ph3_nobg.png` | BOSS PH-3 | Associado a PHASER |
+| `boss rv6_nobg.png` | BOSS RV-6 | Referência visual de SPRING REVERB |
+| `boss te2_nobg.png` | BOSS TE-2 | Associado a TERA ECHO |
+| `boss tr2_nobg.png` | BOSS TR-2 | Associado a TREMOLO |
+| `boss vb2_nobg.png` | BOSS VB-2 | Associado a VIBRATO |
+| `boss ns2_nobg.png` | BOSS NS-2 | Asset recebido; integração à tela do bloco NS pendente |
+| `boss sl2_nobg.png` | BOSS SL-2 | Asset recebido; requer apresentação horizontal própria e não foi associado a um efeito GT-1 sem equivalência direta |
 
-- BOSS BD-2 vetorial.png
-- BOSS CS-3 vetorial.png
-- BOSS MT-2 vetorial.png
-- BOSS OD-1 vetorial.png
-- BOSS OD-2 vetorial.png
-- Dan Armstrong Orange Squeezer vetorial.png
-- dbx 160X vetorial.png
-- EHX Big Muff vetorial.png
-- Fuzz Face vetorial a.png
-- Ibanez TS-808 vetorial.png
-- Marshall GUVNOR vetorial.png
-- Octave fuzz vetorial.png
-- Proco RAT vetorial.png
-- TERA ECHO vetorial.png
-- Uni vibe vetorial.png
-- UREI 1178 vetorial.png
+## Regras de uso
 
-## Observações
+- Equipamentos reais só são associados a efeitos quando há correspondência funcional ou visual defensável.
+- Pedais genéricos continuam separados dos modelos reais; não devem receber nomes de modelos BOSS reais.
+- Os controles sobre as imagens usam posições calibradas por modelo. A calibração visual e o giro em aparelho Android ainda precisam de validação prática após cada lote de assets.
+- As imagens são referências visuais; os valores e a comunicação MIDI continuam sendo controlados pela lógica do aplicativo.
+- Não realizar gravação ou alteração de presets da BOSS GT-1 como parte da validação visual.
 
-- A coleção está originalmente no Dropbox, em `/GT1`.
-- Os PNGs não precisam ser adicionados ao APK nem ao GitHub. O app aceita receber um ZIP com as imagens por Compartilhar e as guarda no armazenamento privado do Android.
-- Para importar em lote: compacte a pasta `/GT1` do Dropbox em um ZIP, transfira o ZIP para o aparelho Android, use Compartilhar/Abrir com e escolha GT-1 Pedalboard. O app extrai apenas PNGs, limita o total a 100 MiB e até 100 imagens, ignorando diretórios e caminhos internos do ZIP.
-- Também é possível compartilhar um PNG individual diretamente com o app.
-- A prévia é complementar aos controles editáveis atuais. Nenhuma imagem é usada para simular ou substituir controles MIDI.
-- A imagem é carregada localmente do armazenamento privado; não há dependência de links temporários do Dropbox nem acesso à internet.
+## Outros assets
+
+A pasta também contém imagens vetoriais de pedais, amplificadores, equalizadores, pedais genéricos e acessórios. Os nomes dos arquivos são usados como identificadores pelo catálogo e devem ser preservados exatamente.
