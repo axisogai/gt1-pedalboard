@@ -34,9 +34,9 @@ As associações abaixo usam os nomes reais dos tipos exibidos pela GT-1. O nome
 | `BOSS GE-7 Equalizer.png` | BOSS GE-7 | FX1/FX2 → GRAPHIC EQ | Associado na visualização especial do equalizador |
 | `boss sl20_nobg.png` | BOSS SL-20 | Referência visual do SLICER | Arquivo renomeado conforme identificação do usuário; não cria efeito SLICER nativo na GT-1 |
 
-### Imagens já presentes, mas ainda sem associação funcional calibrada
+### Assets presentes ainda em avaliação de associação ou calibração
 
-Os seguintes arquivos já estão versionados em `app/src/main/assets/equipment/`, mas ainda não devem ser considerados associados apenas por existirem no diretório:
+Os arquivos abaixo estão versionados, mas sua presença no diretório não significa que já estejam integrados funcionalmente. As referências confirmadas pelo usuário foram separadas na seção seguinte:
 
 | Arquivo | Referência pretendida | Tipo GT-1 indicado na matriz | Pendência |
 |---|---|---|---|
@@ -52,6 +52,28 @@ Os seguintes arquivos já estão versionados em `app/src/main/assets/equipment/`
 | `boss sg1_nobg.png` | BOSS SG-1 | SLOW GEAR | Calibrar controles |
 | `boss ac3_nobg.png` | BOSS AC-3 | AC.PROC | Calibrar controles; manter o nome nativo AC.PROC |
 | `boss fb2_nobg.png` | BOSS FB-2 | FEEDBACKER | Calibrar controles |
+
+### Associações visuais confirmadas e integradas
+
+| Arquivo de imagem | Referência confirmada | Tipo/posição no GT1 Pedalboard | Observação |
+|---|---|---|---|
+| `BOSS CS-3 vetorial.png` | BOSS CS-3 | COMPRESSOR → modelo BOSS | Os quatro controles correspondem a Sustain, Attack, Tone e Level; manter os parâmetros nativos do bloco. |
+| `BOSS GE-7 Equalizer.png` | BOSS GE-7 | GRAPHIC EQ | Apresentação especial do equalizador. |
+| `BOSS EQ-20 Graphic Equalizer.png` | BOSS EQ-20 | PARA.EQ | Referência visual; não substituir nem renomear os parâmetros nativos. |
+| `Shin-ei - Uni-Vibe vectorial.png` | Shin-ei Uni-Vibe | UNI-V | Referência visual integrada ao tipo nativo. |
+| `boss ps6_nobg.png` | BOSS PS-6 | HARMONIST | Referência visual integrada; parâmetros nativos preservados. |
+| `Boss ps5.png` | BOSS PS-5 | PITCH SHIFTER | A associação está no catálogo atual; a confirmação mais recente do usuário contém uma divergência PS-5/PS-6 e precisa ser resolvida antes de qualquer alteração. |
+| `boss ch1_transparent.png` | BOSS CH-1 | CHORUS | Referência visual integrada. |
+| `cry_baby_v2.png` | Cry Baby V2 | PEDAL FX → CRY WAH | Referência visual integrada. |
+| `Vox V846.png` | VOX V846 | PEDAL FX → VO WAH | Referência visual integrada. |
+| `RMC - Real McCoy 1 vetorial.png` | RMC Real McCoy | PEDAL FX → FAT WAH | Referência visual integrada. |
+| `Roland - RE-101 Space Echo vectorial.png` | Roland RE-201 Space Echo | DELAY → TAPE | Representação visual autorizada do RE-201. |
+| `Boss - DM2 vectorial.png` | BOSS DM-2 | DELAY → ANALOG | Referência visual integrada. |
+| `Boss dd3.png` ou `boss dd7_nobg.png` | BOSS DD-3 ou DD-7 | DELAY → SINGLE / PAN / STEREO | Usar uma das duas referências digitais conforme a apresentação disponível. |
+| `boss rv6_nobg.png` | BOSS RV-6 | Todos os tipos do bloco REVERB | A referência vale para ROOM, HALL, PLATE, SPRING, MOD e demais variantes nativas. |
+| `boss expressao.png` | Pedal de expressão BOSS | FV | Arte do pedal de expressão, sem converter FV em outro tipo de efeito. |
+| `boss os2_nobg.png` | BOSS OS-2 | NATURAL OD, WARM OD, CRUNCH, MID BOOST, CLEAN BST e TREBLE BST | Os seis tipos e seus parâmetros nativos permanecem distintos. |
+| `boss amp.png` | Amplificador BOSS genérico | NATRL CLN, FULL RANGE, COMBO CRUNCH, STACK CRUNCH, HiGAIN STACK, POWER DRIVE, EXTREME LEAD, CORE METAL, JC CLEAN e BG LEAD | Arte genérica; não atribuir modelo real específico a esses tipos. |
 
 A referência visual do SLICER é o **BOSS SL-20** (Loop Station). O asset anteriormente nomeado `boss sl2_nobg.png` foi renomeado para `boss sl20_nobg.png` conforme identificação do usuário. O nome do arquivo e a referência visual não criam um bloco SLICER fictício na cadeia nativa da GT-1.
 
