@@ -827,7 +827,7 @@ function renderPedalRotors(stage,img){
    }
    pctx.putImageData(pd,0,0);patch=pc;ART_PATCH_COLOR_CACHE.set(patchKey,patch);
   }
-  ctx.drawImage(patch,0,0,patch.width,patch.height,sx-rs,sy-rs,rs*2,rs*2,cx-rd,cy-rd,rd*2,rd*2);
+  ctx.drawImage(patch,0,0,patch.width,patch.height,cx-rd,cy-rd,rd*2,rd*2);
   const angle=(-135+270*val(stage.dataset.pedalId||'',el.dataset.artKnob)/100)*Math.PI/180;
   ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*.94,0,Math.PI*2);ctx.clip();
   ctx.drawImage(srcCanvas,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
