@@ -938,21 +938,24 @@ function knobAngle(dx,dy){return Math.atan2(dy,dx)}
 function knobAngleDelta(prev,cur){let d=cur-prev;while(d>Math.PI)d-=2*Math.PI;while(d<=-Math.PI)d+=2*Math.PI;return d}
 function knobPrecision(dist,radius){return radius<=0||dist<=2*radius?1:Math.max(.25,2*radius/dist)}
 function wireRotary(el,face,readValue,onPreview,onCommit){
- let active=false,prev=0,current=0,changed=false;
+ let active=false,prev=null,current=0,changed=false;
  const node=()=>typeof face==='function'?face():face;
  const point=e=>{const r=node().getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy;return {dx,dy,dist:Math.hypot(dx,dy),radius:Math.min(r.width,r.height)/2}};
- const finish=()=>{if(active&&changed)onCommit(current);active=false;changed=false};
+ const finish=()=>{if(active&&changed)onCommit(current);active=false;prev=null;changed=false};
  el.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse'&&e.button!==0)return;
   if(node()!==el&&!(e.target.closest&&e.target.closest('svg')))return;
   e.preventDefault();e.stopPropagation();active=true;changed=false;current=readValue();
-  const p=point(e);prev=knobAngle(p.dx,p.dy);
+  const p=point(e);prev=p.dist<KNOB_DEAD_ZONE*p.radius?null:knobAngle(p.dx,p.dy);
   try{el.setPointerCapture(e.pointerId)}catch(_){}
  });
  el.addEventListener('pointermove',e=>{
   if(!active)return;
-  const p=point(e);if(p.dist<KNOB_DEAD_ZONE*p.radius)return;
-  const a=knobAngle(p.dx,p.dy),delta=knobAngleDelta(prev,a);prev=a;
+  const p=point(e);
+  if(p.dist<KNOB_DEAD_ZONE*p.radius){prev=null;return}
+  const a=knobAngle(p.dx,p.dy);
+  if(prev===null){prev=a;return}
+  const delta=knobAngleDelta(prev,a);prev=a;
   const next=Math.max(0,Math.min(100,Math.round(current+(delta/KNOB_SWEEP)*knobPrecision(p.dist,p.radius)*100)));
   if(next!==current){current=next;changed=true;onPreview(current)}
  });
