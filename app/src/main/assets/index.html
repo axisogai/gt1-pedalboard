@@ -645,7 +645,7 @@ function navBar(sel){return `<div id="nav"><div class="in"><i class="wire"></i>$
 function goBlock(id){ST.sel=id;ST.open=false;render();window.scrollTo(0,0)}
 // Referências vetoriais locais. Os PNGs ficam em assets/equipment/; a interface continua funcional sem eles.
 // Referências visuais adicionais por efeito nativo; não alteram o algoritmo GT-1.
-const ART_BY_EFFECT={'SUB DELAY':'boss gt100.png',
+const ART_BY_EFFECT={'SUB DELAY':'boss gt100.png','TONE MODIFY':'boss gt100.png','GUITAR SIM':'boss gt100.png','AC.GTR SIM':'boss gt100.png',
  'A-DIST':'boss da2_nobg.png','T. WAH':'boss aw3_nobg.png','60S FUZZ':'boss fz2_nobg.png',
  'LIMITER':'boss lm2_nobg.png','OVERTONE':'boss mo2_nobg.png','OCTAVE':'boss oc3_nobg.png',
  'PITCH SHIFTER':'Boss ps5.png','HARMONIST':'boss ps6_nobg.png','SLOW GEAR':'boss sg1_nobg.png','AC.PROC':'boss ac3_nobg.png',
@@ -684,7 +684,7 @@ function chainThumbHtml(id){
  if(B[id].cat==='FX'&&FX_MODEL_OPTIONS[c.name]){
   const model=FX_MODEL_OPTIONS[c.name][fxModelIndex(id)];
   if(c.name==='COMPRESSOR'){
-   const models={BOSS:'BOSS CS-3 vetorial.png','D-COMP':'MXR Dyna Comp vetorial.png',ORANGE:'Dan Armstrong Orange Squeezer vetorial.png'};
+   const models={BOSS:'BOSS CS-3 vetorial.png','HI-BAND':'boss gt100.png',LIGHT:'boss gt100.png',FAT:'boss gt100.png',MILD:'boss gt100.png',STEREO:'boss gt100.png','D-COMP':'MXR Dyna Comp vetorial.png',ORANGE:'Dan Armstrong Orange Squeezer vetorial.png'};
    file=models[model]||file;
   }else if(c.name==='LIMITER'){
    const models={'RACK 160D':'dbx 160X vetorial.png','VTG RACK U':'UREI 1178 vetorial.png'};
@@ -987,12 +987,12 @@ function tWahArtHtml(id,c,knobs,on){
 function artPreviewHtml(id,c){
  const ref=c.ref||'';
  let file=ART_BY_EFFECT[c.name]||ART_BY_REF[ref],label=ART_BY_EFFECT[c.name]?'BOSS · referência visual':ref;
- const labels={'A-DIST':'BOSS DA-2 · referência visual (A-DIST/MDP)','T. WAH':'BOSS AW-3 · referência visual','60S FUZZ':'BOSS FZ-2 · referência visual','LIMITER':'BOSS LM-2 · referência visual','OVERTONE':'BOSS MO-2 · referência visual','OCTAVE':'BOSS OC-3 · referência visual','PITCH SHIFTER':'BOSS PS-5 · referência visual','HARMONIST':'BOSS PS-6 · referência visual','SLOW GEAR':'BOSS SG-1 · referência visual','AC.PROC':'BOSS AC-3 · referência visual','FEEDBACKER':'BOSS FB-2 · referência visual'};
+ const labels={'TONE MODIFY':'BOSS GT-100 · representação visual','GUITAR SIM':'BOSS GT-100 · representação visual','AC.GTR SIM':'BOSS GT-100 · representação visual','A-DIST':'BOSS DA-2 · referência visual (A-DIST/MDP)','T. WAH':'BOSS AW-3 · referência visual','60S FUZZ':'BOSS FZ-2 · referência visual','LIMITER':'BOSS LM-2 · referência visual','OVERTONE':'BOSS MO-2 · referência visual','OCTAVE':'BOSS OC-3 · referência visual','PITCH SHIFTER':'BOSS PS-5 · referência visual','HARMONIST':'BOSS PS-6 · referência visual','SLOW GEAR':'BOSS SG-1 · referência visual','AC.PROC':'BOSS AC-3 · referência visual','FEEDBACKER':'BOSS FB-2 · referência visual'};
  if(labels[c.name])label=labels[c.name];
  if(B[id].cat==='FX'&&FX_MODEL_OPTIONS[c.name]){
   const model=FX_MODEL_OPTIONS[c.name][fxModelIndex(id)];
   if(c.name==='COMPRESSOR'){
-   const models={BOSS:['BOSS CS-3','BOSS CS-3 vetorial.png'],'D-COMP':['MXR DynaComp','MXR Dyna Comp vetorial.png'],ORANGE:['Dan Armstrong Orange Squeezer','Dan Armstrong Orange Squeezer vetorial.png']};
+   const models={BOSS:['BOSS CS-3','BOSS CS-3 vetorial.png'],'HI-BAND':['BOSS GT-100 · representação visual','boss gt100.png'],LIGHT:['BOSS GT-100 · representação visual','boss gt100.png'],FAT:['BOSS GT-100 · representação visual','boss gt100.png'],MILD:['BOSS GT-100 · representação visual','boss gt100.png'],STEREO:['BOSS GT-100 · representação visual','boss gt100.png'],'D-COMP':['MXR DynaComp','MXR Dyna Comp vetorial.png'],ORANGE:['Dan Armstrong Orange Squeezer','Dan Armstrong Orange Squeezer vetorial.png']};
    if(models[model]){label=models[model][0];file=models[model][1]}
   }else if(c.name==='LIMITER'){
    const models={'RACK 160D':['dbx 160X','dbx 160X vetorial.png'],'VTG RACK U':['UREI 1178','UREI 1178 vetorial.png']};
