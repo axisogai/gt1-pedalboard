@@ -975,7 +975,7 @@ function tWahArtHtml(id,c,knobs,on){
 function artPreviewHtml(id,c){
  const ref=c.ref||'';
  let file=ART_BY_EFFECT[c.name]||ART_BY_REF[ref],label=ART_BY_EFFECT[c.name]?'BOSS · referência visual':ref;
- const labels={'TONE MODIFY':'BOSS GT-100 · representação visual','GUITAR SIM':'BOSS GT-100 · representação visual','AC.GTR SIM':'BOSS GT-100 · representação visual','A-DIST':'BOSS DA-2 · referência visual (A-DIST/MDP)','T. WAH':'BOSS AW-3 · referência visual','60S FUZZ':'BOSS FZ-2 · referência visual','LIMITER':'BOSS LM-2 · referência visual','OVERTONE':'BOSS MO-2 · referência visual','OCTAVE':'BOSS OC-3 · referência visual','PITCH SHIFTER':'BOSS PS-5 · referência visual','HARMONIST':'BOSS PS-6 · referência visual','SLOW GEAR':'BOSS SG-1 · referência visual','AC.PROC':'BOSS AC-3 · referência visual','FEEDBACKER':'BOSS FB-2 · referência visual'};
+ const labels={'SUB DELAY':'BOSS GT-100 · representação visual','TONE MODIFY':'BOSS GT-100 · representação visual','GUITAR SIM':'BOSS GT-100 · representação visual','AC.GTR SIM':'BOSS GT-100 · representação visual','A-DIST':'BOSS DA-2 · referência visual (A-DIST/MDP)','T. WAH':'BOSS AW-3 · referência visual','60S FUZZ':'BOSS FZ-2 · referência visual','LIMITER':'BOSS LM-2 · referência visual','OVERTONE':'BOSS MO-2 · referência visual','OCTAVE':'BOSS OC-3 · referência visual','PITCH SHIFTER':'BOSS PS-5 · referência visual','HARMONIST':'BOSS PS-6 · referência visual','SLOW GEAR':'BOSS SG-1 · referência visual','AC.PROC':'BOSS AC-3 · referência visual','FEEDBACKER':'BOSS FB-2 · referência visual'};
  if(labels[c.name])label=labels[c.name];
  if(B[id].cat==='FX'&&FX_MODEL_OPTIONS[c.name]){
   const model=FX_MODEL_OPTIONS[c.name][fxModelIndex(id)];
@@ -989,7 +989,7 @@ function artPreviewHtml(id,c){
  }
  if(!file)return '';
  let src=artSource(file);
- return '<div class="art-preview"><div class="lbl">EQUIPAMENTO DE REFERÊNCIA</div><img loading="lazy" alt="'+esc(label)+'" src="'+src+'" onerror="this.closest(\'.art-preview\').remove()"><small>'+esc(label)+' · imagem vetorial local</small></div>';
+ return '<div class="art-preview"><div class="lbl">EQUIPAMENTO DE REFERÊNCIA</div><img loading="lazy" alt="'+esc(label)+'" src="'+src+'" onerror="this.closest(\'.art-preview\').remove()"><small>'+esc(label)+' · imagem local</small></div>';
 }
 // ---------- visão de detalhe ----------
 function detailView(){
