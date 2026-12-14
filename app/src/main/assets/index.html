@@ -189,7 +189,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .pedal-motion-art.is-moving .pedal-motion-img{transition:none}
 .expression-art{--pedal-level:50}
 .expression-art .expression-base{position:relative;z-index:0}
-.expression-art .expression-platform{z-index:1;transform-origin:50% 78%;transform:perspective(900px) rotateX(var(--pedal-angle,0deg));transition:transform 140ms cubic-bezier(.2,.75,.25,1);clip-path:polygon(12% 8%,88% 8%,94% 70%,86% 78%,14% 78%,6% 70%);will-change:transform}
+.expression-art .expression-platform{z-index:1;transform-origin:50% 82%;transform:perspective(900px) rotateX(var(--pedal-angle,0deg));transition:transform 140ms cubic-bezier(.2,.75,.25,1);clip-path:polygon(6% 3%,94% 3%,99% 78%,90% 88%,10% 88%,1% 78%);will-change:transform}
 .expression-art.is-moving .expression-platform{transition:none}
 .expression-art .expression-light-rail{position:absolute;z-index:3;left:4.2%;top:13%;bottom:24%;width:5px;border-radius:8px;background:linear-gradient(180deg,rgba(100,190,255,.08),rgba(100,190,255,.18));box-shadow:0 0 5px rgba(70,190,255,.24);pointer-events:none;overflow:visible}
 .expression-art .expression-light-rail:after{content:"";position:absolute;left:-2px;bottom:0;width:9px;height:calc(var(--pedal-level)*1%);border-radius:8px;background:linear-gradient(180deg,#d9fbff 0%,#65dfff 35%,#168dff 100%);box-shadow:0 0 5px #69dfff,0 0 12px rgba(45,175,255,.95),0 0 22px rgba(45,175,255,.55);transition:height 100ms linear}
@@ -198,10 +198,10 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 @media(prefers-reduced-motion:reduce){.expression-art .expression-platform,.expression-art .expression-light-rail:after{transition:none}}
 .faders .fader span{font:700 10px ui-monospace,monospace;color:var(--mut);margin-top:2px}
 
-.expression-art{width:100%;max-width:520px;margin:12px auto 0;position:relative;perspective:760px;overflow:hidden;border:1px solid #30363d;border-radius:16px;background:#090b0d;box-shadow:0 12px 26px rgba(0,0,0,.45);touch-action:pan-y}
+.expression-art{width:100%;max-width:420px;margin:12px auto 0;position:relative;perspective:900px;overflow:visible;border:1px solid #30363d;border-radius:16px;background:#090b0d;box-shadow:0 12px 26px rgba(0,0,0,.45);touch-action:pan-y}
 .expression-art img{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none}
-.expression-art .expression-base{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='white' d='M0 0h100v100H0z'/%3E%3Cpath fill='black' d='M12 8H88L94 70 86 78H14L6 70Z'/%3E%3C/svg%3E");mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='white' d='M0 0h100v100H0z'/%3E%3Cpath fill='black' d='M12 8H88L94 70 86 78H14L6 70Z'/%3E%3C/svg%3E");-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat}
-.expression-platform{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 78%;transform:perspective(760px) rotateX(var(--pedal-angle,0deg));clip-path:polygon(12% 8%,88% 8%,94% 70%,86% 78%,14% 78%,6% 70%);will-change:transform;pointer-events:none}
+.expression-art .expression-base{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='white' d='M0 0h100v100H0z'/%3E%3Cpath fill='black' d='M6 3H94L99 78 90 88H10L1 78Z'/%3E%3C/svg%3E");mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='white' d='M0 0h100v100H0z'/%3E%3Cpath fill='black' d='M6 3H94L99 78 90 88H10L1 78Z'/%3E%3C/svg%3E");-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat}
+.expression-platform{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 82%;transform:perspective(900px) rotateX(var(--pedal-angle,0deg));clip-path:polygon(6% 3%,94% 3%,99% 78%,90% 88%,10% 88%,1% 78%);will-change:transform;pointer-events:none}
 .expression-hit{position:absolute;left:8%;right:8%;top:2%;bottom:21%;z-index:4;touch-action:none;cursor:grab}
 .expression-position{position:absolute;right:8%;bottom:5%;z-index:5;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.68);color:#fff;font:700 12px ui-monospace,monospace;pointer-events:none}
 .expression-art.has-footswitch .expression-hit{bottom:21%}
@@ -906,7 +906,7 @@ function ampArtHtml(id,c,knobs,on,file){
  return '<div class="art-device amp-art"><img alt="'+esc(c.ref||c.name)+'" src="'+artSource(file)+'"></div><div class="amp-controls-only">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
 }
 function expressionArtHtml(id,file,label,valueKey,withFoot){
- const value=val(id,valueKey),src=artSource(file),angle=((value-50)*-.16).toFixed(1);
+ const value=val(id,valueKey),src=artSource(file),angle=((value-50)*-.08).toFixed(1);
  return '<div class="expression-art '+(withFoot?'has-footswitch':'')+'" data-expression-id="'+id+'" data-expression-key="'+valueKey+'" style="--pedal-angle:'+angle+'deg;--pedal-level:'+value+'"><img class="expression-base" alt="'+esc(label)+'" src="'+src+'"><img class="expression-platform" alt="" aria-hidden="true" src="'+src+'"><div class="expression-light-rail" aria-hidden="true"></div><div class="expression-hit" data-expression-hit="1" aria-label="Movimentar pedal de expressão"></div>'+(withFoot?'<button class="expression-foot" type="button" data-expression-foot="1" aria-label="Acionar footswitch na parte inferior do pedal"></button>':'')+'<div class="expression-position" data-expression-readout="1">'+value+'</div></div>';
 }
 function wahArtHtml(id,c,knobs,on){
@@ -919,7 +919,7 @@ function wireExpressionArt(id){
  const key=stage.dataset.expressionKey;let active=false,moved=false,startY=0,startX=0,lastY=0;
  const apply=v=>{
   v=Math.max(0,Math.min(100,Math.round(v)));ST.val[id+':'+key]=v;
-  stage.style.setProperty('--pedal-angle',((v-50)*-.16).toFixed(1)+'deg');
+  stage.style.setProperty('--pedal-angle',((v-50)*-.08).toFixed(1)+'deg');
   stage.style.setProperty('--pedal-level',String(v));
   stage.classList.add('is-moving');
   if(readout)readout.textContent=v;
