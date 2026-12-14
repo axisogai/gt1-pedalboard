@@ -46,7 +46,7 @@ Os arquivos abaixo estão versionados, mas sua presença no diretório não sign
 | `boss lm2_nobg.png` | BOSS LM-2 | LIMITER | Integrar como opção visual BOSS, sem substituir as opções RACK |
 | `boss mo2_nobg.png` | BOSS MO-2 | OVERTONE | Calibrar controles |
 | `boss oc3_nobg.png` | BOSS OC-3 | OCTAVE | Calibrar controles |
-| `boss os2_nobg.png` | BOSS OS-2 | NATURAL OD, WARM OD, CRUNCH, MID BOOST, CLEAN BST e TREBLE BST | Referência visual confirmada; preservar os seis tipos e parâmetros nativos distintos |
+| `boss os2_nobg.png` | BOSS OS-2 | NATURAL OD, WARM OD, CRUNCH, MID BOOST e CLEAN BST | Referência visual confirmada; TREBLE BST usa o Rangemaster |
 | `boss sg1_nobg.png` | BOSS SG-1 | SLOW GEAR | Calibrar controles |
 | `boss ac3_nobg.png` | BOSS AC-3 | AC.PROC | Calibrar controles; manter o nome nativo AC.PROC |
 | `boss fb2_nobg.png` | BOSS FB-2 | FEEDBACKER | Calibrar controles |
@@ -70,7 +70,8 @@ Os arquivos abaixo estão versionados, mas sua presença no diretório não sign
 | `Boss dd3.png` ou `boss dd7_nobg.png` | BOSS DD-3 ou DD-7 | DELAY → SINGLE / PAN / STEREO | Usar uma das duas referências digitais conforme a apresentação disponível. |
 | `boss rv6_nobg.png` | BOSS RV-6 | Todos os tipos do bloco REVERB | A referência vale para ROOM, HALL, PLATE, SPRING, MOD e demais variantes nativas. |
 | `boss expressao.png` | Pedal de expressão BOSS | FV | Arte original preservada; a interface anima a inclinação do pedal conforme a posição visual arrastada, sem criar parâmetro SysEx novo. |
-| `boss os2_nobg.png` | BOSS OS-2 | NATURAL OD, WARM OD, CRUNCH, MID BOOST, CLEAN BST e TREBLE BST | Os seis tipos e seus parâmetros nativos permanecem distintos. |
+| `boss os2_nobg.png` | BOSS OS-2 | NATURAL OD, WARM OD, CRUNCH, MID BOOST e CLEAN BST | Os cinco tipos e seus parâmetros nativos permanecem distintos. |
+| `rangemaster.png` | Dallas Rangemaster Treble Booster | OD → TREBLE BST | Referência visual exclusiva do TREBLE BST; não altera os parâmetros nativos. |
 | `boss amp.png` | Amplificador BOSS genérico | NATRL CLN, FULL RANGE, COMBO CRUNCH, STACK CRUNCH, HiGAIN STACK, POWER DRIVE, EXTREME LEAD, CORE METAL, JC CLEAN e BG LEAD | Arte genérica; não atribuir modelo real específico a esses tipos. |
 
 A referência visual do SLICER é o **BOSS SL-20** (Loop Station). O asset anteriormente nomeado `boss sl2_nobg.png` foi renomeado para `boss sl20_nobg.png` conforme identificação do usuário. O nome do arquivo e a referência visual não criam um bloco SLICER fictício na cadeia nativa da GT-1.
