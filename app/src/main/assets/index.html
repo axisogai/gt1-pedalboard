@@ -750,6 +750,7 @@ const PEDAL_LAYOUT={
  'BOSS TE-2':{knobs:[[19,18,27],[41,18,27],[62,18,27],[84,18,27]],led:[50,5],foot:[50,85]},
  'BOSS TR-2':{knobs:[[30,11,39],[77,11,39],[53,19,35]],led:[50,4],foot:[50,85]},
  'BOSS VB-2':{knobs:[[20,15,28],[43,15,28],[66,15,28],[89,15,28]],led:[50,5],foot:[50,85]},
+ 'MXR Distortion+':{knobs:[[27.6,19.2,145],[72.4,19.2,145]],led:[50,58.5],foot:[50,71.5]},
  'Ibanez TS-808':{knobs:[[25.5,12.3,109],[74.5,12.3,107],[50.0,25.4,109]],led:[50,5],foot:[50,80]},
  'EHX Big Muff π':{knobs:[[19.2,17.5,62],[50.0,17.5,62],[80.2,17.5,62]],led:[50,33.5],foot:[50,63]},
  'Marshall GUV’NOR':{knobs:[[17.0,15.0,78],[39.0,15.0,78],[62.0,15.0,78],[84.0,15.0,78]],led:[51,7.8],foot:[50,78]},
@@ -867,14 +868,19 @@ function layoutPedalArt(img){
  img.style.visibility='hidden';
 }
 function pedalArtHtml(id,c,knobs,on,file,layoutRef){
- const ref=c.ref||'',artRef=layoutRef||ref,positions=artControlPositions(artRef,knobs.length);
- const hot=knobs.slice(0,positions.length).map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Girar '+esc(k)+'"></button>').join('');
- // Controles físicos sem parâmetro mapeado permanecem apenas na arte;
- // não sobrepor um X vermelho sobre o componente original.
- const values='<div class="art-knob-values">'+knobs.map(k=>{const shown=(['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL')?'OUTPUT':k;return '<span>'+esc(shown)+' <b>'+val(id,k)+'</b></span>'}).join('')+'</div>';
+ const ref=c.ref||'',artRef=layoutRef||ref;
+ const known=artControlPositions(artRef,knobs.length);
+ const artOrder=ref==='MXR Distortion+'?['E.LEVEL','DRIVE']:knobs;
+ const artKnobs=artOrder.filter(k=>knobs.includes(k)).slice(0,known.length);
+ const positions=artControlPositions(artRef,artKnobs.length);
+ if(!positions.length)return artPreviewHtml(id,c)+stompHtml(id,c,knobs,on);
+ const hot=artKnobs.map(k=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Girar '+esc(k)+'"></button>').join('');
+ const values='<div class="art-knob-values">'+artKnobs.map(k=>{const shown=(['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL')?'OUTPUT':k;return '<span>'+esc(shown)+' <b>'+val(id,k)+'</b></span>'}).join('')+'</div>';
  const led='<i class="art-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>';
  const label=artRef.startsWith('GEN_')?'<div class="generic-effect-name">'+esc(c.name||c.ref||'EFEITO')+'</div>':'';
- return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
+ const extra=knobs.filter(k=>!artKnobs.includes(k));
+ const extraControls=extra.length?'<div class="knobs" style="grid-template-columns:repeat('+Math.min(3,extra.length)+',minmax(0,1fr));max-width:520px;margin:12px auto 0">'+extra.map(k=>knobHtml(id,k,skin(id)[2],52,skin(id)[4])).join('')+'</div>':'';
+ return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values+extraControls;
 }
 function eqReferenceArtHtml(file,label,secondary){return '<div class="eq-reference-art"><img src="'+artSource(file)+'" alt="'+esc(label)+'" loading="lazy">'+(secondary?'<div class="eq-reference-secondary"><img src="'+artSource(secondary.file)+'" alt="'+esc(secondary.label)+'" loading="lazy"></div>':'')+'<small>'+esc(label)+'</small></div>';}
 function graphicEqHtml(id,knobs,on){
