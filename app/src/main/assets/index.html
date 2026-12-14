@@ -972,14 +972,14 @@ function detailView(){
  const artFile=realArtFile||genericArt?.file||null;
  const isPedalArt=!!artFile&&b.cat!=='PRA';
  const artLayoutRef=genericArt?.layout||null;
- const eq=id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?eqReferenceArtHtml('BOSS EQ-20 Graphic Equalizer.png','BOSS EQ-20 · referência visual')+stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'&&ART_BY_EFFECT[c.name]?stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?artPreviewHtml(id,c)+stompHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const eq=id==='FX1'&&c.name==='CHORUS'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?eqReferenceArtHtml('BOSS EQ-20 Graphic Equalizer.png','BOSS EQ-20 · referência visual')+stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'&&ART_BY_EFFECT[c.name]?stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?artPreviewHtml(id,c)+stompHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
  ${l?`<div class="dd"><button class="arrow" onclick="step(-1)">${arrowSvg('M15 6l-6 6 6 6')}</button><button class="sel" onclick="ST.open=!ST.open;render()"><span style="flex:1;font-weight:800;letter-spacing:.06em;font-size:18px">${c.name}</span><span class="lbl">${l.length} tipos ▾</span></button><button class="arrow" onclick="step(1)">${arrowSvg('M9 6l6 6-6 6')}</button></div>
  <div class="strip" id="strip">${l.map((t,i)=>`<button class="chip ${i===ST.type[id]?'on':''}" onclick="setType(${i})">${t.name}</button>`).join('')}</div>`:''}
  ${fxModelSelectorHtml(id,c)}
- ${artFile&&(b.cat==='PRA'||isPedalArt)?'':artPreviewHtml(id,c)}${eq}
+ ${artFile&&(b.cat==='PRA'||isPedalArt)&&!(id==='FX1'&&c.name==='CHORUS')?'':artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
  if(id==='PDL')wireWahArt(id);
  if(artFile&&(b.cat==='PRA'||isPedalArt))wireArtControls(id);
