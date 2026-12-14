@@ -1005,7 +1005,7 @@ function detailView(){
  const id=ST.sel,b=B[id],l=list(id),c=cur(id),on=ST.on[id];
  const knobs=knobsOf(id)||[];
  let rows='';if(ST.open&&l)rows=`<div class="ddl" style="top:140px">${l.map((t,i)=>`<button class="${i===ST.type[id]?'on':''}" onclick="setType(${i})"><span>${t.name}</span><small>${t.cat||t.ref||''}</small></button>`).join('')}</div>`;
- const realArtFile=ART_BY_REF[c.ref||''];
+ const realArtFile=ART_BY_REF[c.ref||'']||ART_BY_EFFECT[c.name]||'';
  const hasModelArtwork=B[id].cat==='FX'&&['COMPRESSOR','LIMITER'].includes(c.name);
  const genericArt=!realArtFile&&!ART_BY_EFFECT[c.name]&&!hasModelArtwork&&b.cat!=='PRA'?genericArtFor(id,b,c,knobs):null;
  const artFile=realArtFile||genericArt?.file||null;
