@@ -150,6 +150,7 @@ Estas definições prevalecem sobre as associações visuais anteriores:
 | FV | Pedal de expressão BOSS |
 | NATURAL OD, WARM OD, CRUNCH, MID BOOST, CLEAN BST | BOSS OS-2 |
 | TREBLE BST | Dallas Rangemaster (`rangemaster.png`) |
+| SUB DELAY, TONE MODIFY, GUITAR SIM, AC.GTR SIM; COMPRESSOR — HI-BAND, LIGHT, FAT, MILD e STEREO | BOSS GT-100 (`boss gt100.png`) como representação visual compartilhada, sem equivalência de modelo individual |
 | NATRL CLN, FULL RANGE, COMBO CRUNCH, STACK CRUNCH, HiGAIN STACK, POWER DRIVE, EXTREME LEAD, CORE METAL, JC CLEAN e BG LEAD | Amplificador BOSS (referência visual genérica BOSS amp) |
 
 ### Implementação visual e limites
