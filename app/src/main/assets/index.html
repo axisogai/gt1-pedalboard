@@ -909,7 +909,7 @@ function ampArtHtml(id,c,knobs,on,file){
 }
 function expressionArtHtml(id,file,label,valueKey,withFoot){
  const value=val(id,valueKey),src=artSource(file);
- return '<div class="expression-art '+(withFoot?'has-footswitch':'')+'" data-expression-id="'+id+'" data-expression-key="'+valueKey+'"><img class="expression-base" alt="'+esc(label)+'" src="'+src+'"><img class="expression-platform" alt="" aria-hidden="true" src="'+src+'" style="--pedal-angle:'+((value-50)*.32).toFixed(1)+'deg"><div class="expression-hit" data-expression-hit="1" aria-label="Movimentar pedal de expressão"></div>'+(withFoot?'<button class="expression-foot" type="button" data-expression-foot="1" aria-label="Acionar footswitch na parte inferior do pedal"></button>':'')+'<div class="expression-position" data-expression-readout="1">'+value+'</div></div>';
+ return '<div class="expression-art '+(withFoot?'has-footswitch':'')+'" data-expression-id="'+id+'" data-expression-key="'+valueKey+'" style="--pedal-angle:'+((value-50)*.32).toFixed(1)+'deg"><img class="expression-base" alt="'+esc(label)+'" src="'+src+'"><img class="expression-platform" alt="" aria-hidden="true" src="'+src+'"><div class="expression-hit" data-expression-hit="1" aria-label="Movimentar pedal de expressão"></div>'+(withFoot?'<button class="expression-foot" type="button" data-expression-foot="1" aria-label="Acionar footswitch na parte inferior do pedal"></button>':'')+'<div class="expression-position" data-expression-readout="1">'+value+'</div></div>';
 }
 function wahArtHtml(id,c,knobs,on){
  const rest=knobs.filter(k=>k!=='PEDAL POS'),file=ART_BY_REF[c.ref]||'boss wah 2.png';
