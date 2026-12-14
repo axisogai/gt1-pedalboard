@@ -98,3 +98,6 @@ Os assets atuais de expressão (`boss expressao.png`) e wah (associações exist
 ## Outros assets
 
 A pasta também contém imagens vetoriais de pedais, amplificadores, equalizadores, pedais genéricos e acessórios. Os nomes dos arquivos são usados como identificadores pelo catálogo e devem ser preservados exatamente.
+
+| `boss dd7_nobg.png` | BOSS DD-7 | DLY → MODULATE | Representação visual do delay modulado. |
+| `boss dd6.png` | BOSS DD-6 | DLY → REVERSE | Representação visual do delay reverso. |

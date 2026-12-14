@@ -107,8 +107,10 @@ Esta matriz registra as referências de equipamentos fornecidas pelo usuário pa
 | Categoria | Equipamento / referência | Nome no visor |
 |---|---|---|
 | Digital | BOSS DD-3 / DD-7 | DELAY (SINGLE / PAN / STEREO) |
+| Modulado | BOSS DD-7 | DLY (MODULATE) |
 | Analógico | BOSS DM-2 | DELAY (ANALOG) |
 | Fita | Roland RE-201 Space Echo | DELAY (TAPE) |
+| Reverse | BOSS DD-6 | DLY (REVERSE) |
 | Echo / espacial | BOSS TE-2 (Tera Echo) | DELAY (TERA ECHO) |
 
 ## REVERB e NS
