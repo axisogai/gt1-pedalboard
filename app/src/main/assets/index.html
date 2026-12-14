@@ -182,6 +182,12 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .wah-art .wah-art-base{display:block;position:relative;width:100%;height:auto;object-fit:contain;visibility:visible}
 .wah-art-hit{position:absolute;left:8%;right:8%;top:0;bottom:0;z-index:3;touch-action:manipulation}
 .wah-art-position{position:absolute;right:8%;bottom:5%;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.65);color:#fff;font:700 12px ui-monospace,monospace;pointer-events:none}
+/* Movimento do pedal de expressão/wah: preserva a arte original e anima a inclinação do conjunto visual. */
+.pedal-motion-art .pedal-motion-img{transform-origin:50% 18%;transform:perspective(900px) rotateX(var(--pedal-angle,0deg));transition:transform 90ms linear;will-change:transform}
+.pedal-motion-hit{position:absolute;left:8%;right:8%;top:0;bottom:0;z-index:3;touch-action:none;cursor:grab}
+.pedal-motion-position{position:absolute;right:8%;bottom:5%;z-index:4;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.65);color:#fff;font:700 12px ui-monospace,monospace;pointer-events:none}
+.pedal-motion-art.is-moving .pedal-motion-img{transition:none}
+@media(prefers-reduced-motion:reduce){.pedal-motion-art .pedal-motion-img{transition:none}}
 .faders .fader span{font:700 10px ui-monospace,monospace;color:var(--mut);margin-top:2px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -877,18 +883,23 @@ function wahArtHtml(id,c,knobs,on){
  const rest=knobs.filter(k=>k!=='PEDAL POS');
  const file=ART_BY_REF[c.ref]||'boss wah 2.png',src=artSource(file),pos=val(id,'PEDAL POS');
  const label=c.ref||c.name||'WAH';
- return '<div class="art-device wah-art" data-wah-id="'+id+'"><img class="wah-art-base" alt="'+esc(label)+'" src="'+src+'"><div class="wah-art-hit" data-wah-hit="1" aria-label="Movimentar pedal wah"></div><div class="wah-art-position">'+pos+'</div></div><div class="knobs" style="grid-template-columns:repeat('+Math.max(1,rest.length)+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,"#e8eaed",48,"b")).join('')+'</div>';
+ return '<div class="art-device wah-art pedal-motion-art" data-wah-id="'+id+'" data-pedal-motion="1" style="--pedal-angle:'+((pos-50)*.16)+'deg"><img class="wah-art-base pedal-motion-img" alt="'+esc(label)+'" src="'+src+'"><div class="wah-art-hit pedal-motion-hit" data-wah-hit="1" aria-label="Movimentar pedal wah"></div><div class="wah-art-position pedal-motion-position">'+pos+'</div></div><div class="knobs" style="grid-template-columns:repeat('+Math.max(1,rest.length)+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,"#e8eaed",48,"b")).join('')+'</div>';
 }
-function wireWahArt(id){
- const stage=document.querySelector('.wah-art');if(!stage)return;
- const hit=stage.querySelector('.wah-art-hit'),readout=stage.querySelector('.wah-art-position');
+function wirePedalMotion(id){
+ const stage=document.querySelector('[data-pedal-motion="1"]');if(!stage)return;
+ const hit=stage.querySelector('.pedal-motion-hit'),readout=stage.querySelector('.pedal-motion-position');
+ if(!hit)return;
  let active=false,moved=false,startY=0,startX=0,lastY=0;
  const setPosition=e=>{
   const r=hit.getBoundingClientRect(),v=Math.max(0,Math.min(100,Math.round(100*(r.bottom-e.clientY)/r.height)));
-  ST.val[id+':PEDAL POS']=v;if(readout)readout.textContent=v;pushKnobT(id,'PEDAL POS');
+  ST.val[id+':PEDAL POS']=v;
+  stage.style.setProperty('--pedal-angle',((v-50)*.16).toFixed(2)+'deg');
+  if(readout)readout.textContent=v;
+  if(id==='PDL')pushKnobT(id,'PEDAL POS');
  };
  hit.addEventListener('pointerdown',e=>{
   e.preventDefault();e.stopPropagation();active=true;moved=false;startY=lastY=e.clientY;startX=e.clientX;
+  stage.classList.add('is-moving');
   if(hit.setPointerCapture)hit.setPointerCapture(e.pointerId);
  });
  hit.addEventListener('pointermove',e=>{
@@ -899,12 +910,16 @@ function wireWahArt(id){
  hit.addEventListener('pointerup',e=>{
   if(!active)return;
   e.preventDefault();e.stopPropagation();
-  if(moved)pushKnob(id,'PEDAL POS');
-  else{const r=hit.getBoundingClientRect(),upper=(e.clientY-r.top)<r.height/2;if(upper){if(!ST.on[id])toggle(id)}else if(ST.on[id])toggle(id)}
-  active=false;
+  if(moved){if(id==='PDL')pushKnob(id,'PEDAL POS')}
+  else if(id==='PDL'){
+   const r=hit.getBoundingClientRect(),upper=(e.clientY-r.top)<r.height/2;
+   if(upper){if(!ST.on[id])toggle(id)}else if(ST.on[id])toggle(id);
+  }
+  active=false;stage.classList.remove('is-moving');
  });
- hit.addEventListener('pointercancel',()=>{active=false;moved=false});
+ hit.addEventListener('pointercancel',()=>{active=false;moved=false;stage.classList.remove('is-moving')});
 }
+function wireWahArt(id){wirePedalMotion(id)}
 function wireArtControls(id){
  const stage=document.querySelector('.pedal-art');if(!stage)return;
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
@@ -934,9 +949,10 @@ function wireArtControls(id){
  const foot=stage.querySelector('[data-art-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
 function fvWahArtHtml(id,c,knobs,on){
- const ink=skin(id)[2],cols=Math.min(3,Math.max(1,knobs.length));
+ const ink=skin(id)[2],cols=Math.min(3,Math.max(1,knobs.length)),pos=val(id,'PEDAL POS');
  const controls=knobs.length?'<div class="knobs" style="grid-template-columns:repeat('+cols+',minmax(0,1fr));max-width:520px;margin:14px auto 0">'+knobs.map(k=>knobHtml(id,k,ink,48,'b')).join('')+'</div>':'';
- return '<div class="art-device" style="max-width:430px;margin:12px auto 0"><img loading="lazy" alt="Pedal wah BOSS marrom · referência visual" src="'+artSource('boss expressao.png')+'"></div>'+controls;
+ const pedal='<div class="art-device pedal-motion-art" data-pedal-motion="1" style="max-width:430px;margin:12px auto 0;--pedal-angle:'+((pos-50)*.16)+'deg"><img loading="lazy" class="pedal-motion-img" alt="Pedal de expressão BOSS · referência visual" src="'+artSource('boss expressao.png')+'"><div class="pedal-motion-hit" aria-label="Movimentar pedal de expressão"></div><div class="pedal-motion-position">'+pos+'</div></div>';
+ return pedal+controls;
 }
 function tWahArtHtml(id,c,knobs,on){
  const s=skin(id),ink=s[2];
@@ -981,7 +997,7 @@ function detailView(){
  ${fxModelSelectorHtml(id,c)}
  ${artFile&&(b.cat==='PRA'||isPedalArt)?'':artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
- if(id==='PDL')wireWahArt(id);
+ if(id==='PDL'||id==='FV')wireWahArt(id);
  if(artFile&&(b.cat==='PRA'||isPedalArt))wireArtControls(id);
  document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.k;
   const face=()=>el.querySelector('svg')||el;
