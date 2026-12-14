@@ -874,8 +874,9 @@ function pedalArtHtml(id,c,knobs,on,file,layoutRef){
  const artKnobs=artOrder.filter(k=>knobs.includes(k)).slice(0,known.length);
  const positions=artControlPositions(artRef,artKnobs.length);
  if(!positions.length)return artPreviewHtml(id,c)+stompHtml(id,c,knobs,on);
- const hot=artKnobs.map(k=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Girar '+esc(k)+'"></button>').join('');
- const values='<div class="art-knob-values">'+artKnobs.map(k=>{const shown=(['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL')?'OUTPUT':k;return '<span>'+esc(shown)+' <b>'+val(id,k)+'</b></span>'}).join('')+'</div>';
+ const artLabel=k=>ref==='MXR Distortion+'?({'E.LEVEL':'OUTPUT','DRIVE':'DISTORTION'}[k]||k):(['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL'?'OUTPUT':k);
+ const hot=artKnobs.map(k=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Girar '+esc(artLabel(k))+'"></button>').join('');
+ const values='<div class="art-knob-values">'+artKnobs.map(k=>'<span>'+esc(artLabel(k))+' <b>'+val(id,k)+'</b></span>').join('')+'</div>';
  const led='<i class="art-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>';
  const label=artRef.startsWith('GEN_')?'<div class="generic-effect-name">'+esc(c.name||c.ref||'EFEITO')+'</div>':'';
  const extra=knobs.filter(k=>!artKnobs.includes(k));
