@@ -69,7 +69,7 @@ Os arquivos abaixo estão versionados, mas sua presença no diretório não sign
 | `Boss - DM2 vectorial.png` | BOSS DM-2 | DELAY → ANALOG | Referência visual integrada. |
 | `Boss dd3.png` ou `boss dd7_nobg.png` | BOSS DD-3 ou DD-7 | DELAY → SINGLE / PAN / STEREO | Usar uma das duas referências digitais conforme a apresentação disponível. |
 | `boss rv6_nobg.png` | BOSS RV-6 | Todos os tipos do bloco REVERB | A referência vale para ROOM, HALL, PLATE, SPRING, MOD e demais variantes nativas. |
-| `boss expressao.png` | Pedal de expressão BOSS | FV | Arte do pedal de expressão, sem converter FV em outro tipo de efeito. |
+| `boss expressao.png` | Pedal de expressão BOSS | FV | Arte original preservada; a interface anima a inclinação do pedal conforme a posição visual arrastada, sem criar parâmetro SysEx novo. |
 | `boss os2_nobg.png` | BOSS OS-2 | NATURAL OD, WARM OD, CRUNCH, MID BOOST, CLEAN BST e TREBLE BST | Os seis tipos e seus parâmetros nativos permanecem distintos. |
 | `boss amp.png` | Amplificador BOSS genérico | NATRL CLN, FULL RANGE, COMBO CRUNCH, STACK CRUNCH, HiGAIN STACK, POWER DRIVE, EXTREME LEAD, CORE METAL, JC CLEAN e BG LEAD | Arte genérica; não atribuir modelo real específico a esses tipos. |
 
@@ -80,6 +80,10 @@ A matriz de referência foi atualizada em 13/12/2026 e prevalece sobre as pendê
 As associações acima são referências visuais propostas, não declarações de equivalência eletrônica ou de algoritmo. A calibração das posições dos knobs, LED e footswitch precisa ser feita por imagem antes de ativar controles sobre cada arte.
 
 **Precisão dos nomes:** na GT-1, a distorção associada visualmente ao ML-2 aparece como `METAL DS`, não `METAL CORE`; `CORE METAL` é um tipo de PREAMP. O compressor CS-3 é uma opção de modelo dentro de COMPRESSOR. O equalizador GE-7 é uma referência visual para GRAPHIC EQ. O SL-2 não autoriza criar um bloco SLICER que não exista na lista nativa de efeitos da GT-1.
+
+### Movimento visual dos pedais
+
+Os assets atuais de expressão (`boss expressao.png`) e wah (associações existentes em `ART_BY_REF`, com `boss wah 2.png` como fallback) permanecem inalterados. A interface aplica uma inclinação 3D suave à própria imagem durante o arraste vertical, inspirada no movimento de pedal da referência `https://editorgxai.com/img/en/th_expressao_anim.webp`. A posição visual de FV permanece local ao app; PDL continua usando o parâmetro nativo PEDAL POS já existente. Nenhum arquivo de imagem é substituído por GIF ou por arte externa.
 
 ## Regras de uso
 
