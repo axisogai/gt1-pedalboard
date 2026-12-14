@@ -180,7 +180,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .amp-controls-only .rk svg{width:54px;height:36px}
 .wah-art{aspect-ratio:.56;max-width:520px;margin-left:auto;margin-right:auto;position:relative}
 .wah-art .wah-art-base{display:block;position:relative;width:100%;height:auto;object-fit:contain;visibility:visible}
-.wah-art-hit{position:absolute;left:8%;right:8%;top:0;bottom:0;z-index:3;touch-action:manipulation}
+.wah-art-hit{position:absolute;left:8%;right:8%;top:0;bottom:20%;z-index:3;touch-action:none}.wah-art-foot{position:absolute;left:8%;right:8%;bottom:0;height:20%;z-index:5;border:0!important;border-radius:0!important;padding:0!important;background:transparent!important;touch-action:manipulation}
 .wah-art-position{position:absolute;right:8%;bottom:5%;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.65);color:#fff;font:700 12px ui-monospace,monospace;pointer-events:none}
 .faders .fader span{font:700 10px ui-monospace,monospace;color:var(--mut);margin-top:2px}
 </style></head><body>
@@ -643,7 +643,7 @@ const ART_BY_EFFECT={
 };
 const ART_BY_REF={
  'BOSS BD-2':'BOSS BD-2 vetorial.png','BOSS OD-1':'BOSS OD-1 vetorial.png','BOSS OD-2':'BOSS OD-2 vetorial.png',
- 'BOSS CS-3':'BOSS CS-3 vetorial.png','MXR Dyna Comp':'MXR Dyna Comp vetorial.png','BOSS GE-7':'BOSS GE-7 Equalizer.png','BOSS DM-2':'Boss - DM2 vectorial.png','BOSS OS-2':'boss os2_nobg.png','BOSS amp':'boss amp.png','BOSS PS-6':'boss ps6_nobg.png','BOSS PS-5':'Boss ps5.png','BOSS CH-1':'Boss ch1.png','Shin-ei Uni-Vibe':'Shin-ei - Uni-Vibe vectorial.png','Cry Baby V2':'Arbiter - Cry Baby vetorial.png','RMC Real McCoy':'RMC - Real McCoy 1 vetorial.png','VOX V846':'Vox V846.png','Roland RE-201':'Roland - RE-101 Space Echo vectorial.png','BOSS MT-2':'BOSS MT-2 vetorial.png','BOSS ML-2':'boss ml2_nobg.png','BOSS DA-2':'boss da2_nobg.png',
+ 'BOSS CS-3':'BOSS CS-3 vetorial.png','MXR Dyna Comp':'MXR Dyna Comp vetorial.png','BOSS GE-7':'BOSS GE-7 Equalizer.png','BOSS DM-2':'Boss - DM2 vectorial.png','BOSS OS-2':'boss os2_nobg.png','BOSS amp':'boss amp.png','BOSS PS-6':'boss ps6_nobg.png','BOSS PS-5':'Boss ps5.png','BOSS CH-1':'boss ch1.png','Shin-ei Uni-Vibe':'Shin-ei - Uni-Vibe vectorial.png','Cry Baby V2':'Arbiter - Cry Baby vetorial.png','RMC Real McCoy':'RMC - Real McCoy 1 vetorial.png','VOX V846':'Vox V846.png','Roland RE-201':'Roland - RE-101 Space Echo vectorial.png','BOSS MT-2':'BOSS MT-2 vetorial.png','BOSS ML-2':'boss ml2_nobg.png','BOSS DA-2':'boss da2_nobg.png',
  'MXR Distortion+':'mxr distorion_nobg.png',
  'BOSS DS-1':'boss ds1_nobg.png','BOSS NS-2':'boss ns2_nobg.png','BOSS BF-3':'boss bf3_nobg.png','BOSS DD-7':'boss dd7_nobg.png',
  'BOSS PH-3':'boss ph3_nobg.png','BOSS RV-6':'boss rv6_nobg.png','BOSS TE-2':'boss te2_nobg.png',
@@ -756,6 +756,7 @@ const PEDAL_LAYOUT={
  'Ibanez TS-808':{knobs:[[25.5,12.3,109],[74.5,12.3,107],[50.0,25.4,109]],led:[50,5],foot:[50,80]},
  'EHX Big Muff π':{knobs:[[19.2,17.5,62],[50.0,17.5,62],[80.2,17.5,62]],led:[50,33.5],foot:[50,63]},
  'Marshall GUV’NOR':{knobs:[[17.0,15.0,78],[39.0,15.0,78],[62.0,15.0,78],[84.0,15.0,78]],led:[51,7.8],foot:[50,78]},
+ 'MXR Distortion+':{knobs:[[27.6,19.2,145],[72.4,19.2,145]],led:[50,58.5],foot:[50,71.5]},
  'Proco RAT':{knobs:[[19.3,27.3,58],[49.3,27.3,58],[79.2,27.3,58]],led:null,foot:[50,84]},
  'Fuzz Face':{knobs:[[30.5,22.5,43],[70.0,22.5,43]],led:null,foot:[50,72]},
  'Octave fuzz':{knobs:[[28.8,18.8,125],[71.2,18.8,125]],led:[50,70],foot:[50,84]},
@@ -870,14 +871,19 @@ function layoutPedalArt(img){
  img.style.visibility='hidden';
 }
 function pedalArtHtml(id,c,knobs,on,file,layoutRef){
- const ref=c.ref||'',artRef=layoutRef||ref,positions=artControlPositions(artRef,knobs.length);
- const hot=knobs.slice(0,positions.length).map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Girar '+esc(k)+'"></button>').join('');
- // Controles físicos sem parâmetro mapeado permanecem apenas na arte;
- // não sobrepor um X vermelho sobre o componente original.
- const values='<div class="art-knob-values">'+knobs.map(k=>{const shown=(['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL')?'OUTPUT':k;return '<span>'+esc(shown)+' <b>'+val(id,k)+'</b></span>'}).join('')+'</div>';
+ const ref=c.ref||'',artRef=layoutRef||ref;
+ const known=artControlPositions(artRef,knobs.length);
+ const artOrder=ref==='MXR Distortion+'?['E.LEVEL','DRIVE']:knobs;
+ const artKnobs=artOrder.filter(k=>knobs.includes(k)).slice(0,known.length);
+ const positions=artControlPositions(artRef,artKnobs.length);
+ if(!positions.length)return artPreviewHtml(id,c)+stompHtml(id,c,knobs,on);
+ const hot=artKnobs.map(k=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Girar '+esc(k)+'"></button>').join('');
+ const values='<div class="art-knob-values">'+artKnobs.map(k=>{const shown=(['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL')?'OUTPUT':k;return '<span>'+esc(shown)+' <b>'+val(id,k)+'</b></span>'}).join('')+'</div>';
  const led='<i class="art-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>';
  const label=artRef.startsWith('GEN_')?'<div class="generic-effect-name">'+esc(c.name||c.ref||'EFEITO')+'</div>':'';
- return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
+ const extra=knobs.filter(k=>!artKnobs.includes(k));
+ const extraControls=extra.length?'<div class="knobs" style="grid-template-columns:repeat('+Math.min(3,extra.length)+',minmax(0,1fr));max-width:520px;margin:12px auto 0">'+extra.map(k=>knobHtml(id,k,skin(id)[2],52,skin(id)[4])).join('')+'</div>':'';
+ return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values+extraControls;
 }
 function eqReferenceArtHtml(file,label,secondary){return '<div class="eq-reference-art"><img src="'+artSource(file)+'" alt="'+esc(label)+'" loading="lazy">'+(secondary?'<div class="eq-reference-secondary"><img src="'+artSource(secondary.file)+'" alt="'+esc(secondary.label)+'" loading="lazy"></div>':'')+'<small>'+esc(label)+'</small></div>';}
 function graphicEqHtml(id,knobs,on){
@@ -895,11 +901,11 @@ function wahArtHtml(id,c,knobs,on){
  const rest=knobs.filter(k=>k!=='PEDAL POS');
  const file=ART_BY_REF[c.ref]||'boss wah 2.png',src=artSource(file),pos=val(id,'PEDAL POS');
  const label=c.ref||c.name||'WAH';
- return '<div class="art-device wah-art" data-wah-id="'+id+'"><img class="wah-art-base" alt="'+esc(label)+'" src="'+src+'"><div class="wah-art-hit" data-wah-hit="1" aria-label="Movimentar pedal wah"></div><div class="wah-art-position">'+pos+'</div></div><div class="knobs" style="grid-template-columns:repeat('+Math.max(1,rest.length)+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,"#e8eaed",48,"b")).join('')+'</div>';
+ return '<div class="art-device wah-art" data-wah-id="'+id+'"><img class="wah-art-base" alt="'+esc(label)+'" src="'+src+'"><div class="wah-art-hit" data-wah-hit="1" aria-label="Movimentar pedal wah"></div><button class="wah-art-foot" type="button" data-wah-foot="1" aria-label="Acionar footswitch na parte inferior do pedal"></button><div class="wah-art-position">'+pos+'</div></div><div class="knobs" style="grid-template-columns:repeat('+Math.max(1,rest.length)+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,"#e8eaed",48,"b")).join('')+'</div>';
 }
 function wireWahArt(id){
  const stage=document.querySelector('.wah-art');if(!stage)return;
- const hit=stage.querySelector('.wah-art-hit'),readout=stage.querySelector('.wah-art-position');
+ const hit=stage.querySelector('.wah-art-hit'),foot=stage.querySelector('[data-wah-foot]'),readout=stage.querySelector('.wah-art-position');
  let active=false,moved=false,startY=0,startX=0,lastY=0;
  const setPosition=e=>{
   const r=hit.getBoundingClientRect(),v=Math.max(0,Math.min(100,Math.round(100*(r.bottom-e.clientY)/r.height)));
@@ -918,36 +924,47 @@ function wireWahArt(id){
   if(!active)return;
   e.preventDefault();e.stopPropagation();
   if(moved)pushKnob(id,'PEDAL POS');
-  else{const r=hit.getBoundingClientRect(),upper=(e.clientY-r.top)<r.height/2;if(upper){if(!ST.on[id])toggle(id)}else if(ST.on[id])toggle(id)}
   active=false;
  });
  hit.addEventListener('pointercancel',()=>{active=false;moved=false});
+ if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
+}
+const KNOB_SWEEP=270*Math.PI/180,KNOB_DEAD_ZONE=.3;
+function knobAngle(dx,dy){return Math.atan2(dy,dx)}
+function knobAngleDelta(prev,cur){let d=cur-prev;while(d>Math.PI)d-=2*Math.PI;while(d<=-Math.PI)d+=2*Math.PI;return d}
+function knobPrecision(dist,radius){return radius<=0||dist<=2*radius?1:Math.max(.25,2*radius/dist)}
+function wireRotary(el,face,readValue,onPreview,onCommit){
+ let active=false,prev=0,current=0,changed=false;
+ const node=()=>typeof face==='function'?face():face;
+ const point=e=>{const r=node().getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy;return {dx,dy,dist:Math.hypot(dx,dy),radius:Math.min(r.width,r.height)/2}};
+ const finish=()=>{if(active&&changed)onCommit(current);active=false;changed=false};
+ el.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  if(node()!==el&&!(e.target.closest&&e.target.closest('svg')))return;
+  e.preventDefault();e.stopPropagation();active=true;changed=false;current=readValue();
+  const p=point(e);prev=knobAngle(p.dx,p.dy);
+  try{el.setPointerCapture(e.pointerId)}catch(_){}
+ });
+ el.addEventListener('pointermove',e=>{
+  if(!active)return;
+  const p=point(e);if(p.dist<KNOB_DEAD_ZONE*p.radius)return;
+  const a=knobAngle(p.dx,p.dy),delta=knobAngleDelta(prev,a);prev=a;
+  const next=Math.max(0,Math.min(100,Math.round(current+(delta/KNOB_SWEEP)*knobPrecision(p.dist,p.radius)*100)));
+  if(next!==current){current=next;changed=true;onPreview(current)}
+ });
+ el.addEventListener('pointerup',e=>{e.preventDefault();e.stopPropagation();finish()});
+ el.addEventListener('pointercancel',finish);
 }
 function wireArtControls(id){
  const stage=document.querySelector('.pedal-art');if(!stage)return;
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
-  let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.artKnob;
-  const angle=e=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;return Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI};
-  const upd=v=>{
+  const k=el.dataset.artKnob;
+  wireRotary(el,el,()=>val(id,k),v=>{
    ST.val[id+':'+k]=v;
    const label=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.textContent.trim().startsWith(k+' '));
    if(label)label.innerHTML=esc(k)+' <b>'+v+'</b>';
-   stage.dataset.pedalId=id;renderPedalRotors(stage,stage.querySelector('img'));pushKnobT(id,k);
-  };
-  el.addEventListener('pointerdown',e=>{
-   e.preventDefault();e.stopPropagation();act=true;lastAngle=angle(e);accum=0;startValue=val(id,k);
-   if(el.setPointerCapture)el.setPointerCapture(e.pointerId);
-  });
-  el.addEventListener('pointermove',e=>{
-   if(!act)return;
-   let now=angle(e),delta=now-lastAngle;
-   if(delta>180)delta-=360;if(delta< -180)delta+=360;
-   lastAngle=now;accum+=delta;
-   const v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/270))));
-   if(v!==val(id,k))upd(v);
-  });
-  el.addEventListener('pointerup',e=>{e.stopPropagation();if(act)pushKnob(id,k);act=false});
-  el.addEventListener('pointercancel',()=>act=false);
+   stage.dataset.pedalId=id;renderPedalRotors(stage,stage.querySelector('img'));
+  },()=>pushKnob(id,k));
  });
  const foot=stage.querySelector('[data-art-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
@@ -990,24 +1007,25 @@ function detailView(){
  const artFile=realArtFile||genericArt?.file||null;
  const isPedalArt=!!artFile&&b.cat!=='PRA';
  const artLayoutRef=genericArt?.layout||null;
- const eq=id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?eqReferenceArtHtml('BOSS EQ-20 Graphic Equalizer.png','BOSS EQ-20 · referência visual')+stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'&&ART_BY_EFFECT[c.name]?stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?artPreviewHtml(id,c)+stompHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on,realArtFile):['REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const eq=id==='FX1'&&c.name==='CHORUS'?rackHtml(id,c,knobs,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?eqReferenceArtHtml('BOSS EQ-20 Graphic Equalizer.png','BOSS EQ-20 · referência visual')+stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'&&ART_BY_EFFECT[c.name]?stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?artPreviewHtml(id,c)+stompHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on,realArtFile):['REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
  ${l?`<div class="dd"><button class="arrow" onclick="step(-1)">${arrowSvg('M15 6l-6 6 6 6')}</button><button class="sel" onclick="ST.open=!ST.open;render()"><span style="flex:1;font-weight:800;letter-spacing:.06em;font-size:18px">${c.name}</span><span class="lbl">${l.length} tipos ▾</span></button><button class="arrow" onclick="step(1)">${arrowSvg('M9 6l6 6-6 6')}</button></div>
  <div class="strip" id="strip">${l.map((t,i)=>`<button class="chip ${i===ST.type[id]?'on':''}" onclick="setType(${i})">${t.name}</button>`).join('')}</div>`:''}
  ${fxModelSelectorHtml(id,c)}
- ${artFile&&(b.cat==='PRA'||isPedalArt)&&id!=='DLY'?'':artPreviewHtml(id,c)}${eq}
+ ${artFile&&(b.cat==='PRA'||isPedalArt)&&id!=='DLY'&&!(id==='FX1'&&c.name==='CHORUS')?'':artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
  if(id==='PDL')wireWahArt(id);
  if(artFile&&(b.cat==='PRA'||isPedalArt))wireArtControls(id);
- document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.k;
-  const face=()=>el.querySelector('svg')||el;
-  const angle=e=>{const r=face().getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI};
-  const upd=v=>{ST.val[id+':'+k]=v;el.querySelector('span').textContent=v;el.querySelector('svg').outerHTML=knobSvg(v,el.dataset.fg,+el.dataset.sz,el.dataset.st);pushKnobT(id,k)};
-  el.addEventListener('pointerdown',e=>{e.preventDefault();act=true;lastAngle=angle(e);accum=0;startValue=val(id,k);el.setPointerCapture(e.pointerId)});
-  el.addEventListener('pointermove',e=>{if(!act)return;let now=angle(e),delta=now-lastAngle;if(delta>180)delta-=360;if(delta< -180)delta+=360;lastAngle=now;accum+=delta;const v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/270))));if(v!==val(id,k))upd(v)});
-  el.addEventListener('pointerup',()=>{if(act)pushKnob(id,k);act=false});el.addEventListener('pointercancel',()=>act=false)});
+ document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{
+  const k=el.dataset.k,face=()=>el.querySelector('svg')||el;
+  wireRotary(el,face,()=>val(id,k),v=>{
+   ST.val[id+':'+k]=v;
+   const out=el.querySelector('span');if(out)out.textContent=v;
+   const pointer=el.querySelector('svg g');if(pointer)pointer.setAttribute('transform','rotate('+(-135+270*v/100)+' 38 38)');
+  },()=>pushKnob(id,k));
+ });
  document.querySelectorAll('.fader').forEach(el=>{const k=el.dataset.k,ft=el.querySelector('.ft');
   const set=e=>{const r=ft.getBoundingClientRect(),v=Math.max(0,Math.min(100,Math.round(100*(r.bottom-e.clientY)/r.height)));ST.val[id+':'+k]=v;el.querySelector('i').style.bottom=v+'%';const out=el.querySelector('span');if(out)out.textContent=v;pushKnobT(id,k)};
   let act=false;ft.addEventListener('pointerdown',e=>{act=true;ft.setPointerCapture(e.pointerId);set(e)});ft.addEventListener('pointermove',e=>{if(act)set(e)});ft.addEventListener('pointerup',()=>{if(act)pushKnob(id,k);act=false})});
