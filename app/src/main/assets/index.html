@@ -198,8 +198,8 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 @media(prefers-reduced-motion:reduce){.expression-art .expression-platform,.expression-art .expression-light-rail:after{transition:none}}
 .faders .fader span{font:700 10px ui-monospace,monospace;color:var(--mut);margin-top:2px}
 
-.expression-art{width:100%;max-width:420px;margin:12px auto 0;position:relative;perspective:900px;overflow:visible;border:1px solid #30363d;border-radius:16px;background:#090b0d;box-shadow:0 12px 26px rgba(0,0,0,.45);touch-action:pan-y}
-.expression-art img{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none}
+.expression-art{width:100%;max-width:420px;aspect-ratio:.72;height:auto;max-height:590px;margin:12px auto 0;position:relative;perspective:900px;overflow:hidden;border:1px solid #30363d;border-radius:16px;background:#090b0d;box-shadow:0 12px 26px rgba(0,0,0,.45);touch-action:pan-y}
+.expression-art img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none}
 .expression-art .expression-base{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='white' d='M0 0h100v100H0z'/%3E%3Cpath fill='black' d='M6 3H94L99 78 90 88H10L1 78Z'/%3E%3C/svg%3E");mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='white' d='M0 0h100v100H0z'/%3E%3Cpath fill='black' d='M6 3H94L99 78 90 88H10L1 78Z'/%3E%3C/svg%3E");-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat}
 .expression-platform{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 82%;transform:perspective(900px) rotateX(var(--pedal-angle,0deg));clip-path:polygon(6% 3%,94% 3%,99% 78%,90% 88%,10% 88%,1% 78%);will-change:transform;pointer-events:none}
 .expression-hit{position:absolute;left:8%;right:8%;top:2%;bottom:21%;z-index:4;touch-action:none;cursor:grab}
@@ -1021,7 +1021,7 @@ function detailView(){
  ${l?`<div class="dd"><button class="arrow" onclick="step(-1)">${arrowSvg('M15 6l-6 6 6 6')}</button><button class="sel" onclick="ST.open=!ST.open;render()"><span style="flex:1;font-weight:800;letter-spacing:.06em;font-size:18px">${c.name}</span><span class="lbl">${l.length} tipos ▾</span></button><button class="arrow" onclick="step(1)">${arrowSvg('M9 6l6 6-6 6')}</button></div>
  <div class="strip" id="strip">${l.map((t,i)=>`<button class="chip ${i===ST.type[id]?'on':''}" onclick="setType(${i})">${t.name}</button>`).join('')}</div>`:''}
  ${fxModelSelectorHtml(id,c)}
- ${artFile&&(b.cat==='PRA'||isPedalArt)&&id!=='DLY'&&!(id==='FX1'&&c.name==='CHORUS')?'':artPreviewHtml(id,c)}${eq}
+ ${artFile&&(b.cat==='PRA'||isPedalArt)&&id!=='DLY'?'':artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
  if(id==='PDL'||id==='FV')wireExpressionArt(id);
  if(artFile&&(b.cat==='PRA'||isPedalArt))wireArtControls(id);
