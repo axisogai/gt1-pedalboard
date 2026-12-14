@@ -56,6 +56,7 @@ Os arquivos abaixo estão versionados, mas sua presença no diretório não sign
 | Arquivo de imagem | Referência confirmada | Tipo/posição no GT1 Pedalboard | Observação |
 |---|---|---|---|
 | `BOSS CS-3 vetorial.png` | BOSS CS-3 | COMPRESSOR → modelo BOSS | Os quatro controles correspondem a Sustain, Attack, Tone e Level; manter os parâmetros nativos do bloco. |
+| `boss gt100.png` | BOSS GT-100 | SUB DELAY, TONE MODIFY, GUITAR SIM, AC.GTR SIM; COMPRESSOR → HI-BAND, LIGHT, FAT, MILD e STEREO | Representação visual compartilhada; não altera os nomes nem os parâmetros nativos dos efeitos. |
 | `BOSS GE-7 Equalizer.png` | BOSS GE-7 | GRAPHIC EQ | Apresentação especial do equalizador. |
 | `BOSS EQ-20 Graphic Equalizer.png` | BOSS EQ-20 | PARA.EQ | Referência visual; não substituir nem renomear os parâmetros nativos. |
 | `Shin-ei - Uni-Vibe vectorial.png` | Shin-ei Uni-Vibe | UNI-V | Referência visual integrada ao tipo nativo. |
