@@ -17,6 +17,8 @@ jobs:
         run: node app/src/test/knob-calibration.test.cjs
       - name: Validar sintaxe JavaScript da interface WebView
         run: node -e "const fs=require('node:fs');const vm=require('node:vm');const html=fs.readFileSync('app/src/main/assets/index.html','utf8');const scripts=[...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m=>m[1]);if(!scripts.length)throw new Error('Nenhum script inline encontrado');scripts.forEach((code,i)=>new vm.Script(code,{filename:'index.html:inline-'+i}));console.log('JavaScript inline válido ('+scripts.length+' bloco(s))')"
+      - name: Validar sintaxe JavaScript do calibrador de arte
+        run: node -e "const fs=require('node:fs');const vm=require('node:vm');const html=fs.readFileSync('app/src/main/assets/knob-calibrator.html','utf8');const scripts=[...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m=>m[1]);if(!scripts.length)throw new Error('Nenhum script encontrado no calibrador');scripts.forEach((code,i)=>new vm.Script(code,{filename:'knob-calibrator.html:inline-'+i}));console.log('JavaScript do calibrador válido')"
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - name: Preparar Android SDK (já vem na imagem do runner)
