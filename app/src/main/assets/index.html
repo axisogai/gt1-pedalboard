@@ -539,8 +539,7 @@ function chainView(){
  ST.order.forEach((id,i)=>{const b=B[id],on=ST.on[id],el=document.createElement('div'),p=pos(i);
   el.className='tile'+(on?'':' off');el.dataset.id=id;
   el.style.gridColumn=1+2*p.k;el.style.gridRow=1+2*p.r;
-  // A cadeia usa miniaturas SVG leves. A arte vetorial original é carregada
-  // somente na tela de edição, evitando a sobreposição/ghosting na transição.
+  // A cadeia usa a arte local do equipamento; SVG é apenas fallback sem imagem.
   const iconHtml=chainEquipmentThumbHtml(id);
   el.innerHTML=`<i class="ac" style="background:${midCol(id)}"></i><span class="n">${i+1}</span><div class="ic">${iconHtml}</div><div class="l">${b.n}</div><div class="t">${cur(id).name}</div><span class="led" data-led="1"><i style="background:${on?'#4cdc7a':'#3a3f46'};box-shadow:${on?'0 0 8px #4cdc7a':'none'}"></i></span><div class="st">${on?'ON':'OFF'}</div>`;
   attachTile(el);c.appendChild(el)})}
