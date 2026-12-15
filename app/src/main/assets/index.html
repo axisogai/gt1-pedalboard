@@ -1133,5 +1133,6 @@ function sheetView(){let el=document.getElementById('sheet');if(!el){el=document
  const nl=el.querySelector('.shl');if(nl)nl.scrollTop=top}
 function render(){ST.view==='chain'?chainView():detailView();if(ST.sheet)sheetView()}
 render();
+window.addEventListener('pageshow',e=>{if(!e.persisted)return;ART_DATA_CACHE.clear();ART_CALIBRATION_CACHE.clear();ART_PATCH_COLOR_CACHE.clear();ART_BOUNDS_CACHE.clear();render()});
 setTimeout(()=>{window.onShared&&window.onShared();hasA&&refreshDevs(false)},80);
 </script></body></html>
