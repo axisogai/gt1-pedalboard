@@ -197,24 +197,20 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 @media(prefers-reduced-motion:reduce){.expression-art .expression-platform,.expression-art .expression-light-rail:after{transition:none}}
 .faders .fader span{font:700 10px ui-monospace,monospace;color:var(--mut);margin-top:2px}
 
-.expression-art{width:100%;max-width:360px;aspect-ratio:.56;height:auto;max-height:640px;margin:12px auto 0;position:relative;perspective:1200px;overflow:visible;border:1px solid #30363d;border-radius:16px;background:#090b0d;box-shadow:0 12px 26px rgba(0,0,0,.45);touch-action:pan-y}
-.expression-art .expression-platform{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;transform-origin:50% 90%;transform:perspective(1200px) rotateX(var(--pedal-angle,0deg));clip-path:none!important;will-change:transform;pointer-events:none}
-/* The entire original pedal image is kept as one layer; no base duplicate or polygon mask. */
-.expression-art .expression-base{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='white' d='M0 0h100v100H0z'/%3E%3Cpath fill='black' d='M6 3H94L99 78 90 88H10L1 78Z'/%3E%3C/svg%3E");mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='white' d='M0 0h100v100H0z'/%3E%3Cpath fill='black' d='M6 3H94L99 78 90 88H10L1 78Z'/%3E%3C/svg%3E");-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat}
-
-.expression-hit{position:absolute;left:8%;right:8%;top:2%;bottom:21%;z-index:4;touch-action:none;cursor:grab}
-.expression-position{position:absolute;right:8%;bottom:5%;z-index:5;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.68);color:#fff;font:700 12px ui-monospace,monospace;pointer-events:none}
-.expression-art.has-footswitch .expression-hit{bottom:21%}
-.expression-foot{position:absolute;left:8%;right:8%;bottom:0;height:20%;z-index:6;border:0!important;border-radius:0!important;padding:0!important;background:transparent!important;touch-action:manipulation}
-/* Wah/expressão: a carcaça e a base permanecem imóveis; somente a plataforma superior gira. */
-.expression-art .expression-base{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;z-index:1;mask:none!important;-webkit-mask:none!important;clip-path:none!important;transform:none!important;pointer-events:none}
-.expression-art .expression-platform{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;z-index:2;clip-path:polygon(5% 2%,95% 2%,100% 72%,91% 81%,9% 81%,0 72%)!important;transform-origin:50% 79%;transform:perspective(1200px) rotateX(var(--pedal-angle,0deg));transition:transform 140ms cubic-bezier(.2,.75,.25,1);will-change:transform;pointer-events:none}
-.expression-art .expression-light-rail{z-index:3}
-.expression-art .expression-hit{z-index:4}
-.expression-art .expression-position{z-index:5}
-.expression-art .expression-foot{z-index:6}
+/* Pedal wah/expressão em duas regiões reais: plataforma móvel e chassis fixo. */
+.expression-art{width:100%;max-width:360px;aspect-ratio:848/1200;height:auto;max-height:640px;margin:12px auto 0;position:relative;perspective:1200px;overflow:visible;border:0;border-radius:12px;background:transparent;box-shadow:none;touch-action:pan-y}
+.expression-art .expression-base,.expression-art .expression-platform{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.expression-art .expression-base{z-index:1;transform:none!important;clip-path:polygon(0 7%,29% 7%,29% 95%,71% 95%,71% 7%,100% 7%,100% 100%,0 100%)!important;mask:none!important;-webkit-mask:none!important}
+.expression-art .expression-platform{z-index:2;clip-path:polygon(29% 7%,71% 7%,71% 95%,29% 95%)!important;transform-origin:50% 95%;transform:perspective(1200px) rotateX(var(--pedal-angle,0deg));transition:transform 140ms cubic-bezier(.2,.75,.25,1);will-change:transform}
 .expression-art.is-moving .expression-platform{transition:none}
-@media(prefers-reduced-motion:reduce){.expression-art .expression-platform{transition:none}}
+.expression-art .expression-hit{position:absolute;left:25%;right:25%;top:7%;bottom:21%;z-index:4;touch-action:none;cursor:grab}
+.expression-art.has-footswitch .expression-hit{bottom:21%}
+.expression-art .expression-foot{position:absolute;left:8%;right:8%;bottom:0;height:20%;z-index:6;border:0!important;border-radius:0!important;padding:0!important;background:transparent!important;touch-action:manipulation}
+.expression-art .expression-light-rail{position:absolute;z-index:3;left:4.2%;top:13%;bottom:24%;width:5px;border-radius:8px;background:linear-gradient(180deg,rgba(100,190,255,.08),rgba(100,190,255,.18));box-shadow:0 0 5px rgba(70,190,255,.24);pointer-events:none;overflow:visible}
+.expression-art .expression-light-rail:after{content:"";position:absolute;left:-2px;bottom:0;width:9px;height:calc(var(--pedal-level,50)*1%);border-radius:8px;background:linear-gradient(180deg,#d9fbff 0%,#65dfff 35%,#168dff 100%);box-shadow:0 0 5px #69dfff,0 0 12px rgba(45,175,255,.95),0 0 22px rgba(45,175,255,.55);transition:height 100ms linear}
+.expression-art .expression-position{position:absolute;right:8%;bottom:5%;z-index:5;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.68);color:#fff;font:700 12px ui-monospace,monospace;pointer-events:none}
+.expression-art.is-moving .expression-platform{transition:none}
+@media(prefers-reduced-motion:reduce){.expression-art .expression-platform,.expression-art .expression-light-rail:after{transition:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="mxChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#cfd4da"/><stop offset=".46" stop-color="#6b7078"/><stop offset=".5" stop-color="#2a2d31"/><stop offset=".56" stop-color="#8e949c"/><stop offset=".82" stop-color="#e3e6ea"/><stop offset="1" stop-color="#8a9098"/></linearGradient>
