@@ -21,7 +21,7 @@ header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12p
 </div>
 <div class="toolbar"><button id="update" class="primary">Aplicar campos</button><button id="zero">Zerar bakedDeg</button></div>
 <label class="muted">JSON exportado</label><textarea id="output" class="export" spellcheck="false"></textarea>
-<div class="toolbar"><button id="copy">Copiar JSON</button><button id="download" class="primary">Baixar .knobs.json</button></div>
+<div class="toolbar"><button id="copy">Copiar JSON</button><button id="download" class="primary">Baixar .knobs.json</button><button id="saveApp">Salvar no app</button></div><div id="status" class="muted" aria-live="polite"></div>
 <div class="muted">O centro e o raio são medidos na imagem original. O raio é uma fração da largura, não do tamanho exibido na tela.</div>
 </section></div>
 <script>
@@ -36,7 +36,7 @@ function addKnob(cx=.5,cy=.5){knobs.push({cx,cy,r:.06,bakedDeg:0,match:'',strict
 function update(){if(selected<0)return;const k=knobs[selected];['cx','cy','r','bakedDeg'].forEach(id=>k[id]=Number($(id).value));k.match=$('match').value;k.strict=$('strict').checked;refreshList()}
 function pos(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}}
 $('imageFile').onchange=e=>{const f=e.target.files[0];if(!f)return;imageName=f.name;const url=URL.createObjectURL(f);image=new Image();image.onload=()=>{knobs=[];selected=-1;fit();refreshList();URL.revokeObjectURL(url)};image.src=url};
-$('jsonFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);knobs=d.knobs||[];imageName=d.image||imageName;selected=knobs.length?0:-1;if(selected>=0)select(selected);else refreshList()}catch(err){alert('JSON inválido: '+err.message)}};reader.readAsText(f)};
+$('jsonFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);knobs=(d.knobs||[]).map(k=>Object.assign({},k,{bakedDeg:k.bakedDeg===undefined?(k.baked||0):k.bakedDeg}));imageName=d.image||imageName;selected=knobs.length?0:-1;if(selected>=0)select(selected);else refreshList()}catch(err){alert('JSON inválido: '+err.message)}};reader.readAsText(f)};
 canvas.addEventListener('pointerdown',e=>{if(!image)return;const p=pos(e),x=p.x*displayW,y=p.y*displayH;let best=-1,dist=Infinity;knobs.forEach((k,i)=>{const d=Math.hypot(x-k.cx*displayW,y-k.cy*displayH);if(d<Math.max(18,k.r*image.width*scale)&&d<dist){best=i;dist=d}});if(best<0){addKnob(p.x,p.y);best=selected}else select(best);drag=best;canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(drag<0)return;const p=pos(e);knobs[drag].cx=Math.max(0,Math.min(1,p.x));knobs[drag].cy=Math.max(0,Math.min(1,p.y));select(drag)});
 canvas.addEventListener('pointerup',()=>drag=-1);canvas.addEventListener('pointercancel',()=>drag=-1);
@@ -44,5 +44,10 @@ canvas.addEventListener('wheel',e=>{if(selected<0||!image)return;e.preventDefaul
 $('add').onclick=()=>addKnob();$('remove').onclick=()=>{if(selected<0)return;knobs.splice(selected,1);selected=knobs.length?Math.min(selected,knobs.length-1):-1;if(selected>=0)select(selected);else refreshList()};
 $('update').onclick=update;$('zero').onclick=()=>{if(selected>=0){knobs[selected].bakedDeg=0;select(selected)}};$('copy').onclick=()=>{$('output').select();document.execCommand('copy')};
 $('download').onclick=()=>{exportJson();const blob=new Blob([$('output').value],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=imageName.replace(/\.(png|webp)$/i,'.knobs.json');a.click();URL.revokeObjectURL(a.href)};
-window.addEventListener('resize',fit);draw();
+$('saveApp').onclick=()=>{if(!image){$('status').textContent='Carregue uma imagem antes de salvar.';return}exportJson();const name=imageName.replace(/\.(png|webp)$/i,'.knobs.json');try{const ok=window.Android&&Android.saveArtworkText?Android.saveArtworkText(name,$('output').value):false;$('status').textContent=ok?'Calibração salva no armazenamento local do GT1 Pedalboard: '+name:'Não foi possível salvar diretamente. Use Baixar .knobs.json e compartilhe o arquivo com o app.'}catch(e){$('status').textContent='Falha ao salvar: '+e.message}};
+function loadBundledImage(){
+ const params=new URLSearchParams(location.search),requested=params.get('image');if(!requested||!window.Android||!Android.artworkDataUrl)return;
+ try{const src=Android.artworkDataUrl(requested);if(!src)return;imageName=requested;image=new Image();image.onload=()=>{fit();let data='';try{data=Android.artworkText(requested.replace(/\.(png|webp)$/i,'.knobs.json'))}catch(_){}if(data){try{const d=JSON.parse(data);knobs=(d.knobs||[]).map(k=>Object.assign({},k,{bakedDeg:k.bakedDeg===undefined?(k.baked||0):k.bakedDeg}));selected=knobs.length?0:-1}catch(_){knobs=[]}}if(selected>=0)select(selected);else refreshList();$('status').textContent='Imagem carregada do catálogo local: '+requested};image.src=src}catch(e){$('status').textContent='Não foi possível carregar a imagem local.'}
+}
+window.addEventListener('resize',fit);draw();loadBundledImage();
 </script></body></html>
