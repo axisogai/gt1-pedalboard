@@ -997,7 +997,7 @@ const PEDAL_MOTION_ART={
 };
 function expressionArtHtml(id,file,label,valueKey,withFoot,platformFile){
  const value=val(id,valueKey),src=artSource(file),platformSrc=platformFile?artSource(platformFile):src;
- const layered=!!platformFile,angle=((value-50)*(layered?-.10:-.08)).toFixed(1);
+ const layered=!!platformFile,angle=((value-50)*(layered?-.30:-.08)).toFixed(1);
  return '<div class="expression-art '+(withFoot?'has-footswitch ':'')+(layered?'layered-wah':'')+'" data-expression-id="'+id+'" data-expression-key="'+valueKey+'" style="--pedal-angle:'+angle+'deg;--pedal-level:'+value+'"><img class="expression-base" alt="'+esc(label)+' · base fixa" src="'+src+'"><img class="expression-platform" alt="" aria-hidden="true" src="'+platformSrc+'"><div class="expression-light-rail" aria-hidden="true"></div><div class="expression-hit" data-expression-hit="1" aria-label="Movimentar pedal de expressão"></div>'+(withFoot?'<button class="expression-foot" type="button" data-expression-foot="1" aria-label="Acionar footswitch na parte inferior do pedal"></button>':'')+'<div class="expression-position" data-expression-readout="1">'+value+'</div></div>';
 }
 function wahArtHtml(id,c,knobs,on){
@@ -1010,7 +1010,7 @@ function wireExpressionArt(id){
  const key=stage.dataset.expressionKey;let active=false,moved=false,startY=0,startX=0,lastY=0;
  const apply=v=>{
   v=Math.max(0,Math.min(100,Math.round(v)));ST.val[id+':'+key]=v;
-  stage.style.setProperty('--pedal-angle',((v-50)*(stage.classList.contains('layered-wah')?-.10:-.08)).toFixed(1)+'deg');
+  stage.style.setProperty('--pedal-angle',((v-50)*(stage.classList.contains('layered-wah')?-.30:-.08)).toFixed(1)+'deg');
   stage.style.setProperty('--pedal-level',String(v));
   stage.classList.add('is-moving');
   if(readout)readout.textContent=v;
