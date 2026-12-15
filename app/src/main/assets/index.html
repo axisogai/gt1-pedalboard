@@ -880,6 +880,9 @@ function renderPedalRotors(stage,img){
   ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*.94,0,Math.PI*2);ctx.clip();
   ctx.drawImage(img,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
  });
+ if(calibration&&Array.isArray(calibration.leds)&&stage.dataset.artOn==='false'){
+  calibration.leds.filter(led=>led.follows&&!led.draw).forEach(led=>{ctx.save();ctx.globalAlpha=1;ctx.fillStyle='#160b0b';ctx.beginPath();ctx.arc(left+led.cx*rw,top+led.cy*rh,led.r*rw,0,Math.PI*2);ctx.fill();ctx.restore()});
+ }
  ctx.globalAlpha=1;
 }
 function layoutPedalArt(img){
