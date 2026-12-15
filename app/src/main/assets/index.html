@@ -1118,7 +1118,7 @@ function wireEquipmentImageTheme(id){
    panel.dataset.imageThemeApplied='true';
   }catch(_){/* Se o navegador bloquear a leitura da imagem, mantém o tema original. */}
  };
- if(image.complete)apply();else image.addEventListener('load',apply,{once:true});
+ if(image.complete&&image.naturalWidth>0)apply();else image.addEventListener('load',apply,{once:true});
 }
 // ---------- visão de detalhe ----------
 function detailView(){
