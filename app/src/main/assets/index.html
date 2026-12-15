@@ -551,6 +551,9 @@ function chainEquipmentThumbHtml(id){
  let src='',label=c.ref||c.name||B[id].n;
  const match=preview.match(/<img[^>]*src="([^"]+)"[^>]*>/i);
  if(match)src=match[1];
+ // Wahs e expressão mantêm a mesma arte usada no editor, inclusive nos modelos sem referência própria.
+ if(!src&&id==='PDL'){src=artSource(ART_BY_REF[c.ref]||'boss wah 2.png');}
+ if(!src&&id==='FV'){src=artSource('boss expressao.png');}
  if(!src&&B[id].cat!=='PRA'){
   const generic=genericArtFor(id,B[id],c,knobsOf(id)||[]);
   if(generic){src=artSource(generic.file);label=generic.label||label;}
