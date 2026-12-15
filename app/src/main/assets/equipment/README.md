@@ -73,7 +73,8 @@ Os arquivos abaixo estão versionados, mas sua presença no diretório não sign
 | `boss expressao.png` | Pedal de expressão BOSS | FV | Arte original preservada; a interface anima a inclinação do pedal conforme a posição visual arrastada, sem criar parâmetro SysEx novo. |
 | `boss os2_nobg.png` | BOSS OS-2 | NATURAL OD, WARM OD, CRUNCH, MID BOOST e CLEAN BST | Os cinco tipos e seus parâmetros nativos permanecem distintos. |
 | `rangemaster.png` | Dallas Rangemaster Treble Booster | OD → TREBLE BST | Referência visual exclusiva do TREBLE BST; não altera os parâmetros nativos. |
-| `boss amp.png` | Amplificador BOSS genérico | NATRL CLN, FULL RANGE, COMBO CRUNCH, STACK CRUNCH, HiGAIN STACK, POWER DRIVE, EXTREME LEAD, CORE METAL, JC CLEAN e BG LEAD | Arte genérica; não atribuir modelo real específico a esses tipos. |
+| `boss stack 4x2.png` | Stack BOSS 4x2 | STACK CRUNCH e HiGAIN STACK | Referência visual exclusiva desses dois tipos; controles e parâmetros nativos permanecem inalterados. |
+| `boss amp.png` | Amplificador BOSS genérico | NATRL CLN, FULL RANGE, COMBO CRUNCH, POWER DRIVE, EXTREME LEAD, CORE METAL, JC CLEAN e BG LEAD | Arte genérica; não atribuir modelo real específico a esses tipos. |
 
 A referência visual do SLICER é o **BOSS SL-20** (Loop Station). O asset anteriormente nomeado `boss sl2_nobg.png` foi renomeado para `boss sl20_nobg.png` conforme identificação do usuário. O nome do arquivo e a referência visual não criam um bloco SLICER fictício na cadeia nativa da GT-1.
 
