@@ -555,6 +555,11 @@ function chainEquipmentThumbHtml(id){
  let src='',label=c.ref||c.name||B[id].n;
  const match=preview.match(/<img[^>]*src="([^"]+)"[^>]*>/i);
  if(match)src=match[1];
+ // STACK CRUNCH e HiGAIN STACK usam a mesma arte específica também na cadeia;
+ // não deixar a miniatura cair no BOSS amp genérico usado pelos demais preamps.
+ if(id==='PRA'&&['STACK CRUNCH','HiGAIN STACK'].includes(c.name)){
+  src=artSource('boss stack 4x2.png');label='BOSS stack 4x2 · '+c.name;
+ }
  // Wahs e expressão mantêm a mesma arte usada no editor, inclusive nos modelos sem referência própria.
  if(!src&&id==='PDL'){src=artSource(ART_BY_REF[c.ref]||'boss wah 2.png');}
  if(!src&&id==='FV'){src=artSource('boss expressao.png');}
