@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-require('../knob-calibration.js');
+require('../main/assets/knob-calibration.js');
 const K=global.GT1KnobCalibration;
 assert.equal(K.knobRotation(0),-135);
 assert.equal(K.knobRotation(50),0);
