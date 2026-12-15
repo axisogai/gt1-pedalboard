@@ -843,8 +843,10 @@ function renderPedalRotors(stage,img){
  hits.forEach((el,i)=>{
   const p=positions[i];if(!p)return;
   const rs=p[2],rd=rs*scale*(p[5]||1);
-  const sx=x0+((p[3]===undefined?p[0]:p[3])/100)*bw,sy=y0+((p[4]===undefined?p[1]:p[4])/100)*bh;
-  const cx=sw/2+(p[0]/100-.5)*visW,cy=sh/2+(p[1]/100-.5)*visH;
+  const sx=calibration?(p[3]/100)*img.naturalWidth:x0+((p[3]===undefined?p[0]:p[3])/100)*bw;
+  const sy=calibration?(p[4]/100)*img.naturalHeight:y0+((p[4]===undefined?p[1]:p[1])/100)*bh;
+  const cx=calibration?left+(p[0]/100)*rw:sw/2+(p[0]/100-.5)*visW;
+  const cy=calibration?top+(p[1]/100)*rh:sh/2+(p[1]/100-.5)*visH;
   // Reconstrói o fundo sob o knob amostrando o anel externo na mesma direção
   // de cada pixel. Isso preserva gradientes e transparência, evitando o disco
   // de cor média que deixava o knob original visível como um halo.
@@ -903,14 +905,19 @@ function layoutPedalArt(img){
  img.style.left=(sw/2-(x0+bw/2)*scale)+'px';img.style.top=(sh/2-(y0+bh/2)*scale)+'px';
  const bx=sw/2,by=sh/2,visW=bw*scale,visH=bh*scale;
  const place=(el,p)=>{if(!el||!p)return;el.style.left=(bx+(p[0]/100-.5)*visW)+'px';el.style.top=(by+(p[1]/100-.5)*visH)+'px'};
- const calibration=stage._knobCalibration||null;
+ let calibration=stage._knobCalibration||null;
+ if(!calibration&&stage.dataset.artCalibration){try{calibration=JSON.parse(decodeURIComponent(stage.dataset.artCalibration));stage._knobCalibration=calibration}catch(_){}}
+ const left=parseFloat(img.style.left)||0,top=parseFloat(img.style.top)||0,rw=parseFloat(img.style.width)||0,rh=parseFloat(img.style.height)||0;
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length,calibration,img.naturalWidth);
- hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const diameter=Math.max(30,Math.min(66,p[2]*2*scale*(p[5]||1)));el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
- const ledEl=stage.querySelector('.art-led');if(cfg.led){place(ledEl,cfg.led);if(ledEl)ledEl.style.display='block'}else if(ledEl)ledEl.style.display='none';
+ hits.forEach((el,i)=>{const p=positions[i];if(p){if(calibration){el.style.left=(left+p[0]/100*rw)+'px';el.style.top=(top+p[1]/100*rh)+'px'}else place(el,p);const diameter=Math.max(30,Math.min(66,p[2]*2*scale*(p[5]||1)));el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
+ const ledEl=stage.querySelector('.art-led');
+ if(calibration&&calibration.leds&&calibration.leds.length){const led=calibration.leds[0];if(led.draw){ledEl.style.left=(left+led.cx*rw)+'px';ledEl.style.top=(top+led.cy*rh)+'px';ledEl.style.width=(led.r*rw*2)+'px';ledEl.style.height=(led.r*rw*2)+'px';ledEl.style.background=led.color||'#ff3030';ledEl.style.display='block';ledEl.classList.toggle('is-on',!led.follows||stage.dataset.artOn!=='false')}else ledEl.style.display='none'}
+ else if(cfg.led){place(ledEl,cfg.led);if(ledEl)ledEl.style.display='block'}else if(ledEl)ledEl.style.display='none';
  const missingConfig=stage.dataset.artMissingConfig?JSON.parse(decodeURIComponent(stage.dataset.artMissingConfig)):[];
  stage.querySelectorAll('.art-knob-missing').forEach((el,i)=>{const k=missingConfig[i];if(k){el.style.left=(left+k.cx*rw)+'px';el.style.top=(top+k.cy*rh)+'px'}});
  const foot=stage.querySelector('.art-foot-hit');
- if(foot&&(ref.startsWith('BOSS ')||ref.startsWith('GEN_BOSS_'))){
+ if(calibration&&calibration.toggle&&foot){const t=calibration.toggle;foot.style.left=(left+(t.x+t.w/2)*rw)+'px';foot.style.top=(top+(t.y+t.h/2)*rh)+'px';foot.style.width=(t.w*rw)+'px';foot.style.height=(t.h*rh)+'px';foot.style.borderRadius='12px'}
+ else if(foot&&(ref.startsWith('BOSS ')||ref.startsWith('GEN_BOSS_'))){
   // Toda a área preta inferior do pedal BOSS funciona como acionamento.
   foot.style.left='50%';foot.style.top='77%';foot.style.width='88%';foot.style.height='42%';foot.style.borderRadius='14px';
  }else place(foot,cfg.foot||[50,84]);
@@ -930,13 +937,14 @@ function pedalArtHtml(id,c,knobs,on,file,layoutRef){
  const hot=artKnobs.map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'"'+(calibrated?' data-art-cal-index="'+positions[i].index+'"':'')+' role="slider" aria-label="'+esc(artLabel(k))+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+val(id,k)+'" data-testid="knob_'+esc(k.toLowerCase().replace(/[^a-z0-9]+/g,'_'))+'" title="'+esc(artLabel(k))+'"></button>').join('');
  const values='<div class="art-knob-values">'+artKnobs.map(k=>'<span>'+esc(artLabel(k))+' <b>'+val(id,k)+'</b></span>').join('')+'</div>';
  const missingKnobs=calibrated?calibration.knobs.filter((k,i)=>binding.mapped[i]===null):[];
- const missing=missingKnobs.length?'<div class="art-knob-missing-list">'+missingKnobs.map(()=>'<span aria-hidden="true">×</span>').join('')+'</div>':'';
+ const missing=missingKnobs.map((k,i)=>'<span class="art-knob-x art-knob-missing" data-art-missing="'+i+'" aria-hidden="true">×</span>').join('');
  const stageCalibration=calibration?Object.assign({},calibration,{knobs:calibrated?calibrated.map(x=>x.cfg):calibration.knobs}):null;
  const led='<i class="art-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>';
  const label=artRef.startsWith('GEN_')?'<div class="generic-effect-name">'+esc(c.name||c.ref||'EFEITO')+'</div>':'';
  const extra=knobs.filter(k=>!artKnobs.includes(k));
  const extraControls=extra.length?'<div class="knobs" style="grid-template-columns:repeat('+Math.min(3,extra.length)+',minmax(0,1fr));max-width:520px;margin:12px auto 0">'+extra.map(k=>knobHtml(id,k,skin(id)[2],52,skin(id)[4])).join('')+'</div>':'';
- return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'" data-art-on="'+(on?'true':'false')+'"'+(stageCalibration?' data-art-calibration="'+esc(encodeURIComponent(JSON.stringify(stageCalibration)))+'"':'')+(missingKnobs.length?' data-art-missing-config="'+esc(encodeURIComponent(JSON.stringify(missingKnobs)))+'"':'')+'><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+missing+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div>'+values+extraControls+'</div>';
+ const calibrator='<div style="text-align:center;margin:8px auto"><button class="rk" type="button" onclick="location.href=\'knob-calibrator.html\'">Calibrar imagem dos knobs</button></div>';
+ return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'" data-art-on="'+(on?'true':'false')+'"'+(stageCalibration?' data-art-calibration="'+esc(encodeURIComponent(JSON.stringify(stageCalibration)))+'"':'')+(missingKnobs.length?' data-art-missing-config="'+esc(encodeURIComponent(JSON.stringify(missingKnobs)))+'"':'')+'><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+missing+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div>'+values+missing+calibrator+extraControls+'</div>';
 }
 function eqReferenceArtHtml(file,label,secondary){return '<div class="eq-reference-art"><img src="'+artSource(file)+'" alt="'+esc(label)+'" loading="lazy">'+(secondary?'<div class="eq-reference-secondary"><img src="'+artSource(secondary.file)+'" alt="'+esc(secondary.label)+'" loading="lazy"></div>':'')+'<small>'+esc(label)+'</small></div>';}
 function graphicEqHtml(id,knobs,on){
