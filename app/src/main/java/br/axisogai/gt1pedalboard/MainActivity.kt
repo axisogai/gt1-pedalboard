@@ -228,7 +228,7 @@ class MainActivity : Activity() {
             } catch (_: Exception) { "" }
         }
         @JavascriptInterface fun artworkText(name: String): String {
-            val safe = name.substringAfterLast('/').substringAfterLast('\\\\')
+            val safe = name.substringAfterLast('/').substringAfterLast('\\')
             if (!safe.lowercase().endsWith(".json") || safe.startsWith(".")) return ""
             return try {
                 val local = File(File(filesDir, "equipment"), safe)
