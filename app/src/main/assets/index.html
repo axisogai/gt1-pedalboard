@@ -580,7 +580,7 @@ function knobSvg(v,fg,sz,st){sz=sz||72;const K=KCOL[st||'b'];const a=-135+270*v/
  <circle cx="38" cy="38" r="20.5" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
  <circle cx="38" cy="38" r="14" fill="${K.fill}"/><circle cx="38" cy="38" r="14" fill="none" stroke="#000" stroke-opacity=".4"/>
  <g transform="rotate(${a} 38 38)"><rect x="36.4" y="14" width="3.2" height="16" rx="1.6" fill="${K.ptr}"/></g></svg>`}
-const knobHtml=(id,k,fg,sz,st)=>{const shown=(['BLUE BOX','BLUES OD'].includes(cur(id).name)&&k==='LEVEL')?'OUTPUT':k;return `<div class="knob" data-k="${k}" data-fg="${fg}" data-sz="${sz}" data-st="${st}">${knobSvg(val(id,k),fg,sz,st)}<b>${esc(shown)}</b><span>${val(id,k)}</span></div>`};
+const knobHtml=(id,k,fg,sz,st)=>{const shown=(['BLUE BOX','BLUES OD'].includes(cur(id).name)&&k==='LEVEL')?'OUTPUT':k;return `<div class="knob" data-k="${k}" data-fg="${fg}" data-sz="${sz}" data-st="${st}" role="slider" tabindex="0" aria-label="${esc(shown)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${val(id,k)}" data-testid="knob_${esc(k.toLowerCase().replace(/[^a-z0-9]+/g,'_'))}">${knobSvg(val(id,k),fg,sz,st)}<b>${esc(shown)}</b><span>${val(id,k)}</span></div>`};
 const led=on=>`<i class="led2" style="background:${on?'#ff3b2f':'#3a1a18'};box-shadow:${on?'0 0 10px #ff3b2f,0 0 2px #fff inset':'none'}"></i>`;
 // [cor1, cor2, tinta, formato, estilo do knob, faixa de rótulo]
 const SK={
@@ -833,7 +833,7 @@ function renderPedalRotors(stage,img){
  const cw=Math.round(sw*dpr),ch=Math.round(sh*dpr);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
  const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,sw,sh);
  const left=parseFloat(img.style.left)||0,top=parseFloat(img.style.top)||0,rw=parseFloat(img.style.width)||0,rh=parseFloat(img.style.height)||0;
- ctx.globalAlpha=stage.dataset.artOn==='false'?.55:1;ctx.drawImage(img,left,top,rw,rh);ctx.globalAlpha=1;
+ ctx.globalAlpha=stage.dataset.artOn==='false'?.55:1;ctx.drawImage(img,left,top,rw,rh);
  const ref=stage.dataset.artRef||'',bounds=ART_BOUNDS_CACHE.get(ref+'|'+img.naturalWidth+'x'+img.naturalHeight)||[0,0,img.naturalWidth,img.naturalHeight];
  const [x0,y0,x1,y1]=bounds,bw=x1-x0,bh=y1-y0,scale=Math.min(sw*.88/bw,sh*.90/bh),visW=bw*scale,visH=bh*scale;
  let calibration=stage._knobCalibration||null;
@@ -880,6 +880,7 @@ function renderPedalRotors(stage,img){
   ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*.94,0,Math.PI*2);ctx.clip();
   ctx.drawImage(img,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
  });
+ ctx.globalAlpha=1;
 }
 function layoutPedalArt(img){
  const stage=img.parentElement;if(!stage||!img.naturalWidth||!img.naturalHeight)return;
@@ -1083,6 +1084,7 @@ function detailView(){
  if(artFile&&(b.cat==='PRA'||isPedalArt))wireArtControls(id);
  document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{
   const k=el.dataset.k,face=()=>el.querySelector('svg')||el;
+  el.addEventListener('keydown',e=>{let next=val(id,k);if(e.key==='ArrowUp'||e.key==='ArrowRight')next=Math.min(100,next+1);else if(e.key==='ArrowDown'||e.key==='ArrowLeft')next=Math.max(0,next-1);else if(e.key==='Home')next=0;else if(e.key==='End')next=100;else return;e.preventDefault();ST.val[id+':'+k]=next;el.setAttribute('aria-valuenow',String(next));const out=el.querySelector('span');if(out)out.textContent=next;const pointer=el.querySelector('svg g');if(pointer)pointer.setAttribute('transform','rotate('+(-135+270*next/100)+' 38 38)');pushKnob(id,k)});
   wireRotary(el,face,()=>val(id,k),v=>{
    ST.val[id+':'+k]=v;
    const out=el.querySelector('span');if(out)out.textContent=v;
