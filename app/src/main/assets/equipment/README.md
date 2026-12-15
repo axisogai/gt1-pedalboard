@@ -73,6 +73,15 @@ Os arquivos abaixo estão versionados, mas sua presença no diretório não sign
 | `boss os2_nobg.png` | BOSS OS-2 | NATURAL OD, WARM OD, CRUNCH, MID BOOST, CLEAN BST e TREBLE BST | Os seis tipos e seus parâmetros nativos permanecem distintos. |
 | `boss amp.png` | Amplificador BOSS genérico | NATRL CLN, FULL RANGE, COMBO CRUNCH, STACK CRUNCH, HiGAIN STACK, POWER DRIVE, EXTREME LEAD, CORE METAL, JC CLEAN e BG LEAD | Arte genérica; não atribuir modelo real específico a esses tipos. |
 
+### Associações adicionais de imagens confirmadas
+
+| Arquivo | Efeito/tipo GT-1 | Aplicação |
+|---|---|---|
+| `boss gt100.png` | COMPRESSOR: HI-BAND, LIGHT, FAT, MILD e STEREO | Referência visual genérica BOSS; BOSS CS-3, D-COMP e ORANGE mantêm suas imagens próprias. |
+| `boss gt100.png` | TONE MODIFY, GUITAR SIM, AC.GTR SIM e SUB DELAY | Referência visual BOSS GT-100, sem alterar parâmetros ou criar equivalência de algoritmo. |
+| `Leslie - 145 - vectoail.png` | ROTARY | Referência visual do alto-falante rotativo Leslie 145. |
+| `boss ch1.png` | CHORUS | Imagem BOSS CH-1 escolhida pelo usuário. |
+
 A referência visual do SLICER é o **BOSS SL-20** (Loop Station). O asset anteriormente nomeado `boss sl2_nobg.png` foi renomeado para `boss sl20_nobg.png` conforme identificação do usuário. O nome do arquivo e a referência visual não criam um bloco SLICER fictício na cadeia nativa da GT-1.
 
 A matriz de referência foi atualizada em 13/12/2026 e prevalece sobre as pendências históricas desta seção. PS-5, CH-1, DM-2 e a representação autorizada do RE-201 já possuem arquivos no catálogo. Para DELAY TAPE, manter o nome Roland RE-201 como referência e usar `Roland - RE-101 Space Echo vectorial.png` como representação visual autorizada. A presença de um arquivo não autoriza criar um novo tipo de efeito nem alterar os parâmetros nativos.
