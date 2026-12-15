@@ -209,12 +209,13 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .expression-art{width:100%;max-width:360px;aspect-ratio:848/1200;height:auto;max-height:640px;margin:12px auto 0;position:relative;perspective:1200px;overflow:visible;border:0;border-radius:12px;background:transparent;box-shadow:none;touch-action:pan-y}
 .expression-art .expression-base,.expression-art .expression-platform{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
 .expression-art .expression-base{z-index:1;transform:none!important;clip-path:polygon(0 7%,24% 7%,24% 95%,76% 95%,76% 7%,100% 7%,100% 100%,0 100%)!important;mask:none!important;-webkit-mask:none!important}
+.expression-art .expression-base.expression-single{clip-path:none!important;mask:none!important;-webkit-mask:none!important}
 .expression-art .expression-platform{z-index:2;clip-path:polygon(24% 7%,76% 7%,76% 95%,24% 95%)!important;transform-origin:50% 95%;transform:perspective(1200px) rotateX(var(--pedal-angle,0deg));transition:transform 140ms cubic-bezier(.2,.75,.25,1);will-change:transform}
 /* Wahs com artes separadas: chassis fixo e plataforma superior móvel, no mesmo canvas transparente. */
 .expression-art.layered-wah{aspect-ratio:2/3;max-width:360px}
 .expression-art.layered-wah .expression-base{clip-path:none!important}
-.expression-art.layered-wah .expression-platform{inset:0 auto auto 0;width:100%;height:88%;clip-path:none!important;transform-origin:50% 92%;transform:perspective(1200px) rotateX(var(--pedal-angle,0deg)) scale(1.04,.97)}
-.expression-art.layered-wah[data-wah-model="rmc"] .expression-platform{transform:perspective(1200px) rotateX(var(--pedal-angle,0deg)) scale(1.08,.97)}
+.expression-art.layered-wah .expression-platform{inset:2% auto auto -6%;width:112%;height:80%;clip-path:none!important;transform-origin:50% 92%;transform:perspective(1200px) rotateX(var(--pedal-angle,0deg)) scale(1,.99)}
+.expression-art.layered-wah[data-wah-model="rmc"] .expression-platform{inset:2% auto auto -9%!important;width:118%!important;height:80%!important;transform:perspective(1200px) rotateX(var(--pedal-angle,0deg)) scale(1,.99)}
 /* A parte inferior do chassis fica à frente da plataforma para preservar logotipo, borda e footswitch. */
 .expression-art.layered-wah .expression-base-footer{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:3;clip-path:polygon(0 78%,100% 78%,100% 100%,0 100%);pointer-events:none}
 .expression-art.layered-wah .expression-base-footer{display:block}
@@ -1016,7 +1017,7 @@ const PEDAL_MOTION_ART={
 function expressionArtHtml(id,file,label,valueKey,withFoot,platformFile){
  const value=val(id,valueKey),src=artSource(file),layered=!!platformFile;
  const platformSrc=layered?artSource(platformFile):'';
- const angle=((value-50)*(layered?-.30:-.08)).toFixed(1);
+ const angle=((value-50)*(layered?-.12:-.08)).toFixed(1);
  const wahModel=layered?(file.toLowerCase().includes('cry baby')?'cry-baby':file.toLowerCase().includes('rmc')?'rmc':file.toLowerCase().includes('vox')?'vox':file.toLowerCase().includes('colorsound')?'colorsound':'generic-wah'):'';
  const layers=layered
   ?'<img class="expression-base" alt="'+esc(label)+' · base fixa" src="'+src+'"><img class="expression-platform" alt="" aria-hidden="true" src="'+platformSrc+'"><img class="expression-base-footer" alt="" aria-hidden="true" src="'+src+'">'
@@ -1033,7 +1034,7 @@ function wireExpressionArt(id){
  const key=stage.dataset.expressionKey;let active=false,moved=false,startY=0,startX=0,lastY=0;
  const apply=v=>{
   v=Math.max(0,Math.min(100,Math.round(v)));ST.val[id+':'+key]=v;
-  stage.style.setProperty('--pedal-angle',((v-50)*(stage.classList.contains('layered-wah')?-.30:-.08)).toFixed(1)+'deg');
+  stage.style.setProperty('--pedal-angle',((v-50)*(stage.classList.contains('layered-wah')?-.12:-.08)).toFixed(1)+'deg');
   stage.style.setProperty('--pedal-level',String(v));
   stage.classList.add('is-moving');
   if(readout)readout.textContent=v;
