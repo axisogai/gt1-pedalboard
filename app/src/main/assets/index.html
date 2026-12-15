@@ -213,7 +213,8 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 /* Wahs com artes separadas: chassis fixo e plataforma superior móvel, no mesmo canvas transparente. */
 .expression-art.layered-wah{aspect-ratio:2/3;max-width:360px}
 .expression-art.layered-wah .expression-base{clip-path:none!important}
-.expression-art.layered-wah .expression-platform{inset:0 auto auto 0;width:100%;height:88%;clip-path:none!important;transform-origin:50% 92%;transform:perspective(1200px) rotateX(var(--pedal-angle,0deg)) scale(.94,.97)}
+.expression-art.layered-wah .expression-platform{inset:0 auto auto 0;width:100%;height:88%;clip-path:none!important;transform-origin:50% 92%;transform:perspective(1200px) rotateX(var(--pedal-angle,0deg)) scale(1.04,.97)}
+.expression-art.layered-wah[data-wah-model="rmc"] .expression-platform{transform:perspective(1200px) rotateX(var(--pedal-angle,0deg)) scale(1.08,.97)}
 /* A parte inferior do chassis fica à frente da plataforma para preservar logotipo, borda e footswitch. */
 .expression-art.layered-wah .expression-base-footer{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:3;clip-path:polygon(0 78%,100% 78%,100% 100%,0 100%);pointer-events:none}
 .expression-art.layered-wah .expression-base-footer{display:block}
@@ -1011,10 +1012,14 @@ const PEDAL_MOTION_ART={
  'Colorsound':{base:'colorsound base.png',platform:'colorsound topo.png'}
 };
 function expressionArtHtml(id,file,label,valueKey,withFoot,platformFile){
- const value=val(id,valueKey),src=artSource(file),platformSrc=platformFile?artSource(platformFile):src;
- const layered=!!platformFile,angle=((value-50)*(layered?-.30:-.08)).toFixed(1);
+ const value=val(id,valueKey),src=artSource(file),layered=!!platformFile;
+ const platformSrc=layered?artSource(platformFile):'';
+ const angle=((value-50)*(layered?-.30:-.08)).toFixed(1);
  const wahModel=layered?(file.toLowerCase().includes('cry baby')?'cry-baby':file.toLowerCase().includes('rmc')?'rmc':file.toLowerCase().includes('vox')?'vox':file.toLowerCase().includes('colorsound')?'colorsound':'generic-wah'):'';
- return '<div class="expression-art '+(withFoot?'has-footswitch ':'')+(layered?'layered-wah':'')+'"'+(wahModel?' data-wah-model="'+wahModel+'"':'')+' data-expression-id="'+id+'" data-expression-key="'+valueKey+'" style="--pedal-angle:'+angle+'deg;--pedal-level:'+value+'"><img class="expression-base" alt="'+esc(label)+' · base fixa" src="'+src+'"><img class="expression-platform" alt="" aria-hidden="true" src="'+platformSrc+'"><img class="expression-base-footer" alt="" aria-hidden="true" src="'+src+'"><div class="expression-light-rail" aria-hidden="true"></div><div class="expression-hit" data-expression-hit="1" aria-label="Movimentar pedal de expressão"></div>'+(withFoot?'<button class="expression-foot" type="button" data-expression-foot="1" aria-label="Acionar footswitch na parte inferior do pedal"></button>':'')+'<div class="expression-position" data-expression-readout="1">'+value+'</div></div>';
+ const layers=layered
+  ?'<img class="expression-base" alt="'+esc(label)+' · base fixa" src="'+src+'"><img class="expression-platform" alt="" aria-hidden="true" src="'+platformSrc+'"><img class="expression-base-footer" alt="" aria-hidden="true" src="'+src+'">'
+  :'<img class="expression-base expression-single" alt="'+esc(label)+'" src="'+src+'">';
+ return '<div class="expression-art '+(withFoot?'has-footswitch ':'')+(layered?'layered-wah':'')+'"'+(wahModel?' data-wah-model="'+wahModel+'"':'')+' data-expression-id="'+id+'" data-expression-key="'+valueKey+'" style="--pedal-angle:'+angle+'deg;--pedal-level:'+value+'">'+layers+'<div class="expression-light-rail" aria-hidden="true"></div><div class="expression-hit" data-expression-hit="1" aria-label="Movimentar pedal de expressão"></div>'+(withFoot?'<button class="expression-foot" type="button" data-expression-foot="1" aria-label="Acionar footswitch na parte inferior do pedal"></button>':'')+'<div class="expression-position" data-expression-readout="1">'+value+'</div></div>';
 }
 function wahArtHtml(id,c,knobs,on){
  const rest=knobs.filter(k=>k!=='PEDAL POS'),pair=PEDAL_MOTION_ART[c.ref]||null,file=ART_BY_REF[c.ref]||'boss wah 2.png';
