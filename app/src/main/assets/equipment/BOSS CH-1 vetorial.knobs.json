@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "image": "BOSS CH-1 vetorial.png",
+  "knobs": [
+    {"cx":0.3717,"cy":0.2183,"r":0.0781,"bakedDeg":0,"match":"rate|time","strict":false},
+    {"cx":0.4989,"cy":0.2975,"r":0.058,"bakedDeg":0,"match":"depth|mix|level","strict":false},
+    {"cx":0.6283,"cy":0.2183,"r":0.0781,"bakedDeg":0,"match":"effect level|feedback","strict":false}
+  ],
+  "toggle": {"x":0.2656,"y":0.5933,"w":0.4688,"h":0.2233},
+  "leds": [{"cx":0.5011,"cy":0.1717,"r":0.0179,"color":"#FF3030","follows":true,"draw":false}]
+}
