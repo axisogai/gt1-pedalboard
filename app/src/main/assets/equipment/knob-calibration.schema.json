@@ -10,7 +10,8 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["cx", "cy", "r", "bakedDeg"],
+        "required": ["cx", "cy", "r"],
+        "anyOf": [{"required":["bakedDeg"]},{"required":["baked"]}],
         "properties": {
           "cx": {"type": "number", "minimum": 0, "maximum": 1},
           "cy": {"type": "number", "minimum": 0, "maximum": 1},
