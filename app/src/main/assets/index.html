@@ -207,7 +207,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .expression-art.has-footswitch .expression-hit{bottom:21%}
 .expression-foot{position:absolute;left:8%;right:8%;bottom:0;height:20%;z-index:6;border:0!important;border-radius:0!important;padding:0!important;background:transparent!important;touch-action:manipulation}
 /* Wah/expressão: a carcaça e a base permanecem imóveis; somente a plataforma superior gira. */
-.expression-art .expression-base{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;z-index:1;pointer-events:none}
+.expression-art .expression-base{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;z-index:1;mask:none!important;-webkit-mask:none!important;clip-path:none!important;transform:none!important;pointer-events:none}
 .expression-art .expression-platform{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;z-index:2;clip-path:polygon(5% 2%,95% 2%,100% 72%,91% 81%,9% 81%,0 72%)!important;transform-origin:50% 79%;transform:perspective(1200px) rotateX(var(--pedal-angle,0deg));transition:transform 140ms cubic-bezier(.2,.75,.25,1);will-change:transform;pointer-events:none}
 .expression-art .expression-light-rail{z-index:3}
 .expression-art .expression-hit{z-index:4}
