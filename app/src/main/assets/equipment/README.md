@@ -87,6 +87,23 @@ As associações acima são referências visuais propostas, não declarações d
 
 Os assets atuais de expressão (`boss expressao.png`) e wah (associações existentes em `ART_BY_REF`, com `boss wah 2.png` como fallback) permanecem inalterados. A interface aplica uma inclinação 3D suave à própria imagem durante o arraste vertical, inspirada no movimento de pedal da referência `https://editorgxai.com/img/en/th_expressao_anim.webp`. A posição visual de FV permanece local ao app; PDL continua usando o parâmetro nativo PEDAL POS já existente. Nenhum arquivo de imagem é substituído por GIF ou por arte externa.
 
+## Calibração de knobs gráficos
+
+Cada arte pode ter um arquivo `<nome-da-imagem>.knobs.json` na mesma pasta. O app procura esse arquivo automaticamente e mantém o layout antigo como fallback quando não há calibração.
+
+Exemplo: `boss ch1.png` → `boss ch1.knobs.json`.
+
+- `cx` e `cy`: centro do knob em frações da imagem original (0–1).
+- `r`: raio visual como fração da largura original.
+- `bakedDeg`: ângulo do ponteiro já desenhado na arte; também aceita a chave legada `baked`.
+- `match`: regex para ligar o knob ao nome do parâmetro; `strict: true` impede associação sequencial.
+- `srcCx`, `srcCy`, `srcR`: recorte de origem alternativo opcional.
+- `toggle`: retângulo em frações da imagem; `leds[]`: LEDs opcionais.
+
+O exemplo de formato está em `knob-calibration.example.json` e o contrato em `knob-calibration.schema.json`. Na tela de edição de um pedal com arte, o botão **Calibrar imagem dos knobs** abre `knob-calibrator.html`. A ferramenta permite carregar a imagem, criar e mover círculos, ajustar raio e ângulo e exportar o JSON. Para instalar calibrações no app, compartilhe o arquivo `.knobs.json` com o GT1 Pedalboard ou inclua-o junto com as imagens em um ZIP.
+
+Os parâmetros que não encontrarem knob na imagem permanecem como controles genéricos abaixo da arte. Knobs sem parâmetro recebem um `×` discreto. O gesto altera o estado visual local e envia MIDI/SysEx somente ao terminar ou cancelar; a releitura de preset/MIDI ressincroniza os valores.
+
 ## Regras de uso
 
 - Equipamentos reais só são associados a efeitos quando há correspondência funcional ou visual defensável.
