@@ -174,9 +174,9 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .art-knob-values span{font-size:10px;color:var(--mut);padding:4px 7px;border:1px solid #343a41;border-radius:6px;background:#15191d}
 .art-knob-values b{color:var(--txt);margin-left:4px}
 .amp-controls-only{margin-top:10px;padding:12px;border:1px solid #343a41;border-radius:14px;background:linear-gradient(180deg,#252a30,#111417)}
-/* DLY e amplificadores: identidade cromática extraída da imagem do equipamento. */
+/* Todos os painéis inferiores de equipamento compartilham a identidade cromática da arte e a tipografia DLY. */
 .equipment-control-panel{font-family:'Barlow Condensed',sans-serif!important;border:1px solid var(--equip-accent,#343a41)!important;background:linear-gradient(145deg,var(--equip-accent,#252a30),var(--equip-shadow,#111417))!important;color:var(--equip-ink,#e8eaed)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 20px rgba(0,0,0,.35)}
-.equipment-control-panel .nm,.equipment-control-panel .lbl,.equipment-control-panel .knob b,.equipment-control-panel .knob span,.equipment-control-panel .lamp span{font-family:'Barlow Condensed',sans-serif!important;font-style:normal!important;letter-spacing:.07em!important;color:var(--equip-ink,#e8eaed)!important}
+.equipment-control-panel .nm,.equipment-control-panel .lbl,.equipment-control-panel .knob b,.equipment-control-panel .knob span,.equipment-control-panel .lamp span,.equipment-control-panel .rk{font-family:'Barlow Condensed',sans-serif!important;font-style:normal!important;letter-spacing:.07em!important;color:var(--equip-ink,#e8eaed)!important}
 .equipment-control-panel .knob b{font-size:12px!important;font-weight:700!important}
 .equipment-control-panel .nm{font-size:22px!important;font-weight:800!important;text-transform:uppercase}
 .equipment-control-panel .lbl{font-size:12px!important;font-weight:700!important}
@@ -1126,9 +1126,9 @@ function artPreviewHtml(id,c){
 }
 // Extrai a cor predominante da arte local e aplica o mesmo acabamento ao quadro de controles.
 function wireEquipmentImageTheme(id){
- const isDelay=id==='DLY';
- const image=document.querySelector(isDelay?'.art-preview img':'.amp-art img');
- const panel=document.querySelector(isDelay?'.rack.equipment-control-panel':'.amp-controls-only.equipment-control-panel');
+ // Painéis inferiores compartilham o acabamento; a arte de referência fornece a cor.
+ const panel=document.querySelector('#app .equipment-control-panel');
+ const image=document.querySelector('#app .art-preview img, #app .amp-art img, #app .eq-reference-art img');
  if(!image||!panel)return;
  const apply=()=>{
   if(!image.naturalWidth||!image.naturalHeight)return;
@@ -1176,7 +1176,7 @@ function detailView(){
  ${artFile&&(b.cat==='PRA'||isPedalArt)&&id!=='DLY'?'':artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
  if(id==='PDL'||id==='FV')wireExpressionArt(id);
- if(id==='DLY'||id==='PRA')wireEquipmentImageTheme(id);
+ wireEquipmentImageTheme(id);
  if(artFile&&(b.cat==='PRA'||isPedalArt))wireArtControls(id);
  document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{
   const k=el.dataset.k,face=()=>el.querySelector('svg')||el;
