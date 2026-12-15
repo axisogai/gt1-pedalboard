@@ -541,9 +541,16 @@ function chainView(){
   el.style.gridColumn=1+2*p.k;el.style.gridRow=1+2*p.r;
   // A cadeia usa miniaturas SVG leves. A arte vetorial original é carregada
   // somente na tela de edição, evitando a sobreposição/ghosting na transição.
-  const iconHtml=miniSvg(id);
+  const iconHtml=chainEquipmentThumbHtml(id);
   el.innerHTML=`<i class="ac" style="background:${midCol(id)}"></i><span class="n">${i+1}</span><div class="ic">${iconHtml}</div><div class="l">${b.n}</div><div class="t">${cur(id).name}</div><span class="led" data-led="1"><i style="background:${on?'#4cdc7a':'#3a3f46'};box-shadow:${on?'0 0 8px #4cdc7a':'none'}"></i></span><div class="st">${on?'ON':'OFF'}</div>`;
   attachTile(el);c.appendChild(el)})}
+function chainEquipmentThumbHtml(id){
+ const c=cur(id),preview=artPreviewHtml(id,c);
+ // Reutiliza exatamente a referência local já definida para a tela de edição.
+ const match=preview.match(/<img[^>]*src="([^"]+)"[^>]*>/i);
+ if(match)return '<img loading="lazy" alt="'+esc(c.ref||c.name||B[id].n)+'" src="'+match[1]+'" onerror="this.replaceWith(document.createRange().createContextualFragment(miniSvg(\''+id+'\')))">';
+ return miniSvg(id);
+}
 function attachTile(el){let t=null,drag=false,sx=0,sy=0,moved=false;const c=$('#chain');
  const hit=(x,y,skip)=>[...c.children].find(k=>k!==skip&&(r=>x>r.left&&x<r.right&&y>r.top&&y<r.bottom)(k.getBoundingClientRect()));
  el.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;drag=false;moved=false;t=setTimeout(()=>{drag=true;el.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(_){};navigator.vibrate&&navigator.vibrate(15)},350)});
