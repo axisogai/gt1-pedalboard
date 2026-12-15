@@ -907,6 +907,8 @@ function layoutPedalArt(img){
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length,calibration,img.naturalWidth);
  hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const diameter=Math.max(30,Math.min(66,p[2]*2*scale*(p[5]||1)));el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
  const ledEl=stage.querySelector('.art-led');if(cfg.led){place(ledEl,cfg.led);if(ledEl)ledEl.style.display='block'}else if(ledEl)ledEl.style.display='none';
+ const missingConfig=stage.dataset.artMissingConfig?JSON.parse(decodeURIComponent(stage.dataset.artMissingConfig)):[];
+ stage.querySelectorAll('.art-knob-missing').forEach((el,i)=>{const k=missingConfig[i];if(k){el.style.left=(left+k.cx*rw)+'px';el.style.top=(top+k.cy*rh)+'px'}});
  const foot=stage.querySelector('.art-foot-hit');
  if(foot&&(ref.startsWith('BOSS ')||ref.startsWith('GEN_BOSS_'))){
   // Toda a área preta inferior do pedal BOSS funciona como acionamento.
@@ -927,12 +929,14 @@ function pedalArtHtml(id,c,knobs,on,file,layoutRef){
  const artLabel=k=>ref==='MXR Distortion+'?({'E.LEVEL':'OUTPUT','DRIVE':'DISTORTION'}[k]||k):(['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL'?'OUTPUT':k);
  const hot=artKnobs.map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'"'+(calibrated?' data-art-cal-index="'+positions[i].index+'"':'')+' role="slider" aria-label="'+esc(artLabel(k))+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+val(id,k)+'" data-testid="knob_'+esc(k.toLowerCase().replace(/[^a-z0-9]+/g,'_'))+'" title="'+esc(artLabel(k))+'"></button>').join('');
  const values='<div class="art-knob-values">'+artKnobs.map(k=>'<span>'+esc(artLabel(k))+' <b>'+val(id,k)+'</b></span>').join('')+'</div>';
- const missing=calibrated?calibration.knobs.map((k,i)=>({k,i})).filter(x=>binding.mapped[x.i]===null).map(x=>'<span class="art-knob-missing" data-art-missing="'+x.i+'" aria-hidden="true">×</span>').join(''):'';
+ const missingKnobs=calibrated?calibration.knobs.filter((k,i)=>binding.mapped[i]===null):[];
+ const missing=missingKnobs.length?'<div class="art-knob-missing-list">'+missingKnobs.map(()=>'<span aria-hidden="true">×</span>').join('')+'</div>':'';
+ const stageCalibration=calibration?Object.assign({},calibration,{knobs:calibrated?calibrated.map(x=>x.cfg):calibration.knobs}):null;
  const led='<i class="art-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>';
  const label=artRef.startsWith('GEN_')?'<div class="generic-effect-name">'+esc(c.name||c.ref||'EFEITO')+'</div>':'';
  const extra=knobs.filter(k=>!artKnobs.includes(k));
  const extraControls=extra.length?'<div class="knobs" style="grid-template-columns:repeat('+Math.min(3,extra.length)+',minmax(0,1fr));max-width:520px;margin:12px auto 0">'+extra.map(k=>knobHtml(id,k,skin(id)[2],52,skin(id)[4])).join('')+'</div>':'';
- return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'" data-art-on="'+(on?'true':'false')+'"'+(calibration?' data-art-calibration="'+esc(encodeURIComponent(JSON.stringify(calibration)))+'"':'')+'><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+missing+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div>'+values+extraControls+'</div>';
+ return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'" data-art-on="'+(on?'true':'false')+'"'+(stageCalibration?' data-art-calibration="'+esc(encodeURIComponent(JSON.stringify(stageCalibration)))+'"':'')+(missingKnobs.length?' data-art-missing-config="'+esc(encodeURIComponent(JSON.stringify(missingKnobs)))+'"':'')+'><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+missing+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div>'+values+extraControls+'</div>';
 }
 function eqReferenceArtHtml(file,label,secondary){return '<div class="eq-reference-art"><img src="'+artSource(file)+'" alt="'+esc(label)+'" loading="lazy">'+(secondary?'<div class="eq-reference-secondary"><img src="'+artSource(secondary.file)+'" alt="'+esc(secondary.label)+'" loading="lazy"></div>':'')+'<small>'+esc(label)+'</small></div>';}
 function graphicEqHtml(id,knobs,on){
@@ -1008,6 +1012,8 @@ function wireArtControls(id){
  stage.dataset.artOn=ST.on[id]?'true':'false';
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
   const k=el.dataset.artKnob;
+  el.tabIndex=0;
+  el.addEventListener('keydown',e=>{let next=val(id,k);if(e.key==='ArrowUp'||e.key==='ArrowRight')next=Math.min(100,next+1);else if(e.key==='ArrowDown'||e.key==='ArrowLeft')next=Math.max(0,next-1);else if(e.key==='Home')next=0;else if(e.key==='End')next=100;else return;e.preventDefault();ST.val[id+':'+k]=next;el.setAttribute('aria-valuenow',String(next));const label=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.textContent.trim().startsWith(k+' '));if(label)label.innerHTML=esc(k)+' <b>'+next+'</b>';renderPedalRotors(stage,stage.querySelector('img'));pushKnob(id,k)});
   wireRotary(el,el,()=>val(id,k),v=>{
    ST.val[id+':'+k]=v;
    const label=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.textContent.trim().startsWith(k+' '));
