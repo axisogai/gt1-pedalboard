@@ -844,7 +844,7 @@ function renderPedalRotors(stage,img){
   const p=positions[i];if(!p)return;
   const rs=p[2],rd=rs*scale*(p[5]||1);
   const sx=calibration?(p[3]/100)*img.naturalWidth:x0+((p[3]===undefined?p[0]:p[3])/100)*bw;
-  const sy=calibration?(p[4]/100)*img.naturalHeight:y0+((p[4]===undefined?p[1]:p[1])/100)*bh;
+  const sy=calibration?(p[4]/100)*img.naturalHeight:y0+((p[4]===undefined?p[1]:p[4])/100)*bh;
   const cx=calibration?left+(p[0]/100)*rw:sw/2+(p[0]/100-.5)*visW;
   const cy=calibration?top+(p[1]/100)*rh:sh/2+(p[1]/100-.5)*visH;
   // Reconstrói o fundo sob o knob amostrando o anel externo na mesma direção
