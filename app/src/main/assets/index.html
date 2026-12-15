@@ -977,7 +977,7 @@ function pedalArtHtml(id,c,knobs,on,file,layoutRef){
  const artOrder=ref==='MXR Distortion+'?['E.LEVEL','DRIVE']:knobs;
  const artKnobs=calibrated?calibrated.map(x=>knobs[x.param]):artOrder.filter(k=>knobs.includes(k)).slice(0,known);
  const positions=calibrated||artControlPositions(artRef,artKnobs.length);
- if(!positions.length)return artPreviewHtml(id,c)+stompHtml(id,c,knobs,on);
+ if(!positions.length&&!(calibration&&Array.isArray(calibration.leds)&&calibration.leds.length))return artPreviewHtml(id,c)+stompHtml(id,c,knobs,on);
  const artLabel=k=>ref==='MXR Distortion+'?({'E.LEVEL':'OUTPUT','DRIVE':'DISTORTION'}[k]||k):(['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL'?'OUTPUT':k);
  const hot=artKnobs.map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'"'+(calibrated?' data-art-cal-index="'+positions[i].index+'"':'')+' role="slider" aria-label="'+esc(artLabel(k))+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+val(id,k)+'" data-testid="knob_'+esc(k.toLowerCase().replace(/[^a-z0-9]+/g,'_'))+'" title="'+esc(artLabel(k))+'"></button>').join('');
  const values='<div class="art-knob-values">'+artKnobs.map(k=>'<span data-art-knob-value="'+esc(k)+'">'+esc(artLabel(k))+' <b>'+val(id,k)+'</b></span>').join('')+'</div>';
