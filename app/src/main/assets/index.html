@@ -655,7 +655,7 @@ const ART_BY_REF={
  'BOSS PH-3':'boss ph3_nobg.png','BOSS RV-6':'boss rv6_nobg.png','BOSS TE-2':'boss te2_nobg.png',
  'BOSS TR-2':'boss tr2_nobg.png','BOSS VB-2':'boss vb2_nobg.png','BOSS SL-20':'boss sl20_nobg.png','EHX Big Muff π':'EHX Big Muff vetorial.png',
  'Proco RAT':'Proco RAT vetorial.png','Marshall GUV’NOR':'Marshall GUVNOR vetorial.png','Ibanez TS-808':'Ibanez TS-808 vetorial.png',
- 'Fuzz Face':'Fuzz Face vetorial a.png','Octave fuzz':'Octave fuzz vetorial.png','Uni vibe':'Uni vibe vetorial.png',
+ 'Fuzz Face':'Fuzz Face vetorial a.png','Octave fuzz':'Tycobrahe - Octavia vectorial.png','Uni vibe':'Uni vibe vetorial.png',
  'Dan Armstrong Orange Squeezer':'Dan Armstrong Orange Squeezer vetorial.png','UREI 1178':'UREI 1178 vetorial.png',
  'dbx 160X':'dbx 160X vetorial.png','TERA ECHO':'TERA ECHO vetorial.png',
  'Roland JC-120':'Roland JC-120 vetorial.png','Fender Twin Reverb':'Fender Twin Reverb.png',
@@ -726,11 +726,11 @@ function genericArtFor(id,b,c,knobs){
 const PEDAL_LAYOUT={
  // Coordenadas percentuais relativas à área visível da imagem; raio em pixels da imagem-fonte.
  // Cada pedal tem geometria própria. Não usar fallback genérico.
- 'BOSS BD-2':{knobs:[[25.9,12.0,145],[72.7,12.0,145],[42.0,22.9,108]],led:[50,5],foot:[50,85]},
+ 'BOSS BD-2':{knobs:[[29.0,12.6,150],[76.5,12.6,150],[52.9,24.1,132]],led:[52.6,6.5],foot:[50,85]},
  'BOSS OD-1':{knobs:[[27.3,13.7,132],[72.9,13.7,132]],led:[50,6.8],foot:[50,84]},
- 'BOSS OD-2':{knobs:[[18.9,14.9,57],[39.6,14.9,57],[60.4,14.9,57],[81.1,14.9,57]],led:[50,6.5],foot:[50,85]},
+ 'BOSS OD-2':{knobs:[[15.3,16.5,57],[38.3,16.5,57],[61.3,16.5,57],[84.2,16.5,57]],led:[50,6.5],foot:[50,85]},
  'BOSS CS-3':{knobs:[[17.1,14.6,72],[39.0,14.6,72],[60.7,14.6,72],[82.8,14.6,72]],led:[50,6],foot:[50,84]},
- 'BOSS MT-2':{knobs:[[15.6,13.0,105],[38.9,13.0,88],[62.0,13.0,88],[85.3,13.0,105]],led:[50,5],foot:[50,85]},
+ 'BOSS MT-2':{knobs:[[15.6,16.2,115],[38.9,16.2,108],[62.0,16.2,108],[85.3,16.2,115]],led:[50,6.5],foot:[50,85]},
  'BOSS ML-2':{knobs:[[16,14,30],[39,14,30],[62,14,30],[85,14,30]],led:[50,5],foot:[50,85]},
  'BOSS DS-1':{knobs:[[28,13.5,31],[75,13.5,31],[52,22.5,28]],led:[50,5],foot:[50,85]},
  'BOSS NS-2':{knobs:[[29,15,33],[73,15,33]],led:[50,5],foot:[50,85]},
@@ -742,11 +742,11 @@ const PEDAL_LAYOUT={
  'BOSS TR-2':{knobs:[[30,11,39],[77,11,39],[53,19,35]],led:[50,4],foot:[50,85]},
  'BOSS VB-2':{knobs:[[20,15,28],[43,15,28],[66,15,28],[89,15,28]],led:[50,5],foot:[50,85]},
  'Ibanez TS-808':{knobs:[[25.5,12.3,109],[74.5,12.3,107],[50.0,25.4,109]],led:[50,5],foot:[50,80]},
- 'EHX Big Muff π':{knobs:[[19.2,17.5,62],[50.0,17.5,62],[80.2,17.5,62]],led:[50,33.5],foot:[50,63]},
- 'Marshall GUV’NOR':{knobs:[[17.0,15.0,78],[39.0,15.0,78],[62.0,15.0,78],[84.0,15.0,78]],led:[51,7.8],foot:[50,78]},
- 'Proco RAT':{knobs:[[19.3,27.3,58],[49.3,27.3,58],[79.2,27.3,58]],led:null,foot:[50,84]},
- 'Fuzz Face':{knobs:[[30.5,22.5,43],[70.0,22.5,43]],led:null,foot:[50,72]},
- 'Octave fuzz':{knobs:[[28.8,18.8,125],[71.2,18.8,125]],led:[50,70],foot:[50,84]},
+ 'EHX Big Muff π':{knobs:[[22.8,21.1,120],[50.2,21.1,120],[77.6,21.1,120]],led:[50,39.5],foot:[50,73]},
+ 'Marshall GUV’NOR':{knobs:[[17.2,12.5,90],[41.0,12.5,90],[64.3,12.5,90],[87.8,12.5,90]],led:[52.9,7.2],foot:[50,74]},
+ 'Proco RAT':{knobs:[[18.8,26.6,162],[49.2,26.6,162],[79.5,26.6,162]],led:null,foot:[50,72]},
+ 'Fuzz Face':{knobs:[[31.0,24.0,64],[70.0,24.0,64]],led:null,foot:[50,72]},
+ 'Octave fuzz':{knobs:[[25.0,14.5,125],[75.0,14.5,125]],led:null,foot:[50,72]},
  'Dan Armstrong Orange Squeezer':{knobs:[],led:null,foot:[25,20]}
 };
 function artKnownPositions(ref){return (PEDAL_LAYOUT[ref]||GENERIC_ART_LAYOUT[ref])?.knobs||[]}
@@ -824,6 +824,13 @@ function renderPedalRotors(stage,img){
 }
 function layoutPedalArt(img){
  const stage=img.parentElement;if(!stage||!img.naturalWidth||!img.naturalHeight)return;
+ // Recalibra as posições quando o painel muda de tamanho (rotação do celular/WebView).
+ if(!stage.dataset.artResizeBound){
+  stage.dataset.artResizeBound='1';
+  const relayout=()=>layoutPedalArt(img);
+  if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(relayout);observer.observe(stage);stage._artResizeObserver=observer}
+  else window.addEventListener('resize',relayout,{passive:true});
+ }
  const ref=stage.dataset.artRef||'',cfg=PEDAL_LAYOUT[ref]||GENERIC_ART_LAYOUT[ref]||{};stage.dataset.pedalId=stage.dataset.pedalId||'';
  let x0=0,y0=0,x1=img.naturalWidth,y1=img.naturalHeight;
  const boundsKey=ref+'|'+img.naturalWidth+'x'+img.naturalHeight;
