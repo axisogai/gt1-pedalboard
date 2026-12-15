@@ -100,7 +100,7 @@ Exemplo: `boss ch1.png` → `boss ch1.knobs.json`.
 - `srcCx`, `srcCy`, `srcR`: recorte de origem alternativo opcional.
 - `toggle`: retângulo em frações da imagem; `leds[]`: LEDs opcionais.
 
-O exemplo de formato está em `knob-calibration.example.json` e o contrato em `knob-calibration.schema.json`. Na tela de edição de um pedal com arte, o botão **Calibrar imagem dos knobs** abre `knob-calibrator.html`. A ferramenta permite carregar a imagem, criar e mover círculos, ajustar raio e ângulo e exportar o JSON. Para instalar calibrações no app, compartilhe o arquivo `.knobs.json` com o GT1 Pedalboard ou inclua-o junto com as imagens em um ZIP.
+O exemplo de formato está em `knob-calibration.example.json` e o contrato em `knob-calibration.schema.json`. Na tela de edição de um pedal com arte, o botão **Calibrar imagem dos knobs** abre `knob-calibrator.html` já com a imagem atual carregada. A ferramenta permite criar e mover círculos, ajustar raio e ângulo e exportar o JSON. Use **Salvar no app** para gravar a calibração diretamente no armazenamento local; também é possível baixar/compartilhar o `.knobs.json` ou incluí-lo junto com as imagens em um ZIP.
 
 Os parâmetros que não encontrarem knob na imagem permanecem como controles genéricos abaixo da arte. Knobs sem parâmetro recebem um `×` discreto. O gesto altera o estado visual local e envia MIDI/SysEx somente ao terminar ou cancelar; a releitura de preset/MIDI ressincroniza os valores.
 
