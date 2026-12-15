@@ -649,7 +649,7 @@ const ART_BY_EFFECT={
 };
 const ART_BY_REF={
  'BOSS BD-2':'BOSS BD-2 vetorial.png','BOSS OD-1':'BOSS OD-1 vetorial.png','BOSS OD-2':'BOSS OD-2 vetorial.png',
- 'BOSS CS-3':'BOSS CS-3 vetorial.png','MXR Dyna Comp':'MXR Dyna Comp vetorial.png','BOSS GE-7':'BOSS GE-7 Equalizer.png','BOSS DM-2':'Boss - DM2 vectorial.png','BOSS OS-2':'boss os2_nobg.png','BOSS amp':'boss amp.png','BOSS PS-6':'boss ps6_nobg.png','BOSS PS-5':'Boss ps5.png','BOSS CH-1':'Boss ch1.png','Shin-ei Uni-Vibe':'Shin-ei - Uni-Vibe vectorial.png','Cry Baby V2':'Arbiter - Cry Baby vetorial.png','RMC Real McCoy':'RMC - Real McCoy 1 vetorial.png','VOX V846':'Vox V846.png','Roland RE-201':'Roland - RE-101 Space Echo vectorial.png','BOSS MT-2':'BOSS MT-2 vetorial.png','BOSS ML-2':'boss ml2_nobg.png','BOSS DA-2':'boss da2_nobg.png',
+ 'BOSS CS-3':'BOSS CS-3 vetorial.png','MXR Dyna Comp':'MXR Dyna Comp vetorial.png','BOSS GE-7':'BOSS GE-7 Equalizer.png','BOSS DM-2':'Boss - DM2 vectorial.png','BOSS OS-2':'boss os2_nobg.png','BOSS amp':'boss amp.png','BOSS PS-6':'boss ps6_nobg.png','BOSS PS-5':'Boss ps5.png','BOSS CH-1':'boss ch1_transparent.png','Shin-ei Uni-Vibe':'Shin-ei - Uni-Vibe vectorial.png','Cry Baby V2':'Arbiter - Cry Baby vetorial.png','RMC Real McCoy':'RMC - Real McCoy 1 vetorial.png','VOX V846':'Vox V846.png','Roland RE-201':'Roland - RE-101 Space Echo vectorial.png','BOSS MT-2':'BOSS MT-2 vetorial.png','BOSS ML-2':'boss ml2_nobg.png','BOSS DA-2':'boss da2_nobg.png',
  'MXR Distortion+':'mxr distorion_nobg.png',
  'BOSS DS-1':'boss ds1_nobg.png','BOSS NS-2':'boss ns2_nobg.png','BOSS BF-3':'boss bf3_nobg.png','BOSS DD-7':'boss dd7_nobg.png',
  'BOSS PH-3':'boss ph3_nobg.png','BOSS RV-6':'boss rv6_nobg.png','BOSS TE-2':'boss te2_nobg.png',
@@ -728,9 +728,15 @@ const PEDAL_LAYOUT={
  // Cada pedal tem geometria própria. Não usar fallback genérico.
  'BOSS BD-2':{knobs:[[29.0,12.6,150],[76.5,12.6,150],[52.9,24.1,132]],led:[52.6,6.5],foot:[50,85]},
  'BOSS OD-1':{knobs:[[27.3,13.7,132],[72.9,13.7,132]],led:[50,6.8],foot:[50,84]},
+ 'BOSS OS-2':{knobs:[[15.1,16.6,44],[38.5,16.6,44],[61.9,16.6,44],[85.7,16.6,44]],led:[50,6.2],foot:[50,85]},
+ 'BOSS CH-1':{knobs:[[15.0,17.0,52],[38.5,17.0,52],[62.0,17.0,52],[85.0,17.0,52]],led:[50,6.5],foot:[50,85]},
+ 'BOSS PS-5':{knobs:[[15.0,17.8,48],[38.0,17.8,48],[62.0,17.8,48],[85.0,17.8,48]],led:[50,6.2],foot:[50,85]},
+ 'BOSS PS-6':{knobs:[[15.2,18.3,48],[38.3,18.3,48],[62.2,18.3,48],[85.2,18.3,48]],led:[50,6.8],foot:[50,85]},
  'BOSS OD-2':{knobs:[[15.3,16.5,57],[38.3,16.5,57],[61.3,16.5,57],[84.2,16.5,57]],led:[50,6.5],foot:[50,85]},
+ 'BOSS DM-2':{knobs:[[25.3,13.1,70],[75.7,13.1,70],[50.0,25.2,50]],led:[50,7.2],foot:[50,85]},
  'BOSS CS-3':{knobs:[[17.1,14.6,72],[39.0,14.6,72],[60.7,14.6,72],[82.8,14.6,72]],led:[50,6],foot:[50,84]},
  'BOSS MT-2':{knobs:[[15.6,16.2,115],[38.9,16.2,108],[62.0,16.2,108],[85.3,16.2,115]],led:[50,6.5],foot:[50,85]},
+ 'MXR Distortion+':{knobs:[[26.3,19.3,140],[66.6,19.3,140]],led:[46.3,58.0],foot:[50,72]},
  'BOSS ML-2':{knobs:[[16,14,30],[39,14,30],[62,14,30],[85,14,30]],led:[50,5],foot:[50,85]},
  'BOSS DS-1':{knobs:[[28,13.5,31],[75,13.5,31],[52,22.5,28]],led:[50,5],foot:[50,85]},
  'BOSS NS-2':{knobs:[[29,15,33],[73,15,33]],led:[50,5],foot:[50,85]},
@@ -739,6 +745,7 @@ const PEDAL_LAYOUT={
  'BOSS PH-3':{knobs:[[19,17,25],[41,17,25],[63,17,25],[85,17,25]],led:[50,7.5],foot:[50,85]},
  'BOSS RV-6':{knobs:[[18,18,30],[39,18,30],[60,18,30],[81,18,30]],led:[50,7.5],foot:[50,85]},
  'BOSS TE-2':{knobs:[[19,18,27],[41,18,27],[62,18,27],[84,18,27]],led:[50,5],foot:[50,85]},
+ 'Roland RE-201':{knobs:[[60.4,78.7,50],[70.0,78.7,50],[70.0,58.7,50],[79.8,78.7,50]],led:[11.5,42.0],foot:[50,96]},
  'BOSS TR-2':{knobs:[[30,11,39],[77,11,39],[53,19,35]],led:[50,4],foot:[50,85]},
  'BOSS VB-2':{knobs:[[20,15,28],[43,15,28],[66,15,28],[89,15,28]],led:[50,5],foot:[50,85]},
  'Ibanez TS-808':{knobs:[[25.5,12.3,109],[74.5,12.3,107],[50.0,25.4,109]],led:[50,5],foot:[50,80]},
