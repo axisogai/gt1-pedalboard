@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "GT1 Pedalboard knob calibration",
   "type": "object",
-  "required": ["version", "image", "knobs"],
+  "required": ["knobs"],
   "properties": {
     "version": {"const": 1},
     "image": {"type": "string"},
@@ -16,6 +16,7 @@
           "cy": {"type": "number", "minimum": 0, "maximum": 1},
           "r": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.5},
           "bakedDeg": {"type": "number"},
+          "baked": {"type": "number", "deprecated": true},
           "match": {"type": "string"},
           "strict": {"type": "boolean", "default": false},
           "srcCx": {"type": "number", "minimum": 0, "maximum": 1},
