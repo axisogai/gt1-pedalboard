@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>GT-1 Pedalboard</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Barlow+Condensed:wght@500;600;700&display=swap');
 :root{--bg:#0b0c0e;--panel:#16181b;--line:#2d3136;--txt:#e8eaed;--mut:#a3aab3;--acc:#ff6a2b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 body{margin:0;background:radial-gradient(120% 50% at 50% 0%,#23262b 0%,#0b0c0e 62%) no-repeat #0b0c0e;color:var(--txt);font:15px system-ui,sans-serif;min-height:100vh}
@@ -102,7 +102,13 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .fader .ft:before{content:"";position:absolute;left:11px;top:2px;bottom:2px;width:4px;border-radius:2px;background:#0b0c0e;box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.35)}
 .fader .ft i{position:absolute;left:1px;width:24px;height:14px;margin-bottom:-7px;border-radius:3px;background:linear-gradient(180deg,#f4f4f2,#9ea4ab 60%,#4a4f57);box-shadow:0 2px 3px rgba(0,0,0,.6)}
 .fader b{font-size:9px;margin-top:4px;text-align:center}
-.rack{position:relative;margin-top:12px;border-radius:6px;padding:12px 28px 12px;border:1px solid #000;overflow:hidden;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -6px 14px rgba(0,0,0,.4),0 8px 0 rgba(0,0,0,.5),0 24px 30px rgba(0,0,0,.6)}
+.rack{position:relative;margin-top:12px;border-radius:6px;padding:12px 28px 12px;border:1px solid var(--rack-accent,#000);overflow:hidden;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -6px 14px rgba(0,0,0,.4),0 8px 0 rgba(0,0,0,.5),0 24px 30px rgba(0,0,0,.6)}
+.rack .nm,.rack .knob b,.rack .lbl,.amp-controls-only .knob b,.amp-controls-only .lamp span{font-family:'Barlow Condensed','Outfit',sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.rack .rt{border-bottom-color:var(--rack-accent,#ffffff55)}
+.rack .knob b{font-size:13px;line-height:1.05}
+.rack .rb .lbl{font-size:13px}
+.amp-controls-only .knob b{font-size:13px;line-height:1.05}
+.amp-controls-only .lamp span{font-size:11px}
 .rack:before{border-radius:3px;inset:5px 20px}
 .rs{position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9aa0a8 45%,#2a2d32);box-shadow:0 1px 2px #000}
 .rs.a{left:7px;top:8px}.rs.b{right:7px;top:8px}.rs.c{left:7px;bottom:8px}.rs.d{right:7px;bottom:8px}
@@ -588,8 +594,8 @@ function eqHtml(id,c,knobs,on,s){return `<div class="stomp eq" style="background
  <div class="faders">${knobs.map(k=>`<div class="fader" data-k="${k}"><div class="ft"><i style="bottom:${val(id,k)}%"></i></div><b>${esc(k.replace(' Hz','').replace(' kHz','k'))}</b></div>`).join('')}</div>
  <button class="pad" onclick="toggle('${id}')" aria-label="Ligar ou desligar"><span class="rib"></span><span class="fsw">${FOOT}</span></button></div>`}
 // módulo de rack (delay, reverb, gate, volume)
-function rackHtml(id,c,knobs,on){const s=skin(id),ink=s[2],cols=knobs.length>4?3:2;
- return `<div class="rack" style="background:linear-gradient(180deg,${s[0]},${s[1]});color:${ink}"><i class="gl"></i>
+function rackHtml(id,c,knobs,on){const s=skin(id),ink=s[2],cols=knobs.length>4?3:2,accent=id==='DLY'?(c.color||s[0]):s[0],panelTop=id==='DLY'?`color-mix(in srgb,${accent} 58%,#171a1e)`:s[0],panelBottom=id==='DLY'?`color-mix(in srgb,${accent} 38%,#090b0d)`:s[1];
+ return `<div class="rack" style="--rack-accent:${accent};background:linear-gradient(180deg,${panelTop},${panelBottom});color:${id==='DLY'?'#f7f8fa':ink}"><i class="gl"></i>
  <span class="rs a"></span><span class="rs b"></span><span class="rs c"></span><span class="rs d"></span>
  <div class="rt"><span class="nm">${esc(c.cat||B[id].n)}</span><span class="rl">${led(on)}</span></div>
  <div class="knobs" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${knobs.map(k=>knobHtml(id,k,ink,64,s[4])).join('')}</div>
@@ -892,7 +898,7 @@ function graphicEqHtml(id,knobs,on){
 function ampArtHtml(id,c,knobs,on,file){
  const L=AMP[c.look]||AMP.black;
  const controls='<div class="aknobs">'+knobs.map(k=>knobHtml(id,k,L.ink,44,L.kn)).join('')+'</div>';
- return '<div class="art-device amp-art"><img alt="'+esc(c.ref||c.name)+'" src="'+artSource(file)+'"></div><div class="amp-controls-only">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
+ return '<div class="art-device amp-art"><img alt="'+esc(c.name||c.ref)+'" src="'+artSource(file)+'"></div><div class="amp-controls-only" style="background:linear-gradient(180deg,'+L.pan[0]+','+L.pan[2]+');border-color:'+L.pipe+';color:'+L.ink+'">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
 }
 function wahArtHtml(id,c,knobs,on){
  const rest=knobs.filter(k=>k!=='PEDAL POS');
@@ -997,7 +1003,7 @@ function detailView(){
  const id=ST.sel,b=B[id],l=list(id),c=cur(id),on=ST.on[id];
  const knobs=knobsOf(id)||[];
  let rows='';if(ST.open&&l)rows=`<div class="ddl" style="top:140px">${l.map((t,i)=>`<button class="${i===ST.type[id]?'on':''}" onclick="setType(${i})"><span>${t.name}</span><small>${t.cat||t.ref||''}</small></button>`).join('')}</div>`;
- const realArtFile=ART_BY_REF[c.ref||''];
+ const realArtFile=b.cat==='PRA'&&['STACK CRUNCH','HiGAIN STACK'].includes(c.name)?'boss stack 4x2.png':ART_BY_REF[c.ref||''];
  const hasModelArtwork=B[id].cat==='FX'&&['COMPRESSOR','LIMITER'].includes(c.name);
  const genericArt=!realArtFile&&!ART_BY_EFFECT[c.name]&&!hasModelArtwork&&b.cat!=='PRA'?genericArtFor(id,b,c,knobs):null;
  const artFile=realArtFile||genericArt?.file||null;
