@@ -797,7 +797,7 @@ function loadArtCalibration(file){
  let cfg=null;
  try{
   const json=hasA&&Android.artworkText?Android.artworkText(file.replace(/\.(png|webp)$/i,'.knobs.json')):'';
-  if(json){const parsed=JSON.parse(json),check=GT1KnobCalibration.validateCalibration(parsed,file);if(check.ok)cfg=parsed;else console.warn(check.error,file)}
+  if(json){const parsed=JSON.parse(json);parsed.version=parsed.version===undefined?1:parsed.version;parsed.knobs=parsed.knobs.map(k=>Object.assign({},k,{bakedDeg:k.bakedDeg===undefined?(k.baked===undefined?0:k.baked):k.bakedDeg}));const check=GT1KnobCalibration.validateCalibration(parsed,file);if(check.ok)cfg=parsed;else console.warn(check.error,file)}
  }catch(e){console.warn('Calibração inválida:',file,e)}
  ART_CALIBRATION_CACHE.set(file,cfg);return cfg;
 }
