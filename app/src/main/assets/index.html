@@ -681,6 +681,45 @@ const ART_BY_REF={
 };
 const PEDAL_ART_REFS=new Set(['BOSS BD-2','BOSS DA-2','BOSS OD-1','BOSS OD-2','BOSS CS-3','MXR Dyna Comp','BOSS GE-7','BOSS DM-2','BOSS OS-2','BOSS amp','BOSS PS-6','BOSS CH-1','Shin-ei Uni-Vibe','Cry Baby V2','RMC Real McCoy','VOX V846','BOSS MT-2','BOSS ML-2','BOSS DS-1','BOSS NS-2','BOSS BF-3','BOSS DD-7','BOSS PH-3','BOSS RV-6','BOSS TE-2','BOSS TR-2','BOSS VB-2','BOSS SL-20','EHX Big Muff π','Proco RAT','Marshall GUV’NOR','Ibanez TS-808','Fuzz Face','Octave fuzz','Uni vibe','Dan Armstrong Orange Squeezer','TERA ECHO']);
 const ART_DATA_CACHE=new Map();
+function blendHex(a,b,p){
+ const x=a.match(/[\da-f]{2}/gi)||['00','00','00'],y=b.match(/[\da-f]{2}/gi)||['00','00','00'];
+ return '#'+x.slice(0,3).map((v,i)=>Math.round(parseInt(v,16)*(1-p)+parseInt(y[i],16)*p).toString(16).padStart(2,'0')).join('');
+}
+function artworkDominantColor(img){
+ try{
+  const c=document.createElement('canvas');c.width=32;c.height=32;
+  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,32,32);
+  const d=x.getImageData(0,0,32,32).data,bins=new Map();
+  for(let i=0;i<d.length;i+=16){
+   const a=d[i+3];if(a<100)continue;
+   const r=d[i],g=d[i+1],b=d[i+2],hi=Math.max(r,g,b),lo=Math.min(r,g,b),sat=hi?((hi-lo)/hi):0;
+   const key=[r>>4,g>>4,b>>4].join(',');
+   bins.set(key,(bins.get(key)||0)+(.35+sat)*a/255);
+  }
+  let best='',score=0;for(const [k,v] of bins)if(v>score){best=k;score=v}
+  if(!best)return null;
+  const rgb=best.split(',').map(v=>Math.min(255,parseInt(v,10)*16+8));
+  return '#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');
+ }catch(_){return null}
+}
+function applyArtworkPanelAccent(img){
+ const accent=artworkDominantColor(img);if(!accent)return;
+ const rack=document.querySelector('#app .rack');
+ if(rack){
+  rack.style.setProperty('--rack-accent',accent);
+  rack.style.background='linear-gradient(180deg,'+blendHex(accent,'#171a1e',.58)+','+blendHex(accent,'#090b0d',.38)+')';
+  return;
+ }
+ const controls=img.closest('.amp-art')?.nextElementSibling;
+ if(controls?.classList.contains('amp-controls-only')){
+  const ink=(controls.style.color||'#f5f5f5').replace(/\s/g,'');
+  const darkInk=/^#(?:0[0-9a-f]|1[0-9a-f]|2[0-9a-f]|3[0-9a-f]|4[0-9a-f])/i.test(ink);
+  controls.style.background=darkInk
+   ?'linear-gradient(180deg,'+blendHex(accent,'#ffffff',.70)+','+blendHex(accent,'#ffffff',.48)+')'
+   :'linear-gradient(180deg,'+blendHex(accent,'#171a1e',.58)+','+blendHex(accent,'#090b0d',.38)+')';
+  controls.style.borderColor=accent;
+ }
+}
 function artSource(file){if(ART_DATA_CACHE.has(file))return ART_DATA_CACHE.get(file);let src='equipment/'+encodeURIComponent(file);if(hasA){try{const local=Android.artworkDataUrl(file);if(local){src=local;ART_DATA_CACHE.set(file,local)}}catch(e){}}return src}
 // Artes genéricas aprovadas: imagens reais sempre têm prioridade.
 const GENERIC_ART_LAYOUT={
