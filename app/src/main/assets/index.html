@@ -907,7 +907,7 @@ function layoutPedalArt(img){
  const place=(el,p)=>{if(!el||!p)return;el.style.left=(bx+(p[0]/100-.5)*visW)+'px';el.style.top=(by+(p[1]/100-.5)*visH)+'px'};
  let calibration=stage._knobCalibration||null;
  if(!calibration&&stage.dataset.artCalibration){try{calibration=JSON.parse(decodeURIComponent(stage.dataset.artCalibration));stage._knobCalibration=calibration}catch(_){}}
- const left=parseFloat(img.style.left)||0,top=parseFloat(img.style.top)||0,rw=parseFloat(img.style.width)||0,rh=parseFloat(img.style.height)||0;
+ const left=parseFloat(img.style.left)||0,top=parseFloat(img.style.top)||0;
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length,calibration,img.naturalWidth);
  hits.forEach((el,i)=>{const p=positions[i];if(p){if(calibration){el.style.left=(left+p[0]/100*rw)+'px';el.style.top=(top+p[1]/100*rh)+'px'}else place(el,p);const diameter=Math.max(30,Math.min(66,p[2]*2*scale*(p[5]||1)));el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
  const ledEl=stage.querySelector('.art-led');
