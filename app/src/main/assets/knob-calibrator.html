@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Calibrador de knobs · GT1 Pedalboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111318;color:#f2f3f5;font:14px system-ui,sans-serif;padding:14px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}h1{font-size:18px;margin:0}button,input,textarea{font:inherit}button{background:#303640;color:#fff;border:1px solid #586170;border-radius:8px;padding:9px 12px}button.primary{background:#176b4a;border-color:#299b6e}input,textarea{background:#1c2027;color:#fff;border:1px solid #454d59;border-radius:7px;padding:7px;min-width:0;width:100%}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:14px}.stage{background:#090a0d;border:1px solid #343a45;border-radius:12px;overflow:hidden;min-height:340px;display:flex;align-items:center;justify-content:center;position:relative}canvas{display:block;max-width:100%;max-height:72vh;touch-action:none}.panel{display:flex;flex-direction:column;gap:10px}.field{display:grid;grid-template-columns:1fr 1fr;gap:8px}.field label{font-size:11px;color:#aeb6c2}.field input{margin-top:3px}.knobrow{display:flex;align-items:center;gap:7px}.knobrow button{padding:5px 9px}.selected{border-color:#63dba7;background:#1d3029}.muted{color:#9aa3af;font-size:12px}.export{height:170px;font:12px ui-monospace,monospace}.toolbar{display:flex;gap:7px;flex-wrap:wrap}.warning{color:#ffcc80}.pill{border:1px solid #49515d;border-radius:99px;padding:3px 8px;font-size:11px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stage{min-height:260px}canvas{max-height:55vh}}
+</style></head><body>
+<header><button onclick="history.back()">‹ Voltar</button><h1>Calibrador de knobs</h1><span class="pill">GT1 Pedalboard · ferramenta local</span></header>
+<div class="toolbar" style="margin-bottom:12px"><label class="pill">Imagem PNG/WebP <input id="imageFile" type="file" accept="image/png,image/webp" style="width:auto;display:inline-block"></label><label class="pill">JSON existente <input id="jsonFile" type="file" accept="application/json,.json" style="width:auto;display:inline-block"></label><button id="add">+ Adicionar knob</button><button id="remove">Remover selecionado</button></div>
+<div class="layout"><div class="stage"><canvas id="view" width="900" height="1100"></canvas></div><section class="panel">
+<div id="empty" class="muted">Carregue uma imagem. Toque nela para criar um knob. Arraste o centro para reposicionar e use a roda do mouse/gesto de pinça não suportado para ajustar o raio; também é possível editar os campos.</div>
+<div id="knobList"></div><div class="field">
+<label>Centro X (0–1)<input id="cx" type="number" min="0" max="1" step=".0001"></label>
+<label>Centro Y (0–1)<input id="cy" type="number" min="0" max="1" step=".0001"></label>
+<label>Raio (fração da largura)<input id="r" type="number" min=".001" max=".5" step=".0001"></label>
+<label>Ângulo baked (graus)<input id="bakedDeg" type="number" step="1"></label>
+<label style="grid-column:1/-1">Correspondência (regex)<input id="match" placeholder="time|rate|repeat|delay"></label>
+<label style="display:flex;align-items:center;gap:8px"><input id="strict" type="checkbox" style="width:auto"> Correspondência estrita</label>
+</div>
+<div class="toolbar"><button id="update" class="primary">Aplicar campos</button><button id="zero">Zerar bakedDeg</button></div>
+<label class="muted">JSON exportado</label><textarea id="output" class="export" spellcheck="false"></textarea>
+<div class="toolbar"><button id="copy">Copiar JSON</button><button id="download" class="primary">Baixar .knobs.json</button></div>
+<div class="muted">O centro e o raio são medidos na imagem original. O raio é uma fração da largura, não do tamanho exibido na tela.</div>
+</section></div>
+<script>
+const canvas=document.getElementById('view'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+let image=null,imageName='pedal.png',knobs=[],selected=-1,drag=-1,scale=1,ox=0,oy=0,displayW=0,displayH=0;
+function fit(){if(!image)return;const maxW=Math.max(240,canvas.parentElement.clientWidth-24),maxH=Math.max(240,window.innerHeight*.68);scale=Math.min(maxW/image.width,maxH/image.height);displayW=image.width*scale;displayH=image.height*scale;canvas.width=Math.ceil(displayW);canvas.height=Math.ceil(displayH);canvas.style.width=displayW+'px';canvas.style.height=displayH+'px';draw()}
+function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);if(!image){ctx.fillStyle='#89919d';ctx.font='18px system-ui';ctx.fillText('Selecione uma imagem para começar',24,42);return}ctx.drawImage(image,0,0,displayW,displayH);knobs.forEach((k,i)=>{const x=k.cx*displayW,y=k.cy*displayH,r=k.r*image.width*scale;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.strokeStyle=i===selected?'#5dffb2':'#ffca55';ctx.lineWidth=i===selected?3:2;ctx.stroke();ctx.beginPath();ctx.moveTo(x-r,y);ctx.lineTo(x+r,y);ctx.moveTo(x,y-r);ctx.lineTo(x,y+r);ctx.stroke();ctx.fillStyle='#fff';ctx.font='12px system-ui';ctx.fillText(String(i+1),x+r+4,y-4)})}
+function exportJson(){const data={version:1,image:imageName,knobs:knobs.map(k=>({cx:+k.cx.toFixed(4),cy:+k.cy.toFixed(4),r:+k.r.toFixed(4),bakedDeg:+k.bakedDeg||0,match:k.match||'',strict:!!k.strict}))};$('output').value=JSON.stringify(data,null,2)}
+function refreshList(){const el=$('knobList');el.innerHTML='';knobs.forEach((k,i)=>{const b=document.createElement('button');b.className='knobrow '+(i===selected?'selected':'');b.textContent='Knob '+(i+1)+' · '+(k.match||'sem correspondência');b.onclick=()=>select(i);el.appendChild(b)});$('empty').style.display=knobs.length?'none':'block';exportJson();draw()}
+function select(i){selected=i;const k=knobs[i];if(k){['cx','cy','r','bakedDeg','match'].forEach(id=>$(id).value=k[id]??'');$('strict').checked=!!k.strict}refreshList()}
+function addKnob(cx=.5,cy=.5){knobs.push({cx,cy,r:.06,bakedDeg:0,match:'',strict:false});select(knobs.length-1)}
+function update(){if(selected<0)return;const k=knobs[selected];['cx','cy','r','bakedDeg'].forEach(id=>k[id]=Number($(id).value));k.match=$('match').value;k.strict=$('strict').checked;refreshList()}
+function pos(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}}
+$('imageFile').onchange=e=>{const f=e.target.files[0];if(!f)return;imageName=f.name;const url=URL.createObjectURL(f);image=new Image();image.onload=()=>{knobs=[];selected=-1;fit();refreshList();URL.revokeObjectURL(url)};image.src=url};
+$('jsonFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);knobs=d.knobs||[];imageName=d.image||imageName;selected=knobs.length?0:-1;if(selected>=0)select(selected);else refreshList()}catch(err){alert('JSON inválido: '+err.message)}};reader.readAsText(f)};
+canvas.addEventListener('pointerdown',e=>{if(!image)return;const p=pos(e),x=p.x*displayW,y=p.y*displayH;let best=-1,dist=Infinity;knobs.forEach((k,i)=>{const d=Math.hypot(x-k.cx*displayW,y-k.cy*displayH);if(d<Math.max(18,k.r*image.width*scale)&&d<dist){best=i;dist=d}});if(best<0){addKnob(p.x,p.y);best=selected}else select(best);drag=best;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(drag<0)return;const p=pos(e);knobs[drag].cx=Math.max(0,Math.min(1,p.x));knobs[drag].cy=Math.max(0,Math.min(1,p.y));select(drag)});
+canvas.addEventListener('pointerup',()=>drag=-1);canvas.addEventListener('pointercancel',()=>drag=-1);
+canvas.addEventListener('wheel',e=>{if(selected<0||!image)return;e.preventDefault();knobs[selected].r=Math.max(.005,Math.min(.5,knobs[selected].r+(e.deltaY<0?.002:-.002)));select(selected)},{passive:false});
+$('add').onclick=()=>addKnob();$('remove').onclick=()=>{if(selected<0)return;knobs.splice(selected,1);selected=knobs.length?Math.min(selected,knobs.length-1):-1;if(selected>=0)select(selected);else refreshList()};
+$('update').onclick=update;$('zero').onclick=()=>{if(selected>=0){knobs[selected].bakedDeg=0;select(selected)}};$('copy').onclick=()=>{$('output').select();document.execCommand('copy')};
+$('download').onclick=()=>{exportJson();const blob=new Blob([$('output').value],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=imageName.replace(/\.(png|webp)$/i,'.knobs.json');a.click();URL.revokeObjectURL(a.href)};
+window.addEventListener('resize',fit);draw();
+</script></body></html>
