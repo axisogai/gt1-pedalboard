@@ -5,7 +5,7 @@ const K=global.GT1KnobCalibration;
 assert.equal(K.knobRotation(0),-135);
 assert.equal(K.knobRotation(50),0);
 assert.equal(K.knobRotation(100),135);
-assert.equal(K.knobRotation(50,0,200,12),-12);
+assert.equal(K.knobRotation(50,0,200,12),-79.5);
 assert.ok(Math.abs(K.normalizeAngleDelta(179*Math.PI/180,-179*Math.PI/180)-2*Math.PI/180)<1e-10);
 assert.ok(Math.abs(K.normalizeAngleDelta(-179*Math.PI/180,179*Math.PI/180)+2*Math.PI/180)<1e-10);
 assert.equal(K.knobPrecision(0.2,1),0);
