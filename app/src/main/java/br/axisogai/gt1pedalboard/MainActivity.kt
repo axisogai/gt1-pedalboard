@@ -242,7 +242,7 @@ class MainActivity : Activity() {
             } catch (_: Exception) { "" }
         }
         @JavascriptInterface fun saveArtworkText(name: String, content: String): Boolean {
-            val safe = name.substringAfterLast('/').substringAfterLast('\\\\')
+            val safe = name.substringAfterLast('/').substringAfterLast('\\')
             if (!safe.lowercase().endsWith(".knobs.json") || safe.startsWith(".") || content.toByteArray(Charsets.UTF_8).size > 1_000_000) return false
             return try {
                 val json = JSONObject(content)
