@@ -1047,6 +1047,7 @@ function wireRotary(el,face,readValue,onPreview,onCommit){
 }
 function wireArtControls(id){
  const stage=document.querySelector('.pedal-art');if(!stage)return;
+ stage.dataset.pedalId=id;
  stage.dataset.artOn=ST.on[id]?'true':'false';
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
   const k=el.dataset.artKnob;
