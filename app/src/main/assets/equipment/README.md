@@ -119,3 +119,13 @@ A pasta também contém imagens vetoriais de pedais, amplificadores, equalizador
 
 | `boss dd7_nobg.png` | BOSS DD-7 | DLY → MODULATE | Representação visual do delay modulado. |
 | `boss dd6.png` | BOSS DD-6 | DLY → REVERSE | Representação visual do delay reverso. |
+
+## Auditoria visual e de consistência — 15/12/2026
+
+- Inventário do catálogo: 172 imagens PNG/WebP em `equipment/`.
+- Referências de arquivos de imagem encontradas no código: 118 nomes distintos; todos correspondem a arquivos existentes no catálogo.
+- Arquivos `.knobs.json` versionados: nenhum. Portanto, as posições atualmente exibidas vêm dos layouts legados `PEDAL_LAYOUT`/`GENERIC_ART_LAYOUT` ou dos controles genéricos; não há calibração individual persistida no repositório para afirmar que todos os knobs estejam visualmente alinhados.
+- O calibrador visual continua disponível e as calibrações importadas/salvas localmente continuam sendo lidas pelo app. Para tornar os ajustes reproduzíveis entre instalações, os JSONs exportados devem ser incorporados ao diretório `equipment/` junto às imagens correspondentes.
+- Corrigida a miniatura do bloco PRA na cadeia: `STACK CRUNCH` e `HiGAIN STACK` agora usam `boss stack 4x2.png`, igual à tela de edição; os demais preamps mantêm `boss amp.png` quando aplicável.
+- Os quadros de DLY e amplificadores já aplicam o tema cromático extraído da imagem e a família tipográfica Barlow Condensed. A validação final de aparência, contraste e posição dos controles ainda depende de inspeção das telas renderizadas no Android; a auditoria estática do código não substitui essa etapa.
+
