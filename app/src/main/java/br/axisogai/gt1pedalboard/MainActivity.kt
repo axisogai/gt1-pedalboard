@@ -143,6 +143,10 @@ class MainActivity : Activity() {
                     val count = importArtwork(uri, artworkName)
                     return "__ARTWORK_IMPORTED__:$count"
                 }
+                if (lowerName.endsWith(".knobs.json")) {
+                    val count = importArtwork(uri, name)
+                    return "__ARTWORK_IMPORTED__:$count"
+                }
 
                 // Para arquivos JSON/texto, lê os bytes do URI antes de considerar EXTRA_TEXT.
                 val input = contentResolver.openInputStream(uri) ?: return "__SHARED_FILE_READ_FAILED__"
