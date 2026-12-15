@@ -18,5 +18,9 @@ const mapped=K.mapKnobsToParameters(
 assert.deepEqual(mapped.mapped,[0,1,null,2]);
 assert.deepEqual(mapped.unmatchedParameters,[3]);
 assert.equal(K.validateCalibration({knobs:[{cx:.5,cy:.5,r:.1,baked:0}]},'pedal.png').ok,true);
+const legacy=K.normalizeCalibration({knobs:[{cx:.5,cy:.5,r:.1,baked:12}]},'pedal.png');
+assert.equal(legacy.version,1);
+assert.equal(legacy.image,'pedal.png');
+assert.equal(legacy.knobs[0].bakedDeg,12);
 assert.equal(K.validateCalibration({version:1,knobs:[{cx:2,cy:.5,r:.1}]},'pedal.png').ok,false);
 console.log('knob-calibration: 7 grupos de testes OK');
