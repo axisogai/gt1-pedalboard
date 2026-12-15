@@ -35,6 +35,14 @@ function mapKnobsToParameters(knobs,parameters){
  });
  return {mapped,unmatchedParameters:[...unused]};
 }
+function normalizeCalibration(config,imageName){
+ const source=config||{};
+ return Object.assign({},source,{
+  version:source.version===undefined?1:source.version,
+  image:source.image||imageName||'',
+  knobs:Array.isArray(source.knobs)?source.knobs.map(k=>Object.assign({},k,{bakedDeg:k.bakedDeg===undefined?(k.baked===undefined?0:k.baked):k.bakedDeg})):source.knobs
+ });
+}
 function validateCalibration(config,imageName){
  if(!config||(config.version!==undefined&&config.version!==1)||!Array.isArray(config.knobs))return {ok:false,error:'Formato de calibração inválido'};
  if(config.image&&imageName&&config.image!==imageName)return {ok:false,error:'A calibração pertence a outra imagem'};
@@ -62,5 +70,5 @@ function createCircularGesture(radius){
   end(){previous=null}
  };
 }
-global.GT1KnobCalibration={clamp,knobRotation,normalizeAngleDelta,knobPrecision,mapKnobsToParameters,validateCalibration,createCircularGesture};
+global.GT1KnobCalibration={clamp,knobRotation,normalizeAngleDelta,knobPrecision,mapKnobsToParameters,normalizeCalibration,validateCalibration,createCircularGesture};
 })(typeof window!=='undefined'?window:globalThis);
