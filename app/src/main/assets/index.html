@@ -594,7 +594,7 @@ function eqHtml(id,c,knobs,on,s){return `<div class="stomp eq" style="background
  <div class="faders">${knobs.map(k=>`<div class="fader" data-k="${k}"><div class="ft"><i style="bottom:${val(id,k)}%"></i></div><b>${esc(k.replace(' Hz','').replace(' kHz','k'))}</b></div>`).join('')}</div>
  <button class="pad" onclick="toggle('${id}')" aria-label="Ligar ou desligar"><span class="rib"></span><span class="fsw">${FOOT}</span></button></div>`}
 // módulo de rack (delay, reverb, gate, volume)
-function rackHtml(id,c,knobs,on){const s=skin(id),ink=s[2],cols=knobs.length>4?3:2,accent=id==='DLY'?(c.color||s[0]):s[0],panelTop=id==='DLY'?`color-mix(in srgb,${accent} 58%,#171a1e)`:s[0],panelBottom=id==='DLY'?`color-mix(in srgb,${accent} 38%,#090b0d)`:s[1];
+function rackHtml(id,c,knobs,on){const s=skin(id),ink=id==='DLY'?'#f7f8fa':s[2],cols=knobs.length>4?3:2,accent=id==='DLY'?(c.color||s[0]):s[0],panelTop=id==='DLY'?`color-mix(in srgb,${accent} 58%,#171a1e)`:s[0],panelBottom=id==='DLY'?`color-mix(in srgb,${accent} 38%,#090b0d)`:s[1];
  return `<div class="rack" style="--rack-accent:${accent};background:linear-gradient(180deg,${panelTop},${panelBottom});color:${id==='DLY'?'#f7f8fa':ink}"><i class="gl"></i>
  <span class="rs a"></span><span class="rs b"></span><span class="rs c"></span><span class="rs d"></span>
  <div class="rt"><span class="nm">${esc(c.cat||B[id].n)}</span><span class="rl">${led(on)}</span></div>
