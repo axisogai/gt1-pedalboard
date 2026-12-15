@@ -1051,11 +1051,11 @@ function wireArtControls(id){
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
   const k=el.dataset.artKnob;
   el.tabIndex=0;
-  el.addEventListener('keydown',e=>{let next=val(id,k);if(e.key==='ArrowUp'||e.key==='ArrowRight')next=Math.min(100,next+1);else if(e.key==='ArrowDown'||e.key==='ArrowLeft')next=Math.max(0,next-1);else if(e.key==='Home')next=0;else if(e.key==='End')next=100;else return;e.preventDefault();ST.val[id+':'+k]=next;el.setAttribute('aria-valuenow',String(next));const label=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.dataset.artKnobValue===k);if(label)label.innerHTML=esc(artLabel(k))+' <b>'+next+'</b>';renderPedalRotors(stage,stage.querySelector('img'));pushKnob(id,k)});
+  el.addEventListener('keydown',e=>{let next=val(id,k);if(e.key==='ArrowUp'||e.key==='ArrowRight')next=Math.min(100,next+1);else if(e.key==='ArrowDown'||e.key==='ArrowLeft')next=Math.max(0,next-1);else if(e.key==='Home')next=0;else if(e.key==='End')next=100;else return;e.preventDefault();ST.val[id+':'+k]=next;el.setAttribute('aria-valuenow',String(next));const label=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.dataset.artKnobValue===k);if(label)label.innerHTML=esc(el.getAttribute('aria-label')||k)+' <b>'+next+'</b>';renderPedalRotors(stage,stage.querySelector('img'));pushKnob(id,k)});
   wireRotary(el,el,()=>val(id,k),v=>{
    ST.val[id+':'+k]=v;
    const label=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.dataset.artKnobValue===k);
-   if(label)label.innerHTML=esc(artLabel(k))+' <b>'+v+'</b>';
+   if(label)label.innerHTML=esc(el.getAttribute('aria-label')||k)+' <b>'+v+'</b>';
    stage.dataset.pedalId=id;const hit=[...stage.querySelectorAll('.art-knob-hit')].find(el=>el.dataset.artKnob===k);if(hit)hit.setAttribute('aria-valuenow',String(v));renderPedalRotors(stage,stage.querySelector('img'));
   },()=>pushKnob(id,k));
  });
