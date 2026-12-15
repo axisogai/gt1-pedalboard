@@ -880,7 +880,6 @@ function renderPedalRotors(stage,img){
  let calibration=stage._knobCalibration||null;
  if(!calibration&&stage.dataset.artCalibration){try{calibration=JSON.parse(decodeURIComponent(stage.dataset.artCalibration));stage._knobCalibration=calibration}catch(_){}}
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length,calibration,img.naturalWidth);
- if(!positions.length){ctx.globalAlpha=1;return}
  hits.forEach((el,i)=>{
   const p=positions[i];if(!p)return;
   const rs=p[2],rd=rs*scale*(p[5]||1);
@@ -955,9 +954,10 @@ function layoutPedalArt(img){
  const left=parseFloat(img.style.left)||0,top=parseFloat(img.style.top)||0;
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length,calibration,img.naturalWidth);
  hits.forEach((el,i)=>{const p=positions[i];if(p){if(calibration){el.style.left=(left+p[0]/100*rw)+'px';el.style.top=(top+p[1]/100*rh)+'px'}else place(el,p);const diameter=Math.max(30,Math.min(66,p[2]*2*scale*(p[5]||1)));el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
- const ledEl=stage.querySelector('.art-led');
- if(calibration&&calibration.leds&&calibration.leds.length){const led=calibration.leds[0];if(led.draw){ledEl.style.left=(left+led.cx*rw)+'px';ledEl.style.top=(top+led.cy*rh)+'px';ledEl.style.width=(led.r*rw*2)+'px';ledEl.style.height=(led.r*rw*2)+'px';ledEl.style.background=led.color||'#ff3030';ledEl.style.display='block';ledEl.classList.toggle('is-on',!led.follows||stage.dataset.artOn!=='false')}else ledEl.style.display='none'}
- else if(cfg.led){place(ledEl,cfg.led);if(ledEl)ledEl.style.display='block'}else if(ledEl)ledEl.style.display='none';
+ const ledEls=[...stage.querySelectorAll('.art-led')];
+ if(calibration&&Array.isArray(calibration.leds)&&calibration.leds.length){
+  ledEls.forEach(el=>{const led=calibration.leds[Number(el.dataset.artLedIndex)];if(!led||!led.draw){el.style.display='none';return}el.style.left=(left+led.cx*rw)+'px';el.style.top=(top+led.cy*rh)+'px';el.style.width=(led.r*rw*2)+'px';el.style.height=(led.r*rw*2)+'px';el.style.background=led.color||'#ff3030';el.style.display='block';el.classList.toggle('is-on',!led.follows||stage.dataset.artOn!=='false')});
+ }else if(cfg.led){const ledEl=ledEls[0];if(ledEl){place(ledEl,cfg.led);ledEl.style.display='block'}}else ledEls.forEach(el=>el.style.display='none');
  const missingConfig=stage.dataset.artMissingConfig?JSON.parse(decodeURIComponent(stage.dataset.artMissingConfig)):[];
  stage.querySelectorAll('.art-knob-missing').forEach((el,i)=>{const k=missingConfig[i];if(k){el.style.left=(left+k.cx*rw)+'px';el.style.top=(top+k.cy*rh)+'px'}});
  const foot=stage.querySelector('.art-foot-hit');
@@ -984,7 +984,9 @@ function pedalArtHtml(id,c,knobs,on,file,layoutRef){
  const missingKnobs=calibrated?calibration.knobs.filter((k,i)=>binding.mapped[i]===null):[];
  const missing=missingKnobs.map((k,i)=>'<span class="art-knob-x art-knob-missing" data-art-missing="'+i+'" aria-hidden="true">×</span>').join('');
  const stageCalibration=calibration?Object.assign({},calibration,{knobs:calibrated?calibrated.map(x=>x.cfg):calibration.knobs}):null;
- const led='<i class="art-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>';
+ const led=calibration&&Array.isArray(calibration.leds)&&calibration.leds.length
+  ?calibration.leds.map((l,i)=>l.draw?'<i class="art-led" data-art-led-index="'+i+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>':'').join('')
+  :'<i class="art-led" data-art-led-index="0" aria-label="LED '+(on?'ligado':'desligado')+'"></i>';
  const label=artRef.startsWith('GEN_')?'<div class="generic-effect-name">'+esc(c.name||c.ref||'EFEITO')+'</div>':'';
  const extra=knobs.filter(k=>!artKnobs.includes(k));
  const extraControls=extra.length?'<div class="knobs" style="grid-template-columns:repeat('+Math.min(3,extra.length)+',minmax(0,1fr));max-width:520px;margin:12px auto 0">'+extra.map(k=>knobHtml(id,k,skin(id)[2],52,skin(id)[4])).join('')+'</div>':'';
@@ -1089,7 +1091,7 @@ function wireArtControls(id){
    stage.dataset.pedalId=id;const hit=[...stage.querySelectorAll('.art-knob-hit')].find(el=>el.dataset.artKnob===k);if(hit)hit.setAttribute('aria-valuenow',String(v));renderPedalRotors(stage,stage.querySelector('img'));
   },()=>pushKnob(id,k));
  });
- const foot=stage.querySelector('[data-art-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id);const active=!!ST.on[id];stage.dataset.artOn=active?'true':'false';const led=stage.querySelector('.art-led');if(led){led.classList.toggle('is-on',active);led.setAttribute('aria-label','LED '+(active?'ligado':'desligado'))}renderPedalRotors(stage,stage.querySelector('img'))});
+ const foot=stage.querySelector('[data-art-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id);const active=!!ST.on[id];stage.dataset.artOn=active?'true':'false';stage.querySelectorAll('.art-led').forEach(el=>{const calibration=stage._knobCalibration||(stage.dataset.artCalibration?JSON.parse(decodeURIComponent(stage.dataset.artCalibration)):null),led=calibration?.leds?.[Number(el.dataset.artLedIndex)];const lit=led?!led.follows||active:active;el.classList.toggle('is-on',lit);el.setAttribute('aria-label','LED '+(lit?'ligado':'desligado'))});renderPedalRotors(stage,stage.querySelector('img'))});
 }
 function fvWahArtHtml(id,c,knobs,on){
  const ink=skin(id)[2],cols=Math.min(3,Math.max(1,knobs.length));
