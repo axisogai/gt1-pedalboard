@@ -223,6 +223,14 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .expression-art .expression-position{position:absolute;right:8%;bottom:5%;z-index:5;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.68);color:#fff;font:700 12px ui-monospace,monospace;pointer-events:none}
 .expression-art.is-moving .expression-platform{transition:none}
 @media(prefers-reduced-motion:reduce){.expression-art .expression-platform,.expression-art .expression-light-rail:after{transition:none}}
+
+/* Wahs em camadas: manter o chassis (incluindo logotipo e switch) acima da tela transparente da plataforma. */
+.expression-art.layered-wah .expression-platform{z-index:2!important}
+.expression-art.layered-wah .expression-base{z-index:3!important;clip-path:none!important}
+.expression-art.layered-wah .expression-light-rail{z-index:4}
+.expression-art.layered-wah .expression-hit{z-index:5}
+.expression-art.layered-wah .expression-position{z-index:7}
+.expression-art.layered-wah .expression-foot{z-index:6}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="mxChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#cfd4da"/><stop offset=".46" stop-color="#6b7078"/><stop offset=".5" stop-color="#2a2d31"/><stop offset=".56" stop-color="#8e949c"/><stop offset=".82" stop-color="#e3e6ea"/><stop offset="1" stop-color="#8a9098"/></linearGradient>
