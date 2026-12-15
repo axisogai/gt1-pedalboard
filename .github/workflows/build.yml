@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Testes unitários dos cálculos de knobs
+        run: node app/src/test/knob-calibration.test.cjs
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - name: Preparar Android SDK (já vem na imagem do runner)
