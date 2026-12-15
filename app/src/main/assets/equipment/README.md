@@ -143,3 +143,10 @@ Os pares de imagens enviados em `ec6c8ccf90` foram incorporados à branch de int
 As oito imagens compartilham a tela transparente de 832 × 1248 px. O aplicativo mantém a base fixa e aplica a rotação em perspectiva apenas à camada superior, com a articulação na borda inferior da plataforma. O controle continua vinculado ao parâmetro `PEDAL POS`; a alteração visual não muda o protocolo MIDI/SysEx nem a estrutura de patches.
 
 A referência ColorSound foi cadastrada como alias visual, mas não foi criada uma nova opção de efeito na GT-1: ela só será exibida quando houver um tipo/ref compatível no catálogo. A calibração fina do pivô e do ângulo máximo ainda deve ser confirmada por inspeção das telas renderizadas.
+
+### Ajuste após as capturas de 15/12/2026
+
+- A tela do wah usa as duas artes no mesmo canvas, mas a plataforma móvel é limitada a 88% da altura para não avançar sobre a região inferior do chassis.
+- Uma faixa inferior recortada da própria imagem da base é desenhada acima da plataforma, preservando o logotipo e o acabamento inferior sem esconder a área móvel central.
+- O recorte inferior é calibrado por modelo: Cry Baby 82%, RMC 79% e VOX 90%. A inclinação continua limitada a 30° de amplitude total entre os extremos de PEDAL POS.
+- A correção estática e o build precisam ser confirmados com novas capturas no Android; não alterar o protocolo MIDI/SysEx nem presets durante essa validação.
