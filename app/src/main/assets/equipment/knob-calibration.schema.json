@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GT1 Pedalboard knob calibration",
+  "type": "object",
+  "required": ["knobs"],
+  "properties": {
+    "version": {"const": 1},
+    "image": {"type": "string"},
+    "knobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["cx", "cy", "r"],
+        "anyOf": [{"required":["bakedDeg"]},{"required":["baked"]}],
+        "properties": {
+          "cx": {"type": "number", "minimum": 0, "maximum": 1},
+          "cy": {"type": "number", "minimum": 0, "maximum": 1},
+          "r": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.5},
+          "bakedDeg": {"type": "number"},
+          "baked": {"type": "number", "deprecated": true},
+          "match": {"type": "string"},
+          "strict": {"type": "boolean", "default": false},
+          "srcCx": {"type": "number", "minimum": 0, "maximum": 1},
+          "srcCy": {"type": "number", "minimum": 0, "maximum": 1},
+          "srcR": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.5}
+        }
+      }
+    },
+    "toggle": {"type": "object"},
+    "leds": {"type": "array"}
+  }
+}

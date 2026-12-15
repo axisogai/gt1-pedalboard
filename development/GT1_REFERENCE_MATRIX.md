@@ -56,7 +56,7 @@ Esta matriz registra as referências de equipamentos fornecidas pelo usuário pa
 | Overdrive original BOSS | Timbre original BOSS | CRUNCH |
 | Booster original BOSS | Timbre original BOSS | MID BOOST |
 | Booster original BOSS | Timbre original BOSS | CLEAN BST |
-| Booster original BOSS | Timbre original BOSS | TREBLE BST |
+| Booster | Dallas Rangemaster Treble Booster | TREBLE BST |
 | Distorção | BOSS DS-1 (Distortion) | DISTORTION |
 | Distorção | ProCo RAT | RAT |
 | Distorção | Marshall Guv'nor | GUV DS |
@@ -107,8 +107,10 @@ Esta matriz registra as referências de equipamentos fornecidas pelo usuário pa
 | Categoria | Equipamento / referência | Nome no visor |
 |---|---|---|
 | Digital | BOSS DD-3 / DD-7 | DELAY (SINGLE / PAN / STEREO) |
+| Modulado | BOSS DD-7 | DLY (MODULATE) |
 | Analógico | BOSS DM-2 | DELAY (ANALOG) |
 | Fita | Roland RE-201 Space Echo | DELAY (TAPE) |
+| Reverse | BOSS DD-6 | DLY (REVERSE) |
 | Echo / espacial | BOSS TE-2 (Tera Echo) | DELAY (TERA ECHO) |
 
 ## REVERB e NS
@@ -148,7 +150,9 @@ Estas definições prevalecem sobre as associações visuais anteriores:
 | DELAY — STANDARD / PAN (e variações estéreo equivalentes) | BOSS DD-3 ou BOSS DD-7 |
 | Todos os tipos do bloco REVERB | BOSS RV-6 |
 | FV | Pedal de expressão BOSS |
-| NATURAL OD, WARM OD, CRUNCH, MID BOOST, CLEAN BST, TREBLE BST | BOSS OS-2 |
+| NATURAL OD, WARM OD, CRUNCH, MID BOOST, CLEAN BST | BOSS OS-2 |
+| TREBLE BST | Dallas Rangemaster (`rangemaster.png`) |
+| SUB DELAY, TONE MODIFY, GUITAR SIM, AC.GTR SIM; COMPRESSOR — HI-BAND, LIGHT, FAT, MILD e STEREO | BOSS GT-100 (`boss gt100.png`) como representação visual compartilhada, sem equivalência de modelo individual |
 | NATRL CLN, FULL RANGE, COMBO CRUNCH, STACK CRUNCH, HiGAIN STACK, POWER DRIVE, EXTREME LEAD, CORE METAL, JC CLEAN e BG LEAD | Amplificador BOSS (referência visual genérica BOSS amp) |
 
 ### Implementação visual e limites

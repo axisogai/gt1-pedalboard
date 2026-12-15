@@ -46,7 +46,7 @@ Os arquivos abaixo estão versionados, mas sua presença no diretório não sign
 | `boss lm2_nobg.png` | BOSS LM-2 | LIMITER | Integrar como opção visual BOSS, sem substituir as opções RACK |
 | `boss mo2_nobg.png` | BOSS MO-2 | OVERTONE | Calibrar controles |
 | `boss oc3_nobg.png` | BOSS OC-3 | OCTAVE | Calibrar controles |
-| `boss os2_nobg.png` | BOSS OS-2 | NATURAL OD, WARM OD, CRUNCH, MID BOOST, CLEAN BST e TREBLE BST | Referência visual confirmada; preservar os seis tipos e parâmetros nativos distintos |
+| `boss os2_nobg.png` | BOSS OS-2 | NATURAL OD, WARM OD, CRUNCH, MID BOOST e CLEAN BST | Referência visual confirmada; TREBLE BST usa o Rangemaster |
 | `boss sg1_nobg.png` | BOSS SG-1 | SLOW GEAR | Calibrar controles |
 | `boss ac3_nobg.png` | BOSS AC-3 | AC.PROC | Calibrar controles; manter o nome nativo AC.PROC |
 | `boss fb2_nobg.png` | BOSS FB-2 | FEEDBACKER | Calibrar controles |
@@ -56,6 +56,7 @@ Os arquivos abaixo estão versionados, mas sua presença no diretório não sign
 | Arquivo de imagem | Referência confirmada | Tipo/posição no GT1 Pedalboard | Observação |
 |---|---|---|---|
 | `BOSS CS-3 vetorial.png` | BOSS CS-3 | COMPRESSOR → modelo BOSS | Os quatro controles correspondem a Sustain, Attack, Tone e Level; manter os parâmetros nativos do bloco. |
+| `boss gt100.png` | BOSS GT-100 | SUB DELAY, TONE MODIFY, GUITAR SIM, AC.GTR SIM; COMPRESSOR → HI-BAND, LIGHT, FAT, MILD e STEREO | Representação visual compartilhada; não altera os nomes nem os parâmetros nativos dos efeitos. |
 | `BOSS GE-7 Equalizer.png` | BOSS GE-7 | GRAPHIC EQ | Apresentação especial do equalizador. |
 | `BOSS EQ-20 Graphic Equalizer.png` | BOSS EQ-20 | PARA.EQ | Referência visual; não substituir nem renomear os parâmetros nativos. |
 | `Shin-ei - Uni-Vibe vectorial.png` | Shin-ei Uni-Vibe | UNI-V | Referência visual integrada ao tipo nativo. |
@@ -70,7 +71,8 @@ Os arquivos abaixo estão versionados, mas sua presença no diretório não sign
 | `Boss dd3.png` ou `boss dd7_nobg.png` | BOSS DD-3 ou DD-7 | DELAY → SINGLE / PAN / STEREO | Usar uma das duas referências digitais conforme a apresentação disponível. |
 | `boss rv6_nobg.png` | BOSS RV-6 | Todos os tipos do bloco REVERB | A referência vale para ROOM, HALL, PLATE, SPRING, MOD e demais variantes nativas. |
 | `boss expressao.png` | Pedal de expressão BOSS | FV | Arte original preservada; a interface anima a inclinação do pedal conforme a posição visual arrastada, sem criar parâmetro SysEx novo. |
-| `boss os2_nobg.png` | BOSS OS-2 | NATURAL OD, WARM OD, CRUNCH, MID BOOST, CLEAN BST e TREBLE BST | Os seis tipos e seus parâmetros nativos permanecem distintos. |
+| `boss os2_nobg.png` | BOSS OS-2 | NATURAL OD, WARM OD, CRUNCH, MID BOOST e CLEAN BST | Os cinco tipos e seus parâmetros nativos permanecem distintos. |
+| `rangemaster.png` | Dallas Rangemaster Treble Booster | OD → TREBLE BST | Referência visual exclusiva do TREBLE BST; não altera os parâmetros nativos. |
 | `boss amp.png` | Amplificador BOSS genérico | NATRL CLN, FULL RANGE, COMBO CRUNCH, STACK CRUNCH, HiGAIN STACK, POWER DRIVE, EXTREME LEAD, CORE METAL, JC CLEAN e BG LEAD | Arte genérica; não atribuir modelo real específico a esses tipos. |
 
 A referência visual do SLICER é o **BOSS SL-20** (Loop Station). O asset anteriormente nomeado `boss sl2_nobg.png` foi renomeado para `boss sl20_nobg.png` conforme identificação do usuário. O nome do arquivo e a referência visual não criam um bloco SLICER fictício na cadeia nativa da GT-1.
@@ -85,6 +87,23 @@ As associações acima são referências visuais propostas, não declarações d
 
 Os assets atuais de expressão (`boss expressao.png`) e wah (associações existentes em `ART_BY_REF`, com `boss wah 2.png` como fallback) permanecem inalterados. A interface aplica uma inclinação 3D suave à própria imagem durante o arraste vertical, inspirada no movimento de pedal da referência `https://editorgxai.com/img/en/th_expressao_anim.webp`. A posição visual de FV permanece local ao app; PDL continua usando o parâmetro nativo PEDAL POS já existente. Nenhum arquivo de imagem é substituído por GIF ou por arte externa.
 
+## Calibração de knobs gráficos
+
+Cada arte pode ter um arquivo `<nome-da-imagem>.knobs.json` na mesma pasta. O app procura esse arquivo automaticamente e mantém o layout antigo como fallback quando não há calibração.
+
+Exemplo: `boss ch1.png` → `boss ch1.knobs.json`.
+
+- `cx` e `cy`: centro do knob em frações da imagem original (0–1).
+- `r`: raio visual como fração da largura original.
+- `bakedDeg`: ângulo do ponteiro já desenhado na arte; também aceita a chave legada `baked`.
+- `match`: regex para ligar o knob ao nome do parâmetro; `strict: true` impede associação sequencial.
+- `srcCx`, `srcCy`, `srcR`: recorte de origem alternativo opcional.
+- `toggle`: retângulo em frações da imagem; `leds[]`: LEDs opcionais.
+
+O exemplo de formato está em `knob-calibration.example.json` e o contrato em `knob-calibration.schema.json`. Na tela de edição de um pedal com arte, o botão **Calibrar imagem dos knobs** abre `knob-calibrator.html` já com a imagem atual carregada. A ferramenta permite criar e mover círculos, ajustar raio e ângulo e exportar o JSON. Use **Salvar no app** para gravar a calibração diretamente no armazenamento local; também é possível baixar/compartilhar o `.knobs.json` ou incluí-lo junto com as imagens em um ZIP.
+
+Os parâmetros que não encontrarem knob na imagem permanecem como controles genéricos abaixo da arte. Knobs sem parâmetro recebem um `×` discreto. O gesto altera o estado visual local e envia MIDI/SysEx somente ao terminar ou cancelar; a releitura de preset/MIDI ressincroniza os valores.
+
 ## Regras de uso
 
 - Equipamentos reais só são associados a efeitos quando há correspondência funcional ou visual defensável.
@@ -96,3 +115,6 @@ Os assets atuais de expressão (`boss expressao.png`) e wah (associações exist
 ## Outros assets
 
 A pasta também contém imagens vetoriais de pedais, amplificadores, equalizadores, pedais genéricos e acessórios. Os nomes dos arquivos são usados como identificadores pelo catálogo e devem ser preservados exatamente.
+
+| `boss dd7_nobg.png` | BOSS DD-7 | DLY → MODULATE | Representação visual do delay modulado. |
+| `boss dd6.png` | BOSS DD-6 | DLY → REVERSE | Representação visual do delay reverso. |

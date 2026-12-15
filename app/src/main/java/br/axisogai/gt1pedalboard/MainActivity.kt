@@ -13,6 +13,7 @@ import android.util.Base64
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
 import java.util.zip.ZipInputStream
@@ -53,7 +54,7 @@ class MainActivity : Activity() {
             ZipInputStream(contentResolver.openInputStream(uri) ?: return 0).use { zip ->
                 var entry = zip.nextEntry
                 while (entry != null && count < 100 && total < 100L * 1024L * 1024L) {
-                    if (!entry.isDirectory && (entry.name.lowercase().endsWith(".png") || entry.name.lowercase().endsWith(".webp"))) {
+                    if (!entry.isDirectory && (entry.name.lowercase().endsWith(".png") || entry.name.lowercase().endsWith(".webp") || entry.name.lowercase().endsWith(".json"))) {
                         val filename = entry.name.substringAfterLast('/').substringAfterLast('\\')
                         if (filename.isNotBlank() && !filename.startsWith(".")) {
                             val target = File(dir, filename)
@@ -79,7 +80,7 @@ class MainActivity : Activity() {
             }
             return count
         }
-        if (!name.lowercase().endsWith(".png") && !name.lowercase().endsWith(".webp")) return 0
+        if (!name.lowercase().endsWith(".png") && !name.lowercase().endsWith(".webp") && !name.lowercase().endsWith(".json")) return 0
         val filename = name.substringAfterLast('/').substringAfterLast('\\')
         if (filename.isBlank() || filename.startsWith(".")) return 0
         val target = File(dir, filename)
@@ -141,6 +142,10 @@ class MainActivity : Activity() {
                         else -> "$name.png"
                     }
                     val count = importArtwork(uri, artworkName)
+                    return "__ARTWORK_IMPORTED__:$count"
+                }
+                if (lowerName.endsWith(".knobs.json")) {
+                    val count = importArtwork(uri, name)
                     return "__ARTWORK_IMPORTED__:$count"
                 }
 
@@ -222,6 +227,30 @@ class MainActivity : Activity() {
                 val actualMime = if (actualName.lowercase().endsWith(".webp")) "image/webp" else "image/png"
                 "data:$actualMime;base64," + Base64.encodeToString(bytes, Base64.NO_WRAP)
             } catch (_: Exception) { "" }
+        }
+        @JavascriptInterface fun artworkText(name: String): String {
+            val safe = name.substringAfterLast('/').substringAfterLast('\\')
+            if (!safe.lowercase().endsWith(".json") || safe.startsWith(".")) return ""
+            return try {
+                val local = File(File(filesDir, "equipment"), safe)
+                val bytes = if (local.isFile && local.length() in 1..1_000_000L) {
+                    local.readBytes()
+                } else {
+                    assets.open("equipment/$safe").use { it.readBytes() }
+                }
+                if (bytes.isEmpty() || bytes.size > 1_000_000) "" else String(bytes, Charsets.UTF_8)
+            } catch (_: Exception) { "" }
+        }
+        @JavascriptInterface fun saveArtworkText(name: String, content: String): Boolean {
+            val safe = name.substringAfterLast('/').substringAfterLast('\\')
+            if (!safe.lowercase().endsWith(".knobs.json") || safe.startsWith(".") || content.toByteArray(Charsets.UTF_8).size > 1_000_000) return false
+            return try {
+                val json = JSONObject(content)
+                if (json.optJSONArray("knobs") == null) return false
+                val dir = File(filesDir, "equipment").apply { mkdirs() }
+                FileOutputStream(File(dir, safe)).use { it.write(content.toByteArray(Charsets.UTF_8)) }
+                true
+            } catch (_: Exception) { false }
         }
         @JavascriptInterface fun listDevices(): String = midi.listDevices()
         @JavascriptInterface fun usbInfo(): String = midi.usbInfo()
