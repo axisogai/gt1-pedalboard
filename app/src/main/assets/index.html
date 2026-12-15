@@ -546,10 +546,17 @@ function chainView(){
   attachTile(el);c.appendChild(el)})}
 function chainEquipmentThumbHtml(id){
  const c=cur(id),preview=artPreviewHtml(id,c);
- // Reutiliza exatamente a referência local já definida para a tela de edição.
+ // Prioriza a arte real/modelo; se não houver, usa a arte genérica aprovada
+ // que também aparece na tela de edição. O SVG fica oculto como fallback.
+ let src='',label=c.ref||c.name||B[id].n;
  const match=preview.match(/<img[^>]*src="([^"]+)"[^>]*>/i);
- if(match)return '<img loading="lazy" alt="'+esc(c.ref||c.name||B[id].n)+'" src="'+match[1]+'" onerror="this.replaceWith(document.createRange().createContextualFragment(miniSvg(\''+id+'\')))">';
- return miniSvg(id);
+ if(match)src=match[1];
+ if(!src&&B[id].cat!=='PRA'){
+  const generic=genericArtFor(id,B[id],c,knobsOf(id)||[]);
+  if(generic){src=artSource(generic.file);label=generic.label||label;}
+ }
+ if(!src)return miniSvg(id);
+ return '<span class="chain-thumb-fallback" style="display:none">'+miniSvg(id)+'</span><img loading="lazy" alt="'+esc(label)+'" src="'+src+'" onerror="this.remove();this.previousElementSibling.style.display=\'block\'">';
 }
 function attachTile(el){let t=null,drag=false,sx=0,sy=0,moved=false;const c=$('#chain');
  const hit=(x,y,skip)=>[...c.children].find(k=>k!==skip&&(r=>x>r.left&&x<r.right&&y>r.top&&y<r.bottom)(k.getBoundingClientRect()));
