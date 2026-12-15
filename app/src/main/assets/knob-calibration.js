@@ -36,7 +36,7 @@ function mapKnobsToParameters(knobs,parameters){
  return {mapped,unmatchedParameters:[...unused]};
 }
 function validateCalibration(config,imageName){
- if(!config||config.version!==1||!Array.isArray(config.knobs))return {ok:false,error:'Formato de calibração inválido'};
+ if(!config||(config.version!==undefined&&config.version!==1)||!Array.isArray(config.knobs))return {ok:false,error:'Formato de calibração inválido'};
  if(config.image&&imageName&&config.image!==imageName)return {ok:false,error:'A calibração pertence a outra imagem'};
  for(const [i,k] of config.knobs.entries()){
   for(const key of ['cx','cy','r'])if(!Number.isFinite(Number(k[key])))return {ok:false,error:'Knob '+i+': '+key+' inválido'};
