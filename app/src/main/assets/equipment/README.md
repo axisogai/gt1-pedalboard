@@ -129,3 +129,17 @@ A pasta também contém imagens vetoriais de pedais, amplificadores, equalizador
 - Corrigida a miniatura do bloco PRA na cadeia: `STACK CRUNCH` e `HiGAIN STACK` agora usam `boss stack 4x2.png`, igual à tela de edição; os demais preamps mantêm `boss amp.png` quando aplicável.
 - Os quadros de DLY e amplificadores já aplicam o tema cromático extraído da imagem e a família tipográfica Barlow Condensed. A validação final de aparência, contraste e posição dos controles ainda depende de inspeção das telas renderizadas no Android; a auditoria estática do código não substitui essa etapa.
 
+## Pedais wah com animação em duas camadas
+
+Os pares de imagens enviados em `ec6c8ccf90` foram incorporados à branch de integração:
+
+| Modelo/referência | Camada fixa | Camada móvel |
+|---|---|---|
+| Cry Baby V2 | `cry baby base.png` | `cry baby topo.png` |
+| RMC Real McCoy | `rmc base.png` | `rmc topo.png` |
+| VOX V846 | `vox base.png` | `vox topo.png` |
+| ColorSound Wah (alias para uso futuro) | `colorsound base.png` | `colorsound topo.png` |
+
+As oito imagens compartilham a tela transparente de 832 × 1248 px. O aplicativo mantém a base fixa e aplica a rotação em perspectiva apenas à camada superior, com a articulação na borda inferior da plataforma. O controle continua vinculado ao parâmetro `PEDAL POS`; a alteração visual não muda o protocolo MIDI/SysEx nem a estrutura de patches.
+
+A referência ColorSound foi cadastrada como alias visual, mas não foi criada uma nova opção de efeito na GT-1: ela só será exibida quando houver um tipo/ref compatível no catálogo. A calibração fina do pivô e do ângulo máximo ainda deve ser confirmada por inspeção das telas renderizadas.
