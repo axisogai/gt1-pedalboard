@@ -224,9 +224,9 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .expression-art.is-moving .expression-platform{transition:none}
 @media(prefers-reduced-motion:reduce){.expression-art .expression-platform,.expression-art .expression-light-rail:after{transition:none}}
 
-/* Wahs em camadas: manter o chassis (incluindo logotipo e switch) acima da tela transparente da plataforma. */
-.expression-art.layered-wah .expression-platform{z-index:2!important}
-.expression-art.layered-wah .expression-base{z-index:3!important;clip-path:none!important}
+/* Wahs em camadas: o topo móvel deve ficar à frente da base fixa; overlays permanecem acima de ambos. */
+.expression-art.layered-wah .expression-base{z-index:1!important;clip-path:none!important}
+.expression-art.layered-wah .expression-platform{z-index:2!important;clip-path:none!important}
 .expression-art.layered-wah .expression-light-rail{z-index:4}
 .expression-art.layered-wah .expression-hit{z-index:5}
 .expression-art.layered-wah .expression-position{z-index:7}
