@@ -47,10 +47,13 @@ function validateCalibration(config,imageName){
  if(!config||(config.version!==undefined&&config.version!==1)||!Array.isArray(config.knobs))return {ok:false,error:'Formato de calibração inválido'};
  if(config.image&&imageName&&config.image!==imageName)return {ok:false,error:'A calibração pertence a outra imagem'};
  for(const [i,k] of config.knobs.entries()){
+  if(!k||typeof k!=='object'||Array.isArray(k))return {ok:false,error:'Knob '+i+': configuração inválida'};
   for(const key of ['cx','cy','r'])if(!Number.isFinite(Number(k[key])))return {ok:false,error:'Knob '+i+': '+key+' inválido'};
   if(k.cx<0||k.cx>1||k.cy<0||k.cy>1||k.r<=0||k.r>0.5)return {ok:false,error:'Knob '+i+': coordenadas fora do intervalo'};
-  for(const key of ['srcCx','srcCy'])if(k[key]!==undefined&&(Number(k[key])<0||Number(k[key])>1))return {ok:false,error:'Knob '+i+': '+key+' inválido'};
-  if(k.srcR!==undefined&&(Number(k.srcR)<=0||Number(k.srcR)>.5))return {ok:false,error:'Knob '+i+': srcR inválido'};
+  for(const key of ['srcCx','srcCy'])if(k[key]!==undefined&&(!Number.isFinite(Number(k[key]))||Number(k[key])<0||Number(k[key])>1))return {ok:false,error:'Knob '+i+': '+key+' inválido'};
+  if(k.srcR!==undefined&&(!Number.isFinite(Number(k.srcR))||Number(k.srcR)<=0||Number(k.srcR)>.5))return {ok:false,error:'Knob '+i+': srcR inválido'};
+  if(k.bakedDeg!==undefined&&!Number.isFinite(Number(k.bakedDeg)))return {ok:false,error:'Knob '+i+': bakedDeg inválido'};
+  if(k.match!==undefined&&typeof k.match!=='string')return {ok:false,error:'Knob '+i+': match inválido'};
  }
  return {ok:true};
 }
