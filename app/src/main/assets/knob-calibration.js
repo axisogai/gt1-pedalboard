@@ -55,6 +55,15 @@ function validateCalibration(config,imageName){
   if(k.bakedDeg!==undefined&&!Number.isFinite(Number(k.bakedDeg)))return {ok:false,error:'Knob '+i+': bakedDeg inválido'};
   if(k.match!==undefined&&typeof k.match!=='string')return {ok:false,error:'Knob '+i+': match inválido'};
  }
+ if(config.leds!==undefined&&!Array.isArray(config.leds))return {ok:false,error:'Lista de LEDs inválida'};
+ for(const [i,led] of (config.leds||[]).entries()){
+  if(!led||typeof led!=='object'||Array.isArray(led))return {ok:false,error:'LED '+i+': configuração inválida'};
+  for(const key of ['cx','cy','r'])if(!Number.isFinite(Number(led[key])))return {ok:false,error:'LED '+i+': '+key+' inválido'};
+  if(led.cx<0||led.cx>1||led.cy<0||led.cy>1||led.r<=0||led.r>.5)return {ok:false,error:'LED '+i+': coordenadas fora do intervalo'};
+  if(led.color!==undefined&&(typeof led.color!=='string'||!/^#[0-9a-f]{3,8}$/i.test(led.color)))return {ok:false,error:'LED '+i+': cor inválida'};
+  for(const key of ['follows','draw'])if(led[key]!==undefined&&typeof led[key]!=='boolean')return {ok:false,error:'LED '+i+': '+key+' inválido'};
+ }
+ if(config.toggle!==undefined){const t=config.toggle;if(!t||typeof t!=='object'||Array.isArray(t)||!['x','y','w','h'].every(k=>Number.isFinite(Number(t[k])))||t.x<0||t.y<0||t.w<=0||t.h<=0||t.x+t.w>1||t.y+t.h>1)return {ok:false,error:'Área do footswitch inválida'}}
  return {ok:true};
 }
 function createCircularGesture(radius){
