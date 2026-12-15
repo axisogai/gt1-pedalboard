@@ -952,7 +952,7 @@ function pedalArtHtml(id,c,knobs,on,file,layoutRef){
  if(!positions.length)return artPreviewHtml(id,c)+stompHtml(id,c,knobs,on);
  const artLabel=k=>ref==='MXR Distortion+'?({'E.LEVEL':'OUTPUT','DRIVE':'DISTORTION'}[k]||k):(['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL'?'OUTPUT':k);
  const hot=artKnobs.map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'"'+(calibrated?' data-art-cal-index="'+positions[i].index+'"':'')+' role="slider" aria-label="'+esc(artLabel(k))+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+val(id,k)+'" data-testid="knob_'+esc(k.toLowerCase().replace(/[^a-z0-9]+/g,'_'))+'" title="'+esc(artLabel(k))+'"></button>').join('');
- const values='<div class="art-knob-values">'+artKnobs.map(k=>'<span>'+esc(artLabel(k))+' <b>'+val(id,k)+'</b></span>').join('')+'</div>';
+ const values='<div class="art-knob-values">'+artKnobs.map(k=>'<span data-art-knob-value="'+esc(k)+'">'+esc(artLabel(k))+' <b>'+val(id,k)+'</b></span>').join('')+'</div>';
  const missingKnobs=calibrated?calibration.knobs.filter((k,i)=>binding.mapped[i]===null):[];
  const missing=missingKnobs.map((k,i)=>'<span class="art-knob-x art-knob-missing" data-art-missing="'+i+'" aria-hidden="true">×</span>').join('');
  const stageCalibration=calibration?Object.assign({},calibration,{knobs:calibrated?calibrated.map(x=>x.cfg):calibration.knobs}):null;
@@ -1038,10 +1038,10 @@ function wireArtControls(id){
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
   const k=el.dataset.artKnob;
   el.tabIndex=0;
-  el.addEventListener('keydown',e=>{let next=val(id,k);if(e.key==='ArrowUp'||e.key==='ArrowRight')next=Math.min(100,next+1);else if(e.key==='ArrowDown'||e.key==='ArrowLeft')next=Math.max(0,next-1);else if(e.key==='Home')next=0;else if(e.key==='End')next=100;else return;e.preventDefault();ST.val[id+':'+k]=next;el.setAttribute('aria-valuenow',String(next));const label=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.textContent.trim().startsWith(k+' '));if(label)label.innerHTML=esc(k)+' <b>'+next+'</b>';renderPedalRotors(stage,stage.querySelector('img'));pushKnob(id,k)});
+  el.addEventListener('keydown',e=>{let next=val(id,k);if(e.key==='ArrowUp'||e.key==='ArrowRight')next=Math.min(100,next+1);else if(e.key==='ArrowDown'||e.key==='ArrowLeft')next=Math.max(0,next-1);else if(e.key==='Home')next=0;else if(e.key==='End')next=100;else return;e.preventDefault();ST.val[id+':'+k]=next;el.setAttribute('aria-valuenow',String(next));const label=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.dataset.artKnobValue===k);if(label)label.innerHTML=esc(k)+' <b>'+next+'</b>';renderPedalRotors(stage,stage.querySelector('img'));pushKnob(id,k)});
   wireRotary(el,el,()=>val(id,k),v=>{
    ST.val[id+':'+k]=v;
-   const label=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.textContent.trim().startsWith(k+' '));
+   const label=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.dataset.artKnobValue===k);
    if(label)label.innerHTML=esc(k)+' <b>'+v+'</b>';
    stage.dataset.pedalId=id;const hit=[...stage.querySelectorAll('.art-knob-hit')].find(el=>el.dataset.artKnob===k);if(hit)hit.setAttribute('aria-valuenow',String(v));renderPedalRotors(stage,stage.querySelector('img'));
   },()=>pushKnob(id,k));
