@@ -4,6 +4,7 @@
 <title>GT-1 Pedalboard</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&display=swap');
 :root{--bg:#0b0c0e;--panel:#16181b;--line:#2d3136;--txt:#e8eaed;--mut:#a3aab3;--acc:#ff6a2b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 body{margin:0;background:radial-gradient(120% 50% at 50% 0%,#23262b 0%,#0b0c0e 62%) no-repeat #0b0c0e;color:var(--txt);font:15px system-ui,sans-serif;min-height:100vh}
@@ -173,6 +174,13 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .art-knob-values span{font-size:10px;color:var(--mut);padding:4px 7px;border:1px solid #343a41;border-radius:6px;background:#15191d}
 .art-knob-values b{color:var(--txt);margin-left:4px}
 .amp-controls-only{margin-top:10px;padding:12px;border:1px solid #343a41;border-radius:14px;background:linear-gradient(180deg,#252a30,#111417)}
+/* DLY e amplificadores: identidade cromática extraída da imagem do equipamento. */
+.equipment-control-panel{font-family:'Barlow Condensed',sans-serif!important;border:1px solid var(--equip-accent,#343a41)!important;background:linear-gradient(145deg,var(--equip-accent,#252a30),var(--equip-shadow,#111417))!important;color:var(--equip-ink,#e8eaed)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 20px rgba(0,0,0,.35)}
+.equipment-control-panel .nm,.equipment-control-panel .lbl,.equipment-control-panel .knob b,.equipment-control-panel .knob span,.equipment-control-panel .lamp span{font-family:'Barlow Condensed',sans-serif!important;font-style:normal!important;letter-spacing:.07em!important;color:var(--equip-ink,#e8eaed)!important}
+.equipment-control-panel .knob b{font-size:12px!important;font-weight:700!important}
+.equipment-control-panel .nm{font-size:22px!important;font-weight:800!important;text-transform:uppercase}
+.equipment-control-panel .lbl{font-size:12px!important;font-weight:700!important}
+.equipment-control-panel .knob span{font-size:14px!important;font-weight:700!important}
 .amp-controls-only .aknobs{min-height:86px;gap:4px}
 .amp-controls-only .amp-power{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 .amp-controls-only .lamp{font-size:9px}
@@ -628,7 +636,7 @@ function eqHtml(id,c,knobs,on,s){return `<div class="stomp eq" style="background
  <button class="pad" onclick="toggle('${id}')" aria-label="Ligar ou desligar"><span class="rib"></span><span class="fsw">${FOOT}</span></button></div>`}
 // módulo de rack (delay, reverb, gate, volume)
 function rackHtml(id,c,knobs,on){const s=skin(id),ink=s[2],cols=knobs.length>4?3:2;
- return `<div class="rack" style="background:linear-gradient(180deg,${s[0]},${s[1]});color:${ink}"><i class="gl"></i>
+ return `<div class="rack equipment-control-panel" data-image-theme="delay" style="background:linear-gradient(180deg,${s[0]},${s[1]});color:${ink}"><i class="gl"></i>
  <span class="rs a"></span><span class="rs b"></span><span class="rs c"></span><span class="rs d"></span>
  <div class="rt"><span class="nm">${esc(c.cat||B[id].n)}</span><span class="rl">${led(on)}</span></div>
  <div class="knobs" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${knobs.map(k=>knobHtml(id,k,ink,64,s[4])).join('')}</div>
@@ -960,7 +968,7 @@ function graphicEqHtml(id,knobs,on){
 function ampArtHtml(id,c,knobs,on,file){
  const L=AMP[c.look]||AMP.black;
  const controls='<div class="aknobs">'+knobs.map(k=>knobHtml(id,k,L.ink,44,L.kn)).join('')+'</div>';
- return '<div class="art-device amp-art"><img alt="'+esc(c.ref||c.name)+'" src="'+artSource(file)+'"></div><div class="amp-controls-only">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
+ return '<div class="art-device amp-art"><img alt="'+esc(c.ref||c.name)+'" src="'+artSource(file)+'"></div><div class="amp-controls-only equipment-control-panel" data-image-theme="amp">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
 }
 function expressionArtHtml(id,file,label,valueKey,withFoot){
  const value=val(id,valueKey),src=artSource(file),angle=((value-50)*-.08).toFixed(1);
@@ -1063,12 +1071,43 @@ function artPreviewHtml(id,c){
  let src=artSource(file);
  return '<div class="art-preview"><div class="lbl">EQUIPAMENTO DE REFERÊNCIA</div><img loading="lazy" alt="'+esc(label)+'" src="'+src+'" onerror="this.closest(\'.art-preview\').remove()"><small>'+esc(label)+' · imagem local</small></div>';
 }
+// Extrai a cor predominante da arte local e aplica o mesmo acabamento ao quadro de controles.
+function wireEquipmentImageTheme(id){
+ const isDelay=id==='DLY';
+ const image=document.querySelector(isDelay?'.art-preview img':'.amp-art img');
+ const panel=document.querySelector(isDelay?'.rack.equipment-control-panel':'.amp-controls-only.equipment-control-panel');
+ if(!image||!panel)return;
+ const apply=()=>{
+  if(!image.naturalWidth||!image.naturalHeight)return;
+  try{
+   const canvas=document.createElement('canvas');canvas.width=36;canvas.height=36;
+   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0,36,36);
+   const pixels=ctx.getImageData(0,0,36,36).data,bins=new Map();
+   for(let i=0;i<pixels.length;i+=16){const a=pixels[i+3];if(a<96)continue;
+    const r=pixels[i],g=pixels[i+1],b=pixels[i+2],max=Math.max(r,g,b),min=Math.min(r,g,b),lum=(r*.2126+g*.7152+b*.0722);
+    if(lum<18||lum>247)continue;
+    const key=[r,g,b].map(v=>Math.round(v/24)*24).join(',');
+    const sat=max===0?0:(max-min)/max,score=1+(sat*.45);
+    const item=bins.get(key)||{r:0,g:0,b:0,count:0,score:0};item.r+=r;item.g+=g;item.b+=b;item.count++;item.score+=score;bins.set(key,item);
+   }
+   let best=null;for(const item of bins.values())if(!best||item.score>best.score)best=item;
+   if(!best)return;
+   const rgb=[Math.round(best.r/best.count),Math.round(best.g/best.count),Math.round(best.b/best.count)];
+   const hex='#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');
+   const dark='#'+rgb.map(v=>Math.round(v*.48).toString(16).padStart(2,'0')).join('');
+   const lum=rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722,ink=lum>148?'#15181b':'#f4f5f6';
+   panel.style.setProperty('--equip-accent',hex);panel.style.setProperty('--equip-shadow',dark);panel.style.setProperty('--equip-ink',ink);
+   panel.dataset.imageThemeApplied='true';
+  }catch(_){/* Se o navegador bloquear a leitura da imagem, mantém o tema original. */}
+ };
+ if(image.complete)apply();else image.addEventListener('load',apply,{once:true});
+}
 // ---------- visão de detalhe ----------
 function detailView(){
  const id=ST.sel,b=B[id],l=list(id),c=cur(id),on=ST.on[id];
  const knobs=knobsOf(id)||[];
  let rows='';if(ST.open&&l)rows=`<div class="ddl" style="top:140px">${l.map((t,i)=>`<button class="${i===ST.type[id]?'on':''}" onclick="setType(${i})"><span>${t.name}</span><small>${t.cat||t.ref||''}</small></button>`).join('')}</div>`;
- const realArtFile=ART_BY_REF[c.ref||'']||ART_BY_EFFECT[c.name]||'';
+ const realArtFile=(id==='PRA'&&['STACK CRUNCH','HiGAIN STACK'].includes(c.name))?'boss stack 4x2.png':(ART_BY_REF[c.ref||'']||ART_BY_EFFECT[c.name]||'');
  const hasModelArtwork=B[id].cat==='FX'&&['COMPRESSOR','LIMITER'].includes(c.name);
  const genericArt=!realArtFile&&!ART_BY_EFFECT[c.name]&&!hasModelArtwork&&b.cat!=='PRA'?genericArtFor(id,b,c,knobs):null;
  const artFile=realArtFile||genericArt?.file||null;
@@ -1084,6 +1123,7 @@ function detailView(){
  ${artFile&&(b.cat==='PRA'||isPedalArt)&&id!=='DLY'?'':artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
  if(id==='PDL'||id==='FV')wireExpressionArt(id);
+ if(id==='DLY'||id==='PRA')wireEquipmentImageTheme(id);
  if(artFile&&(b.cat==='PRA'||isPedalArt))wireArtControls(id);
  document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{
   const k=el.dataset.k,face=()=>el.querySelector('svg')||el;
