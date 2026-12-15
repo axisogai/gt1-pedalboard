@@ -240,6 +240,17 @@ class MainActivity : Activity() {
                 if (bytes.isEmpty() || bytes.size > 1_000_000) "" else String(bytes, Charsets.UTF_8)
             } catch (_: Exception) { "" }
         }
+        @JavascriptInterface fun saveArtworkText(name: String, content: String): Boolean {
+            val safe = name.substringAfterLast('/').substringAfterLast('\\\\')
+            if (!safe.lowercase().endsWith(".knobs.json") || safe.startsWith(".") || content.toByteArray(Charsets.UTF_8).size > 1_000_000) return false
+            return try {
+                val json = JSONObject(content)
+                if (json.optJSONArray("knobs") == null) return false
+                val dir = File(filesDir, "equipment").apply { mkdirs() }
+                FileOutputStream(File(dir, safe)).use { it.write(content.toByteArray(Charsets.UTF_8)) }
+                true
+            } catch (_: Exception) { false }
+        }
         @JavascriptInterface fun listDevices(): String = midi.listDevices()
         @JavascriptInterface fun usbInfo(): String = midi.usbInfo()
         @JavascriptInterface fun connect(id: Int) = midi.connect(id)
