@@ -180,7 +180,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .equipment-control-panel .knob b{font-size:12px!important;font-weight:700!important}
 .equipment-control-panel .nm{font-size:22px!important;font-weight:800!important;text-transform:uppercase}
 .equipment-control-panel .lbl{font-size:12px!important;font-weight:700!important}
-.equipment-control-panel .knob span{font-size:14px!important;font-weight:700!important}
+.equipment-control-panel .knob span{font-size:14px!important;font-weight:700!important} .equipment-control-panel .fader b,.equipment-control-panel .fader span,.equipment-control-panel .geq-title,.equipment-control-panel .geq-status{font-family:'Barlow Condensed',sans-serif!important;color:var(--equip-ink,#e8eaed)!important;letter-spacing:.07em!important} .equipment-control-panel .fader b{font-size:12px!important;font-weight:700!important}
 .amp-controls-only .aknobs{min-height:86px;gap:4px}
 .amp-controls-only .amp-power{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 .amp-controls-only .lamp{font-size:9px}
@@ -683,13 +683,13 @@ function stompHtml(id,c,knobs,on){const s=skin(id),shape=s[3],ink=s[2];
  const lbl=(c.cat||B[id].n);
  if(shape==='eq')return eqHtml(id,c,knobs,on,s);
  const sz=knobs.length>4?52:60,cols=knobs.length>=4?3:Math.max(2,knobs.length);
- return `<div class="stomp ${shape}" style="background:linear-gradient(165deg,${s[0]},${s[1]});color:${ink}"><i class="gl"></i>
+ return `<div class="stomp ${shape} equipment-control-panel" style="--equip-accent:${s[0]};--equip-shadow:${s[1]};--equip-ink:${ink};background:linear-gradient(165deg,${s[0]},${s[1]});color:${ink}"><i class="gl"></i>
  <span class="jk l"></span><span class="jk r"></span><span class="jk t"></span>
  <div class="ttl"><span class="nm">${esc(lbl)}</span>${led(on)}</div>
  <div class="knobs" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${knobs.map(k=>knobHtml(id,k,ink,sz,s[4])).join('')}</div>
  <button class="pad" onclick="toggle('${id}')" aria-label="Ligar ou desligar"><span class="rib"></span><span class="fsw">${FOOT}</span></button></div>`}
 // equalizador gráfico em pedal: faders verticais
-function eqHtml(id,c,knobs,on,s){return `<div class="stomp eq" style="background:linear-gradient(165deg,${s[0]},${s[1]});color:${s[2]}"><i class="gl"></i><span class="jk l"></span><span class="jk r"></span>
+function eqHtml(id,c,knobs,on,s){return `<div class="stomp eq equipment-control-panel" style="--equip-accent:${s[0]};--equip-shadow:${s[1]};--equip-ink:${s[2]};background:linear-gradient(165deg,${s[0]},${s[1]});color:${s[2]}"><i class="gl"></i><span class="jk l"></span><span class="jk r"></span>
  <div class="ttl"><span class="nm">EQ</span>${led(on)}</div>
  <div class="faders">${knobs.map(k=>`<div class="fader" data-k="${k}"><div class="ft"><i style="bottom:${val(id,k)}%"></i></div><b>${esc(k.replace(' Hz','').replace(' kHz','k'))}</b></div>`).join('')}</div>
  <button class="pad" onclick="toggle('${id}')" aria-label="Ligar ou desligar"><span class="rib"></span><span class="fsw">${FOOT}</span></button></div>`}
@@ -728,7 +728,7 @@ function ampHtml(id,c,knobs,on){const L=AMP[c.look]||AMP.black,K=L.kn;
  <div class="hb" style="background:${tex}${L.tol};border-color:${L.pipe}">
   <span class="cr" style="left:-5px;top:-5px;background:${cc}"></span><span class="cr" style="right:-5px;top:-5px;background:${cc}"></span><span class="cr" style="left:-5px;bottom:-5px;background:${cc}"></span><span class="cr" style="right:-5px;bottom:-5px;background:${cc}"></span>
   <div class="hf" style="border-color:${L.pipe}"><div class="grl" style="background:${GPAT[L.pat]},${L.gr}"></div><div class="logo" style="color:${L.logo}">${esc(c.name.toLowerCase())}</div></div>
-  <div class="pl" style="background:linear-gradient(180deg,${L.pan[0]},${L.pan[1]} 55%,${L.pan[2]});color:${L.ink}"><i class="brush"></i>
+  <div class="pl equipment-control-panel" style="--equip-accent:${L.pan[0]};--equip-shadow:${L.pan[2]};--equip-ink:${L.ink};background:linear-gradient(180deg,${L.pan[0]},${L.pan[1]} 55%,${L.pan[2]});color:${L.ink}"><i class="brush"></i>
    <div class="lamp"><i class="jewel" style="background:${on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)'};box-shadow:${on?'0 0 12px #ff3b2f,':''}0 0 0 2px ${L.pipe},0 1px 2px #000"></i><span>POWER</span></div>
    <div class="aknobs">${knobs.map(k=>knobHtml(id,k,L.ink,44,K)).join('')}</div>
    <button class="rk" onclick="toggle('${id}')" aria-label="Ligar ou desligar o preamp">${on?ROCK_ON:ROCK_OFF}</button>
@@ -1024,7 +1024,7 @@ function graphicEqHtml(id,knobs,on){
  const bands=knobs.filter(k=>k!=='LEVEL'),level=knobs.includes('LEVEL')?['LEVEL']:[];
  const sliders=bands.map(k=>'<div class="fader geq-band" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div>').join('');
  const master=level.map(k=>'<div class="geq-level"><div class="fader" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div></div>').join('');
- return eqReferenceArtHtml('BOSS GE-7 Equalizer.png','BOSS GE-7 · referência visual')+'<div class="graphic-eq"><div class="geq-title">GRAPHIC EQ · FX1</div><div class="faders geq-faders">'+sliders+'</div>'+master+'<div class="geq-status"><span class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
+ return eqReferenceArtHtml('BOSS GE-7 Equalizer.png','BOSS GE-7 · referência visual')+'<div class="graphic-eq equipment-control-panel"><div class="geq-title">GRAPHIC EQ · FX1</div><div class="faders geq-faders">'+sliders+'</div>'+master+'<div class="geq-status"><span class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
 }
 function ampArtHtml(id,c,knobs,on,file){
  const L=AMP[c.look]||AMP.black;
