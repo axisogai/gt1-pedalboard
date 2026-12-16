@@ -250,6 +250,24 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .expression-art.layered-wah[data-wah-model="vox"] .expression-foot{left:40%!important;right:40%!important;top:72%!important;bottom:auto!important;height:13%!important}
 
 
+
+/* Ajustes finos solicitados: plataforma maior nos wahs BOSS genéricos e FV,
+   sem alterar a calibração dos Cry Baby, RMC/FAT WAH e VOX. */
+.expression-art.layered-wah[data-wah-model="generic-wah"] .expression-platform,
+.expression-art.layered-wah[data-wah-model="boss-expression"] .expression-platform{
+  inset:-5% auto auto -18%!important;
+  width:136%!important;
+  height:118%!important;
+  transform-origin:50% 92%;
+}
+/* O footswitch do RMC fica na região superior do chassis, junto ao interruptor físico. */
+.expression-art.layered-wah[data-wah-model="rmc"] .expression-foot{
+  left:40%!important;
+  right:40%!important;
+  top:14%!important;
+  bottom:auto!important;
+  height:12%!important;
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="mxChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#cfd4da"/><stop offset=".46" stop-color="#6b7078"/><stop offset=".5" stop-color="#2a2d31"/><stop offset=".56" stop-color="#8e949c"/><stop offset=".82" stop-color="#e3e6ea"/><stop offset="1" stop-color="#8a9098"/></linearGradient>
