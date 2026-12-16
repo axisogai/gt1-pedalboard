@@ -212,14 +212,14 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .expression-art .expression-base.expression-single{clip-path:none!important;mask:none!important;-webkit-mask:none!important}
 .expression-art .expression-platform{z-index:2;clip-path:polygon(24% 7%,76% 7%,76% 95%,24% 95%)!important;transform-origin:50% 95%;transform:perspective(1200px) rotateX(var(--pedal-angle,0deg));transition:transform 140ms cubic-bezier(.2,.75,.25,1);will-change:transform}
 /* Wahs com artes separadas: chassis fixo e plataforma superior móvel, no mesmo canvas transparente. */
-.expression-art.layered-wah{aspect-ratio:2/3;max-width:260px;overflow:hidden}
+.expression-art.layered-wah{aspect-ratio:2/3;max-width:260px;overflow:visible}
 .expression-art.layered-wah .expression-base{clip-path:none!important}
-.expression-art.layered-wah .expression-platform{inset:0!important;width:100%!important;height:100%!important;clip-path:none!important;object-fit:fill!important;transform-origin:50% 92%;transform:perspective(1200px) rotateX(var(--pedal-angle,0deg))}
+.expression-art.layered-wah .expression-platform{inset:0!important;width:100%!important;height:100%!important;clip-path:none!important;object-fit:contain!important;transform-origin:50% 92%;transform:perspective(1200px) rotateX(var(--pedal-angle,0deg))}
 .expression-art.layered-wah[data-wah-model="generic-wah"] .expression-platform{inset:0!important;width:100%!important;height:100%!important}
 .expression-art.layered-wah[data-wah-model="boss-expression"] .expression-platform{inset:0!important;width:100%!important;height:100%!important}
 .expression-art.layered-wah[data-wah-model="rmc"] .expression-platform{inset:0!important;width:100%!important;height:100%!important;transform:perspective(1200px) rotateX(var(--pedal-angle,0deg))}
 /* A parte inferior do chassis fica à frente da plataforma para preservar logotipo, borda e footswitch. */
-.expression-art.layered-wah .expression-base-footer{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:3;clip-path:polygon(0 78%,100% 78%,100% 100%,0 100%);pointer-events:none}
+.expression-art.layered-wah .expression-base-footer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:3;clip-path:polygon(0 78%,100% 78%,100% 100%,0 100%);pointer-events:none}
 .expression-art.layered-wah .expression-base-footer{display:block}
 .expression-art.layered-wah[data-wah-model="cry-baby"] .expression-base-footer{clip-path:polygon(0 68%,100% 68%,100% 100%,0 100%)}
 .expression-art.layered-wah[data-wah-model="rmc"] .expression-base-footer{clip-path:polygon(0 68%,100% 68%,100% 100%,0 100%)}
