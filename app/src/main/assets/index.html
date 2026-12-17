@@ -240,28 +240,33 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .expression-art.is-moving .expression-platform{transition:none}
 @media(prefers-reduced-motion:reduce){.expression-art .expression-platform,.expression-art .expression-light-rail:after{transition:none}}
 
-/* Wahs com pares fornecidos: canvas integral comum, sem recortes artificiais.
-   A posição de repouso e o encaixe são definidos pelas artes originais alinhadas. */
+/* Wahs: manter apenas as laterais do chassis e o rodapé fixo acima da plataforma.
+   Os quatro pares aprovados usam canvas transparente idêntico de 832×1248.
+   Não recortar nem redimensionar as imagens de forma independente. */
 .expression-art.layered-wah:not([data-wah-model="boss-expression"]){
-  aspect-ratio:896/1200;
+  aspect-ratio:2/3;
   max-width:260px;
   overflow:visible;
 }
 .expression-art.layered-wah:not([data-wah-model="boss-expression"]) .expression-base{
   position:absolute;inset:0;width:100%;height:100%;
-  object-fit:contain!important;object-position:center center!important;
-  clip-path:none!important;-webkit-clip-path:none!important;
+  object-fit:fill!important;
+  clip-path:polygon(0 7%,24% 7%,24% 95%,76% 95%,76% 7%,100% 7%,100% 100%,0 100%)!important;
   transform:none!important;z-index:1!important;
 }
 .expression-art.layered-wah:not([data-wah-model="boss-expression"]) .expression-platform{
   position:absolute;inset:0;width:100%;height:100%;
-  object-fit:contain!important;object-position:center center!important;
-  clip-path:none!important;-webkit-clip-path:none!important;
+  object-fit:fill!important;
+  clip-path:none!important;
   transform-origin:50% 94%!important;
   transform:perspective(900px) rotateX(var(--pedal-angle,0deg))!important;
   z-index:2!important;backface-visibility:hidden;
 }
-.expression-art.layered-wah:not([data-wah-model="boss-expression"]) .expression-base-footer{display:none!important}
+.expression-art.layered-wah:not([data-wah-model="boss-expression"]) .expression-base-footer{
+  display:block!important;position:absolute;inset:0;width:100%;height:100%;
+  object-fit:fill!important;z-index:3!important;pointer-events:none;
+  clip-path:polygon(0 68%,100% 68%,100% 100%,0 100%)!important;
+}
 .expression-art.layered-wah:not([data-wah-model="boss-expression"]) .expression-light-rail{z-index:4}
 .expression-art.layered-wah:not([data-wah-model="boss-expression"]) .expression-hit{z-index:5}
 .expression-art.layered-wah:not([data-wah-model="boss-expression"]) .expression-foot{z-index:6}
@@ -1045,7 +1050,7 @@ function expressionArtHtml(id,file,label,valueKey,withFoot,platformFile){
  const angle=wahPedalAngle(value,layered);
  const wahModel=layered?(file.toLowerCase().includes('cry baby')?'cry-baby':file.toLowerCase().includes('rmc')?'rmc':file.toLowerCase().includes('vox')?'vox':file.toLowerCase().includes('colorsound')?'colorsound':file.toLowerCase().includes('expressao')?'boss-expression':file.toLowerCase().includes('boss wah 2')?'generic-wah':'generic-wah'):'';
  const layers=layered
-  ?'<img class="expression-base" alt="'+esc(label)+' · chassis e logotipo integrados" src="'+src+'"><img class="expression-platform" alt="" aria-hidden="true" src="'+platformSrc+'">'
+  ?'<img class="expression-base" alt="'+esc(label)+' · chassis" src="'+src+'"><img class="expression-platform" alt="" aria-hidden="true" src="'+platformSrc+'"><img class="expression-base-footer" alt="" aria-hidden="true" src="'+src+'">'
   :'<img class="expression-base expression-single" alt="'+esc(label)+'" src="'+src+'">';
  return '<div class="expression-art '+(withFoot?'has-footswitch ':'')+(layered?'layered-wah':'')+'"'+(wahModel?' data-wah-model="'+wahModel+'"':'')+' data-expression-id="'+id+'" data-expression-key="'+valueKey+'" style="--pedal-angle:'+angle+'deg;--pedal-level:'+value+'">'+layers+'<div class="expression-light-rail" aria-hidden="true"></div><div class="expression-hit" data-expression-hit="1" aria-label="Movimentar pedal de expressão"></div>'+(withFoot?'<button class="expression-foot" type="button" data-expression-foot="1" aria-label="Acionar footswitch na parte inferior do pedal"></button>':'')+'<div class="expression-position" data-expression-readout="1">'+value+'</div></div>';
 }
