@@ -6,7 +6,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '../../..');
-const html = fs.readFileSync(path.join(root, 'src/main/assets/index.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'app/src/main/assets/index.html'), 'utf8');
 
 const helper = html.match(/function wahPedalAngle\\(value,layered\\)\\{[^}]*\\}/);
 assert.ok(helper, 'wahPedalAngle helper must exist');
@@ -28,7 +28,7 @@ assert.doesNotMatch(layeredCss, /rotateY|rotateZ/, 'wah treadle must not yaw or 
 assert.match(layeredCss, /object-fit:fill!important/, 'split images must share the exact same canvas geometry');
 assert.match(layeredCss, /expression-base-footer\\{z-index:3!important/, 'fixed base logo/footer must stay above the moving treadle');
 
-const equipment = path.join(root, 'src/main/assets/equipment');
+const equipment = path.join(root, 'app/src/main/assets/equipment');
 const pairs = [
   ['cry baby base.png', 'cry baby topo.png'],
   ['rmc base.png', 'rmc topo.png'],
