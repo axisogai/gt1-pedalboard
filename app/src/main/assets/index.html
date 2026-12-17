@@ -240,87 +240,44 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .expression-art.is-moving .expression-platform{transition:none}
 @media(prefers-reduced-motion:reduce){.expression-art .expression-platform,.expression-art .expression-light-rail:after{transition:none}}
 
-/* Wahs em camadas: o topo móvel deve ficar à frente da base fixa; overlays permanecem acima de ambos. */
-.expression-art.layered-wah .expression-base{z-index:1!important;clip-path:none!important}
-.expression-art.layered-wah .expression-platform{z-index:2!important;clip-path:none!important}
-.expression-art.layered-wah .expression-light-rail{z-index:4}
-.expression-art.layered-wah .expression-hit{z-index:5}
-.expression-art.layered-wah .expression-position{z-index:7}
-.expression-art.layered-wah .expression-foot{z-index:6}
-/* O indicador de posição fica fora da zona física do footswitch e não encobre a base. */
-.expression-art.layered-wah .expression-position{top:5%!important;bottom:auto!important;right:8%;z-index:7;}
-/* Calibração individual das áreas físicas de acionamento dos wahs com artes em camadas. */
-.expression-art.layered-wah[data-wah-model="cry-baby"] .expression-foot{left:42%!important;right:42%!important;top:8%!important;bottom:auto!important;height:12%!important}
-.expression-art.layered-wah[data-wah-model="rmc"] .expression-foot{left:40%!important;right:40%!important;top:72%!important;bottom:auto!important;height:13%!important}
-.expression-art.layered-wah[data-wah-model="colorsound"] .expression-foot{left:19%!important;right:57%!important;top:1%!important;bottom:auto!important;height:13%!important}
-.expression-art.layered-wah[data-wah-model="vox"] .expression-foot{left:40%!important;right:40%!important;top:72%!important;bottom:auto!important;height:13%!important}
-
-
-
-/* BOSS wah genérico e FV: topo alinhado ao mesmo canvas da base.
-   Evita ampliar a plataforma para fora do chassis e expor recortes da base. */
-.expression-art.layered-wah[data-wah-model="generic-wah"] .expression-platform,
-.expression-art.layered-wah[data-wah-model="boss-expression"] .expression-platform{
+/* Montagem coerente dos wahs: base fixa + plataforma móvel no mesmo canvas.
+   Os PNGs fornecidos têm canvas correspondente; não recortar nem redimensionar
+   cada camada de forma independente. A janela central da base fica atrás do topo.
+   A borda inferior da plataforma termina antes da placa/logotipo da base. */
+.expression-art.layered-wah{
+  aspect-ratio:2/3;
+  max-width:260px;
+  overflow:visible;
+}
+.expression-art.layered-wah .expression-base{
+  z-index:1!important;
+  object-fit:fill!important;
+  transform:none!important;
+  clip-path:polygon(0 7%,24% 7%,24% 82%,76% 82%,76% 7%,100% 7%,100% 100%,0 100%)!important;
+  -webkit-clip-path:polygon(0 7%,24% 7%,24% 82%,76% 82%,76% 7%,100% 7%,100% 100%,0 100%)!important;
+}
+.expression-art.layered-wah .expression-platform{
+  z-index:2!important;
   inset:0!important;
   width:100%!important;
   height:100%!important;
   object-fit:fill!important;
-  transform-origin:50% 92%;
-}
-.expression-art.layered-wah[data-wah-model="generic-wah"] .expression-base-footer,
-.expression-art.layered-wah[data-wah-model="boss-expression"] .expression-base-footer{
-  display:none!important;
-}
-/* O footswitch do RMC fica na região superior do chassis, junto ao interruptor físico. */
-.expression-art.layered-wah[data-wah-model="rmc"] .expression-foot{
-  left:40%!important;
-  right:40%!important;
-  top:14%!important;
-  bottom:auto!important;
-  height:12%!important;
-}
-
-/* Wahs: manter apenas as laterais do chassis na camada base; a plataforma cobre o centro, inclusive o switch superior. */
-.expression-art.layered-wah .expression-base{
-  clip-path:polygon(0 7%,24% 7%,24% 95%,76% 95%,76% 7%,100% 7%,100% 100%,0 100%)!important;
-  -webkit-clip-path:polygon(0 7%,24% 7%,24% 95%,76% 95%,76% 7%,100% 7%,100% 100%,0 100%)!important;
-}
-.expression-art.layered-wah .expression-base,
-.expression-art.layered-wah .expression-platform,
-.expression-art.layered-wah .expression-base-footer{
-  /* Todos os pares fornecidos pelo usuário usam o mesmo canvas 832×1248: preencher
-     exatamente o mesmo retângulo evita qualquer escala/centralização independente. */
-  object-fit:fill!important;
-}
-.expression-art.layered-wah .expression-base{transform:none!important;}
-.expression-art.layered-wah .expression-base-footer{z-index:3!important;pointer-events:none;}
-.expression-art.layered-wah .expression-base-footer{
-  clip-path:polygon(0 82%,100% 82%,100% 100%,0 100%)!important;
-  -webkit-clip-path:polygon(0 82%,100% 82%,100% 100%,0 100%)!important;
-}
-.expression-art.layered-wah[data-wah-model="cry-baby"] .expression-base-footer,
-.expression-art.layered-wah[data-wah-model="rmc"] .expression-base-footer,
-.expression-art.layered-wah[data-wah-model="vox"] .expression-base-footer{
-  clip-path:polygon(0 82%,100% 82%,100% 100%,0 100%)!important;
-  -webkit-clip-path:polygon(0 82%,100% 82%,100% 100%,0 100%)!important;
-}
-.expression-art.layered-wah .expression-platform{
-  clip-path:none!important;
-  -webkit-clip-path:none!important;
-  transform-origin:50% 94%;
+  clip-path:polygon(0 0,100% 0,100% 82%,0 82%)!important;
+  -webkit-clip-path:polygon(0 0,100% 0,100% 82%,0 82%)!important;
+  transform-origin:50% 94%!important;
   backface-visibility:hidden;
-  /* Única camada móvel: rotação X = basculamento toe/heel, nunca giro no plano. */
-  transform:perspective(900px) rotateX(var(--pedal-angle,0deg));
-}
-
-/* Montagem final dos wahs: sem faixa duplicada do chassis.
-   A própria base fornece laterais e placa de identificação contínuas;
-   a abertura central termina no início da placa, deixando o logotipo integrado. */
-.expression-art.layered-wah .expression-base{
-  clip-path:polygon(0 7%,24% 7%,24% 82%,76% 82%,76% 7%,100% 7%,100% 100%,0 100%)!important;
-  -webkit-clip-path:polygon(0 7%,24% 7%,24% 82%,76% 82%,76% 7%,100% 7%,100% 100%,0 100%)!important;
+  transform:perspective(900px) rotateX(var(--pedal-angle,0deg))!important;
 }
 .expression-art.layered-wah .expression-base-footer{display:none!important}
+.expression-art.layered-wah .expression-light-rail{z-index:4}
+.expression-art.layered-wah .expression-hit{z-index:5}
+.expression-art.layered-wah .expression-foot{z-index:6}
+.expression-art.layered-wah .expression-position{top:5%!important;bottom:auto!important;right:8%;z-index:7}
+.expression-art.layered-wah.is-moving .expression-platform{transition:none}
+.expression-art.layered-wah[data-wah-model="cry-baby"] .expression-foot{left:42%!important;right:42%!important;top:8%!important;bottom:auto!important;height:12%!important}
+.expression-art.layered-wah[data-wah-model="rmc"] .expression-foot{left:40%!important;right:40%!important;top:14%!important;bottom:auto!important;height:12%!important}
+.expression-art.layered-wah[data-wah-model="vox"] .expression-foot{left:40%!important;right:40%!important;top:72%!important;bottom:auto!important;height:13%!important}
+.expression-art.layered-wah[data-wah-model="colorsound"] .expression-foot{left:19%!important;right:57%!important;top:1%!important;bottom:auto!important;height:13%!important}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="mxChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#cfd4da"/><stop offset=".46" stop-color="#6b7078"/><stop offset=".5" stop-color="#2a2d31"/><stop offset=".56" stop-color="#8e949c"/><stop offset=".82" stop-color="#e3e6ea"/><stop offset="1" stop-color="#8a9098"/></linearGradient>
@@ -1097,7 +1054,7 @@ function expressionArtHtml(id,file,label,valueKey,withFoot,platformFile){
  const value=val(id,valueKey),src=artSource(file),layered=!!platformFile;
  const platformSrc=layered?artSource(platformFile):'';
  const angle=wahPedalAngle(value,layered);
- const wahModel=layered?(file.toLowerCase().includes('cry baby')?'cry-baby':file.toLowerCase().includes('rmc')?'rmc':file.toLowerCase().includes('vox')?'vox':file.toLowerCase().includes('colorsound')?'colorsound':file.toLowerCase().includes('expressao')?'boss-expression':'generic-wah'):'';
+ const wahModel=layered?(file.toLowerCase().includes('cry baby')?'cry-baby':file.toLowerCase().includes('rmc')?'rmc':file.toLowerCase().includes('vox')?'vox':file.toLowerCase().includes('colorsound')?'colorsound':file.toLowerCase().includes('expressao')?'boss-expression':file.toLowerCase().includes('boss wah 2')?'generic-wah':'generic-wah'):'';
  const layers=layered
   ?'<img class="expression-base" alt="'+esc(label)+' · chassis e logotipo integrados" src="'+src+'"><img class="expression-platform" alt="" aria-hidden="true" src="'+platformSrc+'">'
   :'<img class="expression-base expression-single" alt="'+esc(label)+'" src="'+src+'">';
