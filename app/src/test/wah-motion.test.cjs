@@ -1,0 +1,68 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.resolve(__dirname, '../../..');
+const html = fs.readFileSync(path.join(root, 'src/main/assets/index.html'), 'utf8');
+
+const helper = html.match(/function wahPedalAngle\\(value,layered\\)\\{[^}]*\\}/);
+assert.ok(helper, 'wahPedalAngle helper must exist');
+const sandbox = {};
+vm.runInNewContext(helper[0] + '; globalThis.angle = wahPedalAngle;', sandbox);
+
+assert.equal(sandbox.angle(0, true), -25, 'heel-down endpoint should tilt by -25 degrees');
+assert.equal(sandbox.angle(50, true), 0, 'neutral position should be level');
+assert.equal(sandbox.angle(100, true), 25, 'toe-down endpoint should tilt by +25 degrees');
+assert.equal(sandbox.angle(0, false), 4, 'non-layered expression pedal keeps its existing range');
+assert.equal(sandbox.angle(100, false), -4, 'non-layered expression pedal keeps its existing range');
+
+const finalLayerCssStart = html.lastIndexOf('/* Wahs: manter apenas as laterais do chassis');
+assert.ok(finalLayerCssStart >= 0, 'final layered-wah CSS overrides must exist');
+const layeredCss = html.slice(finalLayerCssStart, html.indexOf('</style>', finalLayerCssStart));
+assert.match(layeredCss, /transform-origin:50% 94%/, 'treadle pivot must be at the heel end');
+assert.match(layeredCss, /transform:perspective\\(900px\\) rotateX\\(var\\(--pedal-angle,0deg\\)\\)/, 'only the treadle must rock around the transverse X axis');
+assert.doesNotMatch(layeredCss, /rotateY|rotateZ/, 'wah treadle must not yaw or spin in the image plane');
+assert.match(layeredCss, /object-fit:fill!important/, 'split images must share the exact same canvas geometry');
+assert.match(layeredCss, /expression-base-footer\\{z-index:3!important/, 'fixed base logo/footer must stay above the moving treadle');
+
+const equipment = path.join(root, 'src/main/assets/equipment');
+const pairs = [
+  ['cry baby base.png', 'cry baby topo.png'],
+  ['rmc base.png', 'rmc topo.png'],
+  ['vox base.png', 'vox topo.png'],
+  ['colorsound base.png', 'colorsound topo.png'],
+];
+for (const [base, top] of pairs) {
+  const basePath = path.join(equipment, base);
+  const topPath = path.join(equipment, top);
+  assert.ok(fs.existsSync(basePath), `missing base image: ${base}`);
+  assert.ok(fs.existsSync(topPath), `missing treadle image: ${top}`);
+  const basePng = fs.readFileSync(basePath);
+  const topPng = fs.readFileSync(topPath);
+  assert.equal(basePng.toString('hex', 0, 8), '89504e470d0a1a0a', `${base} must be PNG`);
+  assert.equal(topPng.toString('hex', 0, 8), '89504e470d0a1a0a', `${top} must be PNG`);
+  assert.deepEqual(
+    [basePng.readUInt32BE(16), basePng.readUInt32BE(20)],
+    [topPng.readUInt32BE(16), topPng.readUInt32BE(20)],
+    `${base} and ${top} must use the same canvas dimensions`,
+  );
+  assert.deepEqual(
+    [basePng.readUInt32BE(16), basePng.readUInt32BE(20)],
+    [832, 1248],
+    `${base} / ${top} should retain the user-supplied 832×1248 alignment canvas`,
+  );
+}
+
+for (const file of [
+  'cry baby base.png', 'cry baby topo.png',
+  'rmc base.png', 'rmc topo.png',
+  'vox base.png', 'vox topo.png',
+  'colorsound base.png', 'colorsound topo.png',
+]) {
+  assert.ok(html.includes(file), `UI mapping should reference ${file}`);
+}
+
+console.log('Wah motion tests passed: transverse rocking, heel pivot, fixed base/logo, and 4 aligned image pairs.');
