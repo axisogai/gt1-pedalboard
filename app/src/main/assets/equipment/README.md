@@ -84,9 +84,20 @@ As associações acima são referências visuais propostas, não declarações d
 
 **Precisão dos nomes:** na GT-1, a distorção associada visualmente ao ML-2 aparece como `METAL DS`, não `METAL CORE`; `CORE METAL` é um tipo de PREAMP. O compressor CS-3 é uma opção de modelo dentro de COMPRESSOR. O equalizador GE-7 é uma referência visual para GRAPHIC EQ. O SL-2 não autoriza criar um bloco SLICER que não exista na lista nativa de efeitos da GT-1.
 
-### Movimento visual dos pedais
+### Movimento visual dos pedais wah e expressão
 
-Os assets atuais de expressão (`boss expressao.png`) e wah (associações existentes em `ART_BY_REF`, com `boss wah 2.png` como fallback) permanecem inalterados. A interface aplica uma inclinação 3D suave à própria imagem durante o arraste vertical, inspirada no movimento de pedal da referência `https://editorgxai.com/img/en/th_expressao_anim.webp`. A posição visual de FV permanece local ao app; PDL continua usando o parâmetro nativo PEDAL POS já existente. Nenhum arquivo de imagem é substituído por GIF ou por arte externa.
+Os wahs com arte dividida usam duas camadas PNG no mesmo canvas original de **832 × 1248 px**:
+
+| Modelo | Base fixa | Plataforma móvel |
+|---|---|---|
+| Cry Baby V2 | `cry baby base.png` | `cry baby topo.png` |
+| RMC Real McCoy | `rmc base.png` | `rmc topo.png` |
+| VOX V846 | `vox base.png` | `vox topo.png` |
+| Colorsound Wah | `colorsound base.png` | `colorsound topo.png` |
+
+A base/chassis permanece imóvel. Somente a plataforma superior bascula para frente e para trás em torno do eixo transversal próximo ao calcanhar: **toe-down** inclina a ponta dianteira para baixo; **heel-down** faz o movimento oposto. A implementação usa `rotateX` exclusivamente na camada superior, com faixa visual de aproximadamente ±25°; não deve usar `rotateY`/`rotateZ` nem girar a imagem completa. As camadas são desenhadas no mesmo retângulo, sem escalas independentes, e o rodapé fixo da base fica acima da plataforma móvel para preservar os logotipos. Os recortes de acionamento do footswitch continuam específicos por modelo.
+
+A referência visual enviada pelo usuário em `development/prints` mostra a plataforma assentada na base e os logotipos preservados. PDL continua usando o parâmetro nativo `PEDAL POS`; FV usa a posição visual local do pedal de expressão. Nenhum arquivo é substituído por GIF ou por arte externa, e a comunicação MIDI/SysEx existente não é alterada.
 
 ## Calibração de knobs gráficos
 
