@@ -8,7 +8,7 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '../../..');
 const html = fs.readFileSync(path.join(root, 'app/src/main/assets/index.html'), 'utf8');
 
-const helper = html.match(/function wahPedalAngle\\(value,layered\\)\\{[^}]*\\}/);
+const helper = html.match(/function wahPedalAngle\(value,layered\)\{[^}]*\}/);
 assert.ok(helper, 'wahPedalAngle helper must exist');
 const sandbox = {};
 vm.runInNewContext(helper[0] + '; globalThis.angle = wahPedalAngle;', sandbox);
@@ -23,10 +23,10 @@ const finalLayerCssStart = html.lastIndexOf('/* Wahs: manter apenas as laterais 
 assert.ok(finalLayerCssStart >= 0, 'final layered-wah CSS overrides must exist');
 const layeredCss = html.slice(finalLayerCssStart, html.indexOf('</style>', finalLayerCssStart));
 assert.match(layeredCss, /transform-origin:50% 94%/, 'treadle pivot must be at the heel end');
-assert.match(layeredCss, /transform:perspective\\(900px\\) rotateX\\(var\\(--pedal-angle,0deg\\)\\)/, 'only the treadle must rock around the transverse X axis');
+assert.match(layeredCss, /transform:perspective\(900px\) rotateX\(var\(--pedal-angle,0deg\)\)/, 'only the treadle must rock around the transverse X axis');
 assert.doesNotMatch(layeredCss, /rotateY|rotateZ/, 'wah treadle must not yaw or spin in the image plane');
 assert.match(layeredCss, /object-fit:fill!important/, 'split images must share the exact same canvas geometry');
-assert.match(layeredCss, /expression-base-footer\\{z-index:3!important/, 'fixed base logo/footer must stay above the moving treadle');
+assert.match(layeredCss, /expression-base-footer\{z-index:3!important/, 'fixed base logo/footer must stay above the moving treadle');
 
 const equipment = path.join(root, 'app/src/main/assets/equipment');
 const pairs = [
