@@ -312,6 +312,15 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
   /* Única camada móvel: rotação X = basculamento toe/heel, nunca giro no plano. */
   transform:perspective(900px) rotateX(var(--pedal-angle,0deg));
 }
+
+/* Montagem final dos wahs: sem faixa duplicada do chassis.
+   A própria base fornece laterais e placa de identificação contínuas;
+   a abertura central termina no início da placa, deixando o logotipo integrado. */
+.expression-art.layered-wah .expression-base{
+  clip-path:polygon(0 7%,24% 7%,24% 82%,76% 82%,76% 7%,100% 7%,100% 100%,0 100%)!important;
+  -webkit-clip-path:polygon(0 7%,24% 7%,24% 82%,76% 82%,76% 7%,100% 7%,100% 100%,0 100%)!important;
+}
+.expression-art.layered-wah .expression-base-footer{display:none!important}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="mxChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#cfd4da"/><stop offset=".46" stop-color="#6b7078"/><stop offset=".5" stop-color="#2a2d31"/><stop offset=".56" stop-color="#8e949c"/><stop offset=".82" stop-color="#e3e6ea"/><stop offset="1" stop-color="#8a9098"/></linearGradient>
@@ -1090,7 +1099,7 @@ function expressionArtHtml(id,file,label,valueKey,withFoot,platformFile){
  const angle=wahPedalAngle(value,layered);
  const wahModel=layered?(file.toLowerCase().includes('cry baby')?'cry-baby':file.toLowerCase().includes('rmc')?'rmc':file.toLowerCase().includes('vox')?'vox':file.toLowerCase().includes('colorsound')?'colorsound':file.toLowerCase().includes('expressao')?'boss-expression':'generic-wah'):'';
  const layers=layered
-  ?'<img class="expression-base" alt="'+esc(label)+' · base fixa" src="'+src+'"><img class="expression-platform" alt="" aria-hidden="true" src="'+platformSrc+'"><img class="expression-base-footer" alt="" aria-hidden="true" src="'+src+'">'
+  ?'<img class="expression-base" alt="'+esc(label)+' · chassis e logotipo integrados" src="'+src+'"><img class="expression-platform" alt="" aria-hidden="true" src="'+platformSrc+'">'
   :'<img class="expression-base expression-single" alt="'+esc(label)+'" src="'+src+'">';
  return '<div class="expression-art '+(withFoot?'has-footswitch ':'')+(layered?'layered-wah':'')+'"'+(wahModel?' data-wah-model="'+wahModel+'"':'')+' data-expression-id="'+id+'" data-expression-key="'+valueKey+'" style="--pedal-angle:'+angle+'deg;--pedal-level:'+value+'">'+layers+'<div class="expression-light-rail" aria-hidden="true"></div><div class="expression-hit" data-expression-hit="1" aria-label="Movimentar pedal de expressão"></div>'+(withFoot?'<button class="expression-foot" type="button" data-expression-foot="1" aria-label="Acionar footswitch na parte inferior do pedal"></button>':'')+'<div class="expression-position" data-expression-readout="1">'+value+'</div></div>';
 }
