@@ -288,8 +288,12 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .expression-art.layered-wah .expression-base,
 .expression-art.layered-wah .expression-platform,
 .expression-art.layered-wah .expression-base-footer{
-  object-fit:contain!important;
+  /* Todos os pares fornecidos pelo usuário usam o mesmo canvas 832×1248: preencher
+     exatamente o mesmo retângulo evita qualquer escala/centralização independente. */
+  object-fit:fill!important;
 }
+.expression-art.layered-wah .expression-base{transform:none!important;}
+.expression-art.layered-wah .expression-base-footer{z-index:3!important;pointer-events:none;}
 .expression-art.layered-wah .expression-base-footer{
   clip-path:polygon(0 82%,100% 82%,100% 100%,0 100%)!important;
   -webkit-clip-path:polygon(0 82%,100% 82%,100% 100%,0 100%)!important;
@@ -303,7 +307,10 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .expression-art.layered-wah .expression-platform{
   clip-path:none!important;
   -webkit-clip-path:none!important;
-  transform-origin:50% 92%;
+  transform-origin:50% 94%;
+  backface-visibility:hidden;
+  /* Única camada móvel: rotação X = basculamento toe/heel, nunca giro no plano. */
+  transform:perspective(900px) rotateX(var(--pedal-angle,0deg));
 }
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1067,6 +1074,8 @@ function ampArtHtml(id,c,knobs,on,file){
  const controls='<div class="aknobs">'+knobs.map(k=>knobHtml(id,k,L.ink,44,L.kn)).join('')+'</div>';
  return '<div class="art-device amp-art"><img alt="'+esc(c.ref||c.name)+'" src="'+artSource(file)+'"></div><div class="amp-controls-only equipment-control-panel" data-image-theme="amp">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
 }
+// O ângulo é medido no plano lateral do pedal: base fixa, pivô no calcanhar e ponta do pé no topo da arte.
+function wahPedalAngle(value,layered){const normalized=Math.max(0,Math.min(100,Number(value)||0));return Number(((normalized-50)*(layered?0.5:-0.08)).toFixed(1));}
 const PEDAL_MOTION_ART={
  'Cry Baby V2':{base:'cry baby base.png',platform:'cry baby topo.png'},
  'RMC Real McCoy':{base:'rmc base.png',platform:'rmc topo.png'},
@@ -1078,7 +1087,7 @@ const PEDAL_MOTION_ART={
 function expressionArtHtml(id,file,label,valueKey,withFoot,platformFile){
  const value=val(id,valueKey),src=artSource(file),layered=!!platformFile;
  const platformSrc=layered?artSource(platformFile):'';
- const angle=((value-50)*(layered?-.12:-.08)).toFixed(1);
+ const angle=wahPedalAngle(value,layered);
  const wahModel=layered?(file.toLowerCase().includes('cry baby')?'cry-baby':file.toLowerCase().includes('rmc')?'rmc':file.toLowerCase().includes('vox')?'vox':file.toLowerCase().includes('colorsound')?'colorsound':file.toLowerCase().includes('expressao')?'boss-expression':'generic-wah'):'';
  const layers=layered
   ?'<img class="expression-base" alt="'+esc(label)+' · base fixa" src="'+src+'"><img class="expression-platform" alt="" aria-hidden="true" src="'+platformSrc+'"><img class="expression-base-footer" alt="" aria-hidden="true" src="'+src+'">'
@@ -1095,7 +1104,7 @@ function wireExpressionArt(id){
  const key=stage.dataset.expressionKey;let active=false,moved=false,startY=0,startX=0,lastY=0;
  const apply=v=>{
   v=Math.max(0,Math.min(100,Math.round(v)));ST.val[id+':'+key]=v;
-  stage.style.setProperty('--pedal-angle',((v-50)*(stage.classList.contains('layered-wah')?-.12:-.08)).toFixed(1)+'deg');
+  stage.style.setProperty('--pedal-angle',wahPedalAngle(v,stage.classList.contains('layered-wah'))+'deg');
   stage.style.setProperty('--pedal-level',String(v));
   stage.classList.add('is-moving');
   if(readout)readout.textContent=v;
