@@ -280,7 +280,11 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
   height:12%!important;
 }
 
-/* Wahs: alinhar as duas artes no canvas integral; não reduzir o topo com o recorte antigo de 68%. */
+/* Wahs: manter apenas as laterais do chassis na camada base; a plataforma cobre o centro, inclusive o switch superior. */
+.expression-art.layered-wah .expression-base{
+  clip-path:polygon(0 7%,24% 7%,24% 95%,76% 95%,76% 7%,100% 7%,100% 100%,0 100%)!important;
+  -webkit-clip-path:polygon(0 7%,24% 7%,24% 95%,76% 95%,76% 7%,100% 7%,100% 100%,0 100%)!important;
+}
 .expression-art.layered-wah .expression-base,
 .expression-art.layered-wah .expression-platform,
 .expression-art.layered-wah .expression-base-footer{
@@ -288,14 +292,17 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 }
 .expression-art.layered-wah .expression-base-footer{
   clip-path:polygon(0 82%,100% 82%,100% 100%,0 100%)!important;
+  -webkit-clip-path:polygon(0 82%,100% 82%,100% 100%,0 100%)!important;
 }
 .expression-art.layered-wah[data-wah-model="cry-baby"] .expression-base-footer,
 .expression-art.layered-wah[data-wah-model="rmc"] .expression-base-footer,
 .expression-art.layered-wah[data-wah-model="vox"] .expression-base-footer{
   clip-path:polygon(0 82%,100% 82%,100% 100%,0 100%)!important;
+  -webkit-clip-path:polygon(0 82%,100% 82%,100% 100%,0 100%)!important;
 }
 .expression-art.layered-wah .expression-platform{
   clip-path:none!important;
+  -webkit-clip-path:none!important;
   transform-origin:50% 92%;
 }
 </style></head><body>
