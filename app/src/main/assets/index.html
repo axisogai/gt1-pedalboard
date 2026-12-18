@@ -1026,11 +1026,6 @@ function wahArtHtml(id,c,knobs,on){
  const pair=PEDAL_MOTION_ART[c.ref]||GENERIC_WAH_MOTION_ART;
  return expressionArtHtml(id,pair.base,c.ref||c.name||'WAH','PEDAL POS',true,pair.platform)+'<div class="knobs" style="grid-template-columns:repeat('+Math.max(1,rest.length)+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,"#e8eaed",48,"b")).join('')+'</div>';
 }
- const rest=knobs.filter(k=>k!=='PEDAL POS');
- const file=ART_BY_REF[c.ref]||'boss wah 2.png',src=artSource(file),pos=val(id,'PEDAL POS');
- const label=c.ref||c.name||'WAH';
- return '<div class="art-device wah-art pedal-motion-art" data-wah-id="'+id+'" data-pedal-motion="1" style="--pedal-angle:'+((pos-50)*.16)+'deg"><img class="wah-art-base pedal-motion-img" alt="'+esc(label)+'" src="'+src+'"><div class="wah-art-hit pedal-motion-hit" data-wah-hit="1" aria-label="Movimentar pedal wah"></div><div class="wah-art-position pedal-motion-position">'+pos+'</div></div><div class="knobs" style="grid-template-columns:repeat('+Math.max(1,rest.length)+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,"#e8eaed",48,"b")).join('')+'</div>';
-}
 function wirePedalMotion(id){
  const stage=document.querySelector('[data-pedal-motion="1"]');if(!stage)return;
  const hit=stage.querySelector('.pedal-motion-hit'),readout=stage.querySelector('.pedal-motion-position');
