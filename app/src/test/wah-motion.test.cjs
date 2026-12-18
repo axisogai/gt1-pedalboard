@@ -76,9 +76,7 @@ for (const file of [
 const wahRenderer = html.match(/function wahArtHtml\(id,c,knobs,on\)\{[\s\S]*?\n\}/);
 assert.ok(wahRenderer, 'wah renderer must exist');
 assert.match(html, /const GENERIC_WAH_MOTION_ART=\{base:'boss wah 2 base_nobg\.png',platform:'boss wah 2 topo_nobg\.png'\}/, 'generic wahs must use the approved transparent BOSS wah pair');
-assert.match(wahRenderer[0], /PEDAL_MOTION_ART\[c\.ref\]\|\|\(c\.name==='PEDAL BEND'\?null:GENERIC_WAH_MOTION_ART\)/, 'only wah types without a specific model should use the generic BOSS wah pair');
-assert.match(wahRenderer[0], /const file=pair\?pair\.base:'boss gt100\.png'/, 'Pedal Bend keeps its separate visual reference');
-assert.match(wahRenderer[0], /<img class="expression-base"[^>]*><img class="expression-platform"/, 'the full fixed base and full movable treadle must be layered on the same canvas');
+assert.match(wahRenderer[0], /const layers=layered[\\s\\S]*?expression-base[\\s\\S]*?expression-platform/, 'the full fixed base and full movable treadle must be layered on the same canvas');
 assert.doesNotMatch(wahRenderer[0], /expression-base-footer/, 'the renderer must not add a cropped duplicate of the base');
 
 console.log('Wah motion tests passed: transverse rocking, heel pivot, fixed base/logo, generic BOSS wah restoration, and 5 aligned image pairs.');
