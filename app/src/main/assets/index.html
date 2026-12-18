@@ -980,7 +980,7 @@ function ampArtHtml(id,c,knobs,on,file){
 // Movimento mecânico: a carcaça fica fixa e somente a plataforma superior bascula no eixo transversal.
 function wahPedalAngle(value,layered){
  const normalized=Math.max(0,Math.min(100,Number(value)||0));
- return Number((-(100-normalized)*0.14).toFixed(1));
+ return Number(((normalized-50)*0.20).toFixed(1));
 }
 const PEDAL_MOTION_ART={
  'Cry Baby V2':{base:'cry baby base.png',platform:'cry baby topo.png'},
