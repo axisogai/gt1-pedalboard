@@ -213,13 +213,13 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 }
 .expression-art .expression-platform{
  z-index:2;clip-path:none!important;
- transform-origin:50% 50%;
+ transform-origin:50% 40%;
  transform:translateY(var(--platform-offset-y,0%)) perspective(1800px) rotateX(var(--pedal-angle,0deg));
  transition:transform 140ms cubic-bezier(.2,.75,.25,1);
  will-change:transform;backface-visibility:hidden;
 }
 .expression-art.layered-wah .expression-base{z-index:1}
-.expression-art.layered-wah .expression-platform{z-index:2;transform-origin:50% 50%}
+.expression-art.layered-wah .expression-platform{z-index:2;transform-origin:50% 40%}
 .expression-art.is-moving .expression-platform{transition:none}
 .expression-art .expression-hit{
  position:absolute;left:12%;right:12%;top:5%;bottom:0;
@@ -980,7 +980,7 @@ function ampArtHtml(id,c,knobs,on,file){
 // Movimento mecânico: a carcaça fica fixa e somente a plataforma superior bascula no eixo transversal.
 function wahPedalAngle(value,layered){
  const normalized=Math.max(0,Math.min(100,Number(value)||0));
- return Number((layered?-(100-normalized)*0.06:(normalized-50)*-0.08).toFixed(1));
+ return Number((-(100-normalized)*0.14).toFixed(1));
 }
 const PEDAL_MOTION_ART={
  'Cry Baby V2':{base:'cry baby base.png',platform:'cry baby topo.png'},
@@ -1097,8 +1097,8 @@ function fvWahArtHtml(id,c,knobs,on){
  return expressionArtHtml(id,'boss expressao base_transparent.png','Pedal de expressão BOSS','PEDAL POS',false,'boss expressao topo_transparent.png')+controls;
 }
 function tWahArtHtml(id,c,knobs,on){
- const s=skin(id),ink=s[2];
- return '<div class="art-device wah-art"><img class="wah-art-base" alt="Pedal wah BOSS marrom" src="'+artSource('boss wah.png')+'"></div><div class="knobs" style="grid-template-columns:repeat('+Math.min(3,knobs.length)+',minmax(0,1fr))">'+knobs.map(k=>knobHtml(id,k,ink,48,s[4])).join('')+'</div><div class="row" style="justify-content:center;margin-top:10px"><button class="rk" type="button" data-id="'+id+'" onclick="toggle(this.dataset.id)">'+(on?'DESLIGAR':'LIGAR')+'</button></div>';
+ const s=skin(id),ink=s[2],rest=knobs.filter(k=>k!=='PEDAL POS');
+ return expressionArtHtml(id,GENERIC_WAH_MOTION_ART.base,'BOSS wah · '+(c.ref||c.name),'PEDAL POS',false,GENERIC_WAH_MOTION_ART.platform)+'<div class="knobs" style="grid-template-columns:repeat('+Math.max(1,Math.min(3,rest.length))+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,ink,48,s[4])).join('')+'</div><div class="row" style="justify-content:center;margin-top:10px"><button class="rk" type="button" data-id="'+id+'" onclick="toggle(this.dataset.id)">'+(on?'DESLIGAR':'LIGAR')+'</button></div>';
 }
 function artPreviewHtml(id,c){
  const ref=c.ref||'';
@@ -1139,7 +1139,7 @@ function detailView(){
  ${fxModelSelectorHtml(id,c)}
  ${artFile&&(b.cat==='PRA'||isPedalArt)?'':artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
- if(id==='PDL'||id==='FV')wireWahArt(id);
+ if(document.querySelector('.expression-art[data-expression-id="'+id+'"]'))wireWahArt(id);
  if(artFile&&(b.cat==='PRA'||isPedalArt))wireArtControls(id);
  document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.k;
   const face=()=>el.querySelector('svg')||el;
