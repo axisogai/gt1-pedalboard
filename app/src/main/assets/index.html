@@ -1044,6 +1044,8 @@ const PEDAL_MOTION_ART={
  'ColorSound Wah':{base:'colorsound base.png',platform:'colorsound topo.png'},
  'Colorsound':{base:'colorsound base.png',platform:'colorsound topo.png'}
 };
+// Wahs sem modelo próprio usam o par BOSS genérico aprovado, exportado do PSD do usuário.
+const GENERIC_WAH_MOTION_ART={base:'boss wah 2 base_nobg.png',platform:'boss wah 2 topo_nobg.png'};
 function expressionArtHtml(id,file,label,valueKey,withFoot,platformFile){
  const value=val(id,valueKey),src=artSource(file),layered=!!platformFile;
  const platformSrc=layered?artSource(platformFile):'';
@@ -1055,8 +1057,10 @@ function expressionArtHtml(id,file,label,valueKey,withFoot,platformFile){
  return '<div class="expression-art '+(withFoot?'has-footswitch ':'')+(layered?'layered-wah':'')+'"'+(wahModel?' data-wah-model="'+wahModel+'"':'')+' data-expression-id="'+id+'" data-expression-key="'+valueKey+'" style="--pedal-angle:'+angle+'deg;--pedal-level:'+value+'">'+layers+'<div class="expression-light-rail" aria-hidden="true"></div><div class="expression-hit" data-expression-hit="1" aria-label="Movimentar pedal de expressão"></div>'+(withFoot?'<button class="expression-foot" type="button" data-expression-foot="1" aria-label="Acionar footswitch na parte inferior do pedal"></button>':'')+'<div class="expression-position" data-expression-readout="1">'+value+'</div></div>';
 }
 function wahArtHtml(id,c,knobs,on){
- const rest=knobs.filter(k=>k!=='PEDAL POS'),pair=PEDAL_MOTION_ART[c.ref]||null;
- // Sem referência própria, manter a arte BOSS genérica original como imagem única.
+ const rest=knobs.filter(k=>k!=='PEDAL POS');
+ // Cry Baby, VOX e RMC preservam seus pares próprios; os wahs genéricos usam o par BOSS.
+ // Pedal Bend não é wah e mantém sua referência visual separada.
+ const pair=PEDAL_MOTION_ART[c.ref]||(c.name==='PEDAL BEND'?null:GENERIC_WAH_MOTION_ART);
  const file=pair?pair.base:'boss gt100.png',platform=pair?pair.platform:null;
  return expressionArtHtml(id,file,c.ref||c.name||'WAH','PEDAL POS',true,platform)+'<div class="knobs" style="grid-template-columns:repeat('+Math.max(1,rest.length)+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,"#e8eaed",48,"b")).join('')+'</div>';
 }
