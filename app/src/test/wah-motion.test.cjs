@@ -13,17 +13,18 @@ assert.ok(helper, 'wahPedalAngle helper must exist');
 const sandbox = {};
 vm.runInNewContext(helper[0] + '; globalThis.angle = wahPedalAngle;', sandbox);
 
-assert.equal(sandbox.angle(0, true), -25, 'heel-down endpoint should tilt by -25 degrees');
-assert.equal(sandbox.angle(50, true), 0, 'neutral position should be level');
-assert.equal(sandbox.angle(100, true), 25, 'toe-down endpoint should tilt by +25 degrees');
+assert.equal(sandbox.angle(0, true), -6, 'heel-down endpoint should lift the toe by a restrained 6 degrees');
+assert.equal(sandbox.angle(50, true), -3, 'mid travel should interpolate halfway from the source toe-down pose');
+assert.equal(sandbox.angle(100, true), 0, 'toe-down source artwork remains the unrotated endpoint');
 assert.equal(sandbox.angle(0, false), 4, 'non-layered expression pedal keeps its existing range');
 assert.equal(sandbox.angle(100, false), -4, 'non-layered expression pedal keeps its existing range');
 
 const finalLayerCssStart = html.lastIndexOf('/* Wahs: manter apenas as laterais do chassis');
 assert.ok(finalLayerCssStart >= 0, 'final layered-wah CSS overrides must exist');
 const layeredCss = html.slice(finalLayerCssStart, html.indexOf('</style>', finalLayerCssStart));
-assert.match(layeredCss, /transform-origin:50% 94%/, 'treadle pivot must be at the heel end');
-assert.match(layeredCss, /transform:perspective\(900px\) rotateX\(var\(--pedal-angle,0deg\)\)/, 'only the treadle must rock around the transverse X axis');
+assert.match(layeredCss, /transform-origin:50% 14%/, 'treadle pivot must stay at the heel/hinge end opposite the toe logo');
+assert.match(layeredCss, /transform:perspective\(1800px\) rotateX\(var\(--pedal-angle,0deg\)\)/, 'only the treadle must rock subtly around the transverse X axis');
+assert.match(helper[0], /\*0\.06/, 'layered wah travel must stay within a 6-degree physical reference range');
 assert.doesNotMatch(layeredCss, /rotateY|rotateZ/, 'wah treadle must not yaw or spin in the image plane');
 assert.match(layeredCss, /object-fit:fill!important/, 'split images must share the exact same canvas geometry');
 assert.match(layeredCss, /expression-base-footer\{z-index:3!important/, 'fixed base logo/footer must stay above the moving treadle');
