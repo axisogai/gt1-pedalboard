@@ -23,6 +23,8 @@ jobs:
           "$SM" --sdk_root="$SDK" "platforms;android-34" "build-tools;34.0.0"
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
+      - name: Validar movimento e assets dos wah
+        run: node app/src/test/wah-motion.test.cjs
       - name: Compilar APK debug (assinado com a chave de debug)
         run: gradle :app:assembleDebug --no-daemon
       - name: Renomear
