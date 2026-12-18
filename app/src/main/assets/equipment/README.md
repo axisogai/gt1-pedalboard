@@ -92,7 +92,18 @@ As associações acima são referências visuais propostas, não declarações d
 
 ### Movimento visual dos pedais
 
-Os assets atuais de expressão (`boss expressao.png`) e wah (associações existentes em `ART_BY_REF`, com `boss wah 2.png` como fallback) permanecem inalterados. A interface aplica uma inclinação 3D suave à própria imagem durante o arraste vertical, inspirada no movimento de pedal da referência `https://editorgxai.com/img/en/th_expressao_anim.webp`. A posição visual de FV permanece local ao app; PDL continua usando o parâmetro nativo PEDAL POS já existente. Nenhum arquivo de imagem é substituído por GIF ou por arte externa.
+Wahs e pedal de expressão usam camadas PNG transparentes com canvas comum de 832×1248 (proporção 2:3): a base permanece fixa e somente o topo bascula longitudinalmente em torno do eixo transversal (`rotateX`). O eixo visual fica a 40% da borda superior da arte (60% a partir da borda inferior, entre o primeiro e o segundo terços inferiores da imagem), usando `transform-origin: 50% 40%`. A rotação longitudinal é simétrica em torno da posição neutra: -10° a +10° conforme o valor de PEDAL POS. Nenhuma rotação horizontal (`rotateY`/`rotateZ`) é aplicada. Para compensar a área transparente superior dos arquivos dedicados sem alterar os PNGs, a plataforma Cry Baby recebe deslocamento de -5% e RMC/VOX/Colorsound de -3%; o par genérico BOSS permanece sem deslocamento.
+
+| Modelo/tipo | Base fixa | Plataforma móvel |
+|---|---|---|
+| Wah genérico BOSS (LIGHT WAH, 7STR WAH, RESO WAH e similares) | `boss wah 2 base_nobg.png` | `boss wah 2 topo_nobg.png` |
+| Cry Baby V2 | `cry baby base.png` | `cry baby topo.png` |
+| RMC Real McCoy | `rmc base.png` | `rmc topo.png` |
+| VOX V846 | `vox base.png` | `vox topo.png` |
+| Colorsound Wah | `colorsound base.png` | `colorsound topo.png` |
+| Pedal de expressão FV | `boss expressao base_transparent.png` | `boss expressao topo_transparent.png` |
+
+Os pares de modelos reais permanecem separados; não substituir Cry Baby, VOX ou RMC pela arte genérica BOSS. `Pedal Bend` não é wah e mantém sua referência independente. A posição visual de FV continua local ao app; PDL utiliza o parâmetro nativo `PEDAL POS` já existente. As imagens originais não são recortadas, deformadas nem substituídas por GIF ou arte externa. A validação automatizada verifica dimensões, transparência, alinhamento do canvas e limites do movimento.
 
 ## Regras de uso
 
