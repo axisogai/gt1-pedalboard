@@ -49,7 +49,7 @@ for(const [base,top] of pairs){
 assert.match(html,/const pair=PEDAL_MOTION_ART\[c\.ref\]\|\|GENERIC_WAH_MOTION_ART/);
 assert.match(html,/c\.name==='PEDAL BEND'/,'Pedal Bend remains outside generic wah mapping');
 assert.match(html,/wireExpressionArt\(id\)/);
-assert.match(html,/if\(document\.querySelector\('\.expression-art\[data-expression-id=\"'\+id\+'\"\]'\)\)wireWahArt\(id\)/,'all rendered layered wah pedals receive pointer handlers');
+assert.match(html,/if\(document\.querySelector\('\.expression-art\[data-expression-id="'\+id\+'"\],\[data-pedal-motion="1"\]'\)\)wireWahArt\(id\)/,'all layered wah pedals and single-layer Pedal Bend receive pointer handlers');
 assert.match(html,/function tWahArtHtml\(id,c,knobs,on\)\{[\s\S]*?GENERIC_WAH_MOTION_ART\.base[\s\S]*?GENERIC_WAH_MOTION_ART\.platform/,'T.WAH uses the approved layered generic BOSS pair');
 assert.match(html,/transform-origin:50% 40%/,'hinge axis is 60% up from the bottom edge of the top image');
 const wire=html.match(/function wireExpressionArt\(id\)\{[\s\S]*?\n\}/);
