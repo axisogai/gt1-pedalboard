@@ -1139,7 +1139,7 @@ function detailView(){
  ${fxModelSelectorHtml(id,c)}
  ${artFile&&(b.cat==='PRA'||isPedalArt)?'':artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
- if(document.querySelector('.expression-art[data-expression-id="'+id+'"]'))wireWahArt(id);
+ if(document.querySelector('.expression-art[data-expression-id="'+id+'"],[data-pedal-motion="1"]'))wireWahArt(id);
  if(artFile&&(b.cat==='PRA'||isPedalArt))wireArtControls(id);
  document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.k;
   const face=()=>el.querySelector('svg')||el;
