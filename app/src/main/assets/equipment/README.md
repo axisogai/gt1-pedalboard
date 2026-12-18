@@ -92,7 +92,7 @@ As associações acima são referências visuais propostas, não declarações d
 
 ### Movimento visual dos pedais
 
-Wahs e pedal de expressão usam camadas PNG transparentes com canvas comum de 832×1248 (proporção 2:3): a base permanece fixa e somente o topo bascula longitudinalmente em torno do eixo transversal (`rotateX`). O eixo visual fica no centro vertical da arte (`transform-origin: 50% 50%`), a amplitude do movimento é limitada a 6° e nenhuma rotação horizontal (`rotateY`/`rotateZ`) é aplicada. Para compensar a área transparente superior dos arquivos dedicados sem alterar os PNGs, a plataforma Cry Baby recebe deslocamento de -5% e RMC/VOX/Colorsound de -3%; o par genérico BOSS permanece sem deslocamento.
+Wahs e pedal de expressão usam camadas PNG transparentes com canvas comum de 832×1248 (proporção 2:3): a base permanece fixa e somente o topo bascula longitudinalmente em torno do eixo transversal (`rotateX`). O eixo visual fica a 40% da borda superior da arte (60% a partir da borda inferior, entre o primeiro e o segundo terços inferiores da imagem), usando `transform-origin: 50% 40%`. A rotação longitudinal é simétrica em torno da posição neutra: -10° a +10° conforme o valor de PEDAL POS. Nenhuma rotação horizontal (`rotateY`/`rotateZ`) é aplicada. Para compensar a área transparente superior dos arquivos dedicados sem alterar os PNGs, a plataforma Cry Baby recebe deslocamento de -5% e RMC/VOX/Colorsound de -3%; o par genérico BOSS permanece sem deslocamento.
 
 | Modelo/tipo | Base fixa | Plataforma móvel |
 |---|---|---|
