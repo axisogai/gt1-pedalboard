@@ -49,4 +49,8 @@ for(const [base,top] of pairs){
 assert.match(html,/const pair=PEDAL_MOTION_ART\[c\.ref\]\|\|GENERIC_WAH_MOTION_ART/);
 assert.match(html,/c\.name==='PEDAL BEND'/,'Pedal Bend remains outside generic wah mapping');
 assert.match(html,/wireExpressionArt\(id\)/);
+const wire=html.match(/function wireExpressionArt\(id\)\{[\\s\\S]*?\\n\}/);
+assert.ok(wire,'expression motion wiring must exist');
+assert.match(wire[0],/if\(id==='PDL'\)pushKnobT\(id,key\)/,'only PDL sends live position to the GT-1');
+assert.match(wire[0],/if\(moved&&id==='PDL'\)pushKnob\(id,key\)/,'FV expression position remains local to the app');
 console.log('Wah motion tests passed: aligned 832x1248 layers, fixed base, transverse 6° rocking, 5 wah pairs and expression pedal.');
