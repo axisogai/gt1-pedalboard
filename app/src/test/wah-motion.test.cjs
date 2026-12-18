@@ -1,0 +1,48 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const root=path.resolve(__dirname,'../../..');
+const html=fs.readFileSync(path.join(root,'app/src/main/assets/index.html'),'utf8');
+const helper=html.match(/function wahPedalAngle\(value,layered\)\{[^}]*\}/);
+assert.ok(helper,'wahPedalAngle helper must exist');
+const sandbox={};vm.runInNewContext(helper[0]+';globalThis.angle=wahPedalAngle;',sandbox);
+assert.equal(sandbox.angle(0,true),-6);
+assert.equal(sandbox.angle(50,true),-3);
+assert.equal(sandbox.angle(100,true),0);
+const cssStart=html.lastIndexOf('/* Pedais wah/expressão: base fixa');
+assert.ok(cssStart>=0,'single authoritative layered-pedal CSS block');
+const css=html.slice(cssStart,html.indexOf('</style>',cssStart));
+assert.match(css,/aspect-ratio:2\/3/);
+assert.match(css,/overflow:visible/);
+assert.match(css,/\.expression-art \.expression-base\{[\s\S]*?z-index:1;transform:none!important/);
+assert.match(css,/\.expression-art \.expression-platform\{[\s\S]*?transform-origin:50% 50%/);
+assert.match(css,/rotateX\(var\(--pedal-angle,0deg\)\)/);
+assert.doesNotMatch(css,/rotateY|rotateZ/);
+assert.match(html,/const GENERIC_WAH_MOTION_ART=\{base:'boss wah 2 base_nobg\.png',platform:'boss wah 2 topo_nobg\.png'\}/);
+assert.match(html,/boss expressao base_transparent\.png'[\s\S]*boss expressao topo_transparent\.png/);
+const equipment=path.join(root,'app/src/main/assets/equipment');
+const pairs=[
+ ['boss wah 2 base_nobg.png','boss wah 2 topo_nobg.png'],
+ ['cry baby base.png','cry baby topo.png'],
+ ['rmc base.png','rmc topo.png'],
+ ['vox base.png','vox topo.png'],
+ ['colorsound base.png','colorsound topo.png'],
+ ['boss expressao base_transparent.png','boss expressao topo_transparent.png']
+];
+for(const [base,top] of pairs){
+ const bp=path.join(equipment,base),tp=path.join(equipment,top);
+ assert.ok(fs.existsSync(bp),'missing '+base);assert.ok(fs.existsSync(tp),'missing '+top);
+ const b=fs.readFileSync(bp),t=fs.readFileSync(tp);
+ assert.equal(b.toString('hex',0,8),'89504e470d0a1a0a');
+ assert.equal(t.toString('hex',0,8),'89504e470d0a1a0a');
+ assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[832,1248],base+' dimensions');
+ assert.deepEqual([t.readUInt32BE(16),t.readUInt32BE(20)],[832,1248],top+' dimensions');
+ assert.ok([4,6].includes(b[25]),base+' transparency');
+ assert.ok([4,6].includes(t[25]),top+' transparency');
+}
+assert.match(html,/const pair=PEDAL_MOTION_ART\[c\.ref\]\|\|GENERIC_WAH_MOTION_ART/);
+assert.match(html,/c\.name==='PEDAL BEND'/,'Pedal Bend remains outside generic wah mapping');
+assert.match(html,/wireExpressionArt\(id\)/);
+console.log('Wah motion tests passed: aligned 832x1248 layers, fixed base, transverse 6° rocking, 5 wah pairs and expression pedal.');
