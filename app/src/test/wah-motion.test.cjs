@@ -8,9 +8,9 @@ const html=fs.readFileSync(path.join(root,'app/src/main/assets/index.html'),'utf
 const helper=html.match(/function wahPedalAngle\(value,layered\)\{[^}]*\}/);
 assert.ok(helper,'wahPedalAngle helper must exist');
 const sandbox={};vm.runInNewContext(helper[0]+';globalThis.angle=wahPedalAngle;',sandbox);
-assert.equal(sandbox.angle(0,true),-14);
-assert.equal(sandbox.angle(50,true),-7);
-assert.equal(sandbox.angle(100,true),0);
+assert.equal(sandbox.angle(0,true),-10);
+assert.equal(sandbox.angle(50,true),0);
+assert.equal(sandbox.angle(100,true),10);
 const cssStart=html.lastIndexOf('/* Pedais wah/expressão: base fixa');
 assert.ok(cssStart>=0,'single authoritative layered-pedal CSS block');
 const css=html.slice(cssStart,html.indexOf('</style>',cssStart));
@@ -56,4 +56,4 @@ const wire=html.match(/function wireExpressionArt\(id\)\{[\s\S]*?\n\}/);
 assert.ok(wire,'expression motion wiring must exist');
 assert.match(wire[0],/if\(id==='PDL'\)pushKnobT\(id,key\)/,'only PDL sends live position to the GT-1');
 assert.match(wire[0],/if\(moved&&id==='PDL'\)pushKnob\(id,key\)/,'FV expression position remains local to the app');
-console.log('Wah motion tests passed: aligned 832x1248 layers, fixed base, transverse 14° rocking, 5 wah pairs and expression pedal.');
+console.log('Wah motion tests passed: aligned 832x1248 layers, fixed base, symmetric transverse ±10° rocking, 5 wah pairs and expression pedal.');
