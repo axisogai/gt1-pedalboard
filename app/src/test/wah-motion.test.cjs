@@ -19,6 +19,8 @@ assert.match(css,/overflow:visible/);
 assert.match(css,/\.expression-art \.expression-base\{[\s\S]*?z-index:1;transform:none!important/);
 assert.match(css,/\.expression-art \.expression-platform\{[\s\S]*?transform-origin:50% 50%/);
 assert.match(css,/rotateX\(var\(--pedal-angle,0deg\)\)/);
+assert.match(css,/\.expression-art \.expression-hit\{[\s\S]*?bottom:0/,'the full expression treadle remains interactive');
+assert.match(css,/\.expression-art\.has-footswitch \.expression-hit\{bottom:20%/,'wah footswitch hit area stays separate from treadle movement');
 assert.doesNotMatch(css,/rotateY|rotateZ/);
 assert.match(html,/const GENERIC_WAH_MOTION_ART=\{base:'boss wah 2 base_nobg\.png',platform:'boss wah 2 topo_nobg\.png'\}/);
 assert.match(html,/boss expressao base_transparent\.png'[\s\S]*boss expressao topo_transparent\.png/);
