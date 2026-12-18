@@ -214,7 +214,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .expression-art .expression-platform{
  z-index:2;clip-path:none!important;
  transform-origin:50% 50%;
- transform:perspective(1800px) rotateX(var(--pedal-angle,0deg));
+ transform:translateY(var(--platform-offset-y,0%)) perspective(1800px) rotateX(var(--pedal-angle,0deg));
  transition:transform 140ms cubic-bezier(.2,.75,.25,1);
  will-change:transform;backface-visibility:hidden;
 }
@@ -995,10 +995,12 @@ function expressionArtHtml(id,file,label,valueKey,withFoot,platformFile){
  const value=val(id,valueKey),src=artSource(file),layered=!!platformFile;
  const platformSrc=layered?artSource(platformFile):'';
  const angle=wahPedalAngle(value,layered);
+ const lowerFile=file.toLowerCase();
+ const offset=lowerFile.includes('cry baby')?'-5%':/(rmc|vox|colorsound)/.test(lowerFile)?'-3%':'0%';
  const layers=layered
   ?'<img class="expression-base" alt="'+esc(label)+' · base" src="'+src+'"><img class="expression-platform" alt="'+esc(label)+' · plataforma móvel" src="'+platformSrc+'">'
   :'<img class="expression-base expression-single" alt="'+esc(label)+'" src="'+src+'">';
- return '<div class="expression-art '+(withFoot?'has-footswitch ':'')+(layered?'layered-wah':'')+'" data-expression-id="'+id+'" data-expression-key="'+valueKey+'" style="--pedal-angle:'+angle+'deg">'+layers+'<div class="expression-hit" data-expression-hit="1" aria-label="Movimentar pedal"></div>'+(withFoot?'<button class="expression-foot" type="button" data-expression-foot="1" aria-label="Acionar footswitch"></button>':'')+'</div>';
+ return '<div class="expression-art '+(withFoot?'has-footswitch ':'')+(layered?'layered-wah':'')+'" data-expression-id="'+id+'" data-expression-key="'+valueKey+'" style="--pedal-angle:'+angle+'deg;--platform-offset-y:'+offset+'">'+layers+'<div class="expression-hit" data-expression-hit="1" aria-label="Movimentar pedal"></div>'+(withFoot?'<button class="expression-foot" type="button" data-expression-foot="1" aria-label="Acionar footswitch"></button>':'')+'</div>';
 }
 function wireExpressionArt(id){
  const stage=document.querySelector('.expression-art[data-expression-id="'+id+'"]');if(!stage)return;
