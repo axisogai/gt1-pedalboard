@@ -195,6 +195,43 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .pedal-motion-art.is-moving .pedal-motion-img{transition:none}
 @media(prefers-reduced-motion:reduce){.pedal-motion-art .pedal-motion-img{transition:none}}
 .faders .fader span{font:700 10px ui-monospace,monospace;color:var(--mut);margin-top:2px}
+
+/* Pedais wah/expressão: base fixa e plataforma em canvas comum 832×1248 (2:3). */
+.expression-art{
+ width:100%;max-width:300px;aspect-ratio:2/3;height:auto;max-height:640px;
+ margin:12px auto 0;position:relative;overflow:visible;isolation:isolate;
+ background:transparent;border:0;border-radius:0;box-shadow:none;touch-action:pan-y;
+}
+.expression-art .expression-base,
+.expression-art .expression-platform{
+ display:block;position:absolute;inset:0;width:100%;height:100%;
+ object-fit:contain;pointer-events:none;
+}
+.expression-art .expression-base{
+ z-index:1;transform:none!important;clip-path:none!important;
+ mask:none!important;-webkit-mask:none!important;
+}
+.expression-art .expression-platform{
+ z-index:2;clip-path:none!important;
+ transform-origin:50% 50%;
+ transform:perspective(1800px) rotateX(var(--pedal-angle,0deg));
+ transition:transform 140ms cubic-bezier(.2,.75,.25,1);
+ will-change:transform;backface-visibility:hidden;
+}
+.expression-art.layered-wah .expression-base{z-index:1}
+.expression-art.layered-wah .expression-platform{z-index:2;transform-origin:50% 50%}
+.expression-art.is-moving .expression-platform{transition:none}
+.expression-art .expression-hit{
+ position:absolute;left:12%;right:12%;top:5%;bottom:20%;
+ z-index:4;touch-action:none;cursor:grab;
+}
+.expression-art.has-footswitch .expression-hit{bottom:20%}
+.expression-art .expression-foot{
+ position:absolute;left:8%;right:8%;bottom:0;height:20%;z-index:5;
+ border:0!important;border-radius:0!important;padding:0!important;
+ background:transparent!important;touch-action:manipulation;
+}
+@media(prefers-reduced-motion:reduce){.expression-art .expression-platform{transition:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="mxChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#cfd4da"/><stop offset=".46" stop-color="#6b7078"/><stop offset=".5" stop-color="#2a2d31"/><stop offset=".56" stop-color="#8e949c"/><stop offset=".82" stop-color="#e3e6ea"/><stop offset="1" stop-color="#8a9098"/></linearGradient>
@@ -940,7 +977,55 @@ function ampArtHtml(id,c,knobs,on,file){
  const controls='<div class="aknobs">'+knobs.map(k=>knobHtml(id,k,L.ink,44,L.kn)).join('')+'</div>';
  return '<div class="art-device amp-art"><img alt="'+esc(c.name||c.ref)+'" src="'+artSource(file)+'" onload="applyArtworkPanelAccent(this)"></div><div class="amp-controls-only" style="background:linear-gradient(180deg,'+L.pan[0]+','+L.pan[2]+');border-color:'+L.pipe+';color:'+L.ink+'">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
 }
+// Movimento mecânico: a carcaça fica fixa e somente a plataforma superior bascula no eixo transversal.
+function wahPedalAngle(value,layered){
+ const normalized=Math.max(0,Math.min(100,Number(value)||0));
+ return Number((layered?-(100-normalized)*0.06:(normalized-50)*-0.08).toFixed(1));
+}
+const PEDAL_MOTION_ART={
+ 'Cry Baby V2':{base:'cry baby base.png',platform:'cry baby topo.png'},
+ 'RMC Real McCoy':{base:'rmc base.png',platform:'rmc topo.png'},
+ 'VOX V846':{base:'vox base.png',platform:'vox topo.png'},
+ 'Colorsound Wah':{base:'colorsound base.png',platform:'colorsound topo.png'},
+ 'ColorSound Wah':{base:'colorsound base.png',platform:'colorsound topo.png'},
+ 'Colorsound':{base:'colorsound base.png',platform:'colorsound topo.png'}
+};
+const GENERIC_WAH_MOTION_ART={base:'boss wah 2 base_nobg.png',platform:'boss wah 2 topo_nobg.png'};
+function expressionArtHtml(id,file,label,valueKey,withFoot,platformFile){
+ const value=val(id,valueKey),src=artSource(file),layered=!!platformFile;
+ const platformSrc=layered?artSource(platformFile):'';
+ const angle=wahPedalAngle(value,layered);
+ const layers=layered
+  ?'<img class="expression-base" alt="'+esc(label)+' · base" src="'+src+'"><img class="expression-platform" alt="'+esc(label)+' · plataforma móvel" src="'+platformSrc+'">'
+  :'<img class="expression-base expression-single" alt="'+esc(label)+'" src="'+src+'">';
+ return '<div class="expression-art '+(withFoot?'has-footswitch ':'')+(layered?'layered-wah':'')+'" data-expression-id="'+id+'" data-expression-key="'+valueKey+'" style="--pedal-angle:'+angle+'deg">'+layers+'<div class="expression-hit" data-expression-hit="1" aria-label="Movimentar pedal"></div>'+(withFoot?'<button class="expression-foot" type="button" data-expression-foot="1" aria-label="Acionar footswitch"></button>':'')+'</div>';
+}
+function wireExpressionArt(id){
+ const stage=document.querySelector('.expression-art[data-expression-id="'+id+'"]');if(!stage)return;
+ const hit=stage.querySelector('[data-expression-hit]'),foot=stage.querySelector('[data-expression-foot]');
+ const key=stage.dataset.expressionKey;let active=false,moved=false,startY=0,startX=0,lastY=0;
+ const apply=v=>{
+  v=Math.max(0,Math.min(100,Math.round(v)));ST.val[id+':'+key]=v;
+  stage.style.setProperty('--pedal-angle',wahPedalAngle(v,stage.classList.contains('layered-wah'))+'deg');
+  stage.classList.add('is-moving');
+  pushKnobT(id,key);
+ };
+ hit.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();active=true;moved=false;startY=lastY=e.clientY;startX=e.clientX;if(hit.setPointerCapture)hit.setPointerCapture(e.pointerId)});
+ hit.addEventListener('pointermove',e=>{if(!active)return;if(Math.abs(e.clientY-startY)>5||Math.abs(e.clientX-startX)>5)moved=true;if(moved&&Math.abs(e.clientY-lastY)>0){lastY=e.clientY;const r=hit.getBoundingClientRect();apply(100*(r.bottom-e.clientY)/r.height)}});
+ hit.addEventListener('pointerup',e=>{if(!active)return;e.preventDefault();e.stopPropagation();if(moved)pushKnob(id,key);active=false;stage.classList.remove('is-moving')});
+ hit.addEventListener('pointercancel',()=>{active=false;moved=false;stage.classList.remove('is-moving')});
+ if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
+}
 function wahArtHtml(id,c,knobs,on){
+ const rest=knobs.filter(k=>k!=='PEDAL POS');
+ if(c.name==='PEDAL BEND'){
+  const file=ART_BY_REF[c.ref]||'boss wah 2.png',src=artSource(file),pos=val(id,'PEDAL POS');
+  const label=c.ref||c.name||'PEDAL BEND';
+  return '<div class="art-device wah-art pedal-motion-art" data-wah-id="'+id+'" data-pedal-motion="1" style="--pedal-angle:'+((pos-50)*.16)+'deg"><img class="wah-art-base pedal-motion-img" alt="'+esc(label)+'" src="'+src+'"><div class="wah-art-hit pedal-motion-hit" data-wah-hit="1" aria-label="Movimentar pedal"></div><div class="wah-art-position pedal-motion-position">'+pos+'</div></div><div class="knobs" style="grid-template-columns:repeat('+Math.max(1,rest.length)+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,"#e8eaed",48,"b")).join('')+'</div>';
+ }
+ const pair=PEDAL_MOTION_ART[c.ref]||GENERIC_WAH_MOTION_ART;
+ return expressionArtHtml(id,pair.base,c.ref||c.name||'WAH','PEDAL POS',true,pair.platform)+'<div class="knobs" style="grid-template-columns:repeat('+Math.max(1,rest.length)+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,"#e8eaed",48,"b")).join('')+'</div>';
+}
  const rest=knobs.filter(k=>k!=='PEDAL POS');
  const file=ART_BY_REF[c.ref]||'boss wah 2.png',src=artSource(file),pos=val(id,'PEDAL POS');
  const label=c.ref||c.name||'WAH';
@@ -980,7 +1065,7 @@ function wirePedalMotion(id){
  });
  hit.addEventListener('pointercancel',()=>{active=false;moved=false;stage.classList.remove('is-moving')});
 }
-function wireWahArt(id){wirePedalMotion(id)}
+function wireWahArt(id){if(document.querySelector('.expression-art[data-expression-id="'+id+'"]'))wireExpressionArt(id);else wirePedalMotion(id)}
 function wireArtControls(id){
  const stage=document.querySelector('.pedal-art');if(!stage)return;
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
@@ -1010,10 +1095,9 @@ function wireArtControls(id){
  const foot=stage.querySelector('[data-art-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
 function fvWahArtHtml(id,c,knobs,on){
- const ink=skin(id)[2],cols=Math.min(3,Math.max(1,knobs.length)),pos=val(id,'PEDAL POS');
+ const ink=skin(id)[2],cols=Math.min(3,Math.max(1,knobs.length));
  const controls=knobs.length?'<div class="knobs" style="grid-template-columns:repeat('+cols+',minmax(0,1fr));max-width:520px;margin:14px auto 0">'+knobs.map(k=>knobHtml(id,k,ink,48,'b')).join('')+'</div>':'';
- const pedal='<div class="art-device pedal-motion-art" data-pedal-motion="1" style="max-width:430px;margin:12px auto 0;--pedal-angle:'+((pos-50)*.16)+'deg"><img loading="lazy" class="pedal-motion-img" alt="Pedal de expressão BOSS · referência visual" src="'+artSource('boss expressao.png')+'"><div class="pedal-motion-hit" aria-label="Movimentar pedal de expressão"></div><div class="pedal-motion-position">'+pos+'</div></div>';
- return pedal+controls;
+ return expressionArtHtml(id,'boss expressao base_transparent.png','Pedal de expressão BOSS','PEDAL POS',false,'boss expressao topo_transparent.png')+controls;
 }
 function tWahArtHtml(id,c,knobs,on){
  const s=skin(id),ink=s[2];
