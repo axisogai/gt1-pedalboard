@@ -211,67 +211,78 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 @media(prefers-reduced-motion:reduce){.expression-art .expression-platform,.expression-art .expression-light-rail:after{transition:none}}
 .faders .fader span{font:700 10px ui-monospace,monospace;color:var(--mut);margin-top:2px}
 
-/* Pedal wah/expressão em duas regiões reais: plataforma móvel e chassis fixo. */
-.expression-art{width:100%;max-width:360px;aspect-ratio:848/1200;height:auto;max-height:640px;margin:12px auto 0;position:relative;perspective:1200px;overflow:visible;border:0;border-radius:12px;background:transparent;box-shadow:none;touch-action:pan-y}
-.expression-art .expression-base,.expression-art .expression-platform{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
-.expression-art .expression-base{z-index:1;transform:none!important;clip-path:polygon(0 7%,24% 7%,24% 95%,76% 95%,76% 7%,100% 7%,100% 100%,0 100%)!important;mask:none!important;-webkit-mask:none!important}
-.expression-art .expression-base.expression-single{clip-path:none!important;mask:none!important;-webkit-mask:none!important}
-.expression-art .expression-platform{z-index:2;clip-path:polygon(24% 7%,76% 7%,76% 95%,24% 95%)!important;transform-origin:50% 95%;transform:perspective(1200px) rotateX(var(--pedal-angle,0deg));transition:transform 140ms cubic-bezier(.2,.75,.25,1);will-change:transform}
-/* Wahs com artes separadas: chassis fixo e plataforma superior móvel, no mesmo canvas transparente. */
-.expression-art.layered-wah{aspect-ratio:2/3;max-width:260px;overflow:visible}
-.expression-art.layered-wah .expression-base{clip-path:none!important}
-.expression-art.layered-wah .expression-platform{inset:0!important;width:100%!important;height:100%!important;clip-path:none!important;object-fit:contain!important;transform-origin:50% 92%;transform:perspective(1200px) rotateX(var(--pedal-angle,0deg))}
-.expression-art.layered-wah[data-wah-model="generic-wah"] .expression-platform{inset:0!important;width:100%!important;height:100%!important}
-.expression-art.layered-wah[data-wah-model="boss-expression"] .expression-platform{inset:0!important;width:100%!important;height:100%!important}
-.expression-art.layered-wah[data-wah-model="rmc"] .expression-platform{inset:0!important;width:100%!important;height:100%!important;transform:perspective(1200px) rotateX(var(--pedal-angle,0deg))}
-/* A parte inferior do chassis fica à frente da plataforma para preservar logotipo, borda e footswitch. */
-.expression-art.layered-wah .expression-base-footer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:3;clip-path:polygon(0 78%,100% 78%,100% 100%,0 100%);pointer-events:none}
-.expression-art.layered-wah .expression-base-footer{display:block}
-.expression-art.layered-wah[data-wah-model="cry-baby"] .expression-base-footer{clip-path:polygon(0 68%,100% 68%,100% 100%,0 100%)}
-.expression-art.layered-wah[data-wah-model="rmc"] .expression-base-footer{clip-path:polygon(0 68%,100% 68%,100% 100%,0 100%)}
-.expression-art.layered-wah[data-wah-model="vox"] .expression-base-footer{clip-path:polygon(0 68%,100% 68%,100% 100%,0 100%)}
+/* Pedais wah/expressão: canvas integral comum; somente a plataforma superior se movimenta.
+   Os pares aprovados compartilham canvas transparente 832×1248 (proporção 2:3).
+   A base fica integral e imóvel; a plataforma sobrepõe a base e gira no eixo transversal. */
+.expression-art{
+  width:100%;max-width:360px;aspect-ratio:848/1200;height:auto;max-height:640px;
+  margin:12px auto 0;position:relative;perspective:1800px;overflow:visible;
+  border:0;border-radius:0;background:transparent;box-shadow:none;touch-action:pan-y;
+}
+.expression-art .expression-base,
+.expression-art .expression-platform{
+  display:block;position:absolute;inset:0;width:100%;height:100%;
+  object-fit:fill;pointer-events:none;
+}
+.expression-art .expression-base{
+  z-index:1;transform:none!important;clip-path:none!important;
+  mask:none!important;-webkit-mask:none!important;
+}
+.expression-art .expression-base.expression-single{clip-path:none!important}
+.expression-art .expression-platform{
+  z-index:2;clip-path:none!important;transform-origin:50% 14%;
+  transform:perspective(1800px) rotateX(var(--pedal-angle,0deg));
+  transition:transform 140ms cubic-bezier(.2,.75,.25,1);
+  will-change:transform;backface-visibility:hidden;
+}
+.expression-art.layered-wah{
+  width:100%;max-width:260px;aspect-ratio:2/3;max-height:none;
+  overflow:visible;isolation:isolate;
+}
+.expression-art.layered-wah .expression-base{
+  inset:0;width:100%;height:100%;object-fit:fill;
+  clip-path:none!important;z-index:1;
+}
+.expression-art.layered-wah .expression-platform{
+  inset:0;width:100%;height:100%;object-fit:fill;
+  clip-path:none!important;transform-origin:50% 14%;
+  transform:perspective(1800px) rotateX(var(--pedal-angle,0deg));
+  z-index:2;backface-visibility:hidden;
+}
 .expression-art.is-moving .expression-platform{transition:none}
-.expression-art .expression-hit{position:absolute;left:12%;right:12%;top:5%;bottom:21%;z-index:4;touch-action:none;cursor:grab}
+.expression-art .expression-hit{
+  position:absolute;left:12%;right:12%;top:5%;bottom:21%;
+  z-index:4;touch-action:none;cursor:grab;
+}
 .expression-art.has-footswitch .expression-hit{bottom:21%}
-.expression-art .expression-foot{position:absolute;left:8%;right:8%;bottom:0;height:20%;z-index:6;border:0!important;border-radius:0!important;padding:0!important;background:transparent!important;touch-action:manipulation}
-.expression-art .expression-light-rail{position:absolute;z-index:3;left:4.2%;top:13%;bottom:24%;width:5px;border-radius:8px;background:linear-gradient(180deg,rgba(100,190,255,.08),rgba(100,190,255,.18));box-shadow:0 0 5px rgba(70,190,255,.24);pointer-events:none;overflow:visible}
-.expression-art .expression-light-rail:after{content:"";position:absolute;left:-2px;bottom:0;width:9px;height:calc(var(--pedal-level,50)*1%);border-radius:8px;background:linear-gradient(180deg,#d9fbff 0%,#65dfff 35%,#168dff 100%);box-shadow:0 0 5px #69dfff,0 0 12px rgba(45,175,255,.95),0 0 22px rgba(45,175,255,.55);transition:height 100ms linear}
-.expression-art .expression-position{position:absolute;right:8%;bottom:5%;z-index:5;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.68);color:#fff;font:700 12px ui-monospace,monospace;pointer-events:none}
-.expression-art.is-moving .expression-platform{transition:none}
-@media(prefers-reduced-motion:reduce){.expression-art .expression-platform,.expression-art .expression-light-rail:after{transition:none}}
-
-/* Wahs: manter apenas as laterais do chassis e o rodapé fixo acima da plataforma.
-   Os quatro pares aprovados usam canvas transparente idêntico de 832×1248.
-   Não recortar nem redimensionar as imagens de forma independente. */
-.expression-art.layered-wah:not([data-wah-model="boss-expression"]){
-  aspect-ratio:2/3;
-  max-width:260px;
-  overflow:visible;
+.expression-art .expression-foot{
+  position:absolute;left:8%;right:8%;bottom:0;height:20%;z-index:6;
+  border:0!important;border-radius:0!important;padding:0!important;
+  background:transparent!important;touch-action:manipulation;
 }
-.expression-art.layered-wah:not([data-wah-model="boss-expression"]) .expression-base{
-  position:absolute;inset:0;width:100%;height:100%;
-  object-fit:fill!important;
-  clip-path:polygon(0 7%,24% 7%,24% 95%,76% 95%,76% 7%,100% 7%,100% 100%,0 100%)!important;
-  transform:none!important;z-index:1!important;
+.expression-art .expression-light-rail{
+  position:absolute;z-index:3;left:4.2%;top:13%;bottom:24%;width:5px;
+  border-radius:8px;background:linear-gradient(180deg,rgba(100,190,255,.08),rgba(100,190,255,.18));
+  box-shadow:0 0 5px rgba(70,190,255,.24);pointer-events:none;overflow:visible;
 }
-.expression-art.layered-wah:not([data-wah-model="boss-expression"]) .expression-platform{
-  position:absolute;inset:0;width:100%;height:100%;
-  object-fit:fill!important;
-  clip-path:none!important;
-  transform-origin:50% 14%!important;
-  transform:perspective(1800px) rotateX(var(--pedal-angle,0deg))!important;
-  z-index:2!important;backface-visibility:hidden;
+.expression-art .expression-light-rail:after{
+  content:"";position:absolute;left:-2px;bottom:0;width:9px;
+  height:calc(var(--pedal-level,50)*1%);border-radius:8px;
+  background:linear-gradient(180deg,#d9fbff 0%,#65dfff 35%,#168dff 100%);
+  box-shadow:0 0 5px #69dfff,0 0 12px rgba(45,175,255,.95),0 0 22px rgba(45,175,255,.55);
+  transition:height 100ms linear;
 }
-.expression-art.layered-wah:not([data-wah-model="boss-expression"]) .expression-base-footer{z-index:3!important;
-  display:block!important;position:absolute;inset:0;width:100%;height:100%;
-  object-fit:fill!important;pointer-events:none;
-  clip-path:polygon(0 68%,100% 68%,100% 100%,0 100%)!important;
+.expression-art .expression-position{
+  position:absolute;right:8%;bottom:5%;z-index:5;padding:3px 7px;
+  border-radius:6px;background:rgba(0,0,0,.68);color:#fff;
+  font:700 12px ui-monospace,monospace;pointer-events:none;
 }
-.expression-art.layered-wah:not([data-wah-model="boss-expression"]) .expression-light-rail{z-index:4}
-.expression-art.layered-wah:not([data-wah-model="boss-expression"]) .expression-hit{z-index:5}
-.expression-art.layered-wah:not([data-wah-model="boss-expression"]) .expression-foot{z-index:6}
-.expression-art.layered-wah:not([data-wah-model="boss-expression"]) .expression-position{top:5%!important;bottom:auto!important;right:8%;z-index:7}
-.expression-art.layered-wah:not([data-wah-model="boss-expression"]).is-moving .expression-platform{transition:none}
+.expression-art.layered-wah .expression-position{top:5%;bottom:auto;right:8%;z-index:7}
+.expression-art.layered-wah .expression-hit{z-index:5}
+.expression-art.layered-wah .expression-foot{z-index:6}
+@media(prefers-reduced-motion:reduce){
+  .expression-art .expression-platform,.expression-art .expression-light-rail:after{transition:none}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="mxChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#cfd4da"/><stop offset=".46" stop-color="#6b7078"/><stop offset=".5" stop-color="#2a2d31"/><stop offset=".56" stop-color="#8e949c"/><stop offset=".82" stop-color="#e3e6ea"/><stop offset="1" stop-color="#8a9098"/></linearGradient>
@@ -1052,7 +1063,7 @@ function expressionArtHtml(id,file,label,valueKey,withFoot,platformFile){
  const angle=wahPedalAngle(value,layered);
  const wahModel=layered?(file.toLowerCase().includes('cry baby')?'cry-baby':file.toLowerCase().includes('rmc')?'rmc':file.toLowerCase().includes('vox')?'vox':file.toLowerCase().includes('colorsound')?'colorsound':file.toLowerCase().includes('expressao')?'boss-expression':file.toLowerCase().includes('boss wah 2')?'generic-wah':'generic-wah'):'';
  const layers=layered
-  ?'<img class="expression-base" alt="'+esc(label)+' · chassis" src="'+src+'"><img class="expression-platform" alt="" aria-hidden="true" src="'+platformSrc+'"><img class="expression-base-footer" alt="" aria-hidden="true" src="'+src+'">'
+  ?'<img class="expression-base" alt="'+esc(label)+' · chassis" src="'+src+'"><img class="expression-platform" alt="" aria-hidden="true" src="'+platformSrc+'">'
   :'<img class="expression-base expression-single" alt="'+esc(label)+'" src="'+src+'">';
  return '<div class="expression-art '+(withFoot?'has-footswitch ':'')+(layered?'layered-wah':'')+'"'+(wahModel?' data-wah-model="'+wahModel+'"':'')+' data-expression-id="'+id+'" data-expression-key="'+valueKey+'" style="--pedal-angle:'+angle+'deg;--pedal-level:'+value+'">'+layers+'<div class="expression-light-rail" aria-hidden="true"></div><div class="expression-hit" data-expression-hit="1" aria-label="Movimentar pedal de expressão"></div>'+(withFoot?'<button class="expression-foot" type="button" data-expression-foot="1" aria-label="Acionar footswitch na parte inferior do pedal"></button>':'')+'<div class="expression-position" data-expression-readout="1">'+value+'</div></div>';
 }
