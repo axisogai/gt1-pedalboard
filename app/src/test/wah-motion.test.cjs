@@ -31,6 +31,7 @@ assert.match(layeredCss, /expression-base-footer\{z-index:3!important/, 'fixed b
 
 const equipment = path.join(root, 'app/src/main/assets/equipment');
 const pairs = [
+  ['boss wah 2 base_nobg.png', 'boss wah 2 topo_nobg.png'],
   ['cry baby base.png', 'cry baby topo.png'],
   ['rmc base.png', 'rmc topo.png'],
   ['vox base.png', 'vox topo.png'],
@@ -58,6 +59,7 @@ for (const [base, top] of pairs) {
 }
 
 for (const file of [
+  'boss wah 2 base_nobg.png', 'boss wah 2 topo_nobg.png',
   'cry baby base.png', 'cry baby topo.png',
   'rmc base.png', 'rmc topo.png',
   'vox base.png', 'vox topo.png',
@@ -66,4 +68,10 @@ for (const file of [
   assert.ok(html.includes(file), `UI mapping should reference ${file}`);
 }
 
-console.log('Wah motion tests passed: transverse rocking, heel pivot, fixed base/logo, and 4 aligned image pairs.');
+const wahRenderer = html.match(/function wahArtHtml\(id,c,knobs,on\)\{[\s\S]*?\n\}/);
+assert.ok(wahRenderer, 'wah renderer must exist');
+assert.match(html, /const GENERIC_WAH_MOTION_ART=\{base:'boss wah 2 base_nobg\.png',platform:'boss wah 2 topo_nobg\.png'\}/, 'generic wahs must use the approved transparent BOSS wah pair');
+assert.match(wahRenderer[0], /PEDAL_MOTION_ART\[c\.ref\]\|\|\(c\.name==='PEDAL BEND'\?null:GENERIC_WAH_MOTION_ART\)/, 'only wah types without a specific model should use the generic BOSS wah pair');
+assert.match(wahRenderer[0], /const file=pair\?pair\.base:'boss gt100\.png'/, 'Pedal Bend keeps its separate visual reference');
+
+console.log('Wah motion tests passed: transverse rocking, heel pivot, fixed base/logo, generic BOSS wah restoration, and 5 aligned image pairs.');
