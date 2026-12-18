@@ -24,7 +24,7 @@ assert.match(css,/\.expression-art\.has-footswitch \.expression-hit\{bottom:20%/
 assert.doesNotMatch(css,/rotateY|rotateZ/);
 assert.match(html,/const GENERIC_WAH_MOTION_ART=\{base:'boss wah 2 base_nobg\.png',platform:'boss wah 2 topo_nobg\.png'\}/);
 assert.match(html,/lowerFile\.includes\('cry baby'\)\?'-5%'/,'Cry Baby treadle rises enough to cover its chassis switch');
-assert.match(html,/\/(rmc\|vox\|colorsound)\/\.test\(lowerFile\)\?'-3%'/,'dedicated wah treadles receive a restrained upward alignment correction');
+assert.match(html,/\/\(rmc\|vox\|colorsound\)\/\.test\(lowerFile\)\?'-3%'/,'dedicated wah treadles receive a restrained upward alignment correction');
 assert.match(html,/boss expressao base_transparent\.png'[\s\S]*boss expressao topo_transparent\.png/);
 const equipment=path.join(root,'app/src/main/assets/equipment');
 const pairs=[
