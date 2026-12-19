@@ -845,17 +845,17 @@ const PEDAL_LAYOUT={
  'BOSS CS-3':{knobs:[[17.1,14.6,72],[39.0,14.6,72],[60.7,14.6,72],[82.8,14.6,72]],led:[50,6],foot:[50,84]},
  'BOSS MT-2':{knobs:[[15.6,16.2,115],[38.9,16.2,108],[62.0,16.2,108],[85.3,16.2,115]],led:[50,6.5],foot:[50,85]},
  'MXR Distortion+':{knobs:[[23.8,19.3,140],[65.8,19.3,140]],led:[50,60,5.5],foot:[50,72]},
- 'BOSS ML-2':{knobs:[[16,16.5,30],[39,16.5,30],[62,16.5,30],[85,16.5,30]],led:[50,8,4.5],foot:[50,85]},
+ 'BOSS ML-2':{knobs:[[19.5,17.0,48],[42.0,17.0,48],[64.5,17.0,48],[87.0,17.0,48]],led:[50,8,4.5],foot:[50,85]},
  'BOSS DS-1':{knobs:[[28,13.5,31],[75,13.5,31],[52,22.5,28]],led:[50,5],foot:[50,85]},
  'BOSS DA-2':{knobs:[[15.7,27.5,50],[40.0,27.5,50],[64.3,27.5,50],[87.7,27.5,50]],led:[50,12.5,4.5],foot:[50,85]},
  'BOSS NS-2':{knobs:[[37.5,16.4,33],[60.8,16.4,33],[84.2,16.4,33]],leds:[[50,5.3,4.5],[15,17.3,4.5]],foot:[50,85]},
- 'BOSS BF-3':{knobs:[[18,17,25],[39,17,25],[60,17,25],[81,17,25]],led:[50,7.5],foot:[50,85]},
- 'BOSS DD-7':{knobs:[[18,20,29],[40,20,29],[60,20,29],[81,20,29]],led:[50,5],foot:[50,85]},
- 'BOSS PH-3':{knobs:[[19,17,25],[41,17,25],[63,17,25],[85,17,25]],led:[50,7.5],foot:[50,85]},
- 'BOSS RV-6':{knobs:[[18,18,30],[39,18,30],[60,18,30],[81,18,30]],led:[50,7.5],foot:[50,85]},
- 'BOSS TE-2':{knobs:[[19,18,27],[41,18,27],[62,18,27],[84,18,27]],led:[50,5],foot:[50,85]},
+ 'BOSS BF-3':{knobs:[[18,17,48],[39,17,48],[60,17,48],[81,17,48]],led:[50,7.5],foot:[50,85]},
+ 'BOSS DD-7':{knobs:[[18,20,46],[40,20,46],[60,20,46],[81,20,46]],led:[50,5],foot:[50,85]},
+ 'BOSS PH-3':{knobs:[[19,17,48],[41,17,48],[63,17,48],[85,17,48]],led:[50,7.5],foot:[50,85]},
+ 'BOSS RV-6':{knobs:[[18,18,48],[39,18,48],[60,18,48],[81,18,48]],led:[50,7.5],foot:[50,85]},
+ 'BOSS TE-2':{knobs:[[19,18,46],[41,18,46],[62,18,46],[84,18,46]],led:[50,5],foot:[50,85]},
  'Roland RE-201':{knobs:[[60.4,81.6,50],[70.0,81.6,50],[70.0,52.0,50],[79.8,81.6,50]],led:[87.2,81.6],foot:[50,96]},
- 'BOSS TR-2':{knobs:[[30,11,39],[77,11,39],[53,19,35]],led:[50,4],foot:[50,85]},
+ 'BOSS TR-2':{knobs:[[30,11,76],[77,11,76],[53,19,66]],led:[50,4],foot:[50,85]},
  'BOSS VB-2':{knobs:[[20,15,28],[43,15,28],[66,15,28],[89,15,28]],led:[50,5],foot:[50,85]},
  'Ibanez TS-808':{knobs:[[25.5,12.3,109],[50.0,12.3,109],[74.5,12.3,107]],led:[50,5],foot:[50,80]},
  'EHX Big Muff π':{knobs:[[21.8,21.1,120],[50.2,21.1,120],[78.8,21.1,120]],led:[50,39.5],foot:[50,73]},
@@ -966,7 +966,7 @@ function layoutPedalArt(img){
  const place=(el,p)=>{if(!el||!p)return;el.style.left=(bx+(p[0]/100-.5)*visW)+'px';el.style.top=(by+(p[1]/100-.5)*visH)+'px'};
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
  hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const rotorScale=Number.isFinite(p[5])?p[5]:1;const diameter=Math.max(42,Math.min(66,p[2]*2*scale*rotorScale));el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
- const ledEls=[...stage.querySelectorAll('.art-led')],ledPositions=cfg.leds||(cfg.led?[cfg.led]:[]);ledEls.forEach((ledEl,i)=>{const p=ledPositions[i];if(!p){ledEl.style.display='none';return}place(ledEl,p);const ledSize=Math.max(9,Math.min(24,visW*((p[2]||3.5)/100)));ledEl.style.width=ledSize+'px';ledEl.style.height=ledSize+'px';ledEl.style.display='block'});
+ const ledEls=[...stage.querySelectorAll('.art-led')],ledPositions=cfg.leds||(cfg.led?[cfg.led]:[]);ledEls.forEach((ledEl,i)=>{const p=ledPositions[i];if(!p){ledEl.style.display='none';return}place(ledEl,p);const ledSize=Math.max(12,Math.min(34,visW*((p[2]||4.5)/100)));ledEl.style.width=ledSize+'px';ledEl.style.height=ledSize+'px';ledEl.style.display='block'});
  const foot=stage.querySelector('.art-foot-hit');
  if(foot&&(ref.startsWith('BOSS ')||ref.startsWith('GEN_BOSS_'))){
   // Toda a área preta inferior do pedal BOSS funciona como acionamento.
