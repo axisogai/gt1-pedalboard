@@ -23,7 +23,7 @@ assert.match(html, /--equip-ink:#f4f5f6/,
   'texto dos painéis de amplificador deve ter contraste claro');
 assert.match(html, /knobHtml\(id,k,'#f4f5f6',44,L\.kn\)/,
   'rótulos dos controles de amplificador devem usar contraste claro');
-assert.match(html, /\.equipment-control-panel[^}]*font-style:normal!important/s,
+assert.match(html, /\.equipment-control-panel \.nm[^}]*font-style:normal!important/,
   'painéis devem usar tipografia não itálica');
 
 assert.match(html, /transform-origin:50% 40%/,
