@@ -64,4 +64,13 @@ assert.ok(html.includes('.led2.green.is-on'),
 assert.ok(html.includes("on===undefined||on===null?'':"),
   'equipment without a real enable switch must not show an artificial LED');
 
+assert.ok(html.includes("'Marshall GUV’NOR':{knobs:[[17.2,12.5,90],[41.0,12.5,62],[64.3,12.5,62],[87.8,12.5,90]],led:[52.9,7.2,4.8]"),
+  'Marshall GUVNOR concentric Bass/Deep and Treble/Mid controls must rotate only their inner caps and retain the outer rings');
+assert.ok(html.includes("const ledSize=visW*((cfg.led[2]||3.5)/100)"),
+  'artwork LEDs must scale relative to the actual equipment image instead of a fixed undersized CSS diameter');
+assert.ok(html.includes("const fallback=knobs.slice(mappedCount).map(k=>knobHtml"),
+  'equipment parameters without calibrated artwork coordinates must remain interactive as normal knobs below the image');
+assert.ok(html.includes("const mappedCount=Math.min(knobs.length,positions.length)"),
+  'artwork interaction must distinguish calibrated knobs from unmapped parameters');
+
 console.log('UI regressions: faixa lateral, miniaturas, contraste/tipografia e wah motion OK');
