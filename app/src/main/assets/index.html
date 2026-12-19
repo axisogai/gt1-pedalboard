@@ -131,7 +131,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .pl{position:relative;border-radius:5px;padding:10px 6px 8px;border:1px solid rgba(0,0,0,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 6px rgba(0,0,0,.4),0 3px 6px rgba(0,0,0,.5);display:flex;align-items:center;gap:4px}
 .pl .brush{position:absolute;inset:0;border-radius:5px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.35) 28%,rgba(0,0,0,.1) 48%,rgba(255,255,255,.28) 70%,rgba(0,0,0,.2)),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
 .lamp{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:8px;font-weight:700;letter-spacing:.1em}
-.jewel{display:block;width:16px;height:16px;border-radius:50%}
+.jewel{display:block;width:16px;height:16px;border-radius:50%;transition:filter .12s,box-shadow .12s}.jewel.is-on{filter:drop-shadow(0 0 5px rgba(255,77,42,.95));box-shadow:0 0 0 2px rgba(0,0,0,.65),0 0 10px rgba(255,77,42,.75)}.jewel.is-off{filter:none;box-shadow:0 0 0 2px rgba(0,0,0,.65),inset 0 1px 3px rgba(0,0,0,.8)}
 .aknobs{position:relative;flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .aknobs .knob b{font-size:7.5px;letter-spacing:0;margin-top:-6px}.aknobs .knob span{font-size:9px}
 .pl .rk{position:relative}.pl .rk svg{width:44px;height:28px}
@@ -571,7 +571,7 @@ function chainView(){
   // A cadeia usa miniaturas SVG leves. A arte vetorial original é carregada
   // somente na tela de edição, evitando a sobreposição/ghosting na transição.
   const iconHtml=chainEquipmentThumbHtml(id);
-  el.innerHTML=`<i class="ac" style="background:${midCol(id)}"></i><span class="n">${i+1}</span><div class="ic">${iconHtml}</div><div class="l">${b.n}</div><div class="t">${cur(id).name}</div><span class="led" data-led="1"><i class="led2 green ${on?'is-on':'is-off'}" aria-label="${on?'ligado':'desligado'}"></i></span><div class="st">${on?'ON':'OFF'}</div>`;
+  el.innerHTML=`<i class="ac" style="background:${midCol(id)}"></i><span class="n">${i+1}</span><div class="ic">${iconHtml}</div><div class="l">${b.n}</div><div class="t">${cur(id).name}</div>${on===undefined||on===null?'':'<span class="led" data-led="1"><i class="led2 green '+(on?'is-on':'is-off')+'" aria-label="'+(on?'ligado':'desligado')+'"></i></span>'}<div class="st">${on?'ON':'OFF'}</div>`;
   attachTile(el);c.appendChild(el)})}
 function chainEquipmentThumbHtml(id){
  const c=cur(id),preview=artPreviewHtml(id,c);
@@ -614,7 +614,7 @@ function knobSvg(v,fg,sz,st){sz=sz||72;const K=KCOL[st||'b'];const a=-135+270*v/
  <circle cx="38" cy="38" r="14" fill="${K.fill}"/><circle cx="38" cy="38" r="14" fill="none" stroke="#000" stroke-opacity=".4"/>
  <g transform="rotate(${a} 38 38)"><rect x="36.4" y="14" width="3.2" height="16" rx="1.6" fill="${K.ptr}"/></g></svg>`}
 const knobHtml=(id,k,fg,sz,st)=>{const shown=(['BLUE BOX','BLUES OD'].includes(cur(id).name)&&k==='LEVEL')?'OUTPUT':k;return `<div class="knob" data-k="${k}" data-fg="${fg}" data-sz="${sz}" data-st="${st}">${knobSvg(val(id,k),fg,sz,st)}<b>${esc(shown)}</b><span>${val(id,k)}</span></div>`};
-const led=on=>`<i class="led2 ${on?'is-on':'is-off'}" aria-label="${on?'ligado':'desligado'}"></i>`;
+const led=on=>on===undefined||on===null?'':`<i class="led2 ${on?'is-on':'is-off'}" aria-label="${on?'ligado':'desligado'}"></i>`;
 // [cor1, cor2, tinta, formato, estilo do knob, faixa de rótulo]
 const SK={
  OD:{'MID BOOST':['#8d949c','#5f666e','#10151a','std','b'],'CLEAN BST':['#8ec5e8','#4f95c4','#07202f','std','b'],'TREBLE BST':['#e8e2cf','#b9b199','#1a1710','std','b'],
@@ -691,7 +691,7 @@ function ampHtml(id,c,knobs,on){const L=AMP[c.look]||AMP.black,K=L.kn;
  const tex=c.look==='tweed'?'repeating-linear-gradient(90deg,rgba(90,60,20,.4) 0 2px,transparent 2px 9px),':'repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),';
  const cc=L.cor==='g'?'linear-gradient(135deg,#fff3c4,#c9a24c 50%,#5a4010)':'linear-gradient(135deg,#fff,#8e949c 50%,#34373c)';
  const controls='<div class="aknobs">'+knobs.map(k=>knobHtml(id,k,'#f4f5f6',44,K)).join('')+'</div>';
- const panel='<div class="amp-controls-only equipment-control-panel" style="--equip-accent:'+L.pan[0]+';--equip-shadow:'+L.pan[2]+';--equip-ink:#f4f5f6;border-color:'+L.pipe+';color:#f4f5f6">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(&quot;'+id+'&quot;)" aria-label="Ligar ou desligar o preamp">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
+ const panel='<div class="amp-controls-only equipment-control-panel" style="--equip-accent:'+L.pan[0]+';--equip-shadow:'+L.pan[2]+';--equip-ink:#f4f5f6;border-color:'+L.pipe+';color:#f4f5f6">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel '+(on?'is-on':'is-off')+'" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(&quot;'+id+'&quot;)" aria-label="Ligar ou desligar o preamp">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
  return `<div class="head"><div class="hh"></div>
  <div class="hb" style="background:${tex}${L.tol};border-color:${L.pipe}">
   <span class="cr" style="left:-5px;top:-5px;background:${cc}"></span><span class="cr" style="right:-5px;top:-5px;background:${cc}"></span><span class="cr" style="left:-5px;bottom:-5px;background:${cc}"></span><span class="cr" style="right:-5px;bottom:-5px;background:${cc}"></span>
@@ -995,16 +995,16 @@ function graphicEqHtml(id,knobs,on){
  const bands=knobs.filter(k=>k!=='LEVEL'),level=knobs.includes('LEVEL')?['LEVEL']:[];
  const sliders=bands.map(k=>'<div class="fader geq-band" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div>').join('');
  const master=level.map(k=>'<div class="geq-level"><div class="fader" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div></div>').join('');
- return eqReferenceArtHtml('BOSS GE-7 Equalizer.png','BOSS GE-7 · referência visual')+'<div class="graphic-eq equipment-control-panel" style="--equip-accent:#d8dce1;--equip-shadow:#12151a;--equip-ink:#f4f5f6"><div class="geq-title">GRAPHIC EQ · FX1</div><div class="faders geq-faders">'+sliders+'</div>'+master+'<div class="geq-status"><span class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
+ return eqReferenceArtHtml('BOSS GE-7 Equalizer.png','BOSS GE-7 · referência visual')+'<div class="graphic-eq equipment-control-panel" style="--equip-accent:#d8dce1;--equip-shadow:#12151a;--equip-ink:#f4f5f6"><div class="geq-title">GRAPHIC EQ · FX1</div><div class="faders geq-faders">'+sliders+'</div>'+master+'<div class="geq-status"><span class="lamp"><i class="jewel '+(on?'is-on':'is-off')+'" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
 }
 function parametricEqHtml(id,knobs,on){
  const sliders=knobs.map(k=>'<div class="fader geq-band paraeq-band" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div>').join('');
- return eqReferenceArtHtml('BOSS EQ-20 Graphic Equalizer.png','BOSS EQ-20 · referência visual')+'<div class="graphic-eq equipment-control-panel parametric-eq"><div class="geq-title">PARAMETRIC EQ · FX1</div><div class="faders geq-faders parametric-faders">'+sliders+'</div><div class="geq-status"><span class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
+ return eqReferenceArtHtml('BOSS EQ-20 Graphic Equalizer.png','BOSS EQ-20 · referência visual')+'<div class="graphic-eq equipment-control-panel parametric-eq"><div class="geq-title">PARAMETRIC EQ · FX1</div><div class="faders geq-faders parametric-faders">'+sliders+'</div><div class="geq-status"><span class="lamp"><i class="jewel '+(on?'is-on':'is-off')+'" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
 }
 function ampArtHtml(id,c,knobs,on,file){
  const L=AMP[c.look]||AMP.black;
  const controls='<div class="aknobs">'+knobs.map(k=>knobHtml(id,k,'#f4f5f6',44,L.kn)).join('')+'</div>';
- return '<div class="art-device amp-art"><img alt="'+esc(c.name||c.ref)+'" src="'+artSource(file)+'" onload="applyArtworkPanelAccent(this)"></div><div class="amp-controls-only equipment-control-panel" style="--equip-accent:'+L.pan[0]+';--equip-shadow:'+L.pan[2]+';--equip-ink:#f4f5f6;border-color:'+L.pipe+';color:#f4f5f6">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
+ return '<div class="art-device amp-art"><img alt="'+esc(c.name||c.ref)+'" src="'+artSource(file)+'" onload="applyArtworkPanelAccent(this)"></div><div class="amp-controls-only equipment-control-panel" style="--equip-accent:'+L.pan[0]+';--equip-shadow:'+L.pan[2]+';--equip-ink:#f4f5f6;border-color:'+L.pipe+';color:#f4f5f6">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel '+(on?'is-on':'is-off')+'" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
 }
 // Movimento mecânico: base fixa; eixo a 40% do topo e curso longitudinal simétrico de -10° a +10°.
 function wahPedalAngle(value,layered){
