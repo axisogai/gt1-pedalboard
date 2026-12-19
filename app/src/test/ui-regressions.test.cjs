@@ -40,7 +40,7 @@ assert.match(html, /transform-origin:50% 40%/,
 assert.match(html, /Number\(\(\(normalized-50\)\*0\.20\)\.toFixed\(1\)\)/,
   'amplitude aprovada dos wahs deve permanecer intacta');
 
-assert.ok(html.includes("const eq=id==='DLY'?rackHtml(id,knobs,on):"),
+assert.ok(html.includes("const eq=id==='DLY'?rackHtml(id,c,knobs,on):"),
   'TAPE delay must render its interactive rack control panel');
 assert.ok(html.includes("const isPedalArt=!!artFile&&b.cat!=='PRA'&&id!=='DLY';"),
   'TAPE delay reference artwork must remain a preview, not replace its interactive panel');
