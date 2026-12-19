@@ -73,4 +73,13 @@ assert.ok(html.includes("const fallback=knobs.slice(mappedCount).map(k=>knobHtml
 assert.ok(html.includes("const mappedCount=Math.min(knobs.length,positions.length)"),
   'artwork interaction must distinguish calibrated knobs from unmapped parameters');
 
+assert.ok(html.includes("(id==='FX1'||id==='FX2')&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on)"),
+  'GE-7 artwork and graphic EQ controls must render in either FX slot');
+assert.ok(html.includes("(id==='FX1'||id==='FX2')&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on)"),
+  'EQ-20 artwork and parametric EQ controls must render in either FX slot');
+assert.ok(html.includes('"name":"MODULATE","ref":"BOSS DD-7"'),
+  'DLY MODULATE must retain its approved DD-7 equipment reference');
+assert.ok(html.includes("'BOSS DD-7':'boss dd7_nobg.png'"),
+  'DLY MODULATE must resolve to the local DD-7 artwork asset');
+
 console.log('UI regressions: faixa lateral, miniaturas, contraste/tipografia e wah motion OK');
