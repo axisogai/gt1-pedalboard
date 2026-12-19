@@ -86,7 +86,7 @@ assert.ok(html.includes("const ledSize=Math.max(12,Math.min(34,visW*((p[2]||4.5)
   'artwork LED overlays must not be smaller than the physical lamp in the source image');
 assert.ok(html.includes("ctx.drawImage(img,sx-cropRadius,sy-cropRadius,cropRadius*2,cropRadius*2"),
   'rotating artwork must crop only the calibrated inner knob cap, leaving the outer ring and chassis static');
-assert.ok(html.includes("const ledSize=Math.max(9,Math.min(24,visW*((p[2]||3.5)/100)))"),
+assert.ok(html.includes("const ledSize=Math.max(12,Math.min(34,visW*((p[2]||4.5)/100)))"),
   'artwork LEDs must scale from the actual image and remain large enough to be visible');
 assert.ok(html.includes("cfg.leds||(cfg.led?[cfg.led]:[])"),
   'artwork layout must support multiple independently positioned LEDs while retaining legacy single-LED layouts');
