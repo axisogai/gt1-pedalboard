@@ -982,13 +982,15 @@ function layoutPedalArt(img){
 }
 function pedalArtHtml(id,c,knobs,on,file,layoutRef){
  const ref=c.ref||'',artRef=layoutRef||ref,positions=artControlPositions(artRef,knobs.length);
- const hot=knobs.slice(0,positions.length).map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Girar '+esc(k)+'"></button>').join('');
- // Controles físicos sem parâmetro mapeado permanecem apenas na arte;
- // não sobrepor um X vermelho sobre o componente original.
- const values='<div class="art-knob-values">'+knobs.map(k=>{const shown=(['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL')?'OUTPUT':k;return '<span>'+esc(shown)+' <b>'+val(id,k)+'</b></span>'}).join('')+'</div>';
+ const mappedCount=Math.min(knobs.length,positions.length);
+ const hot=knobs.slice(0,mappedCount).map(k=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Girar '+esc(k)+'"></button>').join('');
+ // Parâmetros sem coordenada física calibrada recebem knobs funcionais abaixo da arte.
+ const values='<div class="art-knob-values">'+knobs.slice(0,mappedCount).map(k=>{const shown=(['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL')?'OUTPUT':k;return '<span>'+esc(shown)+' <b>'+val(id,k)+'</b></span>'}).join('')+'</div>';
+ const fallback=knobs.slice(mappedCount).map(k=>knobHtml(id,k,skin(id)[2],48,skin(id)[4])).join('');
+ const fallbackPanel=fallback?'<div class="knobs art-unmapped-knobs" style="grid-template-columns:repeat('+Math.min(3,Math.max(1,knobs.length-mappedCount))+',minmax(0,1fr))">'+fallback+'</div>':'';
  const led='<i class="art-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>';
  const label=artRef.startsWith('GEN_')?'<div class="generic-effect-name">'+esc(c.name||c.ref||'EFEITO')+'</div>':'';
- return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
+ return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values+fallbackPanel;
 }
 function eqReferenceArtHtml(file,label,secondary){return '<div class="eq-reference-art"><img src="'+artSource(file)+'" alt="'+esc(label)+'" loading="lazy">'+(secondary?'<div class="eq-reference-secondary"><img src="'+artSource(secondary.file)+'" alt="'+esc(secondary.label)+'" loading="lazy"></div>':'')+'<small>'+esc(label)+'</small></div>';}
 function graphicEqHtml(id,knobs,on){
