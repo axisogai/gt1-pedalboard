@@ -45,4 +45,23 @@ assert.ok(html.includes("const eq=id==='DLY'?rackHtml(id,c,knobs,on):"),
 assert.ok(html.includes("const isPedalArt=!!artFile&&b.cat!=='PRA'&&id!=='DLY';"),
   'TAPE delay reference artwork must remain a preview, not replace its interactive panel');
 
+assert.match(html, /function wireRotary\\(el,readValue,onPreview,onCommit\\)/,
+  'all rotary controls must share the AmpFree interaction implementation');
+assert.match(html, /p\\.distance<\\.3\\*radius/,
+  'rotary controls must ignore angular movement inside the 30% dead zone');
+assert.match(html, /Math\\.max\\(\\.25,2\\*radius\\/p\\.distance\\)/,
+  'rotary controls must provide finer adjustment as the finger moves away');
+assert.match(html, /current\\+\\(delta\\/\\(1\\.5\\*Math\\.PI\\)\\)\\*100\\*precision/,
+  'rotary controls must map circular movement to a 270-degree sweep');
+assert.match(html, /wireRotary\\(el,\\(\\)=>val\\(id,k\\),upd,\\(\\)=>pushKnob\\(id,k\\)\\)/,
+  'standard knobs must preview locally and commit to the GT-1 on release');
+assert.match(html, /wireRotary\\(el,\\(\\)=>val\\(id,k\\),preview,\\(\\)=>pushKnob\\(id,k\\)\\)/,
+  'photo-based equipment knobs must use the same rotary behavior');
+assert.match(html, /\\.led2\\.is-on[^}]*box-shadow[^}]*255,77,42/,
+  'equipment LEDs must have a visible warm glow when enabled');
+assert.match(html, /\\.led2\\.green\\.is-on/,
+  'chain status LEDs must use the AmpFree green illuminated state');
+assert.match(html, /on===undefined\\|\\|on===null\\?''/,
+  'equipment without a real enable switch must not show an artificial LED');
+
 console.log('UI regressions: faixa lateral, miniaturas, contraste/tipografia e wah motion OK');
