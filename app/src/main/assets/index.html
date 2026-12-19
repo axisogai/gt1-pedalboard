@@ -998,6 +998,10 @@ function graphicEqHtml(id,knobs,on){
  const master=level.map(k=>'<div class="geq-level"><div class="fader" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div></div>').join('');
  return eqReferenceArtHtml('BOSS GE-7 Equalizer.png','BOSS GE-7 · referência visual')+'<div class="graphic-eq equipment-control-panel" style="--equip-accent:#d8dce1;--equip-shadow:#12151a;--equip-ink:#f4f5f6"><div class="geq-title">GRAPHIC EQ · FX1</div><div class="faders geq-faders">'+sliders+'</div>'+master+'<div class="geq-status"><span class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
 }
+function parametricEqHtml(id,knobs,on){
+ const sliders=knobs.map(k=>'<div class="fader geq-band paraeq-band" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div>').join('');
+ return eqReferenceArtHtml('BOSS EQ-20 Graphic Equalizer.png','BOSS EQ-20 · referência visual')+'<div class="graphic-eq equipment-control-panel parametric-eq"><div class="geq-title">PARAMETRIC EQ · FX1</div><div class="faders geq-faders parametric-faders">'+sliders+'</div><div class="geq-status"><span class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
+}
 function ampArtHtml(id,c,knobs,on,file){
  const L=AMP[c.look]||AMP.black;
  const controls='<div class="aknobs">'+knobs.map(k=>knobHtml(id,k,'#f4f5f6',44,L.kn)).join('')+'</div>';
@@ -1157,7 +1161,7 @@ function detailView(){
  const artFile=realArtFile||genericArt?.file||null;
  const isPedalArt=!!artFile&&b.cat!=='PRA';
  const artLayoutRef=genericArt?.layout||null;
- const eq=id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?eqReferenceArtHtml('BOSS EQ-20 Graphic Equalizer.png','BOSS EQ-20 · referência visual')+stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'&&ART_BY_EFFECT[c.name]?stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?artPreviewHtml(id,c)+stompHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const eq=id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):id==='FX1'&&c.name==='T. WAH'&&ART_BY_EFFECT[c.name]?stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?artPreviewHtml(id,c)+stompHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
