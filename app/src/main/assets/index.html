@@ -690,15 +690,14 @@ const GPAT={dots:'radial-gradient(circle,rgba(255,255,255,.35) 1px,transparent 1
 function ampHtml(id,c,knobs,on){const L=AMP[c.look]||AMP.black,K=L.kn;
  const tex=c.look==='tweed'?'repeating-linear-gradient(90deg,rgba(90,60,20,.4) 0 2px,transparent 2px 9px),':'repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),';
  const cc=L.cor==='g'?'linear-gradient(135deg,#fff3c4,#c9a24c 50%,#5a4010)':'linear-gradient(135deg,#fff,#8e949c 50%,#34373c)';
+ const controls='<div class="aknobs">'+knobs.map(k=>knobHtml(id,k,'#f4f5f6',44,K)).join('')+'</div>';
+ const panel='<div class="amp-controls-only equipment-control-panel" style="--equip-accent:'+L.pan[0]+';--equip-shadow:'+L.pan[2]+';--equip-ink:#f4f5f6;border-color:'+L.pipe+';color:#f4f5f6">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\\''+id+'\\')" aria-label="Ligar ou desligar o preamp">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
  return `<div class="head"><div class="hh"></div>
  <div class="hb" style="background:${tex}${L.tol};border-color:${L.pipe}">
   <span class="cr" style="left:-5px;top:-5px;background:${cc}"></span><span class="cr" style="right:-5px;top:-5px;background:${cc}"></span><span class="cr" style="left:-5px;bottom:-5px;background:${cc}"></span><span class="cr" style="right:-5px;bottom:-5px;background:${cc}"></span>
   <div class="hf" style="border-color:${L.pipe}"><div class="grl" style="background:${GPAT[L.pat]},${L.gr}"></div><div class="logo" style="color:${L.logo}">${esc(c.name.toLowerCase())}</div></div>
-  <div class="pl" style="background:linear-gradient(180deg,${L.pan[0]},${L.pan[1]} 55%,${L.pan[2]});color:${L.ink}"><i class="brush"></i>
-   <div class="lamp"><i class="jewel" style="background:${on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)'};box-shadow:${on?'0 0 12px #ff3b2f,':''}0 0 0 2px ${L.pipe},0 1px 2px #000"></i><span>POWER</span></div>
-   <div class="aknobs">${knobs.map(k=>knobHtml(id,k,L.ink,44,K)).join('')}</div>
-   <button class="rk" onclick="toggle('${id}')" aria-label="Ligar ou desligar o preamp">${on?ROCK_ON:ROCK_OFF}</button>
-  </div></div><div class="feet"><i></i><i></i></div></div>`}
+  <div class="pl amp-faceplate" style="background:linear-gradient(180deg,${L.pan[0]},${L.pan[1]} 55%,${L.pan[2]});color:${L.ink};border-color:${L.pipe}"><i class="brush"></i><span class="lbl" style="position:relative;color:${L.ink}">PREAMP</span></div>
+ </div><div class="feet"><i></i><i></i></div></div>${panel}`}
 // miniaturas para a cadeia e a barra inferior
 function miniSvg(id){const col=midCol(id),b=B[id];
  if(b.cat==='PRA'){const L=AMP[cur(id).look]||AMP.black;return `<svg viewBox="0 0 60 46"><rect x="6" y="2" width="48" height="4" rx="2" fill="#777"/><rect x="4" y="6" width="52" height="34" rx="3" fill="${L.tol}" stroke="${L.pipe}" stroke-width="1"/><rect x="8" y="9" width="44" height="12" rx="1.5" fill="${L.gr}"/><rect x="8" y="23" width="44" height="13" rx="1.5" fill="${L.pan[1]}"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${14+i*6.4}" cy="29.5" r="2.4" fill="${L.kn==='g'?'#c9a24c':L.kn==='c'?'#cfd4da':'#111'}" stroke="#000" stroke-width=".4"/>`).join('')}<rect x="10" y="40" width="8" height="3" rx="1" fill="#111"/><rect x="42" y="40" width="8" height="3" rx="1" fill="#111"/></svg>`}
