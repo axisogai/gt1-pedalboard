@@ -179,6 +179,18 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .art-knob-values span{font-size:10px;color:var(--mut);padding:4px 7px;border:1px solid #343a41;border-radius:6px;background:#15191d}
 .art-knob-values b{color:var(--txt);margin-left:4px}
 .amp-controls-only{margin-top:10px;padding:12px;border:1px solid #343a41;border-radius:14px;background:linear-gradient(180deg,#252a30,#111417)}
+/* Painéis inferiores: cor amostrada do equipamento, fundo escurecido e tipografia não itálica no padrão DLY. */
+.equipment-control-panel{font-family:'Barlow Condensed','Outfit',sans-serif!important;border:1px solid var(--equip-accent,#343a41)!important;background:linear-gradient(145deg,var(--equip-accent,#252a30),var(--equip-shadow,#111417))!important;color:var(--equip-ink,#f4f5f6)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 20px rgba(0,0,0,.35)}
+.equipment-control-panel .nm,.equipment-control-panel .lbl,.equipment-control-panel .knob b,.equipment-control-panel .knob span,.equipment-control-panel .lamp span,.equipment-control-panel .rk,.equipment-control-panel .geq-title,.equipment-control-panel .geq-status,.equipment-control-panel .fader b,.equipment-control-panel .fader span{font-family:'Barlow Condensed','Outfit',sans-serif!important;font-style:normal!important;letter-spacing:.07em!important;color:var(--equip-ink,#f4f5f6)!important}
+.equipment-control-panel .knob b{font-size:12px!important;font-weight:700!important}
+.equipment-control-panel .nm{font-size:22px!important;font-weight:800!important;text-transform:uppercase}
+.equipment-control-panel .lbl,.equipment-control-panel .fader b{font-size:12px!important;font-weight:700!important}
+.equipment-control-panel .knob span{font-size:14px!important;font-weight:700!important}
+.equipment-control-panel .geq-title{font-size:16px!important;font-weight:800!important}
+.expression-art{--pedal-level:50}
+.expression-art .expression-light-rail{position:absolute;z-index:3;left:4.2%;top:13%;bottom:24%;width:5px;border-radius:8px;background:linear-gradient(180deg,rgba(100,190,255,.08),rgba(100,190,255,.18));box-shadow:0 0 5px rgba(70,190,255,.24);pointer-events:none;overflow:visible}
+.expression-art .expression-light-rail:after{content:'';position:absolute;left:-2px;bottom:0;width:9px;height:calc(var(--pedal-level,50)*1%);border-radius:8px;background:linear-gradient(180deg,#d9fbff 0%,#65dfff 35%,#168dff 100%);box-shadow:0 0 5px #69dfff,0 0 12px rgba(45,175,255,.95),0 0 22px rgba(45,175,255,.55);transition:height 100ms linear}
+@media(prefers-reduced-motion:reduce){.expression-art .expression-light-rail:after{transition:none}}
 .amp-controls-only .aknobs{min-height:86px;gap:4px}
 .amp-controls-only .amp-power{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 .amp-controls-only .lamp{font-size:9px}
@@ -558,9 +570,26 @@ function chainView(){
   el.style.gridColumn=1+2*p.k;el.style.gridRow=1+2*p.r;
   // A cadeia usa miniaturas SVG leves. A arte vetorial original é carregada
   // somente na tela de edição, evitando a sobreposição/ghosting na transição.
-  const iconHtml=miniSvg(id);
+  const iconHtml=chainEquipmentThumbHtml(id);
   el.innerHTML=`<i class="ac" style="background:${midCol(id)}"></i><span class="n">${i+1}</span><div class="ic">${iconHtml}</div><div class="l">${b.n}</div><div class="t">${cur(id).name}</div><span class="led" data-led="1"><i style="background:${on?'#4cdc7a':'#3a3f46'};box-shadow:${on?'0 0 8px #4cdc7a':'none'}"></i></span><div class="st">${on?'ON':'OFF'}</div>`;
   attachTile(el);c.appendChild(el)})}
+function chainEquipmentThumbHtml(id){
+ const c=cur(id),preview=artPreviewHtml(id,c);
+ let src='',label=c.ref||c.name||B[id].n;
+ const match=preview.match(/<img[^>]*src="([^"]+)"[^>]*>/i);
+ if(match)src=match[1];
+ if(id==='PRA'&&['STACK CRUNCH','HiGAIN STACK'].includes(c.name)){
+  src=artSource('boss stack 4x2.png');label='BOSS stack 4x2 · '+c.name;
+ }
+ if(!src&&id==='PDL'){src=artSource(ART_BY_REF[c.ref]||'boss wah 2.png');}
+ if(!src&&id==='FV'){src=artSource('boss expressao.png');}
+ if(!src&&B[id].cat!=='PRA'){
+  const generic=genericArtFor(id,B[id],c,knobsOf(id)||[]);
+  if(generic){src=artSource(generic.file);label=generic.label||label;}
+ }
+ if(!src)return miniSvg(id);
+ return '<span class="chain-thumb-fallback" style="display:none">'+miniSvg(id)+'</span><img loading="lazy" alt="'+esc(label)+'" src="'+src+'" onerror="this.remove();this.previousElementSibling.style.display=\'block\'">';
+}
 function attachTile(el){let t=null,drag=false,sx=0,sy=0,moved=false;const c=$('#chain');
  const hit=(x,y,skip)=>[...c.children].find(k=>k!==skip&&(r=>x>r.left&&x<r.right&&y>r.top&&y<r.bottom)(k.getBoundingClientRect()));
  el.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;drag=false;moved=false;t=setTimeout(()=>{drag=true;el.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(_){};navigator.vibrate&&navigator.vibrate(15)},350)});
@@ -967,12 +996,12 @@ function graphicEqHtml(id,knobs,on){
  const bands=knobs.filter(k=>k!=='LEVEL'),level=knobs.includes('LEVEL')?['LEVEL']:[];
  const sliders=bands.map(k=>'<div class="fader geq-band" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div>').join('');
  const master=level.map(k=>'<div class="geq-level"><div class="fader" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div></div>').join('');
- return eqReferenceArtHtml('BOSS GE-7 Equalizer.png','BOSS GE-7 · referência visual')+'<div class="graphic-eq"><div class="geq-title">GRAPHIC EQ · FX1</div><div class="faders geq-faders">'+sliders+'</div>'+master+'<div class="geq-status"><span class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
+ return eqReferenceArtHtml('BOSS GE-7 Equalizer.png','BOSS GE-7 · referência visual')+'<div class="graphic-eq equipment-control-panel" style="--equip-accent:#d8dce1;--equip-shadow:#12151a;--equip-ink:#f4f5f6"><div class="geq-title">GRAPHIC EQ · FX1</div><div class="faders geq-faders">'+sliders+'</div>'+master+'<div class="geq-status"><span class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
 }
 function ampArtHtml(id,c,knobs,on,file){
  const L=AMP[c.look]||AMP.black;
  const controls='<div class="aknobs">'+knobs.map(k=>knobHtml(id,k,'#f4f5f6',44,L.kn)).join('')+'</div>';
- return '<div class="art-device amp-art"><img alt="'+esc(c.name||c.ref)+'" src="'+artSource(file)+'" onload="applyArtworkPanelAccent(this)"></div><div class="amp-controls-only" style="background:linear-gradient(180deg,'+L.pan[0]+','+L.pan[2]+');border-color:'+L.pipe+';color:'+L.ink+'">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
+ return '<div class="art-device amp-art"><img alt="'+esc(c.name||c.ref)+'" src="'+artSource(file)+'" onload="applyArtworkPanelAccent(this)"></div><div class="amp-controls-only equipment-control-panel" style="--equip-accent:'+L.pan[0]+';--equip-shadow:'+L.pan[2]+';--equip-ink:#f4f5f6;border-color:'+L.pipe+';color:#f4f5f6">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
 }
 // Movimento mecânico: base fixa; eixo a 40% do topo e curso longitudinal simétrico de -10° a +10°.
 function wahPedalAngle(value,layered){
@@ -997,7 +1026,7 @@ function expressionArtHtml(id,file,label,valueKey,withFoot,platformFile){
  const layers=layered
   ?'<img class="expression-base" alt="'+esc(label)+' · base" src="'+src+'"><img class="expression-platform" alt="'+esc(label)+' · plataforma móvel" src="'+platformSrc+'">'
   :'<img class="expression-base expression-single" alt="'+esc(label)+'" src="'+src+'">';
- return '<div class="expression-art '+(withFoot?'has-footswitch ':'')+(layered?'layered-wah':'')+'" data-expression-id="'+id+'" data-expression-key="'+valueKey+'" style="--pedal-angle:'+angle+'deg;--platform-offset-y:'+offset+'">'+layers+'<div class="expression-hit" data-expression-hit="1" aria-label="Movimentar pedal"></div>'+(withFoot?'<button class="expression-foot" type="button" data-expression-foot="1" aria-label="Acionar footswitch"></button>':'')+'</div>';
+ return '<div class="expression-art '+(withFoot?'has-footswitch ':'')+(layered?'layered-wah':'')+'" data-expression-id="'+id+'" data-expression-key="'+valueKey+'" style="--pedal-angle:'+angle+'deg;--pedal-level:'+value+';--platform-offset-y:'+offset+'">'+layers+'<i class="expression-light-rail" aria-hidden="true"></i><div class="expression-hit" data-expression-hit="1" aria-label="Movimentar pedal"></div>'+(withFoot?'<button class="expression-foot" type="button" data-expression-foot="1" aria-label="Acionar footswitch"></button>':'')+'</div>';
 }
 function wireExpressionArt(id){
  const stage=document.querySelector('.expression-art[data-expression-id="'+id+'"]');if(!stage)return;
@@ -1006,6 +1035,7 @@ function wireExpressionArt(id){
  const apply=v=>{
   v=Math.max(0,Math.min(100,Math.round(v)));ST.val[id+':'+key]=v;
   stage.style.setProperty('--pedal-angle',wahPedalAngle(v,stage.classList.contains('layered-wah'))+'deg');
+  stage.style.setProperty('--pedal-level',v);
   stage.classList.add('is-moving');
   if(id==='PDL')pushKnobT(id,key);
  };
