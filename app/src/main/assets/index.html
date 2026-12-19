@@ -749,11 +749,8 @@ function applyArtworkPanelAccent(img){
  }
  const controls=img.closest('.amp-art')?.nextElementSibling;
  if(controls?.classList.contains('amp-controls-only')){
-  const ink=(controls.style.color||'#f5f5f5').replace(/\s/g,'');
-  const darkInk=/^#(?:0[0-9a-f]|1[0-9a-f]|2[0-9a-f]|3[0-9a-f]|4[0-9a-f])/i.test(ink);
-  controls.style.background=darkInk
-   ?'linear-gradient(180deg,'+blendHex(accent,'#ffffff',.70)+','+blendHex(accent,'#ffffff',.48)+')'
-   :'linear-gradient(180deg,'+blendHex(accent,'#171a1e',.58)+','+blendHex(accent,'#090b0d',.38)+')';
+  controls.style.setProperty('--equip-accent',accent);
+  controls.style.setProperty('--equip-shadow',blendHex(accent,'#090b0d',.58));
   controls.style.borderColor=accent;
  }
 }
