@@ -794,7 +794,7 @@ const PEDAL_LAYOUT={
  'BOSS TE-2':{knobs:[[19,18,50],[41,18,50],[62,18,50],[84,18,50]],led:[50,5],foot:[50,85]},
  'Roland RE-201':{knobs:[[60.4,81.6,50],[70.0,81.6,50],[70.0,52.0,50],[79.8,81.6,50]],led:[87.2,81.6],foot:[50,96]},
  'BOSS TR-2':{knobs:[[30,11,50],[77,11,50],[53,19,48]],led:[50,4],foot:[50,85]},
- 'BOSS VB-2':{knobs:[[20,15,48],[43,15,48],[66,15,48],[89,15,48]],led:[50,5],foot:[50,85]},
+ 'BOSS VB-2':{knobs:[[20,15,48],[43,15,48],[66,15,48],[89,15,48]],led:[50,8],foot:[50,85]},
  'Ibanez TS-808':{knobs:[[25.5,12.3,109],[74.5,12.3,107],[50.0,25.4,109]],led:[50,5],foot:[50,80]},
  'EHX Big Muff π':{knobs:[[21.8,21.1,120],[50.2,21.1,120],[78.8,21.1,120]],led:null,foot:[50,73]},
  'Marshall GUV’NOR':{knobs:[[17.2,12.5,90],[41.0,12.5,90],[64.3,12.5,90],[87.8,12.5,90]],led:[52.9,7.2],foot:[50,74]},
@@ -1064,7 +1064,7 @@ function detailView(){
  const artFile=realArtFile||genericArt?.file||null;
  const isPedalArt=!!artFile&&b.cat!=='PRA';
  const artLayoutRef=genericArt?.layout||null;
- const staticArtOnly=id==='OD'&&['GUV DS','METAL ZONE','A-DIST','DST+'].includes(c.name);
+ const staticArtOnly=id==='OD'&&['GUV DS','METAL ZONE','A-DIST','DST+','TREMOLO'].includes(c.name);
  const eq=id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?eqReferenceArtHtml('BOSS EQ-20 Graphic Equalizer.png','BOSS EQ-20 · referência visual')+stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'&&ART_BY_EFFECT[c.name]?stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?artPreviewHtml(id,c)+stompHtml(id,c,knobs,on):id==='DLY'&&c.name==='TAPE'?artPreviewHtml(id,c)+rackHtml(id,c,knobs,on):staticArtOnly&&artFile?pedalArtStaticHtml(id,c,artFile,on)+pedalAuxControlsHtml(id,knobs,'CONTROLES GT-1'):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
