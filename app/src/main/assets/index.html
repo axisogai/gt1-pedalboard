@@ -783,18 +783,18 @@ const PEDAL_LAYOUT={
  'BOSS CS-3':{knobs:[[17.1,14.6,72],[39.0,14.6,72],[60.7,14.6,72],[82.8,14.6,72]],led:[50,6],foot:[50,84]},
  'BOSS MT-2':{knobs:[[15.6,16.2,115],[38.9,16.2,108],[62.0,16.2,108],[85.3,16.2,115]],led:[50,6.5],foot:[50,85]},
  'MXR Distortion+':{knobs:[[23.8,19.3,140],[65.8,19.3,140]],led:[46.3,58.0],foot:[50,72]},
- 'BOSS ML-2':{knobs:[[16,14,30],[39,14,30],[62,14,30],[85,14,30]],led:[50,5],foot:[50,85]},
- 'BOSS DS-1':{knobs:[[28,13.5,31],[75,13.5,31],[52,22.5,28]],led:[50,5],foot:[50,85]},
- 'BOSS DA-2':{knobs:[[15.7,22.3,50],[40.0,22.3,50],[64.3,22.3,50],[87.7,22.3,50]],led:[52.3,10.0],foot:[50,85]},
- 'BOSS NS-2':{knobs:[[29,15,33],[73,15,33]],led:[50,5],foot:[50,85]},
- 'BOSS BF-3':{knobs:[[18,17,25],[39,17,25],[60,17,25],[81,17,25]],led:[50,7.5],foot:[50,85]},
- 'BOSS DD-7':{knobs:[[18,20,29],[40,20,29],[60,20,29],[81,20,29]],led:[50,5],foot:[50,85]},
- 'BOSS PH-3':{knobs:[[19,17,25],[41,17,25],[63,17,25],[85,17,25]],led:[50,7.5],foot:[50,85]},
- 'BOSS RV-6':{knobs:[[18,18,30],[39,18,30],[60,18,30],[81,18,30]],led:[50,7.5],foot:[50,85]},
- 'BOSS TE-2':{knobs:[[19,18,27],[41,18,27],[62,18,27],[84,18,27]],led:[50,5],foot:[50,85]},
+ 'BOSS ML-2':{knobs:[[16,14,58],[39,14,58],[62,14,58],[85,14,58]],led:[50,5],foot:[50,85]},
+ 'BOSS DS-1':{knobs:[[28,13.5,52],[75,13.5,52],[52,22.5,48]],led:[50,5],foot:[50,85]},
+ 'BOSS DA-2':{knobs:[[15.7,22.3,60],[40.0,22.3,60],[64.3,22.3,60],[87.7,22.3,60]],led:[52.3,8.0],foot:[50,85]},
+ 'BOSS NS-2':{knobs:[[29,15,50],[73,15,50]],led:[50,5],foot:[50,85]},
+ 'BOSS BF-3':{knobs:[[18,17,50],[39,17,50],[60,17,50],[81,17,50]],led:[50,7.5],foot:[50,85]},
+ 'BOSS DD-7':{knobs:[[18,16,55],[40,16,55],[60,16,55],[81,16,55]],led:[50,6.5],foot:[50,85]},
+ 'BOSS PH-3':{knobs:[[19,17,50],[41,17,50],[63,17,50],[85,17,50]],led:[50,7.5],foot:[50,85]},
+ 'BOSS RV-6':{knobs:[[18,18,50],[39,18,50],[60,18,50],[81,18,50]],led:[50,7.5],foot:[50,85]},
+ 'BOSS TE-2':{knobs:[[19,18,50],[41,18,50],[62,18,50],[84,18,50]],led:[50,5],foot:[50,85]},
  'Roland RE-201':{knobs:[[60.4,81.6,50],[70.0,81.6,50],[70.0,52.0,50],[79.8,81.6,50]],led:[87.2,81.6],foot:[50,96]},
- 'BOSS TR-2':{knobs:[[30,11,39],[77,11,39],[53,19,35]],led:[50,4],foot:[50,85]},
- 'BOSS VB-2':{knobs:[[20,15,28],[43,15,28],[66,15,28],[89,15,28]],led:[50,5],foot:[50,85]},
+ 'BOSS TR-2':{knobs:[[30,11,50],[77,11,50],[53,19,48]],led:[50,4],foot:[50,85]},
+ 'BOSS VB-2':{knobs:[[20,15,48],[43,15,48],[66,15,48],[89,15,48]],led:[50,5],foot:[50,85]},
  'Ibanez TS-808':{knobs:[[25.5,12.3,109],[74.5,12.3,107],[50.0,25.4,109]],led:[50,5],foot:[50,80]},
  'EHX Big Muff π':{knobs:[[21.8,21.1,120],[50.2,21.1,120],[78.8,21.1,120]],led:null,foot:[50,73]},
  'Marshall GUV’NOR':{knobs:[[17.2,12.5,90],[41.0,12.5,90],[64.3,12.5,90],[87.8,12.5,90]],led:[52.9,7.2],foot:[50,74]},
@@ -915,6 +915,7 @@ function layoutPedalArt(img){
   // Toda a área preta inferior do pedal BOSS funciona como acionamento.
   foot.style.left='50%';foot.style.top='77%';foot.style.width='88%';foot.style.height='42%';foot.style.borderRadius='14px';
  }else place(foot,cfg.foot||[50,84]);
+ if(stage.dataset.staticArt==='1'){img.style.visibility='visible';return}
  renderPedalRotors(stage,img);
  img.style.visibility='hidden';
 }
@@ -926,14 +927,21 @@ function pedalArtHtml(id,c,knobs,on,file,layoutRef){
  const values='<div class="art-knob-values">'+knobs.slice(0,visibleCount).map(k=>{const shown=(['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL')?'OUTPUT':k;return '<span>'+esc(shown)+' <b>'+val(id,k)+'</b></span>'}).join('')+'</div>';
  // Quando a referência tem menos posições físicas que parâmetros GT-1,
  // os parâmetros restantes continuam ajustáveis no painel auxiliar inferior.
- const missing=knobs.slice(visibleCount),skinData=skin(id);
- const auxiliary=missing.length?'<div class="amp-controls-only pedal-aux-controls"><div class="lbl">CONTROLES ADICIONAIS</div><div class="knobs" style="grid-template-columns:repeat('+Math.min(3,missing.length)+',minmax(0,1fr))">'+missing.map(k=>knobHtml(id,k,skinData[2],48,skinData[4])).join('')+'</div></div>':'';
+ const missing=knobs.slice(visibleCount);
+ const auxiliary=pedalAuxControlsHtml(id,missing,'CONTROLES ADICIONAIS');
  const led='<i class="art-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>';
  const label=artRef.startsWith('GEN_')?'<div class="generic-effect-name">'+esc(c.name||c.ref||'EFEITO')+'</div>':'';
  return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values+auxiliary;
 }
-function pedalArtStaticHtml(c,file){
- return '<div class="art-device static-pedal-art"><img loading="lazy" alt="'+esc(c.ref||c.name||'Equipamento')+'" src="'+artSource(file)+'"></div>';
+function pedalAuxControlsHtml(id,knobs,title){
+ if(!knobs.length)return '';
+ const skinData=skin(id),cols=Math.min(3,knobs.length);
+ return '<div class="amp-controls-only pedal-aux-controls"><div class="lbl">'+esc(title||'CONTROLES GT-1')+'</div><div class="knobs" style="grid-template-columns:repeat('+cols+',minmax(0,1fr))">'+knobs.map(k=>knobHtml(id,k,skinData[2],48,skinData[4])).join('')+'</div></div>';
+}
+function pedalArtStaticHtml(id,c,file,on){
+ const ref=c.ref||'',cfg=PEDAL_LAYOUT[ref]||{};
+ const led=cfg.led?'<i class="art-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>':'';
+ return '<div class="art-device pedal-art" data-static-art="1" data-art-ref="'+esc(ref)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name||'Equipamento')+'" src="'+artSource(file)+'"><div class="art-layer">'+led+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>';
 }
 function eqReferenceArtHtml(file,label,secondary){return '<div class="eq-reference-art"><img src="'+artSource(file)+'" alt="'+esc(label)+'" loading="lazy">'+(secondary?'<div class="eq-reference-secondary"><img src="'+artSource(secondary.file)+'" alt="'+esc(secondary.label)+'" loading="lazy"></div>':'')+'<small>'+esc(label)+'</small></div>';}
 function graphicEqHtml(id,knobs,on){
@@ -1056,8 +1064,8 @@ function detailView(){
  const artFile=realArtFile||genericArt?.file||null;
  const isPedalArt=!!artFile&&b.cat!=='PRA';
  const artLayoutRef=genericArt?.layout||null;
- const staticArtOnly=id==='OD'&&['GUV DS','METAL ZONE'].includes(c.name);
- const eq=id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?eqReferenceArtHtml('BOSS EQ-20 Graphic Equalizer.png','BOSS EQ-20 · referência visual')+stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'&&ART_BY_EFFECT[c.name]?stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?artPreviewHtml(id,c)+stompHtml(id,c,knobs,on):id==='DLY'&&c.name==='TAPE'?artPreviewHtml(id,c)+rackHtml(id,c,knobs,on):staticArtOnly&&artFile?pedalArtStaticHtml(c,artFile)+stompHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const staticArtOnly=id==='OD'&&['GUV DS','METAL ZONE','A-DIST','DST+'].includes(c.name);
+ const eq=id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?eqReferenceArtHtml('BOSS EQ-20 Graphic Equalizer.png','BOSS EQ-20 · referência visual')+stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'&&ART_BY_EFFECT[c.name]?stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?artPreviewHtml(id,c)+stompHtml(id,c,knobs,on):id==='DLY'&&c.name==='TAPE'?artPreviewHtml(id,c)+rackHtml(id,c,knobs,on):staticArtOnly&&artFile?pedalArtStaticHtml(id,c,artFile,on)+pedalAuxControlsHtml(id,knobs,'CONTROLES GT-1'):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
@@ -1067,7 +1075,7 @@ function detailView(){
  ${artFile&&(b.cat==='PRA'||isPedalArt)?'':artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
  if(id==='PDL'||id==='FV')wireWahArt(id);
- if(artFile&&(b.cat==='PRA'||isPedalArt)&&!staticArtOnly&&!(id==='DLY'&&c.name==='TAPE'))wireArtControls(id);
+ if(artFile&&(b.cat==='PRA'||isPedalArt)&&!(id==='DLY'&&c.name==='TAPE'))wireArtControls(id);
  document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.k;
   const face=()=>el.querySelector('svg')||el;
   const angle=e=>{const r=face().getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI};
