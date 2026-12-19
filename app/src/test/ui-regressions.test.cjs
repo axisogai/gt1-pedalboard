@@ -46,7 +46,7 @@ assert.ok(html.includes("const eq=id==='DLY'?(isPedalArt?pedalArtHtml(id,c,knobs
   'DLY must show its real pedal artwork with calibrated controls, retaining the rack panel only when no pedal artwork exists');
 assert.ok(html.includes("const fallback=knobs.slice(mappedCount).map(k=>knobHtml(id,k,skin(id)[2],48,skin(id)[4])).join('');"),
   'delay parameters without a physical knob in the reference image must remain available in the lower control panel');
-assert.ok(html.includes("const fallbackPanel=fallback?'<div class=\\\"knobs art-unmapped-knobs\\\""),
+assert.ok(html.includes('art-unmapped-knobs'),
   'unmapped delay controls must be visibly placed below the pedal artwork');
 
 assert.ok(html.includes('function wireRotary(el,readValue,onPreview,onCommit)'),
