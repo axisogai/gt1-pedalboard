@@ -66,8 +66,16 @@ assert.ok(html.includes("on===undefined||on===null?'':"),
 
 assert.ok(html.includes("'Marshall GUV’NOR':{knobs:[[17.2,12.5,90],[41.0,12.5,62],[64.3,12.5,62],[87.8,12.5,90]],led:[52.9,7.2,4.8]"),
   'Marshall GUVNOR concentric Bass/Deep and Treble/Mid controls must rotate only their inner caps and retain the outer rings');
-assert.ok(html.includes("const ledSize=visW*((cfg.led[2]||3.5)/100)"),
-  'artwork LEDs must scale relative to the actual equipment image instead of a fixed undersized CSS diameter');
+assert.ok(html.includes("const rotorScale=Number.isFinite(p[5])?p[5]:.72"),
+  'artwork rotors must use a conservative isolated cap radius unless a pedal has an explicit calibration');
+assert.ok(html.includes("ctx.drawImage(img,sx-cropRadius,sy-cropRadius,cropRadius*2,cropRadius*2"),
+  'rotating artwork must crop only the calibrated inner knob cap, leaving the outer ring and chassis static');
+assert.ok(html.includes("const ledSize=Math.max(9,Math.min(24,visW*((p[2]||3.5)/100)))"),
+  'artwork LEDs must scale from the actual image and remain large enough to be visible');
+assert.ok(html.includes("cfg.leds||(cfg.led?[cfg.led]:[])"),
+  'artwork layout must support multiple independently positioned LEDs while retaining legacy single-LED layouts');
+assert.ok(html.includes("data-art-led=\"'+i+'\""),
+  'each physical LED must have its own overlay element');
 assert.ok(html.includes("const fallback=knobs.slice(mappedCount).map(k=>knobHtml"),
   'equipment parameters without calibrated artwork coordinates must remain interactive as normal knobs below the image');
 assert.ok(html.includes("const mappedCount=Math.min(knobs.length,positions.length)"),
