@@ -70,7 +70,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .tile .ic{height:46px;margin-top:8px}.tile .ic svg{width:60px;height:46px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}.tile .ic img{display:block;max-width:88px;max-height:44px;width:auto;height:auto;object-fit:contain;filter:none!important;transform:none!important;}
 .tile .l{font-size:15px;margin-top:2px}.tile .t{opacity:.85}
 .tile .ac{position:absolute;left:0;right:0;top:0;height:4px;border-radius:14px 14px 0 0}
-.led2{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid #000;flex:none}
+.led2{position:relative;width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.85);flex:none;transition:background .12s,box-shadow .12s,filter .12s}.led2.is-on{background:radial-gradient(circle at 32% 27%,#fff0e7 0%,#ff986b 17%,#ff4d2a 48%,#74170e 100%);box-shadow:0 0 0 1px rgba(30,8,4,.9),0 0 5px rgba(255,77,42,.9),0 0 12px rgba(255,77,42,.65)}.led2.is-off{background:radial-gradient(circle at 35% 30%,#65413c,#321b18 58%,#160b0a);box-shadow:inset 0 1px 3px rgba(0,0,0,.9)}.led2.green.is-on{background:radial-gradient(circle at 32% 27%,#eafff0 0%,#8bffb2 18%,#3ddc84 50%,#12633b 100%);box-shadow:0 0 0 1px rgba(4,28,15,.9),0 0 5px rgba(61,220,132,.95),0 0 12px rgba(61,220,132,.7)}.led2.green.is-off{background:radial-gradient(circle at 35% 30%,#4b5550,#26302a 58%,#101713);box-shadow:inset 0 1px 3px rgba(0,0,0,.9)}
 .knobs .knob b{font-size:10.5px}
 .stomp{position:relative;margin-top:12px;border-radius:20px 20px 16px 16px;padding:14px 12px 14px;border:1px solid rgba(0,0,0,.7);overflow:hidden;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -8px 16px rgba(0,0,0,.35),0 8px 0 rgba(0,0,0,.5),0 26px 34px rgba(0,0,0,.65)}
 .stomp:before,.rack:before,.wah:before{content:"";position:absolute;inset:7px;border-radius:14px;border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);pointer-events:none}
@@ -571,7 +571,7 @@ function chainView(){
   // A cadeia usa miniaturas SVG leves. A arte vetorial original é carregada
   // somente na tela de edição, evitando a sobreposição/ghosting na transição.
   const iconHtml=chainEquipmentThumbHtml(id);
-  el.innerHTML=`<i class="ac" style="background:${midCol(id)}"></i><span class="n">${i+1}</span><div class="ic">${iconHtml}</div><div class="l">${b.n}</div><div class="t">${cur(id).name}</div><span class="led" data-led="1"><i style="background:${on?'#4cdc7a':'#3a3f46'};box-shadow:${on?'0 0 8px #4cdc7a':'none'}"></i></span><div class="st">${on?'ON':'OFF'}</div>`;
+  el.innerHTML=`<i class="ac" style="background:${midCol(id)}"></i><span class="n">${i+1}</span><div class="ic">${iconHtml}</div><div class="l">${b.n}</div><div class="t">${cur(id).name}</div><span class="led" data-led="1"><i class="led2 green ${on?'is-on':'is-off'}" aria-label="${on?'ligado':'desligado'}"></i></span><div class="st">${on?'ON':'OFF'}</div>`;
   attachTile(el);c.appendChild(el)})}
 function chainEquipmentThumbHtml(id){
  const c=cur(id),preview=artPreviewHtml(id,c);
@@ -614,7 +614,7 @@ function knobSvg(v,fg,sz,st){sz=sz||72;const K=KCOL[st||'b'];const a=-135+270*v/
  <circle cx="38" cy="38" r="14" fill="${K.fill}"/><circle cx="38" cy="38" r="14" fill="none" stroke="#000" stroke-opacity=".4"/>
  <g transform="rotate(${a} 38 38)"><rect x="36.4" y="14" width="3.2" height="16" rx="1.6" fill="${K.ptr}"/></g></svg>`}
 const knobHtml=(id,k,fg,sz,st)=>{const shown=(['BLUE BOX','BLUES OD'].includes(cur(id).name)&&k==='LEVEL')?'OUTPUT':k;return `<div class="knob" data-k="${k}" data-fg="${fg}" data-sz="${sz}" data-st="${st}">${knobSvg(val(id,k),fg,sz,st)}<b>${esc(shown)}</b><span>${val(id,k)}</span></div>`};
-const led=on=>`<i class="led2" style="background:${on?'#ff3b2f':'#3a1a18'};box-shadow:${on?'0 0 10px #ff3b2f,0 0 2px #fff inset':'none'}"></i>`;
+const led=on=>`<i class="led2 ${on?'is-on':'is-off'}" aria-label="${on?'ligado':'desligado'}"></i>`;
 // [cor1, cor2, tinta, formato, estilo do knob, faixa de rótulo]
 const SK={
  OD:{'MID BOOST':['#8d949c','#5f666e','#10151a','std','b'],'CLEAN BST':['#8ec5e8','#4f95c4','#07202f','std','b'],'TREBLE BST':['#e8e2cf','#b9b199','#1a1710','std','b'],
@@ -1096,28 +1096,14 @@ function wireWahArt(id){if(document.querySelector('.expression-art[data-expressi
 function wireArtControls(id){
  const stage=document.querySelector('.pedal-art');if(!stage)return;
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
-  let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.artKnob;
-  const angle=e=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;return Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI};
-  const upd=v=>{
+  const k=el.dataset.artKnob;
+  const preview=v=>{
    ST.val[id+':'+k]=v;
    const label=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.textContent.trim().startsWith(k+' '));
    if(label)label.innerHTML=esc(k)+' <b>'+v+'</b>';
-   stage.dataset.pedalId=id;renderPedalRotors(stage,stage.querySelector('img'));pushKnobT(id,k);
+   stage.dataset.pedalId=id;renderPedalRotors(stage,stage.querySelector('img'));
   };
-  el.addEventListener('pointerdown',e=>{
-   e.preventDefault();e.stopPropagation();act=true;lastAngle=angle(e);accum=0;startValue=val(id,k);
-   if(el.setPointerCapture)el.setPointerCapture(e.pointerId);
-  });
-  el.addEventListener('pointermove',e=>{
-   if(!act)return;
-   let now=angle(e),delta=now-lastAngle;
-   if(delta>180)delta-=360;if(delta< -180)delta+=360;
-   lastAngle=now;accum+=delta;
-   const v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/270))));
-   if(v!==val(id,k))upd(v);
-  });
-  el.addEventListener('pointerup',e=>{e.stopPropagation();if(act)pushKnob(id,k);act=false});
-  el.addEventListener('pointercancel',()=>act=false);
+  wireRotary(el,()=>val(id,k),preview,()=>pushKnob(id,k));
  });
  const foot=stage.querySelector('[data-art-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
@@ -1171,13 +1157,35 @@ function detailView(){
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
  if(document.querySelector('.expression-art[data-expression-id="'+id+'"],[data-pedal-motion="1"]'))wireWahArt(id);
  if(artFile&&(b.cat==='PRA'||isPedalArt))wireArtControls(id);
- document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.k;
-  const face=()=>el.querySelector('svg')||el;
-  const angle=e=>{const r=face().getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI};
-  const upd=v=>{ST.val[id+':'+k]=v;el.querySelector('span').textContent=v;el.querySelector('svg').outerHTML=knobSvg(v,el.dataset.fg,+el.dataset.sz,el.dataset.st);pushKnobT(id,k)};
-  el.addEventListener('pointerdown',e=>{e.preventDefault();act=true;lastAngle=angle(e);accum=0;startValue=val(id,k);el.setPointerCapture(e.pointerId)});
-  el.addEventListener('pointermove',e=>{if(!act)return;let now=angle(e),delta=now-lastAngle;if(delta>180)delta-=360;if(delta< -180)delta+=360;lastAngle=now;accum+=delta;const v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/270))));if(v!==val(id,k))upd(v)});
-  el.addEventListener('pointerup',()=>{if(act)pushKnob(id,k);act=false});el.addEventListener('pointercancel',()=>act=false)});
+ function wireRotary(el,readValue,onPreview,onCommit){
+  let active=false,previousAngle=null,current=0,radius=0,pointerId=null;
+  const point=e=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy;return {angle:Math.atan2(dy,dx),distance:Math.hypot(dx,dy)}};
+  const finish=()=>{if(!active)return;active=false;previousAngle=null;onCommit(Math.round(current))};
+  el.addEventListener('pointerdown',e=>{
+   e.preventDefault();active=true;previousAngle=null;current=readValue();radius=Math.min(el.getBoundingClientRect().width,el.getBoundingClientRect().height)/2;pointerId=e.pointerId;
+   if(el.setPointerCapture)el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener('pointermove',e=>{
+   if(!active||e.pointerId!==pointerId)return;
+   const p=point(e);
+   if(p.distance<.3*radius){previousAngle=null;return}
+   if(previousAngle===null){previousAngle=p.angle;return}
+   let delta=p.angle-previousAngle;
+   if(delta>Math.PI)delta-=2*Math.PI;
+   if(delta<=-Math.PI)delta+=2*Math.PI;
+   previousAngle=p.angle;
+   const precision=p.distance<=2*radius?1:Math.max(.25,2*radius/p.distance);
+   current=Math.max(0,Math.min(100,current+(delta/(1.5*Math.PI))*100*precision));
+   onPreview(Math.round(current));
+  });
+  el.addEventListener('pointerup',finish);
+  el.addEventListener('pointercancel',finish);
+ }
+ document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{
+  const k=el.dataset.k;
+  const upd=v=>{ST.val[id+':'+k]=v;el.querySelector('span').textContent=v;el.querySelector('svg').outerHTML=knobSvg(v,el.dataset.fg,+el.dataset.sz,el.dataset.st)};
+  wireRotary(el,()=>val(id,k),upd,()=>pushKnob(id,k));
+ });
  document.querySelectorAll('.fader').forEach(el=>{const k=el.dataset.k,ft=el.querySelector('.ft');
   const set=e=>{const r=ft.getBoundingClientRect(),v=Math.max(0,Math.min(100,Math.round(100*(r.bottom-e.clientY)/r.height)));ST.val[id+':'+k]=v;el.querySelector('i').style.bottom=v+'%';const out=el.querySelector('span');if(out)out.textContent=v;pushKnobT(id,k)};
   let act=false;ft.addEventListener('pointerdown',e=>{act=true;ft.setPointerCapture(e.pointerId);set(e)});ft.addEventListener('pointermove',e=>{if(act)set(e)});ft.addEventListener('pointerup',()=>{if(act)pushKnob(id,k);act=false})});
