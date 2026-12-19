@@ -25,6 +25,8 @@ jobs:
         with: { gradle-version: '8.7' }
       - name: Validar movimento e assets dos wah
         run: node app/src/test/wah-motion.test.cjs
+      - name: Validar interface, miniaturas e painéis
+        run: node app/src/test/ui-regressions.test.cjs
       - name: Compilar APK debug (assinado com a chave de debug)
         run: gradle :app:assembleDebug --no-daemon
       - name: Renomear
