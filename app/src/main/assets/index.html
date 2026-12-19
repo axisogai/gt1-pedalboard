@@ -195,6 +195,48 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .pedal-motion-art.is-moving .pedal-motion-img{transition:none}
 @media(prefers-reduced-motion:reduce){.pedal-motion-art .pedal-motion-img{transition:none}}
 .faders .fader span{font:700 10px ui-monospace,monospace;color:var(--mut);margin-top:2px}
+/* Pedal wah/expressão: base fixa, plataforma móvel e régua luminosa de posição. */
+.pedal-motion-art .pedal-motion-img{transform-origin:50% 18%;transform:perspective(900px) rotateX(var(--pedal-angle,0deg));transition:transform 140ms cubic-bezier(.2,.75,.25,1);will-change:transform}
+.pedal-motion-hit{position:absolute;left:8%;right:8%;top:0;bottom:0;z-index:3;touch-action:none;cursor:grab}
+.pedal-motion-position{position:absolute;right:8%;bottom:5%;z-index:5;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.68);color:#fff;font:700 12px ui-monospace,monospace;pointer-events:none}
+.pedal-motion-art.is-moving .pedal-motion-img{transition:none}
+.expression-art{--pedal-level:50}
+.expression-art .expression-platform{z-index:1;transition:transform 140ms cubic-bezier(.2,.75,.25,1)}
+.expression-art.is-moving .expression-platform{transition:none}
+.expression-art .expression-light-rail{position:absolute;z-index:3;left:4.2%;top:13%;bottom:24%;width:5px;border-radius:8px;background:linear-gradient(180deg,rgba(100,190,255,.08),rgba(100,190,255,.18));box-shadow:0 0 5px rgba(70,190,255,.24);pointer-events:none;overflow:visible}
+.expression-art .expression-light-rail:after{content:"";position:absolute;left:-2px;bottom:0;width:9px;height:calc(var(--pedal-level)*1%);border-radius:8px;background:linear-gradient(180deg,#d9fbff 0%,#65dfff 35%,#168dff 100%);box-shadow:0 0 5px #69dfff,0 0 12px rgba(45,175,255,.95),0 0 22px rgba(45,175,255,.55);transition:height 100ms linear}
+.expression-art .expression-position{z-index:5}
+.expression-art .expression-hit{z-index:4}
+@media(prefers-reduced-motion:reduce){.expression-art .expression-platform,.expression-art .expression-light-rail:after{transition:none}}
+.faders .fader span{font:700 10px ui-monospace,monospace;color:var(--mut);margin-top:2px}
+
+/* Pedal wah/expressão em duas regiões reais: plataforma móvel e chassis fixo. */
+.expression-art{width:100%;max-width:360px;aspect-ratio:848/1200;height:auto;max-height:640px;margin:12px auto 0;position:relative;perspective:1200px;overflow:visible;border:0;border-radius:12px;background:transparent;box-shadow:none;touch-action:pan-y}
+.expression-art .expression-base,.expression-art .expression-platform{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.expression-art .expression-base{z-index:1;transform:none!important;clip-path:polygon(0 7%,24% 7%,24% 95%,76% 95%,76% 7%,100% 7%,100% 100%,0 100%)!important;mask:none!important;-webkit-mask:none!important}
+.expression-art .expression-platform{z-index:2;clip-path:polygon(24% 7%,76% 7%,76% 95%,24% 95%)!important;transform-origin:50% 95%;transform:perspective(1200px) rotateX(var(--pedal-angle,0deg));transition:transform 140ms cubic-bezier(.2,.75,.25,1);will-change:transform}
+/* Wahs com artes separadas: chassis fixo e plataforma superior móvel, no mesmo canvas transparente. */
+.expression-art.layered-wah{aspect-ratio:2/3;max-width:360px}
+.expression-art.layered-wah .expression-base{clip-path:none!important}
+.expression-art.layered-wah .expression-platform{clip-path:none!important;transform-origin:50% 95%}
+.expression-art.is-moving .expression-platform{transition:none}
+.expression-art .expression-hit{position:absolute;left:25%;right:25%;top:7%;bottom:21%;z-index:4;touch-action:none;cursor:grab}
+.expression-art.has-footswitch .expression-hit{bottom:21%}
+.expression-art .expression-foot{position:absolute;left:8%;right:8%;bottom:0;height:20%;z-index:6;border:0!important;border-radius:0!important;padding:0!important;background:transparent!important;touch-action:manipulation}
+.expression-art .expression-light-rail{position:absolute;z-index:3;left:4.2%;top:13%;bottom:24%;width:5px;border-radius:8px;background:linear-gradient(180deg,rgba(100,190,255,.08),rgba(100,190,255,.18));box-shadow:0 0 5px rgba(70,190,255,.24);pointer-events:none;overflow:visible}
+.expression-art .expression-light-rail:after{content:"";position:absolute;left:-2px;bottom:0;width:9px;height:calc(var(--pedal-level,50)*1%);border-radius:8px;background:linear-gradient(180deg,#d9fbff 0%,#65dfff 35%,#168dff 100%);box-shadow:0 0 5px #69dfff,0 0 12px rgba(45,175,255,.95),0 0 22px rgba(45,175,255,.55);transition:height 100ms linear}
+.expression-art .expression-position{position:absolute;right:8%;bottom:5%;z-index:5;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.68);color:#fff;font:700 12px ui-monospace,monospace;pointer-events:none}
+.expression-art.is-moving .expression-platform{transition:none}
+@media(prefers-reduced-motion:reduce){.expression-art .expression-platform,.expression-art .expression-light-rail:after{transition:none}}
+
+/* Wahs em camadas: manter o chassis (incluindo logotipo e switch) acima da tela transparente da plataforma. */
+.expression-art.layered-wah .expression-platform{z-index:2!important}
+.expression-art.layered-wah .expression-base{z-index:3!important;clip-path:none!important}
+.expression-art.layered-wah .expression-light-rail{z-index:4}
+.expression-art.layered-wah .expression-hit{z-index:5}
+.expression-art.layered-wah .expression-position{z-index:7}
+.expression-art.layered-wah .expression-foot{z-index:6}
+
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="mxChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#cfd4da"/><stop offset=".46" stop-color="#6b7078"/><stop offset=".5" stop-color="#2a2d31"/><stop offset=".56" stop-color="#8e949c"/><stop offset=".82" stop-color="#e3e6ea"/><stop offset="1" stop-color="#8a9098"/></linearGradient>
@@ -955,47 +997,44 @@ function ampArtHtml(id,c,knobs,on,file){
  const controls='<div class="aknobs">'+knobs.map(k=>knobHtml(id,k,L.ink,44,L.kn)).join('')+'</div>';
  return '<div class="art-device amp-art"><img alt="'+esc(c.name||c.ref)+'" src="'+artSource(file)+'" onload="applyArtworkPanelAccent(this)"></div><div class="amp-controls-only" style="background:linear-gradient(180deg,'+L.pan[0]+','+L.pan[2]+');border-color:'+L.pipe+';color:'+L.ink+'">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
 }
+const PEDAL_MOTION_ART={
+ 'Cry Baby V2':{base:'cry baby base.png',platform:'cry baby topo.png'},
+ 'RMC Real McCoy':{base:'rmc base.png',platform:'rmc topo.png'},
+ 'VOX V846':{base:'vox base.png',platform:'vox topo.png'},
+ 'Colorsound Wah':{base:'colorsound base.png',platform:'colorsound topo.png'},
+ 'ColorSound Wah':{base:'colorsound base.png',platform:'colorsound topo.png'},
+ 'Colorsound':{base:'colorsound base.png',platform:'colorsound topo.png'},
+ 'BOSS WAH GENERIC':{base:'boss wah 2 base_nobg.png',platform:'boss wah 2 topo_nobg.png'}
+};
+function expressionArtHtml(id,file,label,valueKey,withFoot,platformFile){
+ const value=val(id,valueKey),src=artSource(file),platformSrc=platformFile?artSource(platformFile):src;
+ const layered=!!platformFile,angle=((value-50)*(layered?-.10:-.08)).toFixed(1);
+ return '<div class="expression-art '+(withFoot?'has-footswitch ':'')+(layered?'layered-wah':'')+'" data-expression-id="'+id+'" data-expression-key="'+valueKey+'" style="--pedal-angle:'+angle+'deg;--pedal-level:'+value+'"><img class="expression-base" alt="'+esc(label)+' · base fixa" src="'+src+'"><img class="expression-platform" alt="" aria-hidden="true" src="'+platformSrc+'"><div class="expression-light-rail" aria-hidden="true"></div><div class="expression-hit" data-expression-hit="1" aria-label="Movimentar pedal de expressão"></div>'+(withFoot?'<button class="expression-foot" type="button" data-expression-foot="1" aria-label="Acionar footswitch na parte inferior do pedal"></button>':'')+'<div class="expression-position" data-expression-readout="1">'+value+'</div></div>';
+}
 function wahArtHtml(id,c,knobs,on){
- const rest=knobs.filter(k=>k!=='PEDAL POS');
- const file=ART_BY_REF[c.ref]||'boss wah 2.png',src=artSource(file),pos=val(id,'PEDAL POS');
- const label=c.ref||c.name||'WAH';
- return '<div class="art-device wah-art pedal-motion-art" data-wah-id="'+id+'" data-pedal-motion="1" style="--pedal-angle:'+((pos-50)*.16)+'deg"><img class="wah-art-base pedal-motion-img" alt="'+esc(label)+'" src="'+src+'"><div class="wah-art-hit pedal-motion-hit" data-wah-hit="1" aria-label="Movimentar pedal wah"></div><div class="wah-art-position pedal-motion-position">'+pos+'</div></div><div class="knobs" style="grid-template-columns:repeat('+Math.max(1,rest.length)+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,"#e8eaed",48,"b")).join('')+'</div>';
+ const rest=knobs.filter(k=>k!=='PEDAL POS'),pair=PEDAL_MOTION_ART[c.ref]||PEDAL_MOTION_ART['BOSS WAH GENERIC'];
+ return expressionArtHtml(id,pair.base,c.ref||c.name||'WAH','PEDAL POS',true,pair.platform)+'<div class="knobs" style="grid-template-columns:repeat('+Math.max(1,rest.length)+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,"#e8eaed",48,"b")).join('')+'</div>';
 }
-function wirePedalMotion(id){
- const stage=document.querySelector('[data-pedal-motion="1"]');if(!stage)return;
- const hit=stage.querySelector('.pedal-motion-hit'),readout=stage.querySelector('.pedal-motion-position');
- if(!hit)return;
- let active=false,moved=false,startY=0,startX=0,lastY=0;
- const setPosition=e=>{
-  const r=hit.getBoundingClientRect(),v=Math.max(0,Math.min(100,Math.round(100*(r.bottom-e.clientY)/r.height)));
-  ST.val[id+':PEDAL POS']=v;
-  stage.style.setProperty('--pedal-angle',((v-50)*.16).toFixed(2)+'deg');
-  if(readout)readout.textContent=v;
-  if(id==='PDL')pushKnobT(id,'PEDAL POS');
- };
- hit.addEventListener('pointerdown',e=>{
-  e.preventDefault();e.stopPropagation();active=true;moved=false;startY=lastY=e.clientY;startX=e.clientX;
+function wireExpressionArt(id){
+ const stage=document.querySelector('.expression-art[data-expression-id="'+id+'"]');if(!stage)return;
+ const hit=stage.querySelector('[data-expression-hit]'),foot=stage.querySelector('[data-expression-foot]'),readout=stage.querySelector('[data-expression-readout]');
+ const key=stage.dataset.expressionKey;let active=false,moved=false,startY=0,startX=0,lastY=0;
+ const apply=v=>{
+  v=Math.max(0,Math.min(100,Math.round(v)));ST.val[id+':'+key]=v;
+  stage.style.setProperty('--pedal-angle',((v-50)*(stage.classList.contains('layered-wah')?-.10:-.08)).toFixed(1)+'deg');
+  stage.style.setProperty('--pedal-level',String(v));
   stage.classList.add('is-moving');
-  if(hit.setPointerCapture)hit.setPointerCapture(e.pointerId);
- });
- hit.addEventListener('pointermove',e=>{
-  if(!active)return;
-  if(Math.abs(e.clientY-startY)>5||Math.abs(e.clientX-startX)>5)moved=true;
-  if(moved&&Math.abs(e.clientY-lastY)>0){lastY=e.clientY;setPosition(e)}
- });
- hit.addEventListener('pointerup',e=>{
-  if(!active)return;
-  e.preventDefault();e.stopPropagation();
-  if(moved){if(id==='PDL')pushKnob(id,'PEDAL POS')}
-  else if(id==='PDL'){
-   const r=hit.getBoundingClientRect(),upper=(e.clientY-r.top)<r.height/2;
-   if(upper){if(!ST.on[id])toggle(id)}else if(ST.on[id])toggle(id);
-  }
-  active=false;stage.classList.remove('is-moving');
- });
+  if(readout)readout.textContent=v;
+  const control=[...document.querySelectorAll('.knob')].find(el=>el.dataset.k===key);
+  if(control){const out=control.querySelector('span'),pointer=control.querySelector('svg g');if(out)out.textContent=v;if(pointer)pointer.setAttribute('transform','rotate('+(-135+270*v/100)+' 38 38)')}
+  pushKnobT(id,key);
+ };
+ hit.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();active=true;moved=false;startY=lastY=e.clientY;startX=e.clientX;if(hit.setPointerCapture)hit.setPointerCapture(e.pointerId)});
+ hit.addEventListener('pointermove',e=>{if(!active)return;if(Math.abs(e.clientY-startY)>5||Math.abs(e.clientX-startX)>5)moved=true;if(moved&&Math.abs(e.clientY-lastY)>0){lastY=e.clientY;const r=hit.getBoundingClientRect();apply(100*(r.bottom-e.clientY)/r.height)}});
+ hit.addEventListener('pointerup',e=>{if(!active)return;e.preventDefault();e.stopPropagation();if(moved)pushKnob(id,key);active=false;stage.classList.remove('is-moving')});
  hit.addEventListener('pointercancel',()=>{active=false;moved=false;stage.classList.remove('is-moving')});
+ if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
-function wireWahArt(id){wirePedalMotion(id)}
 function wireArtControls(id){
  const stage=document.querySelector('.pedal-art');if(!stage)return;
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
@@ -1025,10 +1064,9 @@ function wireArtControls(id){
  const foot=stage.querySelector('[data-art-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
 function fvWahArtHtml(id,c,knobs,on){
- const ink=skin(id)[2],cols=Math.min(3,Math.max(1,knobs.length)),pos=val(id,'PEDAL POS');
+ const ink=skin(id)[2],cols=Math.min(3,Math.max(1,knobs.length));
  const controls=knobs.length?'<div class="knobs" style="grid-template-columns:repeat('+cols+',minmax(0,1fr));max-width:520px;margin:14px auto 0">'+knobs.map(k=>knobHtml(id,k,ink,48,'b')).join('')+'</div>':'';
- const pedal='<div class="art-device pedal-motion-art" data-pedal-motion="1" style="max-width:430px;margin:12px auto 0;--pedal-angle:'+((pos-50)*.16)+'deg"><img loading="lazy" class="pedal-motion-img" alt="Pedal de expressão BOSS · referência visual" src="'+artSource('boss expressao.png')+'"><div class="pedal-motion-hit" aria-label="Movimentar pedal de expressão"></div><div class="pedal-motion-position">'+pos+'</div></div>';
- return pedal+controls;
+ return expressionArtHtml(id,'boss expressao base_transparent.png','Pedal de expressão BOSS','PEDAL POS',false,'boss expressao topo_transparent.png')+controls;
 }
 function tWahArtHtml(id,c,knobs,on){
  const s=skin(id),ink=s[2];
@@ -1074,7 +1112,7 @@ function detailView(){
  ${fxModelSelectorHtml(id,c)}
  ${artFile&&(b.cat==='PRA'||isPedalArt)?'':artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
- if(id==='PDL'||id==='FV')wireWahArt(id);
+ if(id==='PDL'||id==='FV')wireExpressionArt(id);
  if(artFile&&(b.cat==='PRA'||isPedalArt)&&!(id==='DLY'&&c.name==='TAPE'))wireArtControls(id);
  document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.k;
   const face=()=>el.querySelector('svg')||el;
