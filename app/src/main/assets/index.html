@@ -1155,6 +1155,7 @@ function detailView(){
  const knobs=knobsOf(id)||[];
  let rows='';if(ST.open&&l)rows=`<div class="ddl" style="top:140px">${l.map((t,i)=>`<button class="${i===ST.type[id]?'on':''}" onclick="setType(${i})"><span>${t.name}</span><small>${t.cat||t.ref||''}</small></button>`).join('')}</div>`;
  const compressorModel=id==='FX1'&&c.name==='COMPRESSOR'?FX_MODEL_OPTIONS[c.name][fxModelIndex(id)]:null;
+ // O CS-3 usa a própria arte como superfície interativa: quatro knobs físicos e LED.
  const compressorCs3=compressorModel==='BOSS';
  const realArtFile=compressorCs3?'BOSS CS-3 vetorial.png':b.cat==='PRA'&&['STACK CRUNCH','HiGAIN STACK'].includes(c.name)?'boss stack 4x2.png':ART_BY_REF[c.ref||''];
  const hasModelArtwork=B[id].cat==='FX'&&['COMPRESSOR','LIMITER'].includes(c.name);
