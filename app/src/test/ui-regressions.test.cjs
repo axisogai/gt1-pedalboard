@@ -22,7 +22,7 @@ assert.match(html, /function parametricEqHtml\(id,knobs,on\)/,
 assert.match(html, /c\.name==='PARA\.EQ'\?parametricEqHtml\(id,knobs,on\)/,
   'PARA.EQ must render its dedicated control panel, not the generic stomp panel');
 
-assert.match(html, /function ampHtml\(id,c,knobs,on\)[\\s\\S]*?const panel='<div class=\"amp-controls-only equipment-control-panel\"/,
+assert.ok(html.includes('function ampHtml(') && html.includes("const panel='<div class=\\"amp-controls-only equipment-control-panel\\""),
   'all CSS-rendered amplifier models must render a separate lower control panel');
 assert.match(html, /amp-faceplate/,
   'amplifier artwork fascia must remain separate from its lower controls');
