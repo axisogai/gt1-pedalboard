@@ -72,6 +72,8 @@ assert.ok(html.includes("const rotorScale=Number.isFinite(p[5])?p[5]:1;const dia
   'touch targets must use the same calibrated radius as the visible rotor');
 assert.ok(html.includes("'Ibanez TS-808':{knobs:[[25.5,12.3,109],[50.0,25.4,109],[74.5,12.3,107]]"),
   'Tube Screamer controls must follow the physical left-to-right order Drive, Tone, Level');
+assert.ok(html.includes("'Octave fuzz':{knobs:[[25.0,14.5,100,25.0,14.5,.72],[75.0,14.5,100,75.0,14.5,.72]]"),
+  'Octavia must retain its previously approved per-knob rotor scale');
 assert.ok(html.includes("'BOSS NS-2':{knobs:[[37.5,16.4,33],[60.8,16.4,33],[84.2,16.4,33]],leds:[[50,5.3,4.5],[15,17.3,4.5]]"),
   'Noise Suppressor must expose its three physical knobs and both independent LEDs at their artwork positions');
 assert.ok(html.includes("ctx.drawImage(img,sx-cropRadius,sy-cropRadius,cropRadius*2,cropRadius*2"),
