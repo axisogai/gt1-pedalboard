@@ -64,10 +64,14 @@ assert.ok(html.includes('.led2.green.is-on'),
 assert.ok(html.includes("on===undefined||on===null?'':"),
   'equipment without a real enable switch must not show an artificial LED');
 
-assert.ok(html.includes("'Marshall GUV’NOR':{knobs:[[17.2,12.5,90,17.2,12.5,.68],[41.0,12.5,62,41.0,12.5,.68],[64.3,12.5,62,64.3,12.5,.68],[87.8,12.5,90,87.8,12.5,.68]],led:[52.9,7.2,4.8]"),
-  'Marshall GUVNOR concentric Bass/Deep and Treble/Mid controls must rotate only their inner caps and retain the outer rings');
-assert.ok(html.includes("const rotorScale=Number.isFinite(p[5])?p[5]:.72"),
-  'artwork rotors must use a conservative isolated cap radius unless a pedal has an explicit calibration');
+assert.ok(html.includes("'Marshall GUV’NOR':{knobs:[[17.2,12.5,90],[41.0,12.5,62],[64.3,12.5,62],[87.8,12.5,90]],led:[52.9,7.2,4.8]"),
+  'Marshall GUVNOR must retain its original per-control geometry without an unvalidated global cap shrink');
+assert.ok(html.includes("const sourceRadius=p[2],rotorScale=Number.isFinite(p[5])?p[5]:1"),
+  'artwork rotors must preserve each pedal’s calibrated source radius unless an explicit per-knob override exists');
+assert.ok(html.includes("const rotorScale=Number.isFinite(p[5])?p[5]:1;const diameter=Math.max(42,Math.min(66,p[2]*2*scale*rotorScale))"),
+  'touch targets must use the same calibrated radius as the visible rotor');
+assert.ok(html.includes("'Ibanez TS-808':{knobs:[[25.5,12.3,109],[50.0,25.4,109],[74.5,12.3,107]]"),
+  'Tube Screamer controls must follow the physical left-to-right order Drive, Tone, Level');
 assert.ok(html.includes("ctx.drawImage(img,sx-cropRadius,sy-cropRadius,cropRadius*2,cropRadius*2"),
   'rotating artwork must crop only the calibrated inner knob cap, leaving the outer ring and chassis static');
 assert.ok(html.includes("const ledSize=Math.max(9,Math.min(24,visW*((p[2]||3.5)/100)))"),
