@@ -17,6 +17,11 @@ assert.match(html, /function chainEquipmentThumbHtml\(id\)/,
 assert.match(html, /chain-thumb-fallback/,
   'miniatura SVG deve permanecer como fallback para falha de asset');
 
+assert.match(html, /function parametricEqHtml\\(id,knobs,on\\)/,
+  'PARA.EQ must retain its dedicated parametric slider panel');
+assert.match(html, /c\\.name==='PARA\\.EQ'\\?parametricEqHtml\\(id,knobs,on\\)/,
+  'PARA.EQ must render its dedicated control panel, not the generic stomp panel');
+
 assert.match(html, /amp-controls-only equipment-control-panel/,
   'painel dos amplificadores deve usar o tema compartilhado');
 assert.match(html, /--equip-ink:#f4f5f6/,
