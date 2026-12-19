@@ -40,10 +40,14 @@ assert.match(html, /transform-origin:50% 40%/,
 assert.match(html, /Number\(\(\(normalized-50\)\*0\.20\)\.toFixed\(1\)\)/,
   'amplitude aprovada dos wahs deve permanecer intacta');
 
-assert.ok(html.includes("const eq=id==='DLY'?rackHtml(id,c,knobs,on):"),
-  'TAPE delay must render its interactive rack control panel');
-assert.ok(html.includes("const isPedalArt=!!artFile&&b.cat!=='PRA'&&id!=='DLY';"),
-  'TAPE delay reference artwork must remain a preview, not replace its interactive panel');
+assert.ok(html.includes("const isPedalArt=!!artFile&&b.cat!=='PRA';"),
+  'delay and other effect artwork must use the same individual pedal renderer as other equipment');
+assert.ok(html.includes("const eq=id==='DLY'?(isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):rackHtml(id,c,knobs,on)):"),
+  'DLY must show its real pedal artwork with calibrated controls, retaining the rack panel only when no pedal artwork exists');
+assert.ok(html.includes("const fallback=knobs.slice(mappedCount).map(k=>knobHtml(id,k,skin(id)[2],48,skin(id)[4])).join('');"),
+  'delay parameters without a physical knob in the reference image must remain available in the lower control panel');
+assert.ok(html.includes("const fallbackPanel=fallback?'<div class=\\\"knobs art-unmapped-knobs\\\""),
+  'unmapped delay controls must be visibly placed below the pedal artwork');
 
 assert.ok(html.includes('function wireRotary(el,readValue,onPreview,onCommit)'),
   'all rotary controls must share the AmpFree interaction implementation');
