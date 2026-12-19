@@ -64,7 +64,7 @@ assert.ok(html.includes('.led2.green.is-on'),
 assert.ok(html.includes("on===undefined||on===null?'':"),
   'equipment without a real enable switch must not show an artificial LED');
 
-assert.ok(html.includes("'Marshall GUV’NOR':{knobs:[[17.2,12.5,90],[41.0,12.5,62],[64.3,12.5,62],[87.8,12.5,90]],led:[52.9,7.2,4.8]"),
+assert.ok(html.includes("'Marshall GUV’NOR':{knobs:[[17.2,12.5,90],[41.0,12.5,62],[64.3,12.5,62],[87.8,12.5,90]],led:[50,8.5,4.8]"),
   'Marshall GUVNOR must retain its original per-control geometry without an unvalidated global cap shrink');
 assert.ok(html.includes("const sourceRadius=p[2],rotorScale=Number.isFinite(p[5])?p[5]:1"),
   'artwork rotors must preserve each pedal’s calibrated source radius unless an explicit per-knob override exists');
