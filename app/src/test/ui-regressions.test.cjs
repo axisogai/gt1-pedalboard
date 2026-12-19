@@ -76,6 +76,14 @@ assert.ok(html.includes("'Octave fuzz':{knobs:[[25.0,14.5,100,25.0,14.5,.72],[75
   'Octavia must retain its previously approved per-knob rotor scale');
 assert.ok(html.includes("'BOSS NS-2':{knobs:[[37.5,16.4,33],[60.8,16.4,33],[84.2,16.4,33]],leds:[[50,5.3,4.5],[15,17.3,4.5]]"),
   'Noise Suppressor must expose its three physical knobs and both independent LEDs at their artwork positions');
+assert.ok(html.includes("'BOSS ML-2':{knobs:[[19.5,17.0,48],[42.0,17.0,48],[64.5,17.0,48],[87.0,17.0,48]]"),
+  'Metal Core knobs must cover their full visible caps rather than rotating only the small center');
+assert.ok(html.includes("'BOSS BF-3':{knobs:[[18,17,48],[39,17,48],[60,17,48],[81,17,48]]"),
+  'Flanger knobs must rotate across their complete visible caps');
+assert.ok(html.includes("'BOSS TR-2':{knobs:[[30,11,76],[77,11,76],[53,19,66]]"),
+  'Tremolo knobs must use full-cap source radii');
+assert.ok(html.includes("const ledSize=Math.max(12,Math.min(34,visW*((p[2]||4.5)/100)))"),
+  'artwork LED overlays must not be smaller than the physical lamp in the source image');
 assert.ok(html.includes("ctx.drawImage(img,sx-cropRadius,sy-cropRadius,cropRadius*2,cropRadius*2"),
   'rotating artwork must crop only the calibrated inner knob cap, leaving the outer ring and chassis static');
 assert.ok(html.includes("const ledSize=Math.max(9,Math.min(24,visW*((p[2]||3.5)/100)))"),
