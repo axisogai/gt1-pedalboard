@@ -64,7 +64,7 @@ assert.ok(html.includes('.led2.green.is-on'),
 assert.ok(html.includes("on===undefined||on===null?'':"),
   'equipment without a real enable switch must not show an artificial LED');
 
-assert.ok(html.includes("'Marshall GUV’NOR':{knobs:[[17.2,12.5,90],[41.0,12.5,62],[64.3,12.5,62],[87.8,12.5,90]],led:[52.9,7.2,4.8]"),
+assert.ok(html.includes("'Marshall GUV’NOR':{knobs:[[17.2,12.5,90,17.2,12.5,.68],[41.0,12.5,62,41.0,12.5,.68],[64.3,12.5,62,64.3,12.5,.68],[87.8,12.5,90,87.8,12.5,.68]],led:[52.9,7.2,4.8]"),
   'Marshall GUVNOR concentric Bass/Deep and Treble/Mid controls must rotate only their inner caps and retain the outer rings');
 assert.ok(html.includes("const rotorScale=Number.isFinite(p[5])?p[5]:.72"),
   'artwork rotors must use a conservative isolated cap radius unless a pedal has an explicit calibration');
