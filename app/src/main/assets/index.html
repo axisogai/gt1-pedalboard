@@ -179,6 +179,18 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .art-knob-values span{font-size:10px;color:var(--mut);padding:4px 7px;border:1px solid #343a41;border-radius:6px;background:#15191d}
 .art-knob-values b{color:var(--txt);margin-left:4px}
 .amp-controls-only{margin-top:10px;padding:12px;border:1px solid #343a41;border-radius:14px;background:linear-gradient(180deg,#252a30,#111417)}
+/* Painéis inferiores: cor amostrada do equipamento, fundo escurecido e tipografia não itálica no padrão DLY. */
+.equipment-control-panel{font-family:'Barlow Condensed','Outfit',sans-serif!important;border:1px solid var(--equip-accent,#343a41)!important;background:linear-gradient(145deg,var(--equip-accent,#252a30),var(--equip-shadow,#111417))!important;color:var(--equip-ink,#f4f5f6)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 20px rgba(0,0,0,.35)}
+.equipment-control-panel .nm,.equipment-control-panel .lbl,.equipment-control-panel .knob b,.equipment-control-panel .knob span,.equipment-control-panel .lamp span,.equipment-control-panel .rk,.equipment-control-panel .geq-title,.equipment-control-panel .geq-status,.equipment-control-panel .fader b,.equipment-control-panel .fader span{font-family:'Barlow Condensed','Outfit',sans-serif!important;font-style:normal!important;letter-spacing:.07em!important;color:var(--equip-ink,#f4f5f6)!important}
+.equipment-control-panel .knob b{font-size:12px!important;font-weight:700!important}
+.equipment-control-panel .nm{font-size:22px!important;font-weight:800!important;text-transform:uppercase}
+.equipment-control-panel .lbl,.equipment-control-panel .fader b{font-size:12px!important;font-weight:700!important}
+.equipment-control-panel .knob span{font-size:14px!important;font-weight:700!important}
+.equipment-control-panel .geq-title{font-size:16px!important;font-weight:800!important}
+.expression-art{--pedal-level:50}
+.expression-art .expression-light-rail{position:absolute;z-index:3;left:4.2%;top:13%;bottom:24%;width:5px;border-radius:8px;background:linear-gradient(180deg,rgba(100,190,255,.08),rgba(100,190,255,.18));box-shadow:0 0 5px rgba(70,190,255,.24);pointer-events:none;overflow:visible}
+.expression-art .expression-light-rail:after{content:'';position:absolute;left:-2px;bottom:0;width:9px;height:calc(var(--pedal-level,50)*1%);border-radius:8px;background:linear-gradient(180deg,#d9fbff 0%,#65dfff 35%,#168dff 100%);box-shadow:0 0 5px #69dfff,0 0 12px rgba(45,175,255,.95),0 0 22px rgba(45,175,255,.55);transition:height 100ms linear}
+@media(prefers-reduced-motion:reduce){.expression-art .expression-light-rail:after{transition:none}}
 .amp-controls-only .aknobs{min-height:86px;gap:4px}
 .amp-controls-only .amp-power{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 .amp-controls-only .lamp{font-size:9px}
@@ -195,6 +207,43 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .pedal-motion-art.is-moving .pedal-motion-img{transition:none}
 @media(prefers-reduced-motion:reduce){.pedal-motion-art .pedal-motion-img{transition:none}}
 .faders .fader span{font:700 10px ui-monospace,monospace;color:var(--mut);margin-top:2px}
+
+/* Pedais wah/expressão: base fixa e plataforma em canvas comum 832×1248 (2:3). */
+.expression-art{
+ width:100%;max-width:300px;aspect-ratio:2/3;height:auto;max-height:640px;
+ margin:12px auto 0;position:relative;overflow:visible;isolation:isolate;
+ background:transparent;border:0;border-radius:0;box-shadow:none;touch-action:pan-y;
+}
+.expression-art .expression-base,
+.expression-art .expression-platform{
+ display:block;position:absolute;inset:0;width:100%;height:100%;
+ object-fit:contain;pointer-events:none;
+}
+.expression-art .expression-base{
+ z-index:1;transform:none!important;clip-path:none!important;
+ mask:none!important;-webkit-mask:none!important;
+}
+.expression-art .expression-platform{
+ z-index:2;clip-path:none!important;
+ transform-origin:50% 40%;
+ transform:translateY(var(--platform-offset-y,0%)) perspective(1800px) rotateX(var(--pedal-angle,0deg));
+ transition:transform 140ms cubic-bezier(.2,.75,.25,1);
+ will-change:transform;backface-visibility:hidden;
+}
+.expression-art.layered-wah .expression-base{z-index:1}
+.expression-art.layered-wah .expression-platform{z-index:2;transform-origin:50% 40%}
+.expression-art.is-moving .expression-platform{transition:none}
+.expression-art .expression-hit{
+ position:absolute;left:12%;right:12%;top:5%;bottom:0;
+ z-index:4;touch-action:none;cursor:grab;
+}
+.expression-art.has-footswitch .expression-hit{bottom:20%}
+.expression-art .expression-foot{
+ position:absolute;left:8%;right:8%;bottom:0;height:20%;z-index:5;
+ border:0!important;border-radius:0!important;padding:0!important;
+ background:transparent!important;touch-action:manipulation;
+}
+@media(prefers-reduced-motion:reduce){.expression-art .expression-platform{transition:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="mxChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#cfd4da"/><stop offset=".46" stop-color="#6b7078"/><stop offset=".5" stop-color="#2a2d31"/><stop offset=".56" stop-color="#8e949c"/><stop offset=".82" stop-color="#e3e6ea"/><stop offset="1" stop-color="#8a9098"/></linearGradient>
@@ -521,9 +570,26 @@ function chainView(){
   el.style.gridColumn=1+2*p.k;el.style.gridRow=1+2*p.r;
   // A cadeia usa miniaturas SVG leves. A arte vetorial original é carregada
   // somente na tela de edição, evitando a sobreposição/ghosting na transição.
-  const iconHtml=miniSvg(id);
+  const iconHtml=chainEquipmentThumbHtml(id);
   el.innerHTML=`<i class="ac" style="background:${midCol(id)}"></i><span class="n">${i+1}</span><div class="ic">${iconHtml}</div><div class="l">${b.n}</div><div class="t">${cur(id).name}</div><span class="led" data-led="1"><i style="background:${on?'#4cdc7a':'#3a3f46'};box-shadow:${on?'0 0 8px #4cdc7a':'none'}"></i></span><div class="st">${on?'ON':'OFF'}</div>`;
   attachTile(el);c.appendChild(el)})}
+function chainEquipmentThumbHtml(id){
+ const c=cur(id),preview=artPreviewHtml(id,c);
+ let src='',label=c.ref||c.name||B[id].n;
+ const match=preview.match(/<img[^>]*src="([^"]+)"[^>]*>/i);
+ if(match)src=match[1];
+ if(id==='PRA'&&['STACK CRUNCH','HiGAIN STACK'].includes(c.name)){
+  src=artSource('boss stack 4x2.png');label='BOSS stack 4x2 · '+c.name;
+ }
+ if(!src&&id==='PDL'){src=artSource(ART_BY_REF[c.ref]||'boss wah 2.png');}
+ if(!src&&id==='FV'){src=artSource('boss expressao.png');}
+ if(!src&&B[id].cat!=='PRA'){
+  const generic=genericArtFor(id,B[id],c,knobsOf(id)||[]);
+  if(generic){src=artSource(generic.file);label=generic.label||label;}
+ }
+ if(!src)return miniSvg(id);
+ return '<span class="chain-thumb-fallback" style="display:none">'+miniSvg(id)+'</span><img loading="lazy" alt="'+esc(label)+'" src="'+src+'" onerror="this.remove();this.previousElementSibling.style.display=\'block\'">';
+}
 function attachTile(el){let t=null,drag=false,sx=0,sy=0,moved=false;const c=$('#chain');
  const hit=(x,y,skip)=>[...c.children].find(k=>k!==skip&&(r=>x>r.left&&x<r.right&&y>r.top&&y<r.bottom)(k.getBoundingClientRect()));
  el.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;drag=false;moved=false;t=setTimeout(()=>{drag=true;el.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(_){};navigator.vibrate&&navigator.vibrate(15)},350)});
@@ -712,11 +778,8 @@ function applyArtworkPanelAccent(img){
  }
  const controls=img.closest('.amp-art')?.nextElementSibling;
  if(controls?.classList.contains('amp-controls-only')){
-  const ink=(controls.style.color||'#f5f5f5').replace(/\s/g,'');
-  const darkInk=/^#(?:0[0-9a-f]|1[0-9a-f]|2[0-9a-f]|3[0-9a-f]|4[0-9a-f])/i.test(ink);
-  controls.style.background=darkInk
-   ?'linear-gradient(180deg,'+blendHex(accent,'#ffffff',.70)+','+blendHex(accent,'#ffffff',.48)+')'
-   :'linear-gradient(180deg,'+blendHex(accent,'#171a1e',.58)+','+blendHex(accent,'#090b0d',.38)+')';
+  controls.style.setProperty('--equip-accent',accent);
+  controls.style.setProperty('--equip-shadow',blendHex(accent,'#090b0d',.58));
   controls.style.borderColor=accent;
  }
 }
@@ -933,18 +996,64 @@ function graphicEqHtml(id,knobs,on){
  const bands=knobs.filter(k=>k!=='LEVEL'),level=knobs.includes('LEVEL')?['LEVEL']:[];
  const sliders=bands.map(k=>'<div class="fader geq-band" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div>').join('');
  const master=level.map(k=>'<div class="geq-level"><div class="fader" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div></div>').join('');
- return eqReferenceArtHtml('BOSS GE-7 Equalizer.png','BOSS GE-7 · referência visual')+'<div class="graphic-eq"><div class="geq-title">GRAPHIC EQ · FX1</div><div class="faders geq-faders">'+sliders+'</div>'+master+'<div class="geq-status"><span class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
+ return eqReferenceArtHtml('BOSS GE-7 Equalizer.png','BOSS GE-7 · referência visual')+'<div class="graphic-eq equipment-control-panel" style="--equip-accent:#d8dce1;--equip-shadow:#12151a;--equip-ink:#f4f5f6"><div class="geq-title">GRAPHIC EQ · FX1</div><div class="faders geq-faders">'+sliders+'</div>'+master+'<div class="geq-status"><span class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
 }
 function ampArtHtml(id,c,knobs,on,file){
  const L=AMP[c.look]||AMP.black;
- const controls='<div class="aknobs">'+knobs.map(k=>knobHtml(id,k,L.ink,44,L.kn)).join('')+'</div>';
- return '<div class="art-device amp-art"><img alt="'+esc(c.name||c.ref)+'" src="'+artSource(file)+'" onload="applyArtworkPanelAccent(this)"></div><div class="amp-controls-only" style="background:linear-gradient(180deg,'+L.pan[0]+','+L.pan[2]+');border-color:'+L.pipe+';color:'+L.ink+'">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
+ const controls='<div class="aknobs">'+knobs.map(k=>knobHtml(id,k,'#f4f5f6',44,L.kn)).join('')+'</div>';
+ return '<div class="art-device amp-art"><img alt="'+esc(c.name||c.ref)+'" src="'+artSource(file)+'" onload="applyArtworkPanelAccent(this)"></div><div class="amp-controls-only equipment-control-panel" style="--equip-accent:'+L.pan[0]+';--equip-shadow:'+L.pan[2]+';--equip-ink:#f4f5f6;border-color:'+L.pipe+';color:#f4f5f6">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
+}
+// Movimento mecânico: base fixa; eixo a 40% do topo e curso longitudinal simétrico de -10° a +10°.
+function wahPedalAngle(value,layered){
+ const normalized=Math.max(0,Math.min(100,Number(value)||0));
+ return Number(((normalized-50)*0.20).toFixed(1));
+}
+const PEDAL_MOTION_ART={
+ 'Cry Baby V2':{base:'cry baby base.png',platform:'cry baby topo.png'},
+ 'RMC Real McCoy':{base:'rmc base.png',platform:'rmc topo.png'},
+ 'VOX V846':{base:'vox base.png',platform:'vox topo.png'},
+ 'Colorsound Wah':{base:'colorsound base.png',platform:'colorsound topo.png'},
+ 'ColorSound Wah':{base:'colorsound base.png',platform:'colorsound topo.png'},
+ 'Colorsound':{base:'colorsound base.png',platform:'colorsound topo.png'}
+};
+const GENERIC_WAH_MOTION_ART={base:'boss wah 2 base_nobg.png',platform:'boss wah 2 topo_nobg.png'};
+function expressionArtHtml(id,file,label,valueKey,withFoot,platformFile){
+ const value=val(id,valueKey),src=artSource(file),layered=!!platformFile;
+ const platformSrc=layered?artSource(platformFile):'';
+ const angle=wahPedalAngle(value,layered);
+ const lowerFile=file.toLowerCase();
+ const offset=lowerFile.includes('cry baby')?'-5%':/(rmc|vox|colorsound)/.test(lowerFile)?'-3%':'0%';
+ const layers=layered
+  ?'<img class="expression-base" alt="'+esc(label)+' · base" src="'+src+'"><img class="expression-platform" alt="'+esc(label)+' · plataforma móvel" src="'+platformSrc+'">'
+  :'<img class="expression-base expression-single" alt="'+esc(label)+'" src="'+src+'">';
+ return '<div class="expression-art '+(withFoot?'has-footswitch ':'')+(layered?'layered-wah':'')+'" data-expression-id="'+id+'" data-expression-key="'+valueKey+'" style="--pedal-angle:'+angle+'deg;--pedal-level:'+value+';--platform-offset-y:'+offset+'">'+layers+'<i class="expression-light-rail" aria-hidden="true"></i><div class="expression-hit" data-expression-hit="1" aria-label="Movimentar pedal"></div>'+(withFoot?'<button class="expression-foot" type="button" data-expression-foot="1" aria-label="Acionar footswitch"></button>':'')+'</div>';
+}
+function wireExpressionArt(id){
+ const stage=document.querySelector('.expression-art[data-expression-id="'+id+'"]');if(!stage)return;
+ const hit=stage.querySelector('[data-expression-hit]'),foot=stage.querySelector('[data-expression-foot]');
+ const key=stage.dataset.expressionKey;let active=false,moved=false,startY=0,startX=0,lastY=0;
+ const apply=v=>{
+  v=Math.max(0,Math.min(100,Math.round(v)));ST.val[id+':'+key]=v;
+  stage.style.setProperty('--pedal-angle',wahPedalAngle(v,stage.classList.contains('layered-wah'))+'deg');
+  stage.style.setProperty('--pedal-level',v);
+  stage.classList.add('is-moving');
+  if(id==='PDL')pushKnobT(id,key);
+ };
+ hit.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();active=true;moved=false;startY=lastY=e.clientY;startX=e.clientX;if(hit.setPointerCapture)hit.setPointerCapture(e.pointerId)});
+ hit.addEventListener('pointermove',e=>{if(!active)return;if(Math.abs(e.clientY-startY)>5||Math.abs(e.clientX-startX)>5)moved=true;if(moved&&Math.abs(e.clientY-lastY)>0){lastY=e.clientY;const r=hit.getBoundingClientRect();apply(100*(r.bottom-e.clientY)/r.height)}});
+ hit.addEventListener('pointerup',e=>{if(!active)return;e.preventDefault();e.stopPropagation();if(moved&&id==='PDL')pushKnob(id,key);active=false;stage.classList.remove('is-moving')});
+ hit.addEventListener('pointercancel',()=>{active=false;moved=false;stage.classList.remove('is-moving')});
+ if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
 function wahArtHtml(id,c,knobs,on){
  const rest=knobs.filter(k=>k!=='PEDAL POS');
- const file=ART_BY_REF[c.ref]||'boss wah 2.png',src=artSource(file),pos=val(id,'PEDAL POS');
- const label=c.ref||c.name||'WAH';
- return '<div class="art-device wah-art pedal-motion-art" data-wah-id="'+id+'" data-pedal-motion="1" style="--pedal-angle:'+((pos-50)*.16)+'deg"><img class="wah-art-base pedal-motion-img" alt="'+esc(label)+'" src="'+src+'"><div class="wah-art-hit pedal-motion-hit" data-wah-hit="1" aria-label="Movimentar pedal wah"></div><div class="wah-art-position pedal-motion-position">'+pos+'</div></div><div class="knobs" style="grid-template-columns:repeat('+Math.max(1,rest.length)+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,"#e8eaed",48,"b")).join('')+'</div>';
+ if(c.name==='PEDAL BEND'){
+  const file=ART_BY_REF[c.ref]||'boss wah 2.png',src=artSource(file),pos=val(id,'PEDAL POS');
+  const label=c.ref||c.name||'PEDAL BEND';
+  return '<div class="art-device wah-art pedal-motion-art" data-wah-id="'+id+'" data-pedal-motion="1" style="--pedal-angle:'+((pos-50)*.16)+'deg"><img class="wah-art-base pedal-motion-img" alt="'+esc(label)+'" src="'+src+'"><div class="wah-art-hit pedal-motion-hit" data-wah-hit="1" aria-label="Movimentar pedal"></div><div class="wah-art-position pedal-motion-position">'+pos+'</div></div><div class="knobs" style="grid-template-columns:repeat('+Math.max(1,rest.length)+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,"#e8eaed",48,"b")).join('')+'</div>';
+ }
+ const pair=PEDAL_MOTION_ART[c.ref]||GENERIC_WAH_MOTION_ART;
+ return expressionArtHtml(id,pair.base,c.ref||c.name||'WAH','PEDAL POS',true,pair.platform)+'<div class="knobs" style="grid-template-columns:repeat('+Math.max(1,rest.length)+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,"#e8eaed",48,"b")).join('')+'</div>';
 }
 function wirePedalMotion(id){
  const stage=document.querySelector('[data-pedal-motion="1"]');if(!stage)return;
@@ -980,7 +1089,7 @@ function wirePedalMotion(id){
  });
  hit.addEventListener('pointercancel',()=>{active=false;moved=false;stage.classList.remove('is-moving')});
 }
-function wireWahArt(id){wirePedalMotion(id)}
+function wireWahArt(id){if(document.querySelector('.expression-art[data-expression-id="'+id+'"]'))wireExpressionArt(id);else wirePedalMotion(id)}
 function wireArtControls(id){
  const stage=document.querySelector('.pedal-art');if(!stage)return;
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
@@ -1010,14 +1119,13 @@ function wireArtControls(id){
  const foot=stage.querySelector('[data-art-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
 function fvWahArtHtml(id,c,knobs,on){
- const ink=skin(id)[2],cols=Math.min(3,Math.max(1,knobs.length)),pos=val(id,'PEDAL POS');
+ const ink=skin(id)[2],cols=Math.min(3,Math.max(1,knobs.length));
  const controls=knobs.length?'<div class="knobs" style="grid-template-columns:repeat('+cols+',minmax(0,1fr));max-width:520px;margin:14px auto 0">'+knobs.map(k=>knobHtml(id,k,ink,48,'b')).join('')+'</div>':'';
- const pedal='<div class="art-device pedal-motion-art" data-pedal-motion="1" style="max-width:430px;margin:12px auto 0;--pedal-angle:'+((pos-50)*.16)+'deg"><img loading="lazy" class="pedal-motion-img" alt="Pedal de expressão BOSS · referência visual" src="'+artSource('boss expressao.png')+'"><div class="pedal-motion-hit" aria-label="Movimentar pedal de expressão"></div><div class="pedal-motion-position">'+pos+'</div></div>';
- return pedal+controls;
+ return expressionArtHtml(id,'boss expressao base_transparent.png','Pedal de expressão BOSS','PEDAL POS',false,'boss expressao topo_transparent.png')+controls;
 }
 function tWahArtHtml(id,c,knobs,on){
- const s=skin(id),ink=s[2];
- return '<div class="art-device wah-art"><img class="wah-art-base" alt="Pedal wah BOSS marrom" src="'+artSource('boss wah.png')+'"></div><div class="knobs" style="grid-template-columns:repeat('+Math.min(3,knobs.length)+',minmax(0,1fr))">'+knobs.map(k=>knobHtml(id,k,ink,48,s[4])).join('')+'</div><div class="row" style="justify-content:center;margin-top:10px"><button class="rk" type="button" data-id="'+id+'" onclick="toggle(this.dataset.id)">'+(on?'DESLIGAR':'LIGAR')+'</button></div>';
+ const s=skin(id),ink=s[2],rest=knobs.filter(k=>k!=='PEDAL POS');
+ return expressionArtHtml(id,GENERIC_WAH_MOTION_ART.base,'BOSS wah · '+(c.ref||c.name),'PEDAL POS',false,GENERIC_WAH_MOTION_ART.platform)+'<div class="knobs" style="grid-template-columns:repeat('+Math.max(1,Math.min(3,rest.length))+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,ink,48,s[4])).join('')+'</div><div class="row" style="justify-content:center;margin-top:10px"><button class="rk" type="button" data-id="'+id+'" onclick="toggle(this.dataset.id)">'+(on?'DESLIGAR':'LIGAR')+'</button></div>';
 }
 function artPreviewHtml(id,c){
  const ref=c.ref||'';
@@ -1058,7 +1166,7 @@ function detailView(){
  ${fxModelSelectorHtml(id,c)}
  ${artFile&&(b.cat==='PRA'||isPedalArt)?'':artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
- if(id==='PDL'||id==='FV')wireWahArt(id);
+ if(document.querySelector('.expression-art[data-expression-id="'+id+'"],[data-pedal-motion="1"]'))wireWahArt(id);
  if(artFile&&(b.cat==='PRA'||isPedalArt))wireArtControls(id);
  document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.k;
   const face=()=>el.querySelector('svg')||el;
