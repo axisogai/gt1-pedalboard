@@ -72,6 +72,8 @@ assert.ok(html.includes("const rotorScale=Number.isFinite(p[5])?p[5]:1;const dia
   'touch targets must use the same calibrated radius as the visible rotor');
 assert.ok(html.includes("'Ibanez TS-808':{knobs:[[25.5,12.3,109],[50.0,25.4,109],[74.5,12.3,107]]"),
   'Tube Screamer controls must follow the physical left-to-right order Drive, Tone, Level');
+assert.ok(html.includes("'BOSS NS-2':{knobs:[[37.5,16.4,33],[60.8,16.4,33],[84.2,16.4,33]],leds:[[50,5.3,4.5],[15,17.3,4.5]]"),
+  'Noise Suppressor must expose its three physical knobs and both independent LEDs at their artwork positions');
 assert.ok(html.includes("ctx.drawImage(img,sx-cropRadius,sy-cropRadius,cropRadius*2,cropRadius*2"),
   'rotating artwork must crop only the calibrated inner knob cap, leaving the outer ring and chassis static');
 assert.ok(html.includes("const ledSize=Math.max(9,Math.min(24,visW*((p[2]||3.5)/100)))"),
