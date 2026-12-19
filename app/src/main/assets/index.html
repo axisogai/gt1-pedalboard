@@ -70,7 +70,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .tile .ic{height:46px;margin-top:8px}.tile .ic svg{width:60px;height:46px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}.tile .ic img{display:block;max-width:88px;max-height:44px;width:auto;height:auto;object-fit:contain;filter:none!important;transform:none!important;}
 .tile .l{font-size:15px;margin-top:2px}.tile .t{opacity:.85}
 .tile .ac{position:absolute;left:0;right:0;top:0;height:4px;border-radius:14px 14px 0 0}
-.led2{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid #000;flex:none}
+.led2{position:relative;width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.85);flex:none;transition:background .12s,box-shadow .12s,filter .12s}.led2.is-on{background:radial-gradient(circle at 32% 27%,#fff0e7 0%,#ff986b 17%,#ff4d2a 48%,#74170e 100%);box-shadow:0 0 0 1px rgba(30,8,4,.9),0 0 5px rgba(255,77,42,.9),0 0 12px rgba(255,77,42,.65)}.led2.is-off{background:radial-gradient(circle at 35% 30%,#65413c,#321b18 58%,#160b0a);box-shadow:inset 0 1px 3px rgba(0,0,0,.9)}.led2.green.is-on{background:radial-gradient(circle at 32% 27%,#eafff0 0%,#8bffb2 18%,#3ddc84 50%,#12633b 100%);box-shadow:0 0 0 1px rgba(4,28,15,.9),0 0 5px rgba(61,220,132,.95),0 0 12px rgba(61,220,132,.7)}.led2.green.is-off{background:radial-gradient(circle at 35% 30%,#4b5550,#26302a 58%,#101713);box-shadow:inset 0 1px 3px rgba(0,0,0,.9)}
 .knobs .knob b{font-size:10.5px}
 .stomp{position:relative;margin-top:12px;border-radius:20px 20px 16px 16px;padding:14px 12px 14px;border:1px solid rgba(0,0,0,.7);overflow:hidden;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -8px 16px rgba(0,0,0,.35),0 8px 0 rgba(0,0,0,.5),0 26px 34px rgba(0,0,0,.65)}
 .stomp:before,.rack:before,.wah:before{content:"";position:absolute;inset:7px;border-radius:14px;border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);pointer-events:none}
@@ -131,7 +131,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .pl{position:relative;border-radius:5px;padding:10px 6px 8px;border:1px solid rgba(0,0,0,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 6px rgba(0,0,0,.4),0 3px 6px rgba(0,0,0,.5);display:flex;align-items:center;gap:4px}
 .pl .brush{position:absolute;inset:0;border-radius:5px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.35) 28%,rgba(0,0,0,.1) 48%,rgba(255,255,255,.28) 70%,rgba(0,0,0,.2)),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
 .lamp{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:8px;font-weight:700;letter-spacing:.1em}
-.jewel{display:block;width:16px;height:16px;border-radius:50%}
+.jewel{display:block;width:16px;height:16px;border-radius:50%;transition:filter .12s,box-shadow .12s}.jewel.is-on{filter:drop-shadow(0 0 5px rgba(255,77,42,.95));box-shadow:0 0 0 2px rgba(0,0,0,.65),0 0 10px rgba(255,77,42,.75)}.jewel.is-off{filter:none;box-shadow:0 0 0 2px rgba(0,0,0,.65),inset 0 1px 3px rgba(0,0,0,.8)}
 .aknobs{position:relative;flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .aknobs .knob b{font-size:7.5px;letter-spacing:0;margin-top:-6px}.aknobs .knob span{font-size:9px}
 .pl .rk{position:relative}.pl .rk svg{width:44px;height:28px}
@@ -170,8 +170,8 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .art-knob-hit:active{cursor:grabbing}
 .art-rotor{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .art-foot-hit{position:absolute;transform:translate(-50%,-50%);width:48%;height:20%;border:0;border-radius:18px;background:transparent;pointer-events:auto;touch-action:manipulation;z-index:2}
-.art-led{position:absolute;transform:translate(-50%,-50%);width:clamp(9px,3vw,14px);height:clamp(9px,3vw,14px);border-radius:50%;border:1px solid #111;box-shadow:0 0 5px #000;pointer-events:none;z-index:4}
-.art-led.is-on{background:#ff3028;box-shadow:0 0 7px 3px rgba(255,35,25,.85),0 0 2px #fff inset}.art-led:not(.is-on){background:#35100f;opacity:.8}
+.art-led{position:absolute;transform:translate(-50%,-50%);width:clamp(12px,3.5vw,24px);height:clamp(12px,3.5vw,24px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(15,8,8,.9);box-sizing:border-box;pointer-events:none;z-index:4;transition:background .12s,box-shadow .12s}
+.art-led.is-on{background:radial-gradient(circle at 32% 27%,#fff0e9 0%,#ff9a83 18%,#ff3028 48%,#78100c 100%);box-shadow:0 0 0 1px rgba(20,5,5,.85),0 0 6px 2px rgba(255,35,25,.9),0 0 13px rgba(255,35,25,.55)}.art-led:not(.is-on){background:radial-gradient(circle at 35% 30%,#8a3d37,#35100f 60%,#160707);box-shadow:inset 0 1px 3px rgba(0,0,0,.85);opacity:1}
 .art-knob-x{position:absolute;transform:translate(-50%,-50%);z-index:5;color:#ff6262;font-weight:1000;font-size:18px;text-shadow:0 1px 3px #000;pointer-events:none}
 .generic-effect-name{position:absolute;left:10%;right:10%;bottom:39%;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;color:#171717;font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-style:normal;letter-spacing:.045em;text-transform:uppercase;font-size:clamp(11px,3.6vw,18px);line-height:1.1;text-shadow:0 1px 1px rgba(255,255,255,.45);pointer-events:none}
 .wah-art-name{position:absolute;left:12%;right:12%;top:8%;z-index:4;text-align:center;color:#171717;font:italic 800 clamp(12px,4vw,20px) 'Trebuchet MS',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 1px rgba(255,255,255,.65);pointer-events:none}
@@ -179,6 +179,18 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .art-knob-values span{font-size:10px;color:var(--mut);padding:4px 7px;border:1px solid #343a41;border-radius:6px;background:#15191d}
 .art-knob-values b{color:var(--txt);margin-left:4px}
 .amp-controls-only{margin-top:10px;padding:12px;border:1px solid #343a41;border-radius:14px;background:linear-gradient(180deg,#252a30,#111417)}
+/* Painéis inferiores: cor amostrada do equipamento, fundo escurecido e tipografia não itálica no padrão DLY. */
+.equipment-control-panel{font-family:'Barlow Condensed','Outfit',sans-serif!important;border:1px solid var(--equip-accent,#343a41)!important;background:linear-gradient(145deg,var(--equip-accent,#252a30),var(--equip-shadow,#111417))!important;color:var(--equip-ink,#f4f5f6)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 20px rgba(0,0,0,.35)}
+.equipment-control-panel .nm,.equipment-control-panel .lbl,.equipment-control-panel .knob b,.equipment-control-panel .knob span,.equipment-control-panel .lamp span,.equipment-control-panel .rk,.equipment-control-panel .geq-title,.equipment-control-panel .geq-status,.equipment-control-panel .fader b,.equipment-control-panel .fader span{font-family:'Barlow Condensed','Outfit',sans-serif!important;font-style:normal!important;letter-spacing:.07em!important;color:var(--equip-ink,#f4f5f6)!important}
+.equipment-control-panel .knob b{font-size:12px!important;font-weight:700!important}
+.equipment-control-panel .nm{font-size:22px!important;font-weight:800!important;text-transform:uppercase}
+.equipment-control-panel .lbl,.equipment-control-panel .fader b{font-size:12px!important;font-weight:700!important}
+.equipment-control-panel .knob span{font-size:14px!important;font-weight:700!important}
+.equipment-control-panel .geq-title{font-size:16px!important;font-weight:800!important}
+.expression-art{--pedal-level:50}
+.expression-art .expression-light-rail{position:absolute;z-index:3;left:4.2%;top:13%;bottom:24%;width:5px;border-radius:8px;background:linear-gradient(180deg,rgba(100,190,255,.08),rgba(100,190,255,.18));box-shadow:0 0 5px rgba(70,190,255,.24);pointer-events:none;overflow:visible}
+.expression-art .expression-light-rail:after{content:'';position:absolute;left:-2px;bottom:0;width:9px;height:calc(var(--pedal-level,50)*1%);border-radius:8px;background:linear-gradient(180deg,#d9fbff 0%,#65dfff 35%,#168dff 100%);box-shadow:0 0 5px #69dfff,0 0 12px rgba(45,175,255,.95),0 0 22px rgba(45,175,255,.55);transition:height 100ms linear}
+@media(prefers-reduced-motion:reduce){.expression-art .expression-light-rail:after{transition:none}}
 .amp-controls-only .aknobs{min-height:86px;gap:4px}
 .amp-controls-only .amp-power{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 .amp-controls-only .lamp{font-size:9px}
@@ -195,6 +207,43 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .pedal-motion-art.is-moving .pedal-motion-img{transition:none}
 @media(prefers-reduced-motion:reduce){.pedal-motion-art .pedal-motion-img{transition:none}}
 .faders .fader span{font:700 10px ui-monospace,monospace;color:var(--mut);margin-top:2px}
+
+/* Pedais wah/expressão: base fixa e plataforma em canvas comum 832×1248 (2:3). */
+.expression-art{
+ width:100%;max-width:300px;aspect-ratio:2/3;height:auto;max-height:640px;
+ margin:12px auto 0;position:relative;overflow:visible;isolation:isolate;
+ background:transparent;border:0;border-radius:0;box-shadow:none;touch-action:pan-y;
+}
+.expression-art .expression-base,
+.expression-art .expression-platform{
+ display:block;position:absolute;inset:0;width:100%;height:100%;
+ object-fit:contain;pointer-events:none;
+}
+.expression-art .expression-base{
+ z-index:1;transform:none!important;clip-path:none!important;
+ mask:none!important;-webkit-mask:none!important;
+}
+.expression-art .expression-platform{
+ z-index:2;clip-path:none!important;
+ transform-origin:50% 40%;
+ transform:translateY(var(--platform-offset-y,0%)) perspective(1800px) rotateX(var(--pedal-angle,0deg));
+ transition:transform 140ms cubic-bezier(.2,.75,.25,1);
+ will-change:transform;backface-visibility:hidden;
+}
+.expression-art.layered-wah .expression-base{z-index:1}
+.expression-art.layered-wah .expression-platform{z-index:2;transform-origin:50% 40%}
+.expression-art.is-moving .expression-platform{transition:none}
+.expression-art .expression-hit{
+ position:absolute;left:12%;right:12%;top:5%;bottom:0;
+ z-index:4;touch-action:none;cursor:grab;
+}
+.expression-art.has-footswitch .expression-hit{bottom:20%}
+.expression-art .expression-foot{
+ position:absolute;left:8%;right:8%;bottom:0;height:20%;z-index:5;
+ border:0!important;border-radius:0!important;padding:0!important;
+ background:transparent!important;touch-action:manipulation;
+}
+@media(prefers-reduced-motion:reduce){.expression-art .expression-platform{transition:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="mxChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#cfd4da"/><stop offset=".46" stop-color="#6b7078"/><stop offset=".5" stop-color="#2a2d31"/><stop offset=".56" stop-color="#8e949c"/><stop offset=".82" stop-color="#e3e6ea"/><stop offset="1" stop-color="#8a9098"/></linearGradient>
@@ -220,7 +269,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 </defs></svg>
 <div class="wrap" id="app"></div>
 <script>
-const CAT={"OD":[{"name":"MID BOOST","cat":"Booster","color":"#e9ecef","ref":"BOSS OS-2","desc":"Booster com médios marcantes. Ligado antes do amp, serve bem para solos."},{"name":"CLEAN BST","cat":"Booster","color":"#c3c8ce","ref":"BOSS OS-2","desc":"Booster que também dá um timbre limpo e com punch, mesmo sozinho."},{"name":"TREBLE BST","cat":"Booster","color":"#9aa0a8","ref":"BOSS OS-2","desc":"Booster de timbre brilhante."},{"name":"CRUNCH","cat":"Overdrive","color":"#d9a441","ref":"BOSS OS-2","desc":"Crunch com um toque de distorção de amp."},{"name":"NATURAL OD","cat":"Overdrive","color":"#e6c673","ref":"BOSS OS-2","desc":"Overdrive com distorção de resposta natural."},{"name":"WARM OD","cat":"Overdrive","color":"#e0883f","ref":"BOSS OS-2","desc":"Overdrive quente."},{"name":"BLUES OD","cat":"Overdrive","color":"#5c96e6","ref":"BOSS BD-2","desc":"Crunch que reproduz com fidelidade os detalhes da palhetada."},{"name":"OD-1","cat":"Overdrive","color":"#f0d04a","ref":"BOSS OD-1","desc":"Modela o som do BOSS OD-1, com distorção doce e suave."},{"name":"T-SCREAM","cat":"Overdrive","color":"#58b04a","ref":"Ibanez TS-808","desc":"Modela um Ibanez TS-808, com drive suave e médios em destaque."},{"name":"TURBO OD","cat":"Overdrive","color":"#f2c230","ref":"BOSS OD-2","desc":"Overdrive de alto ganho do BOSS OD-2."},{"name":"FAT DS","cat":"Distorção","color":"#8f4a3a","ref":"Distorção grossa","desc":"Distorção com som grosso e encorpado."},{"name":"LEAD DS","cat":"Distorção","color":"#b0453a","ref":"Lead","desc":"Une a suavidade de um overdrive à profundidade de uma distorção."},{"name":"METAL DS","cat":"Distorção","color":"#4a4f57","ref":"BOSS ML-2","desc":"Distorção ideal para riffs pesados; referência visual BOSS ML-2 Metal Core."},{"name":"A-DIST","cat":"Distorção","color":"#6a5ad0","ref":"BOSS DA-2","desc":"Referência visual BOSS DA-2 Adaptive Distortion; mantém a descrição funcional do efeito A-DIST da GT-1."},{"name":"DISTORTION","cat":"Distorção","color":"#d98a2b","ref":"BOSS DS-1","desc":"Som básico e tradicional de distorção."},{"name":"RAT","cat":"Distorção","color":"#2b2d31","ref":"Proco RAT","desc":"Modela um Proco RAT."},{"name":"GUV DS","cat":"Distorção","color":"#c9a24e","ref":"Marshall GUV’NOR","desc":"Modela um Marshall GUV’NOR."},{"name":"DST+","cat":"Distorção","color":"#e8c23a","ref":"MXR Distortion+","desc":"Modela um MXR DISTORTION+."},{"name":"METAL ZONE","cat":"Distorção","color":"#34302d","ref":"BOSS MT-2","desc":"Do som antigo ao metal pesado, com ampla faixa de timbres."},{"name":"OCT FUZZ","cat":"Fuzz","color":"#7a5bd0","ref":"Octave fuzz","desc":"Fuzz com harmônicos ricos."},{"name":"60S FUZZ","cat":"Fuzz","color":"#e0483f","ref":"Fuzz Face","desc":"Modela um FUZZFACE, com fuzz grosso e encorpado."},{"name":"MUFF FUZZ","cat":"Fuzz","color":"#9aa0a8","ref":"EHX Big Muff π","desc":"Modela um Electro-Harmonix Big Muff π."}],"PRA":[{"name":"NATRL CLN","ref":"BOSS amp","look":"silver"},{"name":"FULL RANGE","ref":"BOSS amp","look":"silver"},{"name":"COMBO CRUNCH","ref":"BOSS amp","look":"tweed"},{"name":"STACK CRUNCH","ref":"BOSS amp","look":"gold"},{"name":"HiGAIN STACK","ref":"BOSS amp","look":"gold"},{"name":"POWER DRIVE","ref":"BOSS amp","look":"gold"},{"name":"EXTREME LEAD","ref":"BOSS amp","look":"gold"},{"name":"CORE METAL","ref":"BOSS amp","look":"gold"},{"name":"JC CLEAN","ref":"BOSS amp","look":"jc"},{"name":"CLEAN TWIN","ref":"Fender Twin Reverb","look":"silver"},{"name":"PRO CRUNCH","ref":"Fender Pro Reverb","look":"silver"},{"name":"TWEED","ref":"Fender Bassman 4x10\"","look":"tweed"},{"name":"DELUXE CRUNCH","ref":"Fender Deluxe Reverb","look":"silver"},{"name":"VO DRIVE","ref":"VOX AC-30TB · drive","look":"vox"},{"name":"VO LEAD","ref":"VOX AC-30TB · lead","look":"vox"},{"name":"MATCH DRIVE","ref":"Matchless D/C-30","look":"vox"},{"name":"BG LEAD","ref":"BOSS amp","look":"black"},{"name":"BG DRIVE","ref":"Mesa Boogie Mark II-C+ · Drive channel","look":"black"},{"name":"MS1959 I","ref":"Marshall 1959 · entrada I","look":"gold"},{"name":"MS1959 I+II","ref":"Marshall 1959 · entradas I+II","look":"gold"},{"name":"R-FIER VINTAGE","ref":"MESA Dual Rectifier · Vintage","look":"black"},{"name":"R-FIER MODERN","ref":"MESA Dual Rectifier · Modern","look":"black"},{"name":"T-AMP LEAD","ref":"Hughes & Kettner Triamp AMP3","look":"black"},{"name":"SLDN","ref":"Soldano SLO-100","look":"black"},{"name":"5150 DRIVE","ref":"Peavey EVH 5150 · lead","look":"red"},{"name":"BGNR UB","ref":"Bogner Uberschall · alto ganho","look":"red"},{"name":"ORNG ROCK","ref":"Orange Rockerverb · canal sujo","look":"orange"}],"DLY":[{"name":"STANDARD","ref":"BOSS DD-7","color":"#8fb6ff","desc":"Delay mono simples.","bg":"linear-gradient(160deg,#5b92de,#3f78c4 50%,#2d5a96)","fg":"#04101f"},{"name":"PAN","ref":"BOSS DD-7","color":"#7fe0d2","desc":"Delay específico para saída estéreo. O tap time divide o tempo entre os canais L e R.","bg":"linear-gradient(160deg,#5fd0c2,#3fb0a2 50%,#2d8a7e)","fg":"#03201b"},{"name":"REVERSE","color":"#c3a8ff","desc":"O som é reproduzido de trás para frente.","bg":"linear-gradient(160deg,#9677e0,#7d5bd0 50%,#5f40a8)","fg":"#ffffff"},{"name":"ANALOG","ref":"BOSS DM-2","color":"#9fe08a","desc":"Som de delay analógico suave. Tempo de 1 a 2000 ms.","bg":"linear-gradient(160deg,#7ccb6a,#58b04a 50%,#3f8a34)","fg":"#06160a"},{"name":"TAPE","ref":"Roland RE-201","color":"#ffd08a","desc":"Oscilação característica do eco de fita. Tempo de 1 a 2000 ms.","bg":"linear-gradient(160deg,#ecd3a1,#d8b676 50%,#b08e4e)","fg":"#2a1808"},{"name":"MODULATE","color":"#7fd8ff","desc":"Delay com uma oscilação agradável no som.","bg":"linear-gradient(160deg,#62c6ee,#3fa8d8 50%,#2a82ad)","fg":"#021822"},{"name":"TERA ECHO","ref":"BOSS TE-2","color":"#ffb27f","desc":"Usa MDP para criar uma ambiência e um espaço que variam conforme a dinâmica da palhetada.","bg":"linear-gradient(160deg,#3b3f58,#272a3d 50%,#161826)","fg":"#fff1e8"}],"FX":[{"name":"COMPRESSOR","cat":"Dinâmica","desc":"Sustain longo, igualando o volume do sinal. Também serve como limitador. Tipos: BOSS (BOSS CS-3), HI-BAND, LIGHT, D-COMP (MXR DynaComp), ORANGE (Dan Armstrong Orange Squeezer), FAT, MILD, STEREO.","knobs":["SUSTAIN","ATTACK","TONE","LEVEL"]},{"name":"LIMITER","cat":"Dinâmica","desc":"Atenua níveis altos de entrada para evitar distorção. Tipos: BOSS (limitador estéreo), RACK 160D (dbx 160X), VTG RACK U (UREI 1178).","knobs":["ATTACK","THRESHOLD","RATIO","RELEASE","LEVEL"]},{"name":"T. WAH","cat":"Filtro / EQ","desc":"Wah em que o filtro muda conforme o nível da guitarra.","knobs":["SENS","FREQ","PEAK","LEVEL"]},{"name":"GRAPHIC EQ","cat":"Filtro / EQ","desc":"Equalizador gráfico de sete bandas.","knobs":["100 Hz","200 Hz","400 Hz","800 Hz","1.6 kHz","3.2 kHz","6.4 kHz","LEVEL"]},{"name":"PARA.EQ","cat":"Filtro / EQ","desc":"Equalizador paramétrico de quatro bandas.","knobs":["LOW GAIN","LM FREQ","LM Q","LM GAIN","HM FREQ","HM Q","HM GAIN","HIGH GAIN","LEVEL"]},{"name":"TONE MODIFY","cat":"Filtro / EQ","desc":"Muda o timbre da guitarra conectada. Tipos: FAT, PRESENCE, MILD, TIGHT, ENHANCE e RESO 1–3 (original BOSS).","knobs":["LOW","HIGH","RESONANCE","LEVEL"]},{"name":"GUITAR SIM","cat":"Simulação","desc":"Simula captadores e corpos diferentes para alternar tipos de guitarra usando uma só.","knobs":["LOW","HIGH","BODY","LEVEL"]},{"name":"AC.GTR SIM","cat":"Simulação","desc":"Simula o caráter tonal de um violão.","knobs":["LOW","HIGH","BODY","LEVEL"]},{"name":"AC.PROC","cat":"Simulação","desc":"Muda o som do captador de um violão eletroacústico, com timbre próximo ao de um microfone junto ao instrumento.","knobs":["BASS","MIDDLE","TREBLE","PRESENCE","LEVEL"]},{"name":"SLOW GEAR","cat":"Outros","desc":"Efeito de swell de volume, com som que lembra violino.","knobs":["SENS","RISE TIME","LEVEL"]},{"name":"OCTAVE","cat":"Pitch","desc":"Soma uma nota uma oitava abaixo e outra duas oitavas abaixo.","knobs":["-2 OCT","-1 OCT","DIRECT"]},{"name":"PITCH SHIFTER","cat":"Pitch","ref":"BOSS PS-5","desc":"Muda a altura do som original em até duas oitavas, para cima ou para baixo.","knobs":["PITCH","FINE","PRE-DELAY","E.LEVEL","FEEDBACK","D.LEVEL"]},{"name":"HARMONIST","cat":"Pitch","ref":"BOSS PS-6","desc":"Analisa a entrada e cria harmonia baseada em escalas diatônicas.","knobs":["HARMONY","PRE-DELAY","E.LEVEL","FEEDBACK","D.LEVEL"]},{"name":"OVERTONE","cat":"Pitch","desc":"Usa MDP para somar novos harmônicos, com ressonância e riqueza.","knobs":["DETUNE","TONE","UPPER","LOWER","D.LEVEL"]},{"name":"FEEDBACKER","cat":"Outros","desc":"Gera uma performance de microfonia (feedback).","knobs":["DEPTH","TRIGGER"]},{"name":"PHASER","cat":"Modulação","ref":"BOSS PH-3","desc":"Soma partes com fase diferente ao som direto, com efeito de redemoinho.","knobs":["RATE","DEPTH","RESONANCE","MANUAL","LEVEL"]},{"name":"FLANGER","cat":"Modulação","ref":"BOSS BF-3","desc":"Flanger com som torcido, de jato de avião.","knobs":["RATE","DEPTH","RESONANCE","MANUAL","LOW CUT","LEVEL"]},{"name":"TREMOLO","cat":"Modulação","ref":"BOSS TR-2","desc":"Variação cíclica de volume.","knobs":["RATE","DEPTH","WAVE","LEVEL"]},{"name":"ROTARY","cat":"Modulação","desc":"Efeito de alto-falante rotativo.","knobs":["RATE SLOW","RATE FAST","TRANSITION","BALANCE","LEVEL"]},{"name":"UNI-V","cat":"Modulação","ref":"Shin-ei Uni-Vibe","desc":"Modela um Uni-Vibe. Parece um phaser, mas com varredura que um phaser não produz.","knobs":["RATE","DEPTH","LEVEL"]},{"name":"VIBRATO","cat":"Modulação","ref":"BOSS VB-2","desc":"Vibrato por leve modulação da altura.","knobs":["RATE","DEPTH","RISE TIME","LEVEL"]},{"name":"CHORUS","cat":"Modulação","ref":"BOSS CH-1","desc":"Soma um som levemente desafinado, dando profundidade e amplitude.","knobs":["RATE","DEPTH","LOW CUT","HIGH CUT","E.LEVEL"]},{"name":"SUB DELAY","cat":"Outros","desc":"Delay de até 1.000 ms, útil para engordar o som.","knobs":["TIME","FEEDBACK","HIGH CUT","E.LEVEL","D.LEVEL"]}],"REV":[{"name":"AMBIENCE","ref":"BOSS RV-6","desc":"Simula um microfone de ambiência (distante da fonte). Em vez de enfatizar a reverberação, dá sensação de abertura e profundidade.","color":"#9fe08a"},{"name":"ROOM","ref":"BOSS RV-6","desc":"Reverberação de uma sala pequena, com reverberações quentes.","color":"#e0a35a"},{"name":"HALL 1","ref":"BOSS RV-6","desc":"Reverberação de sala de concerto, clara e espaçosa.","color":"#7fb6ff"},{"name":"HALL 2","ref":"BOSS RV-6","desc":"Reverberação de sala de concerto, suave.","color":"#5c8fe0"},{"name":"PLATE","ref":"BOSS RV-6","desc":"Simula reverb de placa: som metálico com agudos marcantes.","color":"#c3a8ff"},{"name":"SPRING","ref":"BOSS RV-6","desc":"Simula a reverb de mola embutida em amps de guitarra.","color":"#e0483f"},{"name":"MODULATE","ref":"BOSS RV-6","desc":"Soma a ondulação do hall reverb para um som extremamente agradável.","color":"#62c6ee"},{"name":"DELAY","ref":"BOSS RV-6","desc":"Soma um som atrasado ao som direto, dando corpo ou efeitos especiais.","color":"#ffd08a"}],"PDL":[{"name":"CRY WAH","ref":"Cry Baby V2","desc":"Modela o pedal de wah CRY BABY, popular nos anos 70.","color":"#c9d0d8"},{"name":"VO WAH","ref":"VOX V846","desc":"Modela o som do VOX V846.","color":"#d9b36a"},{"name":"FAT WAH","ref":"RMC Real McCoy","desc":"Wah com timbre marcante e encorpado.","color":"#e0883f"},{"name":"LIGHT WAH","ref":"Refinado","desc":"Wah refinado, sem características incomuns.","color":"#9fe08a"},{"name":"7STR WAH","ref":"Para 7 cordas e barítonos","desc":"Wah expandido com faixa variável, compatível com guitarras de sete cordas e barítonos.","color":"#7fb6ff"},{"name":"RESO WAH","ref":"Ressonância de sintetizador","desc":"Efeito original que reforça as ressonâncias características de filtros de sintetizadores analógicos.","color":"#c3a8ff"},{"name":"PEDAL BEND","ref":"Pitch bend no pedal","desc":"Faz um pitch bend com o pedal. Como o som é analisado, não funciona com acordes (dois ou mais sons juntos).","color":"#e0483f"}]};
+const CAT={"OD":[{"name":"MID BOOST","cat":"Booster","color":"#e9ecef","ref":"BOSS OS-2","desc":"Booster com médios marcantes. Ligado antes do amp, serve bem para solos."},{"name":"CLEAN BST","cat":"Booster","color":"#c3c8ce","ref":"BOSS OS-2","desc":"Booster que também dá um timbre limpo e com punch, mesmo sozinho."},{"name":"TREBLE BST","cat":"Booster","color":"#9aa0a8","ref":"BOSS OS-2","desc":"Booster de timbre brilhante."},{"name":"CRUNCH","cat":"Overdrive","color":"#d9a441","ref":"BOSS OS-2","desc":"Crunch com um toque de distorção de amp."},{"name":"NATURAL OD","cat":"Overdrive","color":"#e6c673","ref":"BOSS OS-2","desc":"Overdrive com distorção de resposta natural."},{"name":"WARM OD","cat":"Overdrive","color":"#e0883f","ref":"BOSS OS-2","desc":"Overdrive quente."},{"name":"BLUES OD","cat":"Overdrive","color":"#5c96e6","ref":"BOSS BD-2","desc":"Crunch que reproduz com fidelidade os detalhes da palhetada."},{"name":"OD-1","cat":"Overdrive","color":"#f0d04a","ref":"BOSS OD-1","desc":"Modela o som do BOSS OD-1, com distorção doce e suave."},{"name":"T-SCREAM","cat":"Overdrive","color":"#58b04a","ref":"Ibanez TS-808","desc":"Modela um Ibanez TS-808, com drive suave e médios em destaque."},{"name":"TURBO OD","cat":"Overdrive","color":"#f2c230","ref":"BOSS OD-2","desc":"Overdrive de alto ganho do BOSS OD-2."},{"name":"FAT DS","cat":"Distorção","color":"#8f4a3a","ref":"Distorção grossa","desc":"Distorção com som grosso e encorpado."},{"name":"LEAD DS","cat":"Distorção","color":"#b0453a","ref":"Lead","desc":"Une a suavidade de um overdrive à profundidade de uma distorção."},{"name":"METAL DS","cat":"Distorção","color":"#4a4f57","ref":"BOSS ML-2","desc":"Distorção ideal para riffs pesados; referência visual BOSS ML-2 Metal Core."},{"name":"A-DIST","cat":"Distorção","color":"#6a5ad0","ref":"BOSS DA-2","desc":"Referência visual BOSS DA-2 Adaptive Distortion; mantém a descrição funcional do efeito A-DIST da GT-1."},{"name":"DISTORTION","cat":"Distorção","color":"#d98a2b","ref":"BOSS DS-1","desc":"Som básico e tradicional de distorção."},{"name":"RAT","cat":"Distorção","color":"#2b2d31","ref":"Proco RAT","desc":"Modela um Proco RAT."},{"name":"GUV DS","cat":"Distorção","color":"#c9a24e","ref":"Marshall GUV’NOR","desc":"Modela um Marshall GUV’NOR."},{"name":"DST+","cat":"Distorção","color":"#e8c23a","ref":"MXR Distortion+","desc":"Modela um MXR DISTORTION+."},{"name":"METAL ZONE","cat":"Distorção","color":"#34302d","ref":"BOSS MT-2","desc":"Do som antigo ao metal pesado, com ampla faixa de timbres."},{"name":"OCT FUZZ","cat":"Fuzz","color":"#7a5bd0","ref":"Octave fuzz","desc":"Fuzz com harmônicos ricos."},{"name":"60S FUZZ","cat":"Fuzz","color":"#e0483f","ref":"Fuzz Face","desc":"Modela um FUZZFACE, com fuzz grosso e encorpado."},{"name":"MUFF FUZZ","cat":"Fuzz","color":"#9aa0a8","ref":"EHX Big Muff π","desc":"Modela um Electro-Harmonix Big Muff π."}],"PRA":[{"name":"NATRL CLN","ref":"BOSS amp","look":"silver"},{"name":"FULL RANGE","ref":"BOSS amp","look":"silver"},{"name":"COMBO CRUNCH","ref":"BOSS amp","look":"tweed"},{"name":"STACK CRUNCH","ref":"BOSS amp","look":"gold"},{"name":"HiGAIN STACK","ref":"BOSS amp","look":"gold"},{"name":"POWER DRIVE","ref":"BOSS amp","look":"gold"},{"name":"EXTREME LEAD","ref":"BOSS amp","look":"gold"},{"name":"CORE METAL","ref":"BOSS amp","look":"gold"},{"name":"JC CLEAN","ref":"BOSS amp","look":"jc"},{"name":"CLEAN TWIN","ref":"Fender Twin Reverb","look":"silver"},{"name":"PRO CRUNCH","ref":"Fender Pro Reverb","look":"silver"},{"name":"TWEED","ref":"Fender Bassman 4x10\"","look":"tweed"},{"name":"DELUXE CRUNCH","ref":"Fender Deluxe Reverb","look":"silver"},{"name":"VO DRIVE","ref":"VOX AC-30TB · drive","look":"vox"},{"name":"VO LEAD","ref":"VOX AC-30TB · lead","look":"vox"},{"name":"MATCH DRIVE","ref":"Matchless D/C-30","look":"vox"},{"name":"BG LEAD","ref":"BOSS amp","look":"black"},{"name":"BG DRIVE","ref":"Mesa Boogie Mark II-C+ · Drive channel","look":"black"},{"name":"MS1959 I","ref":"Marshall 1959 · entrada I","look":"gold"},{"name":"MS1959 I+II","ref":"Marshall 1959 · entradas I+II","look":"gold"},{"name":"R-FIER VINTAGE","ref":"MESA Dual Rectifier · Vintage","look":"black"},{"name":"R-FIER MODERN","ref":"MESA Dual Rectifier · Modern","look":"black"},{"name":"T-AMP LEAD","ref":"Hughes & Kettner Triamp AMP3","look":"black"},{"name":"SLDN","ref":"Soldano SLO-100","look":"black"},{"name":"5150 DRIVE","ref":"Peavey EVH 5150 · lead","look":"red"},{"name":"BGNR UB","ref":"Bogner Uberschall · alto ganho","look":"red"},{"name":"ORNG ROCK","ref":"Orange Rockerverb · canal sujo","look":"orange"}],"DLY":[{"name":"STANDARD","ref":"BOSS DD-7","color":"#8fb6ff","desc":"Delay mono simples.","bg":"linear-gradient(160deg,#5b92de,#3f78c4 50%,#2d5a96)","fg":"#04101f"},{"name":"PAN","ref":"BOSS DD-7","color":"#7fe0d2","desc":"Delay específico para saída estéreo. O tap time divide o tempo entre os canais L e R.","bg":"linear-gradient(160deg,#5fd0c2,#3fb0a2 50%,#2d8a7e)","fg":"#03201b"},{"name":"REVERSE","color":"#c3a8ff","desc":"O som é reproduzido de trás para frente.","bg":"linear-gradient(160deg,#9677e0,#7d5bd0 50%,#5f40a8)","fg":"#ffffff"},{"name":"ANALOG","ref":"BOSS DM-2","color":"#9fe08a","desc":"Som de delay analógico suave. Tempo de 1 a 2000 ms.","bg":"linear-gradient(160deg,#7ccb6a,#58b04a 50%,#3f8a34)","fg":"#06160a"},{"name":"TAPE","ref":"Roland RE-201","color":"#ffd08a","desc":"Oscilação característica do eco de fita. Tempo de 1 a 2000 ms.","bg":"linear-gradient(160deg,#ecd3a1,#d8b676 50%,#b08e4e)","fg":"#2a1808"},{"name":"MODULATE","ref":"BOSS DD-7","color":"#7fd8ff","desc":"Delay com uma oscilação agradável no som.","bg":"linear-gradient(160deg,#62c6ee,#3fa8d8 50%,#2a82ad)","fg":"#021822"},{"name":"TERA ECHO","ref":"BOSS TE-2","color":"#ffb27f","desc":"Usa MDP para criar uma ambiência e um espaço que variam conforme a dinâmica da palhetada.","bg":"linear-gradient(160deg,#3b3f58,#272a3d 50%,#161826)","fg":"#fff1e8"}],"FX":[{"name":"COMPRESSOR","cat":"Dinâmica","desc":"Sustain longo, igualando o volume do sinal. Também serve como limitador. Tipos: BOSS (BOSS CS-3), HI-BAND, LIGHT, D-COMP (MXR DynaComp), ORANGE (Dan Armstrong Orange Squeezer), FAT, MILD, STEREO.","knobs":["SUSTAIN","ATTACK","TONE","LEVEL"]},{"name":"LIMITER","cat":"Dinâmica","desc":"Atenua níveis altos de entrada para evitar distorção. Tipos: BOSS (limitador estéreo), RACK 160D (dbx 160X), VTG RACK U (UREI 1178).","knobs":["ATTACK","THRESHOLD","RATIO","RELEASE","LEVEL"]},{"name":"T. WAH","cat":"Filtro / EQ","desc":"Wah em que o filtro muda conforme o nível da guitarra.","knobs":["SENS","FREQ","PEAK","LEVEL"]},{"name":"GRAPHIC EQ","cat":"Filtro / EQ","desc":"Equalizador gráfico de sete bandas.","knobs":["100 Hz","200 Hz","400 Hz","800 Hz","1.6 kHz","3.2 kHz","6.4 kHz","LEVEL"]},{"name":"PARA.EQ","cat":"Filtro / EQ","desc":"Equalizador paramétrico de quatro bandas.","knobs":["LOW GAIN","LM FREQ","LM Q","LM GAIN","HM FREQ","HM Q","HM GAIN","HIGH GAIN","LEVEL"]},{"name":"TONE MODIFY","cat":"Filtro / EQ","desc":"Muda o timbre da guitarra conectada. Tipos: FAT, PRESENCE, MILD, TIGHT, ENHANCE e RESO 1–3 (original BOSS).","knobs":["LOW","HIGH","RESONANCE","LEVEL"]},{"name":"GUITAR SIM","cat":"Simulação","desc":"Simula captadores e corpos diferentes para alternar tipos de guitarra usando uma só.","knobs":["LOW","HIGH","BODY","LEVEL"]},{"name":"AC.GTR SIM","cat":"Simulação","desc":"Simula o caráter tonal de um violão.","knobs":["LOW","HIGH","BODY","LEVEL"]},{"name":"AC.PROC","cat":"Simulação","desc":"Muda o som do captador de um violão eletroacústico, com timbre próximo ao de um microfone junto ao instrumento.","knobs":["BASS","MIDDLE","TREBLE","PRESENCE","LEVEL"]},{"name":"SLOW GEAR","cat":"Outros","desc":"Efeito de swell de volume, com som que lembra violino.","knobs":["SENS","RISE TIME","LEVEL"]},{"name":"OCTAVE","cat":"Pitch","desc":"Soma uma nota uma oitava abaixo e outra duas oitavas abaixo.","knobs":["-2 OCT","-1 OCT","DIRECT"]},{"name":"PITCH SHIFTER","cat":"Pitch","ref":"BOSS PS-5","desc":"Muda a altura do som original em até duas oitavas, para cima ou para baixo.","knobs":["PITCH","FINE","PRE-DELAY","E.LEVEL","FEEDBACK","D.LEVEL"]},{"name":"HARMONIST","cat":"Pitch","ref":"BOSS PS-6","desc":"Analisa a entrada e cria harmonia baseada em escalas diatônicas.","knobs":["HARMONY","PRE-DELAY","E.LEVEL","FEEDBACK","D.LEVEL"]},{"name":"OVERTONE","cat":"Pitch","desc":"Usa MDP para somar novos harmônicos, com ressonância e riqueza.","knobs":["DETUNE","TONE","UPPER","LOWER","D.LEVEL"]},{"name":"FEEDBACKER","cat":"Outros","desc":"Gera uma performance de microfonia (feedback).","knobs":["DEPTH","TRIGGER"]},{"name":"PHASER","cat":"Modulação","ref":"BOSS PH-3","desc":"Soma partes com fase diferente ao som direto, com efeito de redemoinho.","knobs":["RATE","DEPTH","RESONANCE","MANUAL","LEVEL"]},{"name":"FLANGER","cat":"Modulação","ref":"BOSS BF-3","desc":"Flanger com som torcido, de jato de avião.","knobs":["RATE","DEPTH","RESONANCE","MANUAL","LOW CUT","LEVEL"]},{"name":"TREMOLO","cat":"Modulação","ref":"BOSS TR-2","desc":"Variação cíclica de volume.","knobs":["RATE","DEPTH","WAVE","LEVEL"]},{"name":"ROTARY","cat":"Modulação","desc":"Efeito de alto-falante rotativo.","knobs":["RATE SLOW","RATE FAST","TRANSITION","BALANCE","LEVEL"]},{"name":"UNI-V","cat":"Modulação","ref":"Shin-ei Uni-Vibe","desc":"Modela um Uni-Vibe. Parece um phaser, mas com varredura que um phaser não produz.","knobs":["RATE","DEPTH","LEVEL"]},{"name":"VIBRATO","cat":"Modulação","ref":"BOSS VB-2","desc":"Vibrato por leve modulação da altura.","knobs":["RATE","DEPTH","RISE TIME","LEVEL"]},{"name":"CHORUS","cat":"Modulação","ref":"BOSS CH-1","desc":"Soma um som levemente desafinado, dando profundidade e amplitude.","knobs":["RATE","DEPTH","LOW CUT","HIGH CUT","E.LEVEL"]},{"name":"SUB DELAY","cat":"Outros","desc":"Delay de até 1.000 ms, útil para engordar o som.","knobs":["TIME","FEEDBACK","HIGH CUT","E.LEVEL","D.LEVEL"]}],"REV":[{"name":"AMBIENCE","ref":"BOSS RV-6","desc":"Simula um microfone de ambiência (distante da fonte). Em vez de enfatizar a reverberação, dá sensação de abertura e profundidade.","color":"#9fe08a"},{"name":"ROOM","ref":"BOSS RV-6","desc":"Reverberação de uma sala pequena, com reverberações quentes.","color":"#e0a35a"},{"name":"HALL 1","ref":"BOSS RV-6","desc":"Reverberação de sala de concerto, clara e espaçosa.","color":"#7fb6ff"},{"name":"HALL 2","ref":"BOSS RV-6","desc":"Reverberação de sala de concerto, suave.","color":"#5c8fe0"},{"name":"PLATE","ref":"BOSS RV-6","desc":"Simula reverb de placa: som metálico com agudos marcantes.","color":"#c3a8ff"},{"name":"SPRING","ref":"BOSS RV-6","desc":"Simula a reverb de mola embutida em amps de guitarra.","color":"#e0483f"},{"name":"MODULATE","ref":"BOSS RV-6","desc":"Soma a ondulação do hall reverb para um som extremamente agradável.","color":"#62c6ee"},{"name":"DELAY","ref":"BOSS RV-6","desc":"Soma um som atrasado ao som direto, dando corpo ou efeitos especiais.","color":"#ffd08a"}],"PDL":[{"name":"CRY WAH","ref":"Cry Baby V2","desc":"Modela o pedal de wah CRY BABY, popular nos anos 70.","color":"#c9d0d8"},{"name":"VO WAH","ref":"VOX V846","desc":"Modela o som do VOX V846.","color":"#d9b36a"},{"name":"FAT WAH","ref":"RMC Real McCoy","desc":"Wah com timbre marcante e encorpado.","color":"#e0883f"},{"name":"LIGHT WAH","ref":"Refinado","desc":"Wah refinado, sem características incomuns.","color":"#9fe08a"},{"name":"7STR WAH","ref":"Para 7 cordas e barítonos","desc":"Wah expandido com faixa variável, compatível com guitarras de sete cordas e barítonos.","color":"#7fb6ff"},{"name":"RESO WAH","ref":"Ressonância de sintetizador","desc":"Efeito original que reforça as ressonâncias características de filtros de sintetizadores analógicos.","color":"#c3a8ff"},{"name":"PEDAL BEND","ref":"Pitch bend no pedal","desc":"Faz um pitch bend com o pedal. Como o som é analisado, não funciona com acordes (dois ou mais sons juntos).","color":"#e0483f"}]};
 const ROCK_ON=`<svg width="92" height="58" viewBox="0 0 92 58" aria-hidden="true" style="display:block;overflow:visible">
 <rect x="4" y="9" width="84" height="48" rx="9" fill="#000" fill-opacity=".55" filter="url(#mxBlur)"/>
 <rect x="3" y="3" width="86" height="50" rx="9" fill="url(#mxBlack)" stroke="#000" stroke-width="1.5"/>
@@ -521,9 +570,26 @@ function chainView(){
   el.style.gridColumn=1+2*p.k;el.style.gridRow=1+2*p.r;
   // A cadeia usa miniaturas SVG leves. A arte vetorial original é carregada
   // somente na tela de edição, evitando a sobreposição/ghosting na transição.
-  const iconHtml=miniSvg(id);
-  el.innerHTML=`<i class="ac" style="background:${midCol(id)}"></i><span class="n">${i+1}</span><div class="ic">${iconHtml}</div><div class="l">${b.n}</div><div class="t">${cur(id).name}</div><span class="led" data-led="1"><i style="background:${on?'#4cdc7a':'#3a3f46'};box-shadow:${on?'0 0 8px #4cdc7a':'none'}"></i></span><div class="st">${on?'ON':'OFF'}</div>`;
+  const iconHtml=chainEquipmentThumbHtml(id);
+  el.innerHTML=`<i class="ac" style="background:${midCol(id)}"></i><span class="n">${i+1}</span><div class="ic">${iconHtml}</div><div class="l">${b.n}</div><div class="t">${cur(id).name}</div>${on===undefined||on===null?'':'<span class="led" data-led="1"><i class="led2 green '+(on?'is-on':'is-off')+'" aria-label="'+(on?'ligado':'desligado')+'"></i></span>'}<div class="st">${on?'ON':'OFF'}</div>`;
   attachTile(el);c.appendChild(el)})}
+function chainEquipmentThumbHtml(id){
+ const c=cur(id),preview=artPreviewHtml(id,c);
+ let src='',label=c.ref||c.name||B[id].n;
+ const match=preview.match(/<img[^>]*src="([^"]+)"[^>]*>/i);
+ if(match)src=match[1];
+ if(id==='PRA'&&['STACK CRUNCH','HiGAIN STACK'].includes(c.name)){
+  src=artSource('boss stack 4x2.png');label='BOSS stack 4x2 · '+c.name;
+ }
+ if(!src&&id==='PDL'){src=artSource(ART_BY_REF[c.ref]||'boss wah 2.png');}
+ if(!src&&id==='FV'){src=artSource('boss expressao.png');}
+ if(!src&&B[id].cat!=='PRA'){
+  const generic=genericArtFor(id,B[id],c,knobsOf(id)||[]);
+  if(generic){src=artSource(generic.file);label=generic.label||label;}
+ }
+ if(!src)return miniSvg(id);
+ return '<span class="chain-thumb-fallback" style="display:none">'+miniSvg(id)+'</span><img loading="lazy" alt="'+esc(label)+'" src="'+src+'" onerror="this.remove();this.previousElementSibling.style.display=\'block\'">';
+}
 function attachTile(el){let t=null,drag=false,sx=0,sy=0,moved=false;const c=$('#chain');
  const hit=(x,y,skip)=>[...c.children].find(k=>k!==skip&&(r=>x>r.left&&x<r.right&&y>r.top&&y<r.bottom)(k.getBoundingClientRect()));
  el.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;drag=false;moved=false;t=setTimeout(()=>{drag=true;el.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(_){};navigator.vibrate&&navigator.vibrate(15)},350)});
@@ -548,7 +614,7 @@ function knobSvg(v,fg,sz,st){sz=sz||72;const K=KCOL[st||'b'];const a=-135+270*v/
  <circle cx="38" cy="38" r="14" fill="${K.fill}"/><circle cx="38" cy="38" r="14" fill="none" stroke="#000" stroke-opacity=".4"/>
  <g transform="rotate(${a} 38 38)"><rect x="36.4" y="14" width="3.2" height="16" rx="1.6" fill="${K.ptr}"/></g></svg>`}
 const knobHtml=(id,k,fg,sz,st)=>{const shown=(['BLUE BOX','BLUES OD'].includes(cur(id).name)&&k==='LEVEL')?'OUTPUT':k;return `<div class="knob" data-k="${k}" data-fg="${fg}" data-sz="${sz}" data-st="${st}">${knobSvg(val(id,k),fg,sz,st)}<b>${esc(shown)}</b><span>${val(id,k)}</span></div>`};
-const led=on=>`<i class="led2" style="background:${on?'#ff3b2f':'#3a1a18'};box-shadow:${on?'0 0 10px #ff3b2f,0 0 2px #fff inset':'none'}"></i>`;
+const led=on=>on===undefined||on===null?'':`<i class="led2 ${on?'is-on':'is-off'}" aria-label="${on?'ligado':'desligado'}"></i>`;
 // [cor1, cor2, tinta, formato, estilo do knob, faixa de rótulo]
 const SK={
  OD:{'MID BOOST':['#8d949c','#5f666e','#10151a','std','b'],'CLEAN BST':['#8ec5e8','#4f95c4','#07202f','std','b'],'TREBLE BST':['#e8e2cf','#b9b199','#1a1710','std','b'],
@@ -624,15 +690,14 @@ const GPAT={dots:'radial-gradient(circle,rgba(255,255,255,.35) 1px,transparent 1
 function ampHtml(id,c,knobs,on){const L=AMP[c.look]||AMP.black,K=L.kn;
  const tex=c.look==='tweed'?'repeating-linear-gradient(90deg,rgba(90,60,20,.4) 0 2px,transparent 2px 9px),':'repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),';
  const cc=L.cor==='g'?'linear-gradient(135deg,#fff3c4,#c9a24c 50%,#5a4010)':'linear-gradient(135deg,#fff,#8e949c 50%,#34373c)';
+ const controls='<div class="aknobs">'+knobs.map(k=>knobHtml(id,k,'#f4f5f6',44,K)).join('')+'</div>';
+ const panel='<div class="amp-controls-only equipment-control-panel" style="--equip-accent:'+L.pan[0]+';--equip-shadow:'+L.pan[2]+';--equip-ink:#f4f5f6;border-color:'+L.pipe+';color:#f4f5f6">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel '+(on?'is-on':'is-off')+'" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(&quot;'+id+'&quot;)" aria-label="Ligar ou desligar o preamp">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
  return `<div class="head"><div class="hh"></div>
  <div class="hb" style="background:${tex}${L.tol};border-color:${L.pipe}">
   <span class="cr" style="left:-5px;top:-5px;background:${cc}"></span><span class="cr" style="right:-5px;top:-5px;background:${cc}"></span><span class="cr" style="left:-5px;bottom:-5px;background:${cc}"></span><span class="cr" style="right:-5px;bottom:-5px;background:${cc}"></span>
   <div class="hf" style="border-color:${L.pipe}"><div class="grl" style="background:${GPAT[L.pat]},${L.gr}"></div><div class="logo" style="color:${L.logo}">${esc(c.name.toLowerCase())}</div></div>
-  <div class="pl" style="background:linear-gradient(180deg,${L.pan[0]},${L.pan[1]} 55%,${L.pan[2]});color:${L.ink}"><i class="brush"></i>
-   <div class="lamp"><i class="jewel" style="background:${on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)'};box-shadow:${on?'0 0 12px #ff3b2f,':''}0 0 0 2px ${L.pipe},0 1px 2px #000"></i><span>POWER</span></div>
-   <div class="aknobs">${knobs.map(k=>knobHtml(id,k,L.ink,44,K)).join('')}</div>
-   <button class="rk" onclick="toggle('${id}')" aria-label="Ligar ou desligar o preamp">${on?ROCK_ON:ROCK_OFF}</button>
-  </div></div><div class="feet"><i></i><i></i></div></div>`}
+  <div class="pl amp-faceplate" style="background:linear-gradient(180deg,${L.pan[0]},${L.pan[1]} 55%,${L.pan[2]});color:${L.ink};border-color:${L.pipe}"><i class="brush"></i><span class="lbl" style="position:relative;color:${L.ink}">PREAMP</span></div>
+ </div><div class="feet"><i></i><i></i></div></div>${panel}`}
 // miniaturas para a cadeia e a barra inferior
 function miniSvg(id){const col=midCol(id),b=B[id];
  if(b.cat==='PRA'){const L=AMP[cur(id).look]||AMP.black;return `<svg viewBox="0 0 60 46"><rect x="6" y="2" width="48" height="4" rx="2" fill="#777"/><rect x="4" y="6" width="52" height="34" rx="3" fill="${L.tol}" stroke="${L.pipe}" stroke-width="1"/><rect x="8" y="9" width="44" height="12" rx="1.5" fill="${L.gr}"/><rect x="8" y="23" width="44" height="13" rx="1.5" fill="${L.pan[1]}"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${14+i*6.4}" cy="29.5" r="2.4" fill="${L.kn==='g'?'#c9a24c':L.kn==='c'?'#cfd4da':'#111'}" stroke="#000" stroke-width=".4"/>`).join('')}<rect x="10" y="40" width="8" height="3" rx="1" fill="#111"/><rect x="42" y="40" width="8" height="3" rx="1" fill="#111"/></svg>`}
@@ -712,11 +777,8 @@ function applyArtworkPanelAccent(img){
  }
  const controls=img.closest('.amp-art')?.nextElementSibling;
  if(controls?.classList.contains('amp-controls-only')){
-  const ink=(controls.style.color||'#f5f5f5').replace(/\s/g,'');
-  const darkInk=/^#(?:0[0-9a-f]|1[0-9a-f]|2[0-9a-f]|3[0-9a-f]|4[0-9a-f])/i.test(ink);
-  controls.style.background=darkInk
-   ?'linear-gradient(180deg,'+blendHex(accent,'#ffffff',.70)+','+blendHex(accent,'#ffffff',.48)+')'
-   :'linear-gradient(180deg,'+blendHex(accent,'#171a1e',.58)+','+blendHex(accent,'#090b0d',.38)+')';
+  controls.style.setProperty('--equip-accent',accent);
+  controls.style.setProperty('--equip-shadow',blendHex(accent,'#090b0d',.58));
   controls.style.borderColor=accent;
  }
 }
@@ -782,25 +844,25 @@ const PEDAL_LAYOUT={
  'BOSS DM-2':{knobs:[[25.3,13.1,70],[75.7,13.1,70],[50.0,25.2,50]],led:[50,7.2],foot:[50,85]},
  'BOSS CS-3':{knobs:[[17.1,14.6,72],[39.0,14.6,72],[60.7,14.6,72],[82.8,14.6,72]],led:[50,6],foot:[50,84]},
  'BOSS MT-2':{knobs:[[15.6,16.2,115],[38.9,16.2,108],[62.0,16.2,108],[85.3,16.2,115]],led:[50,6.5],foot:[50,85]},
- 'MXR Distortion+':{knobs:[[23.8,19.3,140],[65.8,19.3,140]],led:[46.3,58.0],foot:[50,72]},
- 'BOSS ML-2':{knobs:[[16,14,30],[39,14,30],[62,14,30],[85,14,30]],led:[50,5],foot:[50,85]},
+ 'MXR Distortion+':{knobs:[[23.8,19.3,140],[65.8,19.3,140]],led:[50,60,5.5],foot:[50,72]},
+ 'BOSS ML-2':{knobs:[[19.5,17.0,48],[42.0,17.0,48],[64.5,17.0,48],[87.0,17.0,48]],led:[50,8,4.5],foot:[50,85]},
  'BOSS DS-1':{knobs:[[28,13.5,31],[75,13.5,31],[52,22.5,28]],led:[50,5],foot:[50,85]},
- 'BOSS DA-2':{knobs:[[15.7,22.3,50],[40.0,22.3,50],[64.3,22.3,50],[87.7,22.3,50]],led:[52.3,10.0],foot:[50,85]},
- 'BOSS NS-2':{knobs:[[29,15,33],[73,15,33]],led:[50,5],foot:[50,85]},
- 'BOSS BF-3':{knobs:[[18,17,25],[39,17,25],[60,17,25],[81,17,25]],led:[50,7.5],foot:[50,85]},
- 'BOSS DD-7':{knobs:[[18,20,29],[40,20,29],[60,20,29],[81,20,29]],led:[50,5],foot:[50,85]},
- 'BOSS PH-3':{knobs:[[19,17,25],[41,17,25],[63,17,25],[85,17,25]],led:[50,7.5],foot:[50,85]},
- 'BOSS RV-6':{knobs:[[18,18,30],[39,18,30],[60,18,30],[81,18,30]],led:[50,7.5],foot:[50,85]},
- 'BOSS TE-2':{knobs:[[19,18,27],[41,18,27],[62,18,27],[84,18,27]],led:[50,5],foot:[50,85]},
+ 'BOSS DA-2':{knobs:[[15.7,27.5,50],[40.0,27.5,50],[64.3,27.5,50],[87.7,27.5,50]],led:[50,12.5,4.5],foot:[50,85]},
+ 'BOSS NS-2':{knobs:[[37.5,16.4,33],[60.8,16.4,33],[84.2,16.4,33]],leds:[[50,5.3,4.5],[15,17.3,4.5]],foot:[50,85]},
+ 'BOSS BF-3':{knobs:[[18,17,48],[39,17,48],[60,17,48],[81,17,48]],led:[50,7.5],foot:[50,85]},
+ 'BOSS DD-7':{knobs:[[18,20,46],[40,20,46],[60,20,46],[81,20,46]],led:[50,5],foot:[50,85]},
+ 'BOSS PH-3':{knobs:[[19,17,48],[41,17,48],[63,17,48],[85,17,48]],led:[50,7.5],foot:[50,85]},
+ 'BOSS RV-6':{knobs:[[18,18,48],[39,18,48],[60,18,48],[81,18,48]],led:[50,7.5],foot:[50,85]},
+ 'BOSS TE-2':{knobs:[[19,18,46],[41,18,46],[62,18,46],[84,18,46]],led:[50,5],foot:[50,85]},
  'Roland RE-201':{knobs:[[60.4,81.6,50],[70.0,81.6,50],[70.0,52.0,50],[79.8,81.6,50]],led:[87.2,81.6],foot:[50,96]},
- 'BOSS TR-2':{knobs:[[30,11,39],[77,11,39],[53,19,35]],led:[50,4],foot:[50,85]},
+ 'BOSS TR-2':{knobs:[[30,11,76],[77,11,76],[53,19,66]],led:[50,4],foot:[50,85]},
  'BOSS VB-2':{knobs:[[20,15,28],[43,15,28],[66,15,28],[89,15,28]],led:[50,5],foot:[50,85]},
- 'Ibanez TS-808':{knobs:[[25.5,12.3,109],[74.5,12.3,107],[50.0,25.4,109]],led:[50,5],foot:[50,80]},
+ 'Ibanez TS-808':{knobs:[[25.5,12.3,109],[50.0,12.3,109],[74.5,12.3,107]],led:[50,5],foot:[50,80]},
  'EHX Big Muff π':{knobs:[[21.8,21.1,120],[50.2,21.1,120],[78.8,21.1,120]],led:[50,39.5],foot:[50,73]},
- 'Marshall GUV’NOR':{knobs:[[17.2,12.5,90],[41.0,12.5,90],[64.3,12.5,90],[87.8,12.5,90]],led:[52.9,7.2],foot:[50,74]},
+ 'Marshall GUV’NOR':{knobs:[[17.2,12.5,90],[41.0,12.5,62],[64.3,12.5,62],[87.8,12.5,90]],led:[50,8.5,4.8],foot:[50,74]},
  'Proco RAT':{knobs:[[18.8,26.6,162],[49.2,26.6,162],[79.5,26.6,162]],led:null,foot:[50,72]},
  'Fuzz Face':{knobs:[[23.7,23.5,64],[77.1,23.5,64]],led:null,foot:[50,72]},
- 'Octave fuzz':{knobs:[[25.0,14.5,100],[75.0,14.5,100]],led:null,foot:[50,72]},
+ 'Octave fuzz':{knobs:[[25.0,14.5,100,25.0,14.5,.72],[75.0,14.5,100,75.0,14.5,.72]],led:null,foot:[50,72]},
  'Dan Armstrong Orange Squeezer':{knobs:[],led:null,foot:[25,20]}
 };
 function artKnownPositions(ref){return (PEDAL_LAYOUT[ref]||GENERIC_ART_LAYOUT[ref])?.knobs||[]}
@@ -836,44 +898,39 @@ function renderPedalRotors(stage,img){
  const ref=stage.dataset.artRef||'',bounds=ART_BOUNDS_CACHE.get(ref+'|'+img.naturalWidth+'x'+img.naturalHeight)||[0,0,img.naturalWidth,img.naturalHeight];
  const [x0,y0,x1,y1]=bounds,bw=x1-x0,bh=y1-y0,scale=Math.min(sw*.88/bw,sh*.90/bh),visW=bw*scale,visH=bh*scale;
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
- if(!positions.length)return;
  hits.forEach((el,i)=>{
   const p=positions[i];if(!p)return;
-  const rs=p[2],rd=rs*scale*(p[5]||1);
+  const sourceRadius=p[2],rotorScale=Number.isFinite(p[5])?p[5]:1;
+  const cropRadius=sourceRadius*rotorScale,rd=cropRadius*scale;
+  if(!(cropRadius>2&&rd>2))return;
   const sx=x0+((p[3]===undefined?p[0]:p[3])/100)*bw,sy=y0+((p[4]===undefined?p[1]:p[4])/100)*bh;
   const cx=sw/2+(p[0]/100-.5)*visW,cy=sh/2+(p[1]/100-.5)*visH;
-  // Reconstrói o fundo sob o knob amostrando o anel externo na mesma direção
-  // de cada pixel. Isso preserva gradientes e transparência, evitando o disco
-  // de cor média que deixava o knob original visível como um halo.
-  const patchKey=ref+'|'+img.naturalWidth+'x'+img.naturalHeight+'|'+[sx,sy,rs].join(',');
+  // Apaga somente a tampa móvel. O anel, a borda metálica e a carcaça
+  // permanecem na imagem-base, fora do raio calibrado do rotor.
+  const patchKey=ref+'|'+img.naturalWidth+'x'+img.naturalHeight+'|'+[sx,sy,cropRadius].join(',');
   let patch=ART_PATCH_COLOR_CACHE.get(patchKey);
   if(!patch){
-   const pw=Math.max(1,Math.ceil(rs*2)),ph=pw,pc=document.createElement('canvas');pc.width=pw;pc.height=ph;
-   const pctx=pc.getContext('2d'),pd=pctx.createImageData(pw,ph);
-   const radius=rs*.96,sampleRadius=rs*1.075,margin=Math.ceil(sampleRadius)+2;
-   const rx=Math.max(0,Math.floor(sx)-margin),ry=Math.max(0,Math.floor(sy)-margin);
-   const rw=Math.min(img.naturalWidth,Math.ceil(sx)+margin+1)-rx,rh=Math.min(img.naturalHeight,Math.ceil(sy)+margin+1)-ry;
-   const sampleCanvas=document.createElement('canvas');sampleCanvas.width=rw;sampleCanvas.height=rh;
-   const sampleCtx=sampleCanvas.getContext('2d',{willReadFrequently:true});sampleCtx.drawImage(img,rx,ry,rw,rh,0,0,rw,rh);
-   const sampleData=sampleCtx.getImageData(0,0,rw,rh).data;
-   const sample=(x,y)=>{const ix=Math.max(0,Math.min(img.naturalWidth-1,Math.round(x)))-rx,iy=Math.max(0,Math.min(img.naturalHeight-1,Math.round(y)))-ry;return (iy*rw+ix)*4};
-   for(let py=0;py<ph;py++)for(let px=0;px<pw;px++){
-    const dx=(px+.5)-rs,dy=(py+.5)-rs,dist=Math.hypot(dx,dy),di=(py*pw+px)*4;
-    const ox=Math.round(sx+dx),oy=Math.round(sy+dy);
-    if(ox<0||oy<0||ox>=img.naturalWidth||oy>=img.naturalHeight)continue;
-    const oi=sample(ox,oy);
-    if(dist<=radius+.5){
-     const a=Math.atan2(dy,dx),qi=sample(sx+Math.cos(a)*sampleRadius,sy+Math.sin(a)*sampleRadius);
-     pd.data[di]=sampleData[qi];pd.data[di+1]=sampleData[qi+1];pd.data[di+2]=sampleData[qi+2];
-     pd.data[di+3]=Math.round(sampleData[qi+3]*Math.min(1,Math.max(0,radius+.5-dist)));
-    }else{pd.data[di+3]=0}
+   const pw=Math.max(1,Math.ceil(cropRadius*2)),pc=document.createElement('canvas');pc.width=pw;pc.height=pw;
+   const pctx=pc.getContext('2d'),pd=pctx.createImageData(pw,pw);
+   const margin=Math.ceil(cropRadius*1.24)+2,rx=Math.max(0,Math.floor(sx)-margin),ry=Math.max(0,Math.floor(sy)-margin);
+   const rw2=Math.min(img.naturalWidth,Math.ceil(sx)+margin+1)-rx,rh2=Math.min(img.naturalHeight,Math.ceil(sy)+margin+1)-ry;
+   const sampleCanvas=document.createElement('canvas');sampleCanvas.width=rw2;sampleCanvas.height=rh2;
+   const sampleCtx=sampleCanvas.getContext('2d',{willReadFrequently:true});sampleCtx.drawImage(img,rx,ry,rw2,rh2,0,0,rw2,rh2);
+   const sampleData=sampleCtx.getImageData(0,0,rw2,rh2).data;
+   const sample=(x,y)=>{const ix=Math.max(0,Math.min(img.naturalWidth-1,Math.round(x)))-rx,iy=Math.max(0,Math.min(img.naturalHeight-1,Math.round(y)))-ry;return (iy*rw2+ix)*4};
+   for(let py=0;py<pw;py++)for(let px=0;px<pw;px++){
+    const dx=(px+.5)-cropRadius,dy=(py+.5)-cropRadius,dist=Math.hypot(dx,dy),di=(py*pw+px)*4;
+    if(dist>cropRadius+.5)continue;
+    const a=Math.atan2(dy,dx),qi=sample(sx+Math.cos(a)*cropRadius*1.035,sy+Math.sin(a)*cropRadius*1.035);
+    pd.data[di]=sampleData[qi];pd.data[di+1]=sampleData[qi+1];pd.data[di+2]=sampleData[qi+2];
+    pd.data[di+3]=Math.round(sampleData[qi+3]*Math.min(1,Math.max(0,cropRadius+.5-dist)));
    }
    pctx.putImageData(pd,0,0);patch=pc;ART_PATCH_COLOR_CACHE.set(patchKey,patch);
   }
   ctx.drawImage(patch,0,0,patch.width,patch.height,cx-rd,cy-rd,rd*2,rd*2);
   const angle=(-135+270*val(stage.dataset.pedalId||'',el.dataset.artKnob)/100)*Math.PI/180;
-  ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*.94,0,Math.PI*2);ctx.clip();
-  ctx.drawImage(img,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*.97,0,Math.PI*2);ctx.clip();
+  ctx.drawImage(img,sx-cropRadius,sy-cropRadius,cropRadius*2,cropRadius*2,-rd,-rd,rd*2,rd*2);ctx.restore();
  });
 }
 function layoutPedalArt(img){
@@ -908,8 +965,8 @@ function layoutPedalArt(img){
  const bx=sw/2,by=sh/2,visW=bw*scale,visH=bh*scale;
  const place=(el,p)=>{if(!el||!p)return;el.style.left=(bx+(p[0]/100-.5)*visW)+'px';el.style.top=(by+(p[1]/100-.5)*visH)+'px'};
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
- hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const diameter=Math.max(30,Math.min(66,p[2]*2*scale*(p[5]||1)));el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
- const ledEl=stage.querySelector('.art-led');if(cfg.led){place(ledEl,cfg.led);if(ledEl)ledEl.style.display='block'}else if(ledEl)ledEl.style.display='none';
+ hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const rotorScale=Number.isFinite(p[5])?p[5]:1;const diameter=Math.max(42,Math.min(66,p[2]*2*scale*rotorScale));el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
+ const ledEls=[...stage.querySelectorAll('.art-led')],ledPositions=cfg.leds||(cfg.led?[cfg.led]:[]);ledEls.forEach((ledEl,i)=>{const p=ledPositions[i];if(!p){ledEl.style.display='none';return}place(ledEl,p);const ledSize=Math.max(12,Math.min(34,visW*((p[2]||4.5)/100)));ledEl.style.width=ledSize+'px';ledEl.style.height=ledSize+'px';ledEl.style.display='block'});
  const foot=stage.querySelector('.art-foot-hit');
  if(foot&&(ref.startsWith('BOSS ')||ref.startsWith('GEN_BOSS_'))){
   // Toda a área preta inferior do pedal BOSS funciona como acionamento.
@@ -920,31 +977,83 @@ function layoutPedalArt(img){
 }
 function pedalArtHtml(id,c,knobs,on,file,layoutRef){
  const ref=c.ref||'',artRef=layoutRef||ref,positions=artControlPositions(artRef,knobs.length);
- const hot=knobs.slice(0,positions.length).map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Girar '+esc(k)+'"></button>').join('');
- // Controles físicos sem parâmetro mapeado permanecem apenas na arte;
- // não sobrepor um X vermelho sobre o componente original.
- const values='<div class="art-knob-values">'+knobs.map(k=>{const shown=(['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL')?'OUTPUT':k;return '<span>'+esc(shown)+' <b>'+val(id,k)+'</b></span>'}).join('')+'</div>';
- const led='<i class="art-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>';
+ const mappedCount=Math.min(knobs.length,positions.length);
+ const hot=knobs.slice(0,mappedCount).map(k=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Girar '+esc(k)+'"></button>').join('');
+ // Parâmetros sem coordenada física calibrada recebem knobs funcionais abaixo da arte.
+ const values='<div class="art-knob-values">'+knobs.slice(0,mappedCount).map(k=>{const shown=(['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL')?'OUTPUT':k;return '<span>'+esc(shown)+' <b>'+val(id,k)+'</b></span>'}).join('')+'</div>';
+ const fallback=knobs.slice(mappedCount).map(k=>knobHtml(id,k,skin(id)[2],48,skin(id)[4])).join('');
+ const fallbackPanel=fallback?'<div class="knobs art-unmapped-knobs" style="grid-template-columns:repeat('+Math.min(3,Math.max(1,knobs.length-mappedCount))+',minmax(0,1fr))">'+fallback+'</div>':'';
+ const ledCount=Math.max(1,(PEDAL_LAYOUT[artRef]||GENERIC_ART_LAYOUT[artRef]||{}).leds?.length||1);const led=Array.from({length:ledCount},(_,i)=>'<i class="art-led '+(on?'is-on':'')+'" data-art-led="'+i+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>').join('');
  const label=artRef.startsWith('GEN_')?'<div class="generic-effect-name">'+esc(c.name||c.ref||'EFEITO')+'</div>':'';
- return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
+ return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values+fallbackPanel;
 }
 function eqReferenceArtHtml(file,label,secondary){return '<div class="eq-reference-art"><img src="'+artSource(file)+'" alt="'+esc(label)+'" loading="lazy">'+(secondary?'<div class="eq-reference-secondary"><img src="'+artSource(secondary.file)+'" alt="'+esc(secondary.label)+'" loading="lazy"></div>':'')+'<small>'+esc(label)+'</small></div>';}
 function graphicEqHtml(id,knobs,on){
  const bands=knobs.filter(k=>k!=='LEVEL'),level=knobs.includes('LEVEL')?['LEVEL']:[];
  const sliders=bands.map(k=>'<div class="fader geq-band" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div>').join('');
  const master=level.map(k=>'<div class="geq-level"><div class="fader" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div></div>').join('');
- return eqReferenceArtHtml('BOSS GE-7 Equalizer.png','BOSS GE-7 · referência visual')+'<div class="graphic-eq"><div class="geq-title">GRAPHIC EQ · FX1</div><div class="faders geq-faders">'+sliders+'</div>'+master+'<div class="geq-status"><span class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
+ return eqReferenceArtHtml('BOSS GE-7 Equalizer.png','BOSS GE-7 · referência visual')+'<div class="graphic-eq equipment-control-panel" style="--equip-accent:#d8dce1;--equip-shadow:#12151a;--equip-ink:#f4f5f6"><div class="geq-title">GRAPHIC EQ · FX1</div><div class="faders geq-faders">'+sliders+'</div>'+master+'<div class="geq-status"><span class="lamp"><i class="jewel '+(on?'is-on':'is-off')+'" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
+}
+function parametricEqHtml(id,knobs,on){
+ const sliders=knobs.map(k=>'<div class="fader geq-band paraeq-band" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div>').join('');
+ return eqReferenceArtHtml('BOSS EQ-20 Graphic Equalizer.png','BOSS EQ-20 · referência visual')+'<div class="graphic-eq equipment-control-panel parametric-eq"><div class="geq-title">PARAMETRIC EQ · FX1</div><div class="faders geq-faders parametric-faders">'+sliders+'</div><div class="geq-status"><span class="lamp"><i class="jewel '+(on?'is-on':'is-off')+'" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
 }
 function ampArtHtml(id,c,knobs,on,file){
  const L=AMP[c.look]||AMP.black;
- const controls='<div class="aknobs">'+knobs.map(k=>knobHtml(id,k,L.ink,44,L.kn)).join('')+'</div>';
- return '<div class="art-device amp-art"><img alt="'+esc(c.name||c.ref)+'" src="'+artSource(file)+'" onload="applyArtworkPanelAccent(this)"></div><div class="amp-controls-only" style="background:linear-gradient(180deg,'+L.pan[0]+','+L.pan[2]+');border-color:'+L.pipe+';color:'+L.ink+'">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
+ const controls='<div class="aknobs">'+knobs.map(k=>knobHtml(id,k,'#f4f5f6',44,L.kn)).join('')+'</div>';
+ return '<div class="art-device amp-art"><img alt="'+esc(c.name||c.ref)+'" src="'+artSource(file)+'" onload="applyArtworkPanelAccent(this)"></div><div class="amp-controls-only equipment-control-panel" style="--equip-accent:'+L.pan[0]+';--equip-shadow:'+L.pan[2]+';--equip-ink:#f4f5f6;border-color:'+L.pipe+';color:#f4f5f6">'+controls+'<div class="amp-power"><div class="lamp"><i class="jewel '+(on?'is-on':'is-off')+'" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+';box-shadow:'+(on?'0 0 12px #ff3b2f,':'')+'0 0 0 2px '+L.pipe+',0 1px 2px #000"></i><span>POWER</span></div><button class="rk" type="button" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
+}
+// Movimento mecânico: base fixa; eixo a 40% do topo e curso longitudinal simétrico de -10° a +10°.
+function wahPedalAngle(value,layered){
+ const normalized=Math.max(0,Math.min(100,Number(value)||0));
+ return Number(((normalized-50)*0.20).toFixed(1));
+}
+const PEDAL_MOTION_ART={
+ 'Cry Baby V2':{base:'cry baby base.png',platform:'cry baby topo.png'},
+ 'RMC Real McCoy':{base:'rmc base.png',platform:'rmc topo.png'},
+ 'VOX V846':{base:'vox base.png',platform:'vox topo.png'},
+ 'Colorsound Wah':{base:'colorsound base.png',platform:'colorsound topo.png'},
+ 'ColorSound Wah':{base:'colorsound base.png',platform:'colorsound topo.png'},
+ 'Colorsound':{base:'colorsound base.png',platform:'colorsound topo.png'}
+};
+const GENERIC_WAH_MOTION_ART={base:'boss wah 2 base_nobg.png',platform:'boss wah 2 topo_nobg.png'};
+function expressionArtHtml(id,file,label,valueKey,withFoot,platformFile){
+ const value=val(id,valueKey),src=artSource(file),layered=!!platformFile;
+ const platformSrc=layered?artSource(platformFile):'';
+ const angle=wahPedalAngle(value,layered);
+ const lowerFile=file.toLowerCase();
+ const offset=lowerFile.includes('cry baby')?'-5%':/(rmc|vox|colorsound)/.test(lowerFile)?'-3%':'0%';
+ const layers=layered
+  ?'<img class="expression-base" alt="'+esc(label)+' · base" src="'+src+'"><img class="expression-platform" alt="'+esc(label)+' · plataforma móvel" src="'+platformSrc+'">'
+  :'<img class="expression-base expression-single" alt="'+esc(label)+'" src="'+src+'">';
+ return '<div class="expression-art '+(withFoot?'has-footswitch ':'')+(layered?'layered-wah':'')+'" data-expression-id="'+id+'" data-expression-key="'+valueKey+'" style="--pedal-angle:'+angle+'deg;--pedal-level:'+value+';--platform-offset-y:'+offset+'">'+layers+'<i class="expression-light-rail" aria-hidden="true"></i><div class="expression-hit" data-expression-hit="1" aria-label="Movimentar pedal"></div>'+(withFoot?'<button class="expression-foot" type="button" data-expression-foot="1" aria-label="Acionar footswitch"></button>':'')+'</div>';
+}
+function wireExpressionArt(id){
+ const stage=document.querySelector('.expression-art[data-expression-id="'+id+'"]');if(!stage)return;
+ const hit=stage.querySelector('[data-expression-hit]'),foot=stage.querySelector('[data-expression-foot]');
+ const key=stage.dataset.expressionKey;let active=false,moved=false,startY=0,startX=0,lastY=0;
+ const apply=v=>{
+  v=Math.max(0,Math.min(100,Math.round(v)));ST.val[id+':'+key]=v;
+  stage.style.setProperty('--pedal-angle',wahPedalAngle(v,stage.classList.contains('layered-wah'))+'deg');
+  stage.style.setProperty('--pedal-level',v);
+  stage.classList.add('is-moving');
+  if(id==='PDL')pushKnobT(id,key);
+ };
+ hit.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();active=true;moved=false;startY=lastY=e.clientY;startX=e.clientX;if(hit.setPointerCapture)hit.setPointerCapture(e.pointerId)});
+ hit.addEventListener('pointermove',e=>{if(!active)return;if(Math.abs(e.clientY-startY)>5||Math.abs(e.clientX-startX)>5)moved=true;if(moved&&Math.abs(e.clientY-lastY)>0){lastY=e.clientY;const r=hit.getBoundingClientRect();apply(100*(r.bottom-e.clientY)/r.height)}});
+ hit.addEventListener('pointerup',e=>{if(!active)return;e.preventDefault();e.stopPropagation();if(moved&&id==='PDL')pushKnob(id,key);active=false;stage.classList.remove('is-moving')});
+ hit.addEventListener('pointercancel',()=>{active=false;moved=false;stage.classList.remove('is-moving')});
+ if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
 function wahArtHtml(id,c,knobs,on){
  const rest=knobs.filter(k=>k!=='PEDAL POS');
- const file=ART_BY_REF[c.ref]||'boss wah 2.png',src=artSource(file),pos=val(id,'PEDAL POS');
- const label=c.ref||c.name||'WAH';
- return '<div class="art-device wah-art pedal-motion-art" data-wah-id="'+id+'" data-pedal-motion="1" style="--pedal-angle:'+((pos-50)*.16)+'deg"><img class="wah-art-base pedal-motion-img" alt="'+esc(label)+'" src="'+src+'"><div class="wah-art-hit pedal-motion-hit" data-wah-hit="1" aria-label="Movimentar pedal wah"></div><div class="wah-art-position pedal-motion-position">'+pos+'</div></div><div class="knobs" style="grid-template-columns:repeat('+Math.max(1,rest.length)+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,"#e8eaed",48,"b")).join('')+'</div>';
+ if(c.name==='PEDAL BEND'){
+  const file=ART_BY_REF[c.ref]||'boss wah 2.png',src=artSource(file),pos=val(id,'PEDAL POS');
+  const label=c.ref||c.name||'PEDAL BEND';
+  return '<div class="art-device wah-art pedal-motion-art" data-wah-id="'+id+'" data-pedal-motion="1" style="--pedal-angle:'+((pos-50)*.16)+'deg"><img class="wah-art-base pedal-motion-img" alt="'+esc(label)+'" src="'+src+'"><div class="wah-art-hit pedal-motion-hit" data-wah-hit="1" aria-label="Movimentar pedal"></div><div class="wah-art-position pedal-motion-position">'+pos+'</div></div><div class="knobs" style="grid-template-columns:repeat('+Math.max(1,rest.length)+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,"#e8eaed",48,"b")).join('')+'</div>';
+ }
+ const pair=PEDAL_MOTION_ART[c.ref]||GENERIC_WAH_MOTION_ART;
+ return expressionArtHtml(id,pair.base,c.ref||c.name||'WAH','PEDAL POS',true,pair.platform)+'<div class="knobs" style="grid-template-columns:repeat('+Math.max(1,rest.length)+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,"#e8eaed",48,"b")).join('')+'</div>';
 }
 function wirePedalMotion(id){
  const stage=document.querySelector('[data-pedal-motion="1"]');if(!stage)return;
@@ -980,44 +1089,54 @@ function wirePedalMotion(id){
  });
  hit.addEventListener('pointercancel',()=>{active=false;moved=false;stage.classList.remove('is-moving')});
 }
-function wireWahArt(id){wirePedalMotion(id)}
-function wireArtControls(id){
- const stage=document.querySelector('.pedal-art');if(!stage)return;
- stage.querySelectorAll('.art-knob-hit').forEach(el=>{
-  let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.artKnob;
-  const angle=e=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;return Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI};
-  const upd=v=>{
-   ST.val[id+':'+k]=v;
-   const label=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.textContent.trim().startsWith(k+' '));
-   if(label)label.innerHTML=esc(k)+' <b>'+v+'</b>';
-   stage.dataset.pedalId=id;renderPedalRotors(stage,stage.querySelector('img'));pushKnobT(id,k);
-  };
+function wireWahArt(id){if(document.querySelector('.expression-art[data-expression-id="'+id+'"]'))wireExpressionArt(id);else wirePedalMotion(id)}
+function wireRotary(el,readValue,onPreview,onCommit){
+  let active=false,previousAngle=null,current=0,radius=0,pointerId=null;
+  const point=e=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy;return {angle:Math.atan2(dy,dx),distance:Math.hypot(dx,dy)}};
+  const finish=()=>{if(!active)return;active=false;previousAngle=null;onCommit(Math.round(current))};
   el.addEventListener('pointerdown',e=>{
-   e.preventDefault();e.stopPropagation();act=true;lastAngle=angle(e);accum=0;startValue=val(id,k);
+   e.preventDefault();active=true;previousAngle=null;current=readValue();radius=Math.min(el.getBoundingClientRect().width,el.getBoundingClientRect().height)/2;pointerId=e.pointerId;
    if(el.setPointerCapture)el.setPointerCapture(e.pointerId);
   });
   el.addEventListener('pointermove',e=>{
-   if(!act)return;
-   let now=angle(e),delta=now-lastAngle;
-   if(delta>180)delta-=360;if(delta< -180)delta+=360;
-   lastAngle=now;accum+=delta;
-   const v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/270))));
-   if(v!==val(id,k))upd(v);
+   if(!active||e.pointerId!==pointerId)return;
+   const p=point(e);
+   if(p.distance<.3*radius){previousAngle=null;return}
+   if(previousAngle===null){previousAngle=p.angle;return}
+   let delta=p.angle-previousAngle;
+   if(delta>Math.PI)delta-=2*Math.PI;
+   if(delta<=-Math.PI)delta+=2*Math.PI;
+   previousAngle=p.angle;
+   const precision=p.distance<=2*radius?1:Math.max(.25,2*radius/p.distance);
+   current=Math.max(0,Math.min(100,current+(delta/(1.5*Math.PI))*100*precision));
+   onPreview(Math.round(current));
   });
-  el.addEventListener('pointerup',e=>{e.stopPropagation();if(act)pushKnob(id,k);act=false});
-  el.addEventListener('pointercancel',()=>act=false);
+  el.addEventListener('pointerup',finish);
+  el.addEventListener('pointercancel',finish);
+ }
+
+function wireArtControls(id){
+ const stage=document.querySelector('.pedal-art');if(!stage)return;
+ stage.querySelectorAll('.art-knob-hit').forEach(el=>{
+  const k=el.dataset.artKnob;
+  const preview=v=>{
+   ST.val[id+':'+k]=v;
+   const label=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.textContent.trim().startsWith(k+' '));
+   if(label)label.innerHTML=esc(k)+' <b>'+v+'</b>';
+   stage.dataset.pedalId=id;renderPedalRotors(stage,stage.querySelector('img'));
+  };
+  wireRotary(el,()=>val(id,k),preview,()=>pushKnob(id,k));
  });
  const foot=stage.querySelector('[data-art-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
 function fvWahArtHtml(id,c,knobs,on){
- const ink=skin(id)[2],cols=Math.min(3,Math.max(1,knobs.length)),pos=val(id,'PEDAL POS');
+ const ink=skin(id)[2],cols=Math.min(3,Math.max(1,knobs.length));
  const controls=knobs.length?'<div class="knobs" style="grid-template-columns:repeat('+cols+',minmax(0,1fr));max-width:520px;margin:14px auto 0">'+knobs.map(k=>knobHtml(id,k,ink,48,'b')).join('')+'</div>':'';
- const pedal='<div class="art-device pedal-motion-art" data-pedal-motion="1" style="max-width:430px;margin:12px auto 0;--pedal-angle:'+((pos-50)*.16)+'deg"><img loading="lazy" class="pedal-motion-img" alt="Pedal de expressão BOSS · referência visual" src="'+artSource('boss expressao.png')+'"><div class="pedal-motion-hit" aria-label="Movimentar pedal de expressão"></div><div class="pedal-motion-position">'+pos+'</div></div>';
- return pedal+controls;
+ return expressionArtHtml(id,'boss expressao base_transparent.png','Pedal de expressão BOSS','PEDAL POS',false,'boss expressao topo_transparent.png')+controls;
 }
 function tWahArtHtml(id,c,knobs,on){
- const s=skin(id),ink=s[2];
- return '<div class="art-device wah-art"><img class="wah-art-base" alt="Pedal wah BOSS marrom" src="'+artSource('boss wah.png')+'"></div><div class="knobs" style="grid-template-columns:repeat('+Math.min(3,knobs.length)+',minmax(0,1fr))">'+knobs.map(k=>knobHtml(id,k,ink,48,s[4])).join('')+'</div><div class="row" style="justify-content:center;margin-top:10px"><button class="rk" type="button" data-id="'+id+'" onclick="toggle(this.dataset.id)">'+(on?'DESLIGAR':'LIGAR')+'</button></div>';
+ const s=skin(id),ink=s[2],rest=knobs.filter(k=>k!=='PEDAL POS');
+ return expressionArtHtml(id,GENERIC_WAH_MOTION_ART.base,'BOSS wah · '+(c.ref||c.name),'PEDAL POS',false,GENERIC_WAH_MOTION_ART.platform)+'<div class="knobs" style="grid-template-columns:repeat('+Math.max(1,Math.min(3,rest.length))+',minmax(0,1fr))">'+rest.map(k=>knobHtml(id,k,ink,48,s[4])).join('')+'</div><div class="row" style="justify-content:center;margin-top:10px"><button class="rk" type="button" data-id="'+id+'" onclick="toggle(this.dataset.id)">'+(on?'DESLIGAR':'LIGAR')+'</button></div>';
 }
 function artPreviewHtml(id,c){
  const ref=c.ref||'';
@@ -1049,7 +1168,7 @@ function detailView(){
  const artFile=realArtFile||genericArt?.file||null;
  const isPedalArt=!!artFile&&b.cat!=='PRA';
  const artLayoutRef=genericArt?.layout||null;
- const eq=id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?eqReferenceArtHtml('BOSS EQ-20 Graphic Equalizer.png','BOSS EQ-20 · referência visual')+stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'&&ART_BY_EFFECT[c.name]?stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?artPreviewHtml(id,c)+stompHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const eq=id==='DLY'?(isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):rackHtml(id,c,knobs,on)):(id==='FX1'||id==='FX2')&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):(id==='FX1'||id==='FX2')&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):id==='FX1'&&c.name==='T. WAH'&&ART_BY_EFFECT[c.name]?stompHtml(id,c,knobs,on):id==='FX1'&&c.name==='T. WAH'?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?artPreviewHtml(id,c)+stompHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
@@ -1058,15 +1177,13 @@ function detailView(){
  ${fxModelSelectorHtml(id,c)}
  ${artFile&&(b.cat==='PRA'||isPedalArt)?'':artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
- if(id==='PDL'||id==='FV')wireWahArt(id);
+ if(document.querySelector('.expression-art[data-expression-id="'+id+'"],[data-pedal-motion="1"]'))wireWahArt(id);
  if(artFile&&(b.cat==='PRA'||isPedalArt))wireArtControls(id);
- document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.k;
-  const face=()=>el.querySelector('svg')||el;
-  const angle=e=>{const r=face().getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI};
-  const upd=v=>{ST.val[id+':'+k]=v;el.querySelector('span').textContent=v;el.querySelector('svg').outerHTML=knobSvg(v,el.dataset.fg,+el.dataset.sz,el.dataset.st);pushKnobT(id,k)};
-  el.addEventListener('pointerdown',e=>{e.preventDefault();act=true;lastAngle=angle(e);accum=0;startValue=val(id,k);el.setPointerCapture(e.pointerId)});
-  el.addEventListener('pointermove',e=>{if(!act)return;let now=angle(e),delta=now-lastAngle;if(delta>180)delta-=360;if(delta< -180)delta+=360;lastAngle=now;accum+=delta;const v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/270))));if(v!==val(id,k))upd(v)});
-  el.addEventListener('pointerup',()=>{if(act)pushKnob(id,k);act=false});el.addEventListener('pointercancel',()=>act=false)});
+ document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{
+  const k=el.dataset.k;
+  const upd=v=>{ST.val[id+':'+k]=v;el.querySelector('span').textContent=v;el.querySelector('svg').outerHTML=knobSvg(v,el.dataset.fg,+el.dataset.sz,el.dataset.st)};
+  wireRotary(el,()=>val(id,k),upd,()=>pushKnob(id,k));
+ });
  document.querySelectorAll('.fader').forEach(el=>{const k=el.dataset.k,ft=el.querySelector('.ft');
   const set=e=>{const r=ft.getBoundingClientRect(),v=Math.max(0,Math.min(100,Math.round(100*(r.bottom-e.clientY)/r.height)));ST.val[id+':'+k]=v;el.querySelector('i').style.bottom=v+'%';const out=el.querySelector('span');if(out)out.textContent=v;pushKnobT(id,k)};
   let act=false;ft.addEventListener('pointerdown',e=>{act=true;ft.setPointerCapture(e.pointerId);set(e)});ft.addEventListener('pointermove',e=>{if(act)set(e)});ft.addEventListener('pointerup',()=>{if(act)pushKnob(id,k);act=false})});
