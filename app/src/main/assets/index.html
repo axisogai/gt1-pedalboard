@@ -274,7 +274,8 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 
 /* BOSS AW-3 / T.WAH: renderer compacto independente; não compartilha a mecânica Wah/FV. */
 .twah-device{position:relative;width:min(100%,520px);aspect-ratio:800/1184;margin:12px auto 0;overflow:hidden;border-radius:14px;background:#090909;touch-action:pan-y}
-.twah-device>img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.twah-device .art-layer{pointer-events:none}
+.twah-device .art-knob-hit,.twah-device .art-foot-hit{pointer-events:auto}
 .twah-dial{position:absolute;left:var(--twah-x);top:var(--twah-y);width:11.5%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;border-radius:50%;padding:0;background:transparent;touch-action:none;z-index:3;cursor:grab}
 .twah-dial:before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 27%,rgba(78,81,82,.97) 0%,rgba(39,41,42,.98) 49%,rgba(18,19,20,.98) 78%);box-shadow:inset 0 1px 3px rgba(255,255,255,.18),inset 0 -2px 4px #080808,0 0 0 1px rgba(0,0,0,.75)}
 .twah-dial:after{content:"";position:absolute;left:48%;top:14%;width:4%;height:31%;border-radius:3px;background:#e3e2d9;box-shadow:0 0 2px #fff;transform-origin:50% 118%;transform:rotate(var(--twah-angle,-135deg))}
@@ -918,7 +919,10 @@ const PEDAL_LAYOUT={
  'Octave fuzz':{knobs:[[25.0,14.5,100],[75.0,14.5,100]],led:null,foot:[50,72]},
  'Dan Armstrong Orange Squeezer':{knobs:[],led:null,foot:[25,20]},
  // BOSS AC-3: REVERB/LEVEL, BODY, TOP e MODE; os três knobs contínuos associados são LEVEL, BASS e TREBLE. MODE é seletor discreto de TYPE.
- 'BOSS AC-3':{knobs:[[32.2,11.0,42],[44.0,11.0,42],[55.8,11.0,42],[68.0,11.0,42]],led:[50.0,7.0],foot:[50,85]}
+ 'BOSS AC-3':{knobs:[[32.2,11.0,42],[44.0,11.0,42],[55.8,11.0,42],[68.0,11.0,42]],led:[50.0,7.0],foot:[50,85]},
+ // AW-3: coordenadas individuais medidas na arte original (referência 800x1184, relativas aos limites alfa).
+ // MANUAL/FREQ, SENS e MODE são controles funcionais; DECAY permanece impresso e é marcado como indisponível.
+ 'BOSS AW-3':{knobs:[[39.26,17.38,57,39.26,17.38],[60.57,17.38,57,60.57,17.38],[81.54,17.38,57,81.54,17.38]],unmapped:[[17.95,17.38,57]],led:[49.83,6.40],foot:[50,77]}
 };
 function artKnownPositions(ref){return (PEDAL_LAYOUT[ref]||GENERIC_ART_LAYOUT[ref])?.knobs||[]}
 function artControlPositions(ref,n){
@@ -988,7 +992,7 @@ function renderPedalRotors(stage,img){
    pctx.putImageData(pd,0,0);patch=pc;ART_PATCH_COLOR_CACHE.set(patchKey,patch);
   }
   ctx.drawImage(patch,0,0,patch.width,patch.height,cx-rd,cy-rd,rd*2,rd*2);
-  const angle=(-135+270*val(stage.dataset.pedalId||'',el.dataset.artKnob)/100)*Math.PI/180;
+  const rotorValue=el.dataset.artValue===undefined?val(stage.dataset.pedalId||'',el.dataset.artKnob):Number(el.dataset.artValue);const angle=(-135+270*rotorValue/100)*Math.PI/180;
   ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*.94,0,Math.PI*2);ctx.clip();
   ctx.drawImage(img,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
  });
@@ -1028,7 +1032,10 @@ function layoutPedalArt(img){
  hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const diameter=Math.max(30,Math.min(66,p[2]*2*scale*(p[5]||1)));el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
  const ledEl=stage.querySelector('.art-led');if(cfg.led){place(ledEl,cfg.led);if(ledEl)ledEl.style.display='block'}else if(ledEl)ledEl.style.display='none';
  const foot=stage.querySelector('.art-foot-hit');
- if(foot&&(ref.startsWith('BOSS ')||ref.startsWith('GEN_BOSS_'))){
+ if(foot&&ref==='BOSS AW-3'){
+  // A superfície de acionamento do AW-3 é o retângulo preto com o logotipo BOSS.
+  foot.style.left='50%';foot.style.top='77%';foot.style.width='84%';foot.style.height='31%';foot.style.borderRadius='12px';
+ }else if(foot&&(ref.startsWith('BOSS ')||ref.startsWith('GEN_BOSS_'))){
   // Toda a área preta inferior do pedal BOSS funciona como acionamento.
   foot.style.left='50%';foot.style.top='77%';foot.style.width='88%';foot.style.height='42%';foot.style.borderRadius='14px';
  }else place(foot,cfg.foot||[50,84]);
@@ -1256,12 +1263,12 @@ function tWahArtHtml(id,c,knobs,on){
  if(ST.val[id+':Polarity']===undefined)ST.val[id+':Polarity']=0;
  if(ST.val[id+':PEAK']===undefined)ST.val[id+':PEAK']=50;
  const mode=twahModeIndex(id),modeNames=['UP','DOWN','SHARP'];
- const dial=(key,label,x)=>'<button class="twah-dial" type="button" data-twah-control="'+key+'" aria-label="Girar '+label+'" style="--twah-x:'+x+'%;--twah-y:21.2%;--twah-angle:'+(-135+270*val(id,key)/100)+'deg"></button>';
- const physical='<div class="twah-device" data-twah-id="'+id+'"><img loading="eager" src="'+artSource('boss aw3_nobg.png')+'" alt="BOSS AW-3 Dynamic Wah">'+
-  '<span class="twah-unavailable" aria-label="DECAY sem parâmetro equivalente na GT-1"><b>×</b></span>'+
-  dial('FREQ','MANUAL · FREQ',46.125)+dial('SENS','SENS',61.875)+
-  '<button class="twah-dial" type="button" data-twah-mode="1" aria-label="Selecionar modo UP, DOWN ou SHARP" style="--twah-x:77.625%;--twah-y:21.28%;--twah-angle:'+(-120+mode*120)+'deg"></button>'+
-  '<i class="twah-led '+(on?'is-on':'')+'"></i><button class="twah-foot" type="button" aria-label="Ligar ou desligar T.WAH"></button></div>'+
+ const physical='<div class="twah-device pedal-art" data-art-ref="BOSS AW-3" data-pedal-id="'+id+'"><img loading="eager" onload="layoutPedalArt(this)" src="'+artSource('boss aw3_nobg.png')+'" alt="BOSS AW-3 Dynamic Wah"><div class="art-layer"><canvas class="art-rotor"></canvas>'+
+  '<button class="art-knob-hit" type="button" data-art-knob="FREQ" aria-label="Girar MANUAL / FREQ"></button>'+
+  '<button class="art-knob-hit" type="button" data-art-knob="SENS" aria-label="Girar SENS"></button>'+
+  '<button class="art-knob-hit" type="button" data-art-knob="Mode" data-art-value="'+(mode*50)+'" aria-label="Girar MODE"></button>'+
+  '<i class="art-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>'+
+  '<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Ligar ou desligar na superfície preta BOSS"></button></div></div>'+
   '<div class="twah-physical-values"><span>MANUAL / FREQ: '+val(id,'FREQ')+'</span><span>SENS: '+val(id,'SENS')+'</span><span>MODE: '+modeNames[mode]+'</span><span>DECAY: SEM EQUIVALENTE</span></div>';
  const modeButtons='<div class="geq-title">MODE · MAPEAMENTO GT-1</div><div class="twah-mode-strip">'+modeNames.map((name,i)=>'<button class="chip '+(i===mode?'on':'')+'" type="button" data-twah-mode-choice="'+i+'">'+name+'</button>').join('')+'</div>';
  const extras=['PEAK','LEVEL'].map(k=>knobHtml(id,k,'#f5ead7',48,'b')).join('');
@@ -1269,26 +1276,22 @@ function tWahArtHtml(id,c,knobs,on){
  return physical+panel;
 }
 function wireTWahControls(id){
- const stage=document.querySelector('.twah-device[data-twah-id="'+id+'"]');if(!stage)return;
- stage.querySelectorAll('[data-twah-control]').forEach(el=>{
-  let active=false,last=0,accum=0,start=50;const key=el.dataset.twahControl;
+ const stage=document.querySelector('.twah-device[data-pedal-id="'+id+'"]');if(!stage)return;
+ stage.querySelectorAll('.art-knob-hit').forEach(el=>{
+  let active=false,last=0,accum=0,startValue=50;const key=el.dataset.artKnob;
   const angle=e=>{const r=el.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI};
-  const update=v=>{v=Math.max(0,Math.min(100,Math.round(v)));ST.val[id+':'+key]=v;el.style.setProperty('--twah-angle',(-135+270*v/100)+'deg');const label=stage.querySelector('.twah-physical-values span:nth-child('+(key==='FREQ'?1:2)+')');if(label)label.textContent=(key==='FREQ'?'MANUAL / FREQ: ':'SENS: ')+v;pushKnobT(id,key)};
-  el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();active=true;last=angle(e);accum=0;start=val(id,key);el.setPointerCapture(e.pointerId)});
-  el.addEventListener('pointermove',e=>{if(!active)return;let now=angle(e),delta=now-last;if(delta>180)delta-=360;if(delta< -180)delta+=360;last=now;accum+=delta;const next=Math.max(0,Math.min(100,Math.round(start+accum*100/270)));if(next!==val(id,key))update(next)});
+  const update=v=>{
+   v=Math.max(0,Math.min(100,Math.round(v)));ST.val[id+':'+key]=v;
+   if(key==='Mode'){el.dataset.artValue=String(v);const index=Math.round(v/50);const names=['UP','DOWN','SHARP'];const modeValue=stage.parentElement.querySelector('.twah-physical-values span:nth-child(3)');if(modeValue)modeValue.textContent='MODE: '+names[index];stage.parentElement.querySelectorAll('[data-twah-mode-choice]').forEach(b=>b.classList.toggle('on',Number(b.dataset.twahModeChoice)===index))}
+   else {const label=stage.parentElement.querySelector('.twah-physical-values span:nth-child('+(key==='FREQ'?1:2)+')');if(label)label.textContent=(key==='FREQ'?'MANUAL / FREQ: ':'SENS: ')+v}
+   stage.dataset.pedalId=id;renderPedalRotors(stage,stage.querySelector('img'));pushKnobT(id,key);
+  };
+  el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();active=true;last=angle(e);accum=0;startValue=key==='Mode'?Math.round(twahModeIndex(id)*50):val(id,key);el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{if(!active)return;let now=angle(e),delta=now-last;if(delta>180)delta-=360;if(delta< -180)delta+=360;last=now;accum+=delta;let next=Math.max(0,Math.min(100,Math.round((startValue+accum*100/270)/50)*50));if(key!=='Mode')next=Math.max(0,Math.min(100,Math.round(startValue+accum*100/270)));if(next!==startValue)update(next)});
   el.addEventListener('pointerup',e=>{e.stopPropagation();if(active)pushKnob(id,key);active=false});el.addEventListener('pointercancel',()=>active=false);
  });
- const modeDial=stage.querySelector('[data-twah-mode]');if(modeDial){
-  let active=false,last=0,accum=0,start=0,target=0;
-  const angle=e=>{const r=modeDial.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI};
-  const preview=i=>{const names=['UP','DOWN','SHARP'];modeDial.style.setProperty('--twah-angle',(-120+i*120)+'deg');const modeValue=stage.querySelector('.twah-physical-values span:nth-child(3)');if(modeValue)modeValue.textContent='MODE: '+names[i];stage.querySelectorAll('[data-twah-mode-choice]').forEach(b=>b.classList.toggle('on',Number(b.dataset.twahModeChoice)===i))};
-  modeDial.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();active=true;last=angle(e);accum=0;start=twahModeIndex(id);target=start;modeDial.setPointerCapture(e.pointerId)});
-  modeDial.addEventListener('pointermove',e=>{if(!active)return;let now=angle(e),delta=now-last;if(delta>180)delta-=360;if(delta< -180)delta+=360;last=now;accum+=delta;target=((start+Math.round(accum/100))%3+3)%3;preview(target)});
-  modeDial.addEventListener('pointerup',()=>{if(active&&target!==twahModeIndex(id))setTWahMode(id,target);active=false});modeDial.addEventListener('pointercancel',()=>{active=false;preview(twahModeIndex(id))});
- }
- stage.querySelector('[data-twah-mode]')?.addEventListener('click',e=>e.stopPropagation());
- document.querySelectorAll('.twah-panel [data-twah-mode-choice]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setTWahMode(id,Number(el.dataset.twahModeChoice))}));
- stage.querySelector('.twah-foot')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
+ stage.querySelectorAll('[data-twah-mode-choice]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const index=Number(el.dataset.twahModeChoice);setTWahMode(id,index)}));
+ const foot=stage.querySelector('[data-art-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
 function artPreviewHtml(id,c){
  const ref=c.ref||'';
