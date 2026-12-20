@@ -169,16 +169,15 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .ge7-led.is-on{background:rgba(255,45,35,.08);box-shadow:0 0 5px 2px rgba(255,45,35,.85),0 0 12px 4px rgba(255,45,35,.45)}
 .ge7-foot-hit{position:absolute;left:50%;top:78%;width:82%;height:26%;transform:translate(-50%,-50%);z-index:4;border:0;border-radius:12px;background:transparent;cursor:pointer;touch-action:manipulation}
 .ge7-foot-hit:focus-visible{outline:2px solid #ff9d35;outline-offset:2px}
-/* BOSS EQ-200: arte integral horizontal com nove parâmetros do GT-1 sobre trilhas individuais. */
-.eq200-art{position:relative;width:min(100%,640px);aspect-ratio:813/1143;margin:10px auto 12px;overflow:hidden;border:1px solid #30363d;border-radius:16px;background:#090b0d;box-shadow:0 12px 26px rgba(0,0,0,.38);line-height:0;touch-action:pan-y}
-.eq200-art>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
-.eq200-slider{position:absolute;top:18.3%;height:22.3%;width:3.8%;transform:translateX(-50%);z-index:2;touch-action:none;cursor:ns-resize;outline:none}
-.eq200-slider:before{content:"";position:absolute;left:50%;top:50%;width:94%;height:17%;transform:translate(-50%,-50%);border-radius:2px;background:#080a0c;box-shadow:0 0 1px rgba(0,0,0,.9);pointer-events:none}
-.eq200-slider .eq200-thumb{position:absolute;left:50%;top:var(--eq200-position,50%);width:94%;height:17%;transform:translate(-50%,-50%);border-radius:3px;background:linear-gradient(90deg,#aeb2b5 0%,#f4f5f2 22%,#fff 48%,#e4e6e3 78%,#92989c 100%);box-shadow:0 1px 2px rgba(0,0,0,.75),inset 0 0 1px rgba(255,255,255,.95),inset 0 -2px 2px rgba(65,70,74,.35);pointer-events:none}
+/* BOSS EQ-200: fotografia integral recortada apenas nas margens externas; proporção real do corpo preservada. */
+.eq200-art{position:relative;width:min(100%,520px);aspect-ratio:583/795;margin:10px auto 12px;overflow:hidden;border:1px solid #30363d;border-radius:16px;background:#151719;box-shadow:0 12px 26px rgba(0,0,0,.38);line-height:0;touch-action:pan-y}
+.eq200-art>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center center;pointer-events:none;user-select:none}
+.eq200-slider{position:absolute;top:13.1%;height:23.4%;width:5.2%;transform:translateX(-50%);z-index:2;touch-action:none;cursor:ns-resize;outline:none}
+.eq200-slider .eq200-thumb{position:absolute;left:50%;top:var(--eq200-position,50%);width:82%;height:16%;transform:translate(-50%,-50%);border:1px solid rgba(35,39,43,.9);border-radius:3px;background:linear-gradient(90deg,#858b90 0%,#c5c9cc 18%,#f4f5f4 48%,#d4d8da 78%,#7d858a 100%);box-shadow:0 1px 2px rgba(0,0,0,.85),inset 0 1px 1px rgba(255,255,255,.9),inset 0 -2px 2px rgba(55,60,65,.45);pointer-events:none}
 .eq200-slider:focus-visible .eq200-thumb{outline:2px solid #ff9d35;outline-offset:2px}
-.eq200-led{position:absolute;left:42%;top:80.5%;width:15.2%;height:1.8%;z-index:3;pointer-events:none;border-radius:2px;background:rgba(32,0,5,.88);mix-blend-mode:multiply}
+.eq200-led{position:absolute;left:18.9%;top:79.1%;width:17.6%;height:1.8%;z-index:3;pointer-events:none;border-radius:2px;background:rgba(32,0,5,.88);mix-blend-mode:multiply}
 .eq200-led.is-on{background:linear-gradient(180deg,#ff7184 0%,#ff1744 45%,#c9002b 100%);mix-blend-mode:screen;box-shadow:0 0 6px 2px rgba(255,35,55,.9),0 0 14px 4px rgba(255,35,55,.5)}
-.eq200-foot-hit{position:absolute;left:34.7%;top:89.4%;width:16%;height:18%;transform:translate(-50%,-50%);z-index:4;border:0;border-radius:50%;background:transparent;cursor:pointer;touch-action:manipulation}
+.eq200-foot-hit{position:absolute;left:18.9%;top:88.7%;width:14%;height:12%;transform:translate(-50%,-50%);z-index:4;border:0;border-radius:50%;background:transparent;cursor:pointer;touch-action:manipulation}
 .eq200-foot-hit:focus-visible{outline:2px solid #ff9d35;outline-offset:2px}
 .eq200-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 auto 12px;max-width:640px;padding:10px;border:1px solid #41474f;border-radius:12px;background:linear-gradient(180deg,#292f36,#111519)}
 .eq200-param{min-width:0;padding:6px 4px;border-radius:7px;background:rgba(255,255,255,.045);text-align:center}
@@ -1055,10 +1054,10 @@ function wireGraphicEqControls(id){
  const foot=stage.querySelector('[data-ge7-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
 function parametricEqHtml(id,knobs,on){
- const xs=[28.9,33.2,37.3,41.5,45.6,49.7,53.9,58.1,70.5];
+ const xs=[9.1,16.7,24.2,31.8,39.4,47,54.5,62.1,84.8];
  const sliders=knobs.map((k,i)=>'<div class="eq200-slider" data-eq200-knob="'+esc(k)+'" role="slider" tabindex="0" aria-label="'+esc(k)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+val(id,k)+'" style="left:'+xs[i]+'%;--eq200-position:'+(5+(100-val(id,k))*.90)+'%"><span class="eq200-thumb"></span></div>').join('');
  const legend=knobs.map(k=>'<div class="eq200-param"><b>'+esc(k)+'</b><span data-eq200-value="'+esc(k)+'">'+val(id,k)+'</span></div>').join('');
- return '<div class="eq200-art" data-eq200-art><img src="'+artSource('BOSS EQ-200 Equalizer.png')+'" alt="BOSS EQ-200 com nove controles paramétricos interativos"><div class="eq200-controls">'+sliders+'</div><i class="eq200-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i><button class="eq200-foot-hit" type="button" data-eq200-foot aria-label="Acionar footswitch ON/OFF do EQ-200"></button></div><div class="eq200-legend" aria-label="Identificação dos parâmetros do PARA.EQ">'+legend+'</div>';
+ return '<div class="eq200-art" data-eq200-art><img src="'+artSource('boss eq200.png')+'" alt="BOSS EQ-200 com nove controles paramétricos interativos"><div class="eq200-controls">'+sliders+'</div><i class="eq200-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i><button class="eq200-foot-hit" type="button" data-eq200-foot aria-label="Acionar footswitch ON/OFF do EQ-200"></button></div><div class="eq200-legend" aria-label="Identificação dos parâmetros do PARA.EQ">'+legend+'</div>';
 }
 function wireParametricEqControls(id){
  const stage=document.querySelector('[data-eq200-art]');if(!stage)return;

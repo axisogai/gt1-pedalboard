@@ -52,8 +52,8 @@ assert.ok(html.includes("class=\"ge7-led '+(on?'is-on':'')+'\""),
 
 assert.match(html, /function parametricEqHtml\(id,knobs,on\)/,
   'PARA.EQ must render its dedicated EQ-200 artwork control surface');
-assert.match(html, /artSource\('BOSS EQ-200 Equalizer\.png'\)/,
-  'PARA.EQ must use the existing original BOSS EQ-200 artwork');
+assert.match(html, /artSource\('boss eq200\.png'\)/,
+  'PARA.EQ must use the user's updated EQ-200 artwork without printed slider caps');
 assert.match(html, /const xs=\[28\.9,33\.2,37\.3,41\.5,45\.6,49\.7,53\.9,58\.1,70\.5\]/,
   'PARA.EQ nine controls must align to eight individual EQ-200 tracks and the LEVEL track');
 assert.match(html, /data-eq200-knob=/,
@@ -66,14 +66,16 @@ assert.match(html, /wireParametricEqControls\(id\)/,
   'PARA.EQ artwork controls must be wired in the effect detail view');
 assert.match(html, /data-eq200-foot/,
   'EQ-200 ON/OFF footswitch must remain interactive');
-assert.match(html, /\.eq200-art\{position:relative;width:min\(100%,640px\);aspect-ratio:813\/1143/,
-  'EQ-200 must render larger while preserving the supplied portrait artwork proportions');
-assert.match(html, /\.eq200-slider:before\{[^}]*width:94%;height:17%/,
-  'EQ-200 original centered slider caps must be fully masked along each rail');
-assert.match(html, /\.eq200-slider \.eq200-thumb\{[^}]*width:94%;height:17%/,
-  'EQ-200 moving slider caps must match the masked original caps and move across the rail');
-assert.match(html, /\.eq200-led\{position:absolute;left:42%;top:80\.5%;width:15\.2%;height:1\.8%/,
-  'EQ-200 ON/OFF indicator must overlay the complete red strip above the ON/OFF footswitch');
+assert.match(html, /\.eq200-art\{position:relative;width:min\(100%,520px\);aspect-ratio:583\/795/,
+  'EQ-200 must occupy the same pedal width while preserving the actual body proportions');
+assert.match(html, /\.eq200-art>img\{[^}]*object-fit:cover;object-position:center center/,
+  'EQ-200 source margins must be cropped without stretching the pedal');
+assert.match(html, /\.eq200-slider\{position:absolute;top:13\.1%;height:23\.4%;width:5\.2%/,
+  'EQ-200 interactive faders must align to the tracks in the cursor-free image');
+assert.match(html, /\.eq200-slider \.eq200-thumb\{[^}]*height:16%/,
+  'EQ-200 must render one movable physical-style slider cap per mapped parameter');
+assert.match(html, /\.eq200-led\{position:absolute;left:18\.9%;top:79\.1%;width:17\.6%;height:1\.8%/,
+  'EQ-200 ON/OFF indicator must align with the red strip above the left footswitch');
 assert.match(html, /\.eq200-led\.is-on\{background:linear-gradient/,
   'EQ-200 red ON/OFF strip must visibly distinguish the enabled state');
 assert.match(html, /c\.name==='PARA\.EQ'\?parametricEqHtml\(id,knobs,on\)/,
