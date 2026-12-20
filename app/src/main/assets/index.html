@@ -169,6 +169,22 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .ge7-led.is-on{background:rgba(255,45,35,.08);box-shadow:0 0 5px 2px rgba(255,45,35,.85),0 0 12px 4px rgba(255,45,35,.45)}
 .ge7-foot-hit{position:absolute;left:50%;top:78%;width:82%;height:26%;transform:translate(-50%,-50%);z-index:4;border:0;border-radius:12px;background:transparent;cursor:pointer;touch-action:manipulation}
 .ge7-foot-hit:focus-visible{outline:2px solid #ff9d35;outline-offset:2px}
+/* BOSS EQ-200: arte integral horizontal com nove parâmetros do GT-1 sobre trilhas individuais. */
+.eq200-art{position:relative;width:min(100%,520px);aspect-ratio:1143/813;margin:10px auto 12px;overflow:hidden;border:1px solid #30363d;border-radius:16px;background:#090b0d;box-shadow:0 12px 26px rgba(0,0,0,.38);line-height:0;touch-action:pan-y}
+.eq200-art>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
+.eq200-slider{position:absolute;top:18.3%;height:22.3%;width:3.8%;transform:translateX(-50%);z-index:2;touch-action:none;cursor:ns-resize;outline:none}
+.eq200-slider:before{content:"";position:absolute;left:50%;top:50%;width:12%;height:20%;transform:translate(-50%,-50%);border-radius:2px;background:#080a0c;pointer-events:none}
+.eq200-slider .eq200-thumb{position:absolute;left:50%;top:var(--eq200-position,50%);width:88%;height:24%;transform:translate(-50%,-50%);border-radius:3px;background:linear-gradient(90deg,#aeb2b5 0%,#f4f5f2 22%,#fff 48%,#e4e6e3 78%,#92989c 100%);box-shadow:0 1px 2px rgba(0,0,0,.75),inset 0 0 1px rgba(255,255,255,.95),inset 0 -2px 2px rgba(65,70,74,.35);pointer-events:none}
+.eq200-slider:focus-visible .eq200-thumb{outline:2px solid #ff9d35;outline-offset:2px}
+.eq200-led{position:absolute;left:39.5%;top:80.1%;width:9.8%;height:1.8%;z-index:3;pointer-events:none;border-radius:3px}
+.eq200-led.is-on{box-shadow:0 0 6px 2px rgba(255,35,55,.9),0 0 14px 4px rgba(255,35,55,.5)}
+.eq200-foot-hit{position:absolute;left:34.7%;top:89.4%;width:16%;height:18%;transform:translate(-50%,-50%);z-index:4;border:0;border-radius:50%;background:transparent;cursor:pointer;touch-action:manipulation}
+.eq200-foot-hit:focus-visible{outline:2px solid #ff9d35;outline-offset:2px}
+.eq200-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 auto 12px;max-width:520px;padding:10px;border:1px solid #41474f;border-radius:12px;background:linear-gradient(180deg,#292f36,#111519)}
+.eq200-param{min-width:0;padding:6px 4px;border-radius:7px;background:rgba(255,255,255,.045);text-align:center}
+.eq200-param b{display:block;color:#e5e9ee;font:600 10px 'Barlow Condensed','Outfit',sans-serif;letter-spacing:.035em;white-space:nowrap}
+.eq200-param span{display:block;margin-top:3px;color:#aeb8c2;font:10px ui-monospace,monospace}
+
 
 .art-preview{margin-top:12px;padding:10px;border:1px solid #30363d;border-radius:16px;background:linear-gradient(180deg,#1d2024,#111316);overflow:hidden}.art-preview img{display:block;width:100%;max-height:230px;object-fit:contain;margin:8px auto 2px;pointer-events:none}.art-preview small{display:block;text-align:center;color:var(--mut);font-size:10px;margin-top:4px;letter-spacing:.04em}
 /* Controles diretamente sobre a arte vetorial do equipamento */
@@ -1039,8 +1055,32 @@ function wireGraphicEqControls(id){
  const foot=stage.querySelector('[data-ge7-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
 function parametricEqHtml(id,knobs,on){
- const sliders=knobs.map(k=>'<div class="fader geq-band paraeq-band" data-k="'+esc(k)+'"><div class="ft"><i style="bottom:'+val(id,k)+'%"></i></div><b>'+esc(k)+'</b><span>'+val(id,k)+'</span></div>').join('');
- return eqReferenceArtHtml('BOSS EQ-20 Graphic Equalizer.png','BOSS EQ-20 · referência visual')+'<div class="graphic-eq equipment-control-panel parametric-eq"><div class="geq-title">PARAMETRIC EQ · FX1</div><div class="faders geq-faders parametric-faders">'+sliders+'</div><div class="geq-status"><span class="lamp"><i class="jewel" style="background:'+(on?'radial-gradient(circle at 35% 30%,#ffd0c0,#ff3b2f 45%,#7a0a05)':'radial-gradient(circle at 35% 30%,#8a6a64,#4a2a26 60%,#1c0c0a)')+'"></i> '+(on?'ON':'OFF')+'</span></div></div>';
+ const xs=[28.9,33.2,37.3,41.5,45.6,49.7,53.9,58.1,70.5];
+ const sliders=knobs.map((k,i)=>'<div class="eq200-slider" data-eq200-knob="'+esc(k)+'" role="slider" tabindex="0" aria-label="'+esc(k)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+val(id,k)+'" style="left:'+xs[i]+'%;--eq200-position:'+(5+(100-val(id,k))*.90)+'%"><span class="eq200-thumb"></span></div>').join('');
+ const legend=knobs.map(k=>'<div class="eq200-param"><b>'+esc(k)+'</b><span data-eq200-value="'+esc(k)+'">'+val(id,k)+'</span></div>').join('');
+ return '<div class="eq200-art" data-eq200-art><img src="'+artSource('BOSS EQ-200 Equalizer.png')+'" alt="BOSS EQ-200 com nove controles paramétricos interativos"><div class="eq200-controls">'+sliders+'</div><i class="eq200-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i><button class="eq200-foot-hit" type="button" data-eq200-foot aria-label="Acionar footswitch ON/OFF do EQ-200"></button></div><div class="eq200-legend" aria-label="Identificação dos parâmetros do PARA.EQ">'+legend+'</div>';
+}
+function wireParametricEqControls(id){
+ const stage=document.querySelector('[data-eq200-art]');if(!stage)return;
+ stage.querySelectorAll('[data-eq200-knob]').forEach(el=>{
+  const k=el.dataset.eq200Knob;let active=false;
+  const set=e=>{
+   const r=el.getBoundingClientRect(),v=Math.max(0,Math.min(100,Math.round(100*(r.bottom-e.clientY)/r.height)));
+   ST.val[id+':'+k]=v;el.style.setProperty('--eq200-position',(5+(100-v)*.90)+'%');el.setAttribute('aria-valuenow',v);
+   const label=document.querySelector('[data-eq200-value="'+CSS.escape(k)+'"]');if(label)label.textContent=v;pushKnobT(id,k);
+  };
+  el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();active=true;if(el.setPointerCapture)el.setPointerCapture(e.pointerId);set(e)});
+  el.addEventListener('pointermove',e=>{if(active)set(e)});
+  el.addEventListener('pointerup',e=>{if(!active)return;e.preventDefault();e.stopPropagation();pushKnob(id,k);active=false});
+  el.addEventListener('pointercancel',()=>{active=false});
+  el.addEventListener('keydown',e=>{
+   if(!['ArrowUp','ArrowRight','ArrowDown','ArrowLeft','Home','End'].includes(e.key))return;
+   e.preventDefault();const current=val(id,k),next=e.key==='Home'?0:e.key==='End'?100:Math.max(0,Math.min(100,current+(['ArrowUp','ArrowRight'].includes(e.key)?1:-1)));
+   ST.val[id+':'+k]=next;el.style.setProperty('--eq200-position',(5+(100-next)*.90)+'%');el.setAttribute('aria-valuenow',next);
+   const label=document.querySelector('[data-eq200-value="'+CSS.escape(k)+'"]');if(label)label.textContent=next;pushKnobT(id,k);if(e.key==='Home'||e.key==='End')pushKnob(id,k);
+  });
+ });
+ const foot=stage.querySelector('[data-eq200-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
 function ampArtHtml(id,c,knobs,on,file){
  const L=AMP[c.look]||AMP.black;
@@ -1217,6 +1257,7 @@ function detailView(){
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
  if(document.querySelector('.expression-art[data-expression-id="'+id+'"],[data-pedal-motion="1"]'))wireWahArt(id);
  if(id==='FX1'&&c.name==='GRAPHIC EQ')wireGraphicEqControls(id);
+ if(id==='FX1'&&c.name==='PARA.EQ')wireParametricEqControls(id);
  if(artFile&&(b.cat==='PRA'||isPedalArt))wireArtControls(id);
  document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.k;
   const face=()=>el.querySelector('svg')||el;
