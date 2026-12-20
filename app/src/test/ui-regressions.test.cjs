@@ -81,6 +81,18 @@ assert.match(html, /\.eq200-led\.is-on\{background:linear-gradient/,
   'EQ-200 red ON/OFF strip must visibly distinguish the enabled state');
 assert.match(html, /c\.name==='PARA\.EQ'\?parametricEqHtml\(id,knobs,on\)/,
   'PARA.EQ must render its dedicated control surface, not the generic stomp panel');
+assert.match(html, /'TONE MODIFY':\['FAT','PRESENCE','MILD','TIGHT','ENHANCE','RESO 1','RESO 2','RESO 3'\]/,
+  'TONE MODIFY must expose all eight GT-1 tone-shaping modes');
+assert.match(html, /fam==='Compressor'\|\|fam==='Limiter'\|\|fam==='ToneModify'/,
+  'TONE MODIFY mode selector must map to its own GT-1 Type parameter');
+assert.match(html, /function toneModifyHtml\(id,c,knobs,on\)/,
+  'TONE MODIFY must render its dedicated reference-plus-controls panel');
+assert.match(html, /return artPreviewHtml\(id,c\)\+panel/,
+  'TONE MODIFY must retain the approved BOSS GT-100 reference and place functional controls beneath it');
+assert.match(html, /'LOW','HIGH','RESONANCE','LEVEL'/,
+  'TONE MODIFY must preserve its four mapped tone controls');
+assert.match(html, /toneModify\?toneModifyHtml\(id,c,knobs,on\)/,
+  'TONE MODIFY must not fall back to the generic stomp panel');
 
 assert.ok(html.includes('function ampHtml(') && html.includes("const panel='<div class=\"amp-controls-only equipment-control-panel\""),
   'all CSS-rendered amplifier models must render a separate lower control panel');
