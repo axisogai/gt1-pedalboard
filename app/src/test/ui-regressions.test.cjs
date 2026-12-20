@@ -27,10 +27,10 @@ assert.match(html, /artSource\('boss eq7\.png'\)/,
   'GE-7 must use the updated full-pedal artwork supplied by the user');
 assert.match(html, /\.ge7-art\{position:relative;width:min\(100%,330px\);aspect-ratio:757\/1337/,
   'GE-7 must display the updated artwork at its native portrait proportions without the old crop');
-assert.match(html, /\.ge7-slider:before\{[^}]*width:18%;height:23%/,
-  'GE-7 static source markers must be masked with a footprint matching the original slider cap');
-assert.match(html, /\.ge7-slider \.ge7-thumb\{[^}]*width:14%;height:19%[^}]*linear-gradient\(90deg,#34383b 0%,#858b90 24%,#c0c4c7 48%,#858b90 76%,#34383b 100%\)/,
-  'GE-7 moving slider caps must reproduce the narrow metallic vertical slider from the original pedal artwork');
+assert.match(html, /\.ge7-slider:before\{[^}]*width:112%;height:29%/,
+  'GE-7 static source markers must be masked beneath the larger original plastic slider plug');
+assert.match(html, /\.ge7-slider \.ge7-thumb\{[^}]*width:112%;height:27%[^}]*linear-gradient\(90deg,#d5cfbd 0%,#f5f0df 18%,#fffdf2 42%,#f7f2e3 72%,#d2cbb9 100%\)/,
+  'GE-7 moving slider caps must reproduce the original ivory-white plastic plug');
 assert.match(html, /top:var\(--ge7-position,50%\)/,
   'GE-7 slider caps must use a valid percentage position');
 assert.match(html, /setProperty\('--ge7-position',\(4\.5\+\(100-v\)\*\.91\)\+'%'\)/,
