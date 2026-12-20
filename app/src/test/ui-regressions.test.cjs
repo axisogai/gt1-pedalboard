@@ -148,3 +148,5 @@ assert.match(html, /'AC.PROC'\?acProcessorHtml\(id,c,knobs,on\)/,
   'AC.PROC must not fall back to the generic stomp panel');
 assert.match(html, /BODY do AC-3 foi associado a BASS como aproximação/,
   'AC.PROC must disclose that BODY-to-BASS is an approximate functional mapping');
+assert.match(html, /ST\.val\[id\+'\\:Type'\].*pushKnob\(id,'Type'\)/,
+  'AC.PROC selector must write the exact case-sensitive GT-1 Type parameter key');
