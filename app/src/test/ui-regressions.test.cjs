@@ -21,18 +21,24 @@ assert.match(html, /function graphicEqHtml\(id,knobs,on\)/,
   'GRAPHIC EQ must render its original GE-7 artwork');
 assert.match(html, /data-ge7-knob=/,
   'GE-7 artwork must contain individually mapped interactive slider overlays');
-assert.match(html, /const xs=\[17\.9,27\.2,36\.3,45\.3,54\.4,63\.5,72\.6,84\.4\]/,
-  'GE-7 sliders must retain individually calibrated positions over all eight physical tracks after artwork crop');
-assert.match(html, /\.ge7-art\{position:relative;width:min\(100%,330px\);aspect-ratio:\.56/,
-  'GE-7 visible pedal body must match the size and portrait proportions of other Boss pedals');
+assert.match(html, /const xs=\[18\.5,27\.5,36\.6,45\.6,54\.8,63\.8,73,85\]/,
+  'GE-7 sliders must align individually with all eight tracks in the updated artwork');
+assert.match(html, /artSource\('boss eq7\.png'\)/,
+  'GE-7 must use the updated full-pedal artwork supplied by the user');
+assert.match(html, /\.ge7-art\{position:relative;width:min\(100%,330px\);aspect-ratio:757\/1337/,
+  'GE-7 must display the updated artwork at its native portrait proportions without the old crop');
+assert.match(html, /\.ge7-slider:before\{[^}]*width:25%;height:27%/,
+  'GE-7 static center markers in the source artwork must be masked beneath the moving slider thumb');
 assert.match(html, /top:var\(--ge7-position,50%\)/,
-  'GE-7 slider caps must use a valid percentage position instead of unsupported CSS multiplication');
-assert.match(html, /setProperty\('--ge7-position',\(8\.5\+\(100-v\)\*\.83\)\+'%'\)/,
+  'GE-7 slider caps must use a valid percentage position');
+assert.match(html, /setProperty\('--ge7-position',\(4\.5\+\(100-v\)\*\.91\)\+'%'\)/,
   'GE-7 pointer movement must update each slider cap across its full calibrated travel');
-assert.match(html, /setProperty\('--ge7-position',\(8\.5\+\(100-next\)\*\.83\)\+'%'\)/,
+assert.match(html, /setProperty\('--ge7-position',\(4\.5\+\(100-next\)\*\.91\)\+'%'\)/,
   'GE-7 keyboard movement must update each slider cap across its full calibrated travel');
-assert.match(html, /\.ge7-foot-hit\{position:absolute;left:47\.7%;top:96\.3%;width:28%;height:6\.5%/,
-  'GE-7 footswitch hit area must cover the actual bottom-center switch, not the screw');
+assert.match(html, /\.ge7-led\{position:absolute;left:79\.05%;top:5\.95%/,
+  'GE-7 LED glow overlay must align with the red LED in the updated artwork');
+assert.match(html, /\.ge7-foot-hit\{position:absolute;left:50%;top:97\.4%;width:24%;height:4\.5%/,
+  'GE-7 footswitch hit area must cover the bottom-center switch in the updated artwork');
 assert.match(html, /function wireGraphicEqControls\(id\)/,
   'GE-7 artwork sliders must have dedicated pointer and keyboard interaction');
 assert.match(html, /wireGraphicEqControls\(id\)/,
