@@ -159,15 +159,15 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .stomp.round{padding-top:34px}.stomp.round .ttl{justify-content:center;gap:12px}
 .eq-reference-art{margin:10px auto 14px;padding:8px;border:1px solid #30363d;border-radius:14px;background:linear-gradient(180deg,#202328,#101215);max-width:620px;overflow:hidden}.eq-reference-art img{display:block;width:100%;height:auto;max-height:270px;object-fit:contain;pointer-events:none}.eq-reference-art small{display:block;margin-top:5px;text-align:center;color:var(--mut);font-size:10px;letter-spacing:.06em}.eq-reference-secondary{display:flex;justify-content:center;gap:8px;margin-top:8px}.eq-reference-secondary img{width:46%;max-height:120px;object-fit:contain;opacity:.82}
 /* BOSS GE-7: controles calibrados sobre os oito trilhos da arte original. */
-.ge7-art{position:relative;width:100%;max-width:520px;margin:10px auto 14px;overflow:hidden;border:1px solid #30363d;border-radius:14px;background:#090b0d;box-shadow:0 12px 26px rgba(0,0,0,.38);line-height:0;touch-action:pan-y}
-.ge7-art>img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}
-.ge7-slider{position:absolute;top:14.4%;height:17.2%;width:4.2%;transform:translateX(-50%);z-index:2;touch-action:none;cursor:ns-resize;outline:none}
-.ge7-slider:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:25%;transform:translateX(-50%);border-radius:3px;background:rgba(8,10,12,.28);pointer-events:none}
-.ge7-slider .ge7-thumb{position:absolute;left:50%;bottom:calc(var(--ge7-value,50)*1%);width:76%;height:22%;min-height:12px;transform:translate(-50%,50%);border-radius:5px;background:linear-gradient(180deg,#fff9e7 0%,#e8dfc9 48%,#b9b09d 100%);border:1px solid rgba(40,37,29,.72);box-shadow:0 1px 2px rgba(0,0,0,.7),inset 0 1px 1px #fff;pointer-events:none}
+.ge7-art{position:relative;width:min(100%,330px);aspect-ratio:.56;margin:10px auto 14px;overflow:hidden;border:1px solid #30363d;border-radius:18px;background:#090b0d;box-shadow:0 12px 26px rgba(0,0,0,.38);line-height:0;touch-action:pan-y}
+.ge7-art>img{position:absolute;display:block;width:261.6%;max-width:none;height:auto;left:-81.8%;top:-7.8%;pointer-events:none;user-select:none}
+.ge7-slider{position:absolute;top:7.8%;height:19.7%;width:7.1%;transform:translateX(-50%);z-index:2;touch-action:none;cursor:ns-resize;outline:none}
+.ge7-slider:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:66%;transform:translateX(-50%);border-radius:4px;background:linear-gradient(90deg,#15191d,#20252a 50%,#15191d);box-shadow:0 0 0 1px rgba(5,7,9,.5);pointer-events:none}
+.ge7-slider .ge7-thumb{position:absolute;left:50%;top:calc((100 - var(--ge7-value,50))*1%);width:88%;height:17%;min-height:13px;transform:translate(-50%,-50%);border-radius:6px;background:linear-gradient(180deg,#fff9e7 0%,#e8dfc9 48%,#b9b09d 100%);border:1px solid rgba(40,37,29,.72);box-shadow:0 1px 2px rgba(0,0,0,.7),inset 0 1px 1px #fff;pointer-events:none}
 .ge7-slider:focus-visible .ge7-thumb{outline:2px solid #ff9d35;outline-offset:2px}
-.ge7-led{position:absolute;left:60.5%;top:13.1%;width:2.5%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);z-index:3;background:radial-gradient(circle at 35% 30%,#755b55,#321b18 65%,#160b09);box-shadow:inset 0 0 2px #080808}
+.ge7-led{position:absolute;left:78.1%;top:6.4%;width:3.2%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);z-index:3;background:radial-gradient(circle at 35% 30%,#755b55,#321b18 65%,#160b09);box-shadow:inset 0 0 2px #080808;pointer-events:none}
 .ge7-led.is-on{background:radial-gradient(circle at 35% 30%,#ffe0d4,#ff493b 45%,#9b1009 78%);box-shadow:0 0 5px #ff382c,0 0 11px rgba(255,59,47,.8),inset 0 0 2px #fff}
-.ge7-foot-hit{position:absolute;left:50%;top:90.5%;width:17%;height:6%;transform:translate(-50%,-50%);z-index:3;border:0;border-radius:8px;background:transparent;cursor:pointer;touch-action:manipulation}
+.ge7-foot-hit{position:absolute;left:47.7%;top:96.3%;width:28%;height:6.5%;transform:translate(-50%,-50%);z-index:4;border:0;border-radius:10px;background:transparent;cursor:pointer;touch-action:manipulation}
 .ge7-foot-hit:focus-visible{outline:2px solid #ff9d35;outline-offset:2px}
 
 .art-preview{margin-top:12px;padding:10px;border:1px solid #30363d;border-radius:16px;background:linear-gradient(180deg,#1d2024,#111316);overflow:hidden}.art-preview img{display:block;width:100%;max-height:230px;object-fit:contain;margin:8px auto 2px;pointer-events:none}.art-preview small{display:block;text-align:center;color:var(--mut);font-size:10px;margin-top:4px;letter-spacing:.04em}
@@ -1014,7 +1014,7 @@ function limiterArtHtml(id,c,on){
 }
 function eqReferenceArtHtml(file,label,secondary){return '<div class="eq-reference-art"><img src="'+artSource(file)+'" alt="'+esc(label)+'" loading="lazy">'+(secondary?'<div class="eq-reference-secondary"><img src="'+artSource(secondary.file)+'" alt="'+esc(secondary.label)+'" loading="lazy"></div>':'')+'<small>'+esc(label)+'</small></div>';}
 function graphicEqHtml(id,knobs,on){
- const xs=[37.8,41.3,44.8,48.2,51.6,55.0,58.4,62.8];
+ const xs=[17.9,27.2,36.3,45.3,54.4,63.5,72.6,84.4];
  const sliders=knobs.map((k,i)=>'<div class="ge7-slider" data-ge7-knob="'+esc(k)+'" role="slider" tabindex="0" aria-label="'+esc(k)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+val(id,k)+'" style="left:'+xs[i]+'%;--ge7-value:'+val(id,k)+'"><span class="ge7-thumb"></span></div>').join('');
  return '<div class="ge7-art" data-ge7-art><img src="'+artSource('BOSS GE-7 Equalizer.png')+'" alt="BOSS GE-7 Equalizer com oito controles deslizantes interativos"><div class="ge7-controls">'+sliders+'</div><i class="ge7-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i><button class="ge7-foot-hit" type="button" data-ge7-foot aria-label="Acionar footswitch do Graphic EQ"></button></div>';
 }
