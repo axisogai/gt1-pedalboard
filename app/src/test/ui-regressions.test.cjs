@@ -138,17 +138,17 @@ assert.match(html, /'BOSS AC-3':\{knobs:\[\[19\.06,17\.07,53,19\.06,17\.07\],\[4
   'AC.PROC must use the original BOSS AC-3 control geometry');
 assert.match(html, /\[82\.69,17\.20,49\.5,82\.69,17\.20\]/,
   'AC.PROC MODE must keep its individual circular crop dimensions');
-assert.match(html, /'BOSS SG-1':\\{knobs:\\[\\[28\\.5,12\\.8,80,28\\.5,12\\.8\\],\\[71\\.5,12\\.8,80,71\\.5,12\\.8\\]\\],led:\\[50\\.0,6\\.1\\],foot:\\[50,77\\]/,
+assert.match(html, /'BOSS SG-1':\{knobs:\[\[28\.5,12\.8,80,28\.5,12\.8\],\[71\.5,12\.8,80,71\.5,12\.8\]\],led:\[50\.0,6\.1\],foot:\[50,77\]/,
   'SLOW GEAR must use the measured two-knob, LED and BOSS footswitch geometry from the SG-1 artwork');
-assert.match(html, /function slowGearHtml\\(id,c,on\\)/,
+assert.match(html, /function slowGearHtml\(id,c,on\)/,
   'SLOW GEAR must render its own BOSS SG-1 panel');
-assert.match(html, /pedalArtHtml\\(id,c,\\['SENS','RISE TIME'\\],on,'boss sg1_nobg\\.png','BOSS SG-1'\\)/,
+assert.match(html, /pedalArtHtml\(id,c,\['SENS','RISE TIME'\],on,'boss sg1_nobg\.png','BOSS SG-1'\)/,
   'SG-1 SENS and ATTACK must map to GT-1 SENS and RISE TIME on the physical artwork');
-assert.match(html, /knobHtml\\(id,'LEVEL','#f4f5f6',48,'b'\\)/,
+assert.match(html, /knobHtml\(id,'LEVEL','#f4f5f6',48,'b'\)/,
   'GT-1 SLOW GEAR LEVEL must be a separate auxiliary control, not assigned to an SG-1 knob');
-assert.match(html, /slowGear\\?slowGearHtml\\(id,c,on\\)/,
+assert.match(html, /slowGear\?slowGearHtml\(id,c,on\)/,
   'SLOW GEAR must not fall back to the generic stomp renderer');
-assert.match(html, /slowGear\\?'boss sg1_nobg\\.png'/,
+assert.match(html, /slowGear\?'boss sg1_nobg\.png'/,
   'SLOW GEAR must use the existing original BOSS SG-1 asset');
 assert.match(html, /function acProcessorHtml\(id,c,knobs,on\)/,
   'AC.PROC must render the BOSS AC-3 artwork with a dedicated mapped control panel');
