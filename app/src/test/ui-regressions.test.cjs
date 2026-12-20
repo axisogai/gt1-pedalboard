@@ -93,6 +93,16 @@ assert.match(html, /"LOW","HIGH","RESONANCE","LEVEL"/,
   'TONE MODIFY must preserve its four mapped tone controls');
 assert.match(html, /toneModify\?toneModifyHtml\(id,c,knobs,on\)/,
   'TONE MODIFY must not fall back to the generic stomp panel');
+assert.match(html, /'GUITAR SIM':\['S → H','H → S','H → HALF TN','S → HOLLOW','H → HOLLOW','S → AC','H → AC','PIEZO → AC'\]/,
+  'GUITAR SIM must expose the eight official GT-1 simulator types');
+assert.match(html, /fam==='Compressor'\|\|fam==='Limiter'\|\|fam==='ToneModify'\|\|fam==='GuitarSim'/,
+  'GUITAR SIM type selection must map to its own GT-1 Type parameter');
+assert.match(html, /function guitarSimHtml\(id,c,knobs,on\)/,
+  'GUITAR SIM must render its dedicated reference-plus-controls panel');
+assert.match(html, /return artPreviewHtml\(id,c\)\+panel/,
+  'GUITAR SIM must retain the approved BOSS GT-100 reference and place functional controls beneath it');
+assert.match(html, /guitarSim\?guitarSimHtml\(id,c,knobs,on\)/,
+  'GUITAR SIM must not fall back to the generic stomp panel');
 
 assert.ok(html.includes('function ampHtml(') && html.includes("const panel='<div class=\"amp-controls-only equipment-control-panel\""),
   'all CSS-rendered amplifier models must render a separate lower control panel');
