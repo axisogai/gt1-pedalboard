@@ -170,14 +170,22 @@ assert.match(html, /if\(id==='FX1'&&c\.name==='T\. WAH'\)wireTWahControls\(id\)/
   'only the FX1 T.WAH detail view may activate the dedicated T.WAH controls');
 assert.match(html, /m\.Mode=\{lin:lin0\+tw\.Mode\[0\][^;]+;m\.Polarity=\{lin:lin0\+tw\.Polarity\[0\]/,
   'T.WAH MODE must write the actual GT-1 Mode and Polarity parameters');
-assert.match(html, /dial\('FREQ','MANUAL · FREQ'/,
-  'AW-3 MANUAL must control GT-1 FREQ');
-assert.match(html, /dial\('SENS','SENS'/,
-  'AW-3 SENS must control GT-1 SENS');
+assert.match(html, /data-art-knob="FREQ"/,
+  'AW-3 MANUAL must control GT-1 FREQ through its calibrated artwork position');
+assert.match(html, /data-art-knob="SENS"/,
+  'AW-3 SENS must control GT-1 SENS through its calibrated artwork position');
+assert.match(html, /'BOSS AW-3':\{knobs:\[\[39\.26,17\.38,57,39\.26,17\.38\],\[60\.57,17\.38,57,60\.57,17\.38\],\[81\.54,17\.38,57,81\.54,17\.38\]\],unmapped:\[\[17\.95,17\.38,57\]\],led:\[49\.83,6\.40\]/,
+  'AW-3 must use individually measured MANUAL, SENS and MODE crop centers, a separate DECAY marker and the exact LED center');
+assert.match(html, /function layoutPedalArt\(img\)[\s\S]*?ref==='BOSS AW-3'[\s\S]*?width='84%'[\s\S]*?height='31%'/,
+  'AW-3 footswitch hit area must match the black BOSS logo pad, not the lower pedal edge');
+assert.match(html, /data-art-value=\"'\+\(mode\*50\)\+'\"/,
+  'AW-3 MODE rotor must show three discrete positions independently of the GT-1 binary Mode byte');
+assert.match(html, /el\.dataset\.artValue===undefined\?val\(stage\.dataset\.pedalId\|\|''\,el\.dataset\.artKnob\):Number\(el\.dataset\.artValue\)/,
+  'rotor renderer must support the AW-3 discrete visual MODE position');
 assert.match(html, /const extras=\['PEAK','LEVEL'\]/,
   'GT-1 PEAK and LEVEL must remain additional controls, not be mapped to AW-3 DECAY');
-assert.match(html, /twah-unavailable[^]*DECAY sem parâmetro equivalente/,
-  'AW-3 DECAY must be visibly marked unavailable rather than mapped arbitrarily');
+assert.match(html, /unmapped:\[\[17\.95,17\.38,57\]\]/,
+  'AW-3 DECAY must be visibly marked unavailable at its own original knob position');
 assert.match(html, /modeNames=\['UP','DOWN','SHARP'\]/,
   'T.WAH mode selector must expose only the supported UP, DOWN and SHARP modes');
 assert.match(html, /HUMANIZER não existe como modo nativo/,
@@ -195,10 +203,8 @@ assert.match(html, /setTWahMode\(id,index\)/,
   'T.WAH mode updates must use the owning pedal id, not ambient selection state');
 assert.ok(html.includes("document.querySelectorAll('.twah-panel [data-twah-mode-choice]')"),
   'auxiliary UP, DOWN and SHARP buttons must be wired outside the artwork container');
-assert.ok(html.includes('.twah-foot{position:absolute;left:54%;top:74.7%;width:62%;height:27.5%'),
-  'T.WAH footswitch hit area must cover the black BOSS logo pad');
-assert.ok(html.includes('.twah-led{position:absolute;left:54%;top:11.655%'),
-  'T.WAH LED overlay must use the source AW-3 LED center');
-assert.ok(html.includes("dial('FREQ','MANUAL · FREQ',46.125)+dial('SENS','SENS',61.875)"),
-  'T.WAH MANUAL and SENS controls must use the source artwork knob centers');
+assert.ok(html.includes("data-art-ref=\"BOSS AW-3\""),
+  'T.WAH must use the shared source-normalized art layout without altering Wah/FV');
+assert.ok(html.includes("ref==='BOSS AW-3'"),
+  'the AW-3-specific footswitch region must remain isolated from other BOSS pedals');
 
