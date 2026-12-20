@@ -89,7 +89,7 @@ assert.match(html, /function toneModifyHtml\(id,c,knobs,on\)/,
   'TONE MODIFY must render its dedicated reference-plus-controls panel');
 assert.match(html, /return artPreviewHtml\(id,c\)\+panel/,
   'TONE MODIFY must retain the approved BOSS GT-100 reference and place functional controls beneath it');
-assert.match(html, /'LOW','HIGH','RESONANCE','LEVEL'/,
+assert.match(html, /"LOW","HIGH","RESONANCE","LEVEL"/,
   'TONE MODIFY must preserve its four mapped tone controls');
 assert.match(html, /toneModify\?toneModifyHtml\(id,c,knobs,on\)/,
   'TONE MODIFY must not fall back to the generic stomp panel');
