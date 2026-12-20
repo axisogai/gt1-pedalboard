@@ -132,3 +132,19 @@ assert.match(html, /Number\(\(\(normalized-50\)\*0\.20\)\.toFixed\(1\)\)/,
   'amplitude aprovada dos wahs deve permanecer intacta');
 
 console.log('UI regressions: faixa lateral, miniaturas, contraste/tipografia e wah motion OK');
+
+
+assert.match(html, /'BOSS AC-3':\{knobs:\[\[32\.2,11\.0,42\],\[44\.0,11\.0,42\],\[55\.8,11\.0,42\]\],mode:\[68\.0,11\.0,42\]/,
+  'AC.PROC must use the original BOSS AC-3 control geometry');
+assert.match(html, /function acProcessorHtml\(id,c,knobs,on\)/,
+  'AC.PROC must render the BOSS AC-3 artwork with a dedicated mapped control panel');
+assert.match(html, /pedalArtHtml\(id,c,\['LEVEL','BASS','TREBLE'\],on,'boss ac3_nobg\.png','BOSS AC-3'\)/,
+  'AC-3 LEVEL, BODY and TOP controls must be assigned to GT-1 LEVEL, BASS and TREBLE respectively');
+assert.match(html, /data-art-mode=/,
+  'AC-3 MODE selector must be interactive and select the GT-1 AC.PROC TYPE');
+assert.match(html, /fam==='Compressor'\|\|fam==='Limiter'\|\|fam==='ToneModify'\|\|fam==='GuitarSim'\|\|fam==='ACProcessor'/,
+  'AC.PROC TYPE must be mapped to the GT-1 ACProcessor Type parameter');
+assert.match(html, /'AC.PROC'\?acProcessorHtml\(id,c,knobs,on\)/,
+  'AC.PROC must not fall back to the generic stomp panel');
+assert.match(html, /BODY do AC-3 foi associado a BASS como aproximação/,
+  'AC.PROC must disclose that BODY-to-BASS is an approximate functional mapping');
