@@ -51,9 +51,29 @@ assert.ok(html.includes("class=\"ge7-led '+(on?'is-on':'')+'\""),
   'GE-7 original LED position must reflect the effect state');
 
 assert.match(html, /function parametricEqHtml\(id,knobs,on\)/,
-  'PARA.EQ must retain its dedicated parametric slider panel');
+  'PARA.EQ must render its dedicated EQ-200 artwork control surface');
+assert.match(html, /artSource\('BOSS EQ-200 Equalizer\.png'\)/,
+  'PARA.EQ must use the existing original BOSS EQ-200 artwork');
+assert.match(html, /const xs=\[28\.9,33\.2,37\.3,41\.5,45\.6,49\.7,53\.9,58\.1,70\.5\]/,
+  'PARA.EQ nine controls must align to eight individual EQ-200 tracks and the LEVEL track');
+assert.match(html, /data-eq200-knob=/,
+  'PARA.EQ must expose individually mapped interactive fader overlays');
+assert.match(html, /class="eq200-legend"/,
+  'PARA.EQ must identify GT-1 parameter names separately without altering EQ-200 printed labels');
+assert.match(html, /function wireParametricEqControls\(id\)/,
+  'PARA.EQ artwork sliders must have dedicated pointer and keyboard interaction');
+assert.match(html, /wireParametricEqControls\(id\)/,
+  'PARA.EQ artwork controls must be wired in the effect detail view');
+assert.match(html, /data-eq200-foot/,
+  'EQ-200 ON/OFF footswitch must remain interactive');
+assert.match(html, /\.eq200-art\{position:relative;width:min\(100%,520px\);aspect-ratio:1143\/813/,
+  'EQ-200 must preserve the supplied horizontal artwork proportions');
+assert.match(html, /\.eq200-slider:before\{[^}]*width:12%;height:20%/,
+  'EQ-200 fixed source slider markers must be masked without plug-shaped black patches');
+assert.match(html, /\.eq200-led\.is-on/,
+  'EQ-200 ON/OFF indicator must reflect the effect state');
 assert.match(html, /c\.name==='PARA\.EQ'\?parametricEqHtml\(id,knobs,on\)/,
-  'PARA.EQ must render its dedicated control panel, not the generic stomp panel');
+  'PARA.EQ must render its dedicated control surface, not the generic stomp panel');
 
 assert.ok(html.includes('function ampHtml(') && html.includes("const panel='<div class=\"amp-controls-only equipment-control-panel\""),
   'all CSS-rendered amplifier models must render a separate lower control panel');
