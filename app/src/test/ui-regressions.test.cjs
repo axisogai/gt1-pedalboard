@@ -201,7 +201,7 @@ assert.doesNotMatch(twahRenderer, /wireWahArt|wireExpressionArt|expression-art/,
 
 assert.match(html, /setTWahMode\(id,index\)/,
   'T.WAH mode updates must use the owning pedal id, not ambient selection state');
-assert.ok(html.includes("document.querySelectorAll('.twah-panel [data-twah-mode-choice]')"),
+assert.ok(html.includes("stage.parentElement.querySelectorAll('[data-twah-mode-choice]')"),
   'auxiliary UP, DOWN and SHARP buttons must be wired outside the artwork container');
 assert.ok(html.includes("data-art-ref=\"BOSS AW-3\""),
   'T.WAH must use the shared source-normalized art layout without altering Wah/FV');
