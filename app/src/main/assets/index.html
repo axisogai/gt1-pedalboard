@@ -1203,7 +1203,7 @@ function wireArtControls(id){
   el.addEventListener('pointerup',e=>{e.stopPropagation();if(act)pushKnob(id,k);act=false});
   el.addEventListener('pointercancel',()=>act=false);
  });
- const mode=stage.querySelector('[data-art-mode]');if(mode)mode.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const current=Math.max(0,Math.min(3,Math.round(val(id,'TYPE')*3/100)));setAcProcessorType((current+1)%4)});
+ const mode=stage.querySelector('[data-art-mode]');if(mode)mode.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const current=Math.max(0,Math.min(3,Math.round(val(id,'Type')*3/100)));setAcProcessorType((current+1)%4)});
  const foot=stage.querySelector('[data-art-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
 function fvWahArtHtml(id,c,knobs,on){
@@ -1245,10 +1245,10 @@ function acGuitarSimHtml(id,c,knobs,on){
  return artPreviewHtml(id,c)+panel;
 }
 const AC_PROCESSOR_TYPES=['SMALL','MEDIUM','BRIGHT','POWER'];
-function setAcProcessorType(index){const id=ST.sel;ST.val[id+':TYPE']=Math.round(Math.max(0,Math.min(3,index))*100/3);pushKnob(id,'TYPE');render()}
+function setAcProcessorType(index){const id=ST.sel;ST.val[id+':Type']=Math.round(Math.max(0,Math.min(3,index))*100/3);pushKnob(id,'Type');render()}
 function acProcessorHtml(id,c,knobs,on){
  const physical=pedalArtHtml(id,c,['LEVEL','BASS','TREBLE'],on,'boss ac3_nobg.png','BOSS AC-3');
- const selected=Math.max(0,Math.min(3,Math.round(val(id,'TYPE')*3/100)));
+ const selected=Math.max(0,Math.min(3,Math.round(val(id,'Type')*3/100)));
  const modes='<div class="geq-title">MODE · TYPE DA GT-1</div><div class="strip" style="justify-content:center;flex-wrap:wrap">'+AC_PROCESSOR_TYPES.map((name,i)=>'<button class="chip '+(i===selected?'on':'')+'" onclick="setAcProcessorType('+i+')">'+name+'</button>').join('')+'</div>';
  const extras=['MIDDLE','PRESENCE'].map(k=>knobHtml(id,k,'#f4f1e8',48,'b')).join('');
  const panel='<div class="equipment-control-panel ac-processor-controls" style="--equip-accent:#c9a45a;--equip-shadow:#49371c;--equip-ink:#f4f1e8;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLES ADICIONAIS · GT-1</div>'+modes+'<div class="knobs" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px;margin:8px auto 0;gap:4px">'+extras+'</div><p class="hint">BODY do AC-3 foi associado a BASS como aproximação de resposta grave/corpo; TOP foi associado a TREBLE pela atuação na faixa alta e no ataque. REVERB não possui parâmetro correspondente no AC.PROC: o controle combinado REVERB/LEVEL atua aqui somente como LEVEL.</p><div class="amp-power" style="display:flex;align-items:center;justify-content:flex-end;margin-top:8px"><button class="rk" type="button" onclick="toggle(&quot;'+id+'&quot;)" aria-label="Ligar ou desligar AC.PROC">'+(on?ROCK_ON:ROCK_OFF)+'</button></div></div>';
