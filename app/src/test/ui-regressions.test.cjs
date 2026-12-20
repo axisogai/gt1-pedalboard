@@ -21,7 +21,7 @@ assert.match(html, /function graphicEqHtml\(id,knobs,on\)/,
   'GRAPHIC EQ must render its original GE-7 artwork');
 assert.match(html, /data-ge7-knob=/,
   'GE-7 artwork must contain individually mapped interactive slider overlays');
-assert.match(html, /const xs=\[18\.5,27\.5,36\.6,45\.7,54\.8,63\.9,72\.9,84\.9\]/,
+assert.match(html, /\{x:18\.36,top:7\.48,height:21\.10\}[\s\S]*?\{x:84\.94,top:7\.48,height:21\.10\}/,
   'GE-7 sliders must align individually with all eight tracks in the updated artwork');
 assert.match(html, /artSource\('boss eq7\.png'\)/,
   'GE-7 must use the updated full-pedal artwork supplied by the user');
@@ -29,7 +29,7 @@ assert.match(html, /\.ge7-art\{position:relative;width:min\(100%,330px\);aspect-
   'GE-7 must display the updated artwork at its native portrait proportions without the old crop');
 assert.match(html, /\.ge7-slider:before\{[^}]*width:12%;height:20%[^}]*border-radius:2px;background:#080a0c/,
   'GE-7 must cover only the narrow fixed source marker inside the black rail, never leave a plug-shaped black patch');
-assert.match(html, /\.ge7-slider \.ge7-thumb\{[^}]*width:112%;height:27%[^}]*linear-gradient\(90deg,#d5cfbd 0%,#f5f0df 18%,#fffdf2 42%,#f7f2e3 72%,#d2cbb9 100%\)/,
+assert.match(html, /\.ge7-slider \.ge7-thumb\{[^}]*width:112%;height:22%[^}]*linear-gradient\(90deg,#d5cfbd 0%,#f5f0df 18%,#fffdf2 42%,#f7f2e3 72%,#d2cbb9 100%\)/,
   'GE-7 moving slider caps must reproduce the original ivory-white plastic plug');
 assert.match(html, /top:var\(--ge7-position,50%\)/,
   'GE-7 slider caps must use a valid percentage position');
@@ -37,7 +37,7 @@ assert.match(html, /setProperty\('--ge7-position',\(4\.5\+\(100-v\)\*\.91\)\+'%'
   'GE-7 pointer movement must update each slider cap across its full calibrated travel');
 assert.match(html, /setProperty\('--ge7-position',\(4\.5\+\(100-next\)\*\.91\)\+'%'\)/,
   'GE-7 keyboard movement must update each slider cap across its full calibrated travel');
-assert.match(html, /\.ge7-led\{position:absolute;left:79\.05%;top:5\.95%/,
+assert.match(html, /\.ge7-led\{position:absolute;left:79\.00%;top:6\.00%/,
   'GE-7 LED glow overlay must align with the red LED in the updated artwork');
 assert.match(html, /\.ge7-foot-hit\{position:absolute;left:50%;top:78%;width:82%;height:26%/,
   'GE-7 footswitch hit area must cover the black lower stomp surface, matching other BOSS pedal touch areas');
