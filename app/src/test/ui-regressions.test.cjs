@@ -144,9 +144,9 @@ assert.match(html, /data-art-mode=/,
   'AC-3 MODE selector must be interactive and select the GT-1 AC.PROC TYPE');
 assert.match(html, /fam==='Compressor'\|\|fam==='Limiter'\|\|fam==='ToneModify'\|\|fam==='GuitarSim'\|\|fam==='ACProcessor'/,
   'AC.PROC TYPE must be mapped to the GT-1 ACProcessor Type parameter');
-assert.match(html, /'AC.PROC'\?acProcessorHtml\(id,c,knobs,on\)/,
+assert.match(html, /acProcessor\?acProcessorHtml\(id,c,knobs,on\)/,
   'AC.PROC must not fall back to the generic stomp panel');
 assert.match(html, /BODY do AC-3 foi associado a BASS como aproximação/,
   'AC.PROC must disclose that BODY-to-BASS is an approximate functional mapping');
-assert.match(html, /ST\.val\[id\+'\\:Type'\].*pushKnob\(id,'Type'\)/,
+assert.match(html, /ST\.val\[id\+':Type'\].*pushKnob\(id,'Type'\)/,
   'AC.PROC selector must write the exact case-sensitive GT-1 Type parameter key');
