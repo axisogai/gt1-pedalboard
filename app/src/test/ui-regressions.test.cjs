@@ -150,3 +150,8 @@ assert.match(html, /BODY do AC-3 foi associado a BASS como aproximação/,
   'AC.PROC must disclose that BODY-to-BASS is an approximate functional mapping');
 assert.match(html, /ST\.val\[id\+':Type'\].*pushKnob\(id,'Type'\)/,
   'AC.PROC selector must write the exact case-sensitive GT-1 Type parameter key');
+
+assert.match(html, /data-ac-type=/,
+  'AC-3 MODE knob movement must synchronize the four GT-1 TYPE selection chips');
+assert.match(html, /k==='Type'\?Math\.round\(Math\.max\(0,Math\.min\(100,next\)\)\*3\/100\)\*100\/3:next/,
+  'AC-3 MODE knob must snap to the four discrete GT-1 TYPE values');
