@@ -108,7 +108,7 @@ assert.match(html, /function acGuitarSimHtml\(id,c,knobs,on\)/,
   'AC.GTR SIM must render its dedicated reference-plus-controls panel');
 assert.match(html, /acGuitarSim\?acGuitarSimHtml\(id,c,knobs,on\)/,
   'AC.GTR SIM must not fall back to the generic stomp panel');
-assert.match(html, /toneModify\|\|guitarSim\|\|acGuitarSim\?'':artFile/,
+assert.match(html, /toneModify\|\|guitarSim\|\|acGuitarSim\|\|acProcessor\?'':artFile/,
   'AC.GTR SIM must suppress the outer generic artwork preview because its dedicated renderer already includes the reference image');
 assert.match(html, /"ACGuitarSim":\{"len":5,"p":\{"Body":\[1,1,100\],"Low":\[2,1,100\],"High":\[0,1,100\],"Level":\[4,1,100\]\}\}/,
   'AC.GTR SIM must preserve the GT-1 parameter addresses for BODY, LOW, HIGH and LEVEL');
