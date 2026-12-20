@@ -17,6 +17,21 @@ assert.match(html, /function chainEquipmentThumbHtml\(id\)/,
 assert.match(html, /chain-thumb-fallback/,
   'miniatura SVG deve permanecer como fallback para falha de asset');
 
+assert.match(html, /function graphicEqHtml\(id,knobs,on\)/,
+  'GRAPHIC EQ must render its original GE-7 artwork');
+assert.match(html, /data-ge7-knob=/,
+  'GE-7 artwork must contain individually mapped interactive slider overlays');
+assert.match(html, /const xs=\[37\.8,41\.3,44\.8,48\.2,51\.6,55\.0,58\.4,62\.8\]/,
+  'GE-7 sliders must retain individually calibrated positions over all eight physical tracks');
+assert.match(html, /function wireGraphicEqControls\(id\)/,
+  'GE-7 artwork sliders must have dedicated pointer and keyboard interaction');
+assert.match(html, /wireGraphicEqControls\(id\)/,
+  'GE-7 artwork controls must be wired in the effect detail view');
+assert.match(html, /data-ge7-foot/,
+  'GE-7 original footswitch must remain interactive');
+assert.match(html, /ge7-led \'\+\(on\?'is-on':'\'\)/,
+  'GE-7 original LED position must reflect the effect state');
+
 assert.match(html, /function parametricEqHtml\(id,knobs,on\)/,
   'PARA.EQ must retain its dedicated parametric slider panel');
 assert.match(html, /c\.name==='PARA\.EQ'\?parametricEqHtml\(id,knobs,on\)/,
