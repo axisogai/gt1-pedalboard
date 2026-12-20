@@ -29,7 +29,7 @@ assert.match(html, /wireGraphicEqControls\(id\)/,
   'GE-7 artwork controls must be wired in the effect detail view');
 assert.match(html, /data-ge7-foot/,
   'GE-7 original footswitch must remain interactive');
-assert.match(html, /ge7-led \'\+\(on\?'is-on':'\'\)/,
+assert.ok(html.includes("class=\"ge7-led '+(on?'is-on':'')+'\""),
   'GE-7 original LED position must reflect the effect state');
 
 assert.match(html, /function parametricEqHtml\(id,knobs,on\)/,
