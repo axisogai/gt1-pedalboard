@@ -74,6 +74,7 @@ assert.match(html, /\.eq200-slider\{position:absolute;top:13\.1%;height:23\.4%;w
   'EQ-200 interactive faders must align to the tracks in the cursor-free image');
 assert.match(html, /\.eq200-slider \.eq200-thumb\{[^}]*height:16%/,
   'EQ-200 must render one movable physical-style slider cap per mapped parameter');
+// Coordenadas medidas sobre a área do EQ-200 no print enviado (inclui o brilho abaixo da faixa impressa).
 assert.match(html, /\.eq200-led\{position:absolute;left:19\.1%;top:78\.9%;width:17\.8%;height:2\.2%/,
   'EQ-200 ON/OFF indicator must overlay the luminous red strip above the left footswitch, using the uploaded reference screenshot');
 assert.match(html, /\.eq200-led\.is-on\{background:linear-gradient/,
