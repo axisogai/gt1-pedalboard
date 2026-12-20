@@ -134,7 +134,7 @@ assert.match(html, /Number\(\(\(normalized-50\)\*0\.20\)\.toFixed\(1\)\)/,
 console.log('UI regressions: faixa lateral, miniaturas, contraste/tipografia e wah motion OK');
 
 
-assert.match(html, /'BOSS AC-3':\{knobs:\[\[19\.06,17\.07,53,19\.06,17\.07\],\[40\.21,17\.07,55,40\.21,17\.07\],\[61\.54,17\.07,54,61\.54,17\.07\],\[85\.00,17\.07,55,85\.00,17\.07\]\],led:\[50\.0,6\.5\],foot:\[50,85\]/,
+assert.match(html, /'BOSS AC-3':\{knobs:\[\[19\.06,17\.07,53,19\.06,17\.07\],\[40\.21,17\.07,55,40\.21,17\.07\],\[61\.54,17\.07,54,61\.54,17\.07\],\[82\.69,17\.20,53\.2,82\.69,17\.20\]\],led:\[50\.0,6\.5\],foot:\[50,85\]/,
   'AC.PROC must use the original BOSS AC-3 control geometry');
 assert.match(html, /function acProcessorHtml\(id,c,knobs,on\)/,
   'AC.PROC must render the BOSS AC-3 artwork with a dedicated mapped control panel');
