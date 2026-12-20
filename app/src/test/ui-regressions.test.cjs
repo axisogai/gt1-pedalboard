@@ -66,12 +66,16 @@ assert.match(html, /wireParametricEqControls\(id\)/,
   'PARA.EQ artwork controls must be wired in the effect detail view');
 assert.match(html, /data-eq200-foot/,
   'EQ-200 ON/OFF footswitch must remain interactive');
-assert.match(html, /\.eq200-art\{position:relative;width:min\(100%,520px\);aspect-ratio:1143\/813/,
-  'EQ-200 must preserve the supplied horizontal artwork proportions');
-assert.match(html, /\.eq200-slider:before\{[^}]*width:12%;height:20%/,
-  'EQ-200 fixed source slider markers must be masked without plug-shaped black patches');
-assert.match(html, /\.eq200-led\.is-on/,
-  'EQ-200 ON/OFF indicator must reflect the effect state');
+assert.match(html, /\.eq200-art\{position:relative;width:min\(100%,640px\);aspect-ratio:813\/1143/,
+  'EQ-200 must render larger while preserving the supplied portrait artwork proportions');
+assert.match(html, /\.eq200-slider:before\{[^}]*width:94%;height:17%/,
+  'EQ-200 original centered slider caps must be fully masked along each rail');
+assert.match(html, /\.eq200-slider \.eq200-thumb\{[^}]*width:94%;height:17%/,
+  'EQ-200 moving slider caps must match the masked original caps and move across the rail');
+assert.match(html, /\.eq200-led\{position:absolute;left:42%;top:80\.5%;width:15\.2%;height:1\.8%/,
+  'EQ-200 ON/OFF indicator must overlay the complete red strip above the ON/OFF footswitch');
+assert.match(html, /\.eq200-led\.is-on\{background:linear-gradient/,
+  'EQ-200 red ON/OFF strip must visibly distinguish the enabled state');
 assert.match(html, /c\.name==='PARA\.EQ'\?parametricEqHtml\(id,knobs,on\)/,
   'PARA.EQ must render its dedicated control surface, not the generic stomp panel');
 
