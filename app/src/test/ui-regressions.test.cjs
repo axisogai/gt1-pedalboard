@@ -21,8 +21,14 @@ assert.match(html, /function graphicEqHtml\(id,knobs,on\)/,
   'GRAPHIC EQ must render its original GE-7 artwork');
 assert.match(html, /data-ge7-knob=/,
   'GE-7 artwork must contain individually mapped interactive slider overlays');
-assert.match(html, /const xs=\[37\.8,41\.3,44\.8,48\.2,51\.6,55\.0,58\.4,62\.8\]/,
-  'GE-7 sliders must retain individually calibrated positions over all eight physical tracks');
+assert.match(html, /const xs=\[17\.9,27\.2,36\.3,45\.3,54\.4,63\.5,72\.6,84\.4\]/,
+  'GE-7 sliders must retain individually calibrated positions over all eight physical tracks after artwork crop');
+assert.match(html, /\.ge7-art\{position:relative;width:min\(100%,330px\);aspect-ratio:\.56/,
+  'GE-7 visible pedal body must match the size and portrait proportions of other Boss pedals');
+assert.match(html, /\.ge7-slider \.ge7-thumb\{position:absolute;left:50%;top:calc\(\(100 - var\(--ge7-value,50\)\)\*1%\)/,
+  'GE-7 slider caps must move vertically with their own parameter values');
+assert.match(html, /\.ge7-foot-hit\{position:absolute;left:47\.7%;top:96\.3%;width:28%;height:6\.5%/,
+  'GE-7 footswitch hit area must cover the actual bottom-center switch, not the screw');
 assert.match(html, /function wireGraphicEqControls\(id\)/,
   'GE-7 artwork sliders must have dedicated pointer and keyboard interaction');
 assert.match(html, /wireGraphicEqControls\(id\)/,
