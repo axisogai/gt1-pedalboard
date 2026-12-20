@@ -189,3 +189,16 @@ assert.match(html, /\.twah-device\{[^}]*aspect-ratio:800\/1184/,
 assert.doesNotMatch(twahRenderer, /wireWahArt|wireExpressionArt|expression-art/,
   'T.WAH must not invoke shared Wah/FV movement or event wiring');
 
+
+
+assert.match(html, /setTWahMode\(id,index\)/,
+  'T.WAH mode updates must use the owning pedal id, not ambient selection state');
+assert.ok(html.includes("document.querySelectorAll('.twah-panel [data-twah-mode-choice]')"),
+  'auxiliary UP, DOWN and SHARP buttons must be wired outside the artwork container');
+assert.ok(html.includes('.twah-foot{position:absolute;left:54%;top:74.7%;width:62%;height:27.5%'),
+  'T.WAH footswitch hit area must cover the black BOSS logo pad');
+assert.ok(html.includes('.twah-led{position:absolute;left:54%;top:11.655%'),
+  'T.WAH LED overlay must use the source AW-3 LED center');
+assert.ok(html.includes("dial('FREQ','MANUAL · FREQ',46.125)+dial('SENS','SENS',61.875)"),
+  'T.WAH MANUAL and SENS controls must use the source artwork knob centers');
+
