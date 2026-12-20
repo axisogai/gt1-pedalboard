@@ -182,7 +182,7 @@ assert.match(html, /modeNames=\['UP','DOWN','SHARP'\]/,
   'T.WAH mode selector must expose only the supported UP, DOWN and SHARP modes');
 assert.match(html, /HUMANIZER não existe como modo nativo/,
   'the UI must disclose that AW-3 HUMANIZER is not a native GT-1 T.WAH mode');
-assert.match(html, /TEMPO também não é reproduzido pelo T\. WAH/,
+assert.match(html, /TEMPO também não é reproduzido pelo T\\.WAH/,
   'the UI must not misrepresent WAVE PEDAL as native AW-3 TEMPO equivalence');
 assert.match(html, /\.twah-device\{[^}]*aspect-ratio:800\/1184/,
   'AW-3 artwork must preserve its original aspect ratio');
