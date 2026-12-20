@@ -21,7 +21,7 @@ assert.match(html, /function graphicEqHtml\(id,knobs,on\)/,
   'GRAPHIC EQ must render its original GE-7 artwork');
 assert.match(html, /data-ge7-knob=/,
   'GE-7 artwork must contain individually mapped interactive slider overlays');
-assert.match(html, /const xs=\[18\.5,27\.5,36\.6,45\.6,54\.8,63\.8,73,85\]/,
+assert.match(html, /const xs=\[18\.5,27\.5,36\.6,45\.7,54\.8,63\.9,72\.9,84\.9\]/,
   'GE-7 sliders must align individually with all eight tracks in the updated artwork');
 assert.match(html, /artSource\('boss eq7\.png'\)/,
   'GE-7 must use the updated full-pedal artwork supplied by the user');
