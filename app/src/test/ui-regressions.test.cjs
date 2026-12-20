@@ -134,7 +134,7 @@ assert.match(html, /Number\(\(\(normalized-50\)\*0\.20\)\.toFixed\(1\)\)/,
 console.log('UI regressions: faixa lateral, miniaturas, contraste/tipografia e wah motion OK');
 
 
-assert.match(html, /'BOSS AC-3':\{knobs:\[\[32\.2,11\.0,42\],\[44\.0,11\.0,42\],\[55\.8,11\.0,42\],\[68\.0,11\.0,42\]\]/,
+assert.match(html, /'BOSS AC-3':\{knobs:\[\[15\.2,17\.0,42\],\[38\.5,17\.0,42\],\[62\.0,17\.0,42\],\[85\.0,17\.0,42\]\],led:\[50\.0,7\.0\],foot:\[50,85\]/,
   'AC.PROC must use the original BOSS AC-3 control geometry');
 assert.match(html, /function acProcessorHtml\(id,c,knobs,on\)/,
   'AC.PROC must render the BOSS AC-3 artwork with a dedicated mapped control panel');
