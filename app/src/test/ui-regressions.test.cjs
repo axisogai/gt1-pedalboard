@@ -53,7 +53,7 @@ assert.ok(html.includes("class=\"ge7-led '+(on?'is-on':'')+'\""),
 assert.match(html, /function parametricEqHtml\(id,knobs,on\)/,
   'PARA.EQ must render its dedicated EQ-200 artwork control surface');
 assert.match(html, /artSource\('boss eq200\.png'\)/,
-  'PARA.EQ must use the user's updated EQ-200 artwork without printed slider caps');
+  'PARA.EQ must use the updated EQ-200 artwork without printed slider caps');
 assert.match(html, /const xs=\[9\.1,16\.7,24\.2,31\.8,39\.4,47,54\.5,62\.1,84\.8\]/,
   'PARA.EQ nine controls must align to eight individual EQ-200 tracks and the LEVEL track');
 assert.match(html, /data-eq200-knob=/,
