@@ -1278,19 +1278,24 @@ function tWahArtHtml(id,c,knobs,on){
 function wireTWahControls(id){
  const stage=document.querySelector('.twah-device[data-pedal-id="'+id+'"]');if(!stage)return;
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
-  let active=false,last=0,accum=0,startValue=50;const key=el.dataset.artKnob;
+  let active=false,last=0,accum=0,startValue=50,startMode=0,targetMode=0;const key=el.dataset.artKnob;
   const angle=e=>{const r=el.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI};
+  const previewMode=index=>{const names=['UP','DOWN','SHARP'];el.dataset.artValue=String(index*50);const modeValue=stage.parentElement.querySelector('.twah-physical-values span:nth-child(3)');if(modeValue)modeValue.textContent='MODE: '+names[index];stage.parentElement.querySelectorAll('[data-twah-mode-choice]').forEach(b=>b.classList.toggle('on',Number(b.dataset.twahModeChoice)===index));renderPedalRotors(stage,stage.querySelector('img'))};
   const update=v=>{
    v=Math.max(0,Math.min(100,Math.round(v)));ST.val[id+':'+key]=v;
-   if(key==='Mode'){el.dataset.artValue=String(v);const index=Math.round(v/50);const names=['UP','DOWN','SHARP'];const modeValue=stage.parentElement.querySelector('.twah-physical-values span:nth-child(3)');if(modeValue)modeValue.textContent='MODE: '+names[index];stage.parentElement.querySelectorAll('[data-twah-mode-choice]').forEach(b=>b.classList.toggle('on',Number(b.dataset.twahModeChoice)===index))}
-   else {const label=stage.parentElement.querySelector('.twah-physical-values span:nth-child('+(key==='FREQ'?1:2)+')');if(label)label.textContent=(key==='FREQ'?'MANUAL / FREQ: ':'SENS: ')+v}
+   const label=stage.parentElement.querySelector('.twah-physical-values span:nth-child('+(key==='FREQ'?1:2)+')');if(label)label.textContent=(key==='FREQ'?'MANUAL / FREQ: ':'SENS: ')+v;
    stage.dataset.pedalId=id;renderPedalRotors(stage,stage.querySelector('img'));pushKnobT(id,key);
   };
-  el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();active=true;last=angle(e);accum=0;startValue=key==='Mode'?Math.round(twahModeIndex(id)*50):val(id,key);el.setPointerCapture(e.pointerId)});
-  el.addEventListener('pointermove',e=>{if(!active)return;let now=angle(e),delta=now-last;if(delta>180)delta-=360;if(delta< -180)delta+=360;last=now;accum+=delta;let next=Math.max(0,Math.min(100,Math.round((startValue+accum*100/270)/50)*50));if(key!=='Mode')next=Math.max(0,Math.min(100,Math.round(startValue+accum*100/270)));if(next!==startValue)update(next)});
-  el.addEventListener('pointerup',e=>{e.stopPropagation();if(active)pushKnob(id,key);active=false});el.addEventListener('pointercancel',()=>active=false);
+  el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();active=true;last=angle(e);accum=0;startMode=twahModeIndex(id);targetMode=startMode;startValue=key==='Mode'?startMode*50:val(id,key);el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{
+   if(!active)return;let now=angle(e),delta=now-last;if(delta>180)delta-=360;if(delta< -180)delta+=360;last=now;accum+=delta;
+   if(key==='Mode'){targetMode=((startMode+Math.round(accum/90))%3+3)%3;if(targetMode!==twahModeIndex(id))previewMode(targetMode)}
+   else {const next=Math.max(0,Math.min(100,Math.round(startValue+accum*100/270)));if(next!==val(id,key))update(next)}
+  });
+  el.addEventListener('pointerup',e=>{e.stopPropagation();if(!active)return;if(key==='Mode'&&targetMode!==startMode)setTWahMode(id,targetMode);else if(key!=='Mode')pushKnob(id,key);active=false});
+  el.addEventListener('pointercancel',()=>{if(key==='Mode')previewMode(startMode);active=false});
  });
- stage.querySelectorAll('[data-twah-mode-choice]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const index=Number(el.dataset.twahModeChoice);setTWahMode(id,index)}));
+ stage.parentElement.querySelectorAll('[data-twah-mode-choice]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setTWahMode(id,Number(el.dataset.twahModeChoice))}));
  const foot=stage.querySelector('[data-art-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
 }
 function artPreviewHtml(id,c){
