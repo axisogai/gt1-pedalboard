@@ -27,8 +27,10 @@ assert.match(html, /artSource\('boss eq7\.png'\)/,
   'GE-7 must use the updated full-pedal artwork supplied by the user');
 assert.match(html, /\.ge7-art\{position:relative;width:min\(100%,330px\);aspect-ratio:757\/1337/,
   'GE-7 must display the updated artwork at its native portrait proportions without the old crop');
-assert.match(html, /\.ge7-slider:before\{[^}]*width:25%;height:27%/,
-  'GE-7 static center markers in the source artwork must be masked beneath the moving slider thumb');
+assert.match(html, /\.ge7-slider:before\{[^}]*width:18%;height:23%/,
+  'GE-7 static source markers must be masked with a footprint matching the original slider cap');
+assert.match(html, /\.ge7-slider \.ge7-thumb\{[^}]*width:14%;height:19%[^}]*linear-gradient\(90deg,#34383b 0%,#858b90 24%,#c0c4c7 48%,#858b90 76%,#34383b 100%\)/,
+  'GE-7 moving slider caps must reproduce the narrow metallic vertical slider from the original pedal artwork');
 assert.match(html, /top:var\(--ge7-position,50%\)/,
   'GE-7 slider caps must use a valid percentage position');
 assert.match(html, /setProperty\('--ge7-position',\(4\.5\+\(100-v\)\*\.91\)\+'%'\)/,
@@ -37,8 +39,8 @@ assert.match(html, /setProperty\('--ge7-position',\(4\.5\+\(100-next\)\*\.91\)\+
   'GE-7 keyboard movement must update each slider cap across its full calibrated travel');
 assert.match(html, /\.ge7-led\{position:absolute;left:79\.05%;top:5\.95%/,
   'GE-7 LED glow overlay must align with the red LED in the updated artwork');
-assert.match(html, /\.ge7-foot-hit\{position:absolute;left:50%;top:97\.4%;width:24%;height:4\.5%/,
-  'GE-7 footswitch hit area must cover the bottom-center switch in the updated artwork');
+assert.match(html, /\.ge7-foot-hit\{position:absolute;left:50%;top:78%;width:82%;height:26%/,
+  'GE-7 footswitch hit area must cover the black lower stomp surface, matching other BOSS pedal touch areas');
 assert.match(html, /function wireGraphicEqControls\(id\)/,
   'GE-7 artwork sliders must have dedicated pointer and keyboard interaction');
 assert.match(html, /wireGraphicEqControls\(id\)/,
