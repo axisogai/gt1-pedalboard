@@ -155,3 +155,37 @@ assert.match(html, /data-ac-type=/,
   'AC-3 MODE knob movement must synchronize the four GT-1 TYPE selection chips');
 assert.match(html, /k==='Type'\?Math\.round\(Math\.max\(0,Math\.min\(100,next\)\)\*3\/100\)\*100\/3:next/,
   'AC-3 MODE knob must snap to the four discrete GT-1 TYPE values');
+
+
+assert.match(html, /function tWahArtHtml\(id,c,knobs,on\)/,
+  'T.WAH must use its dedicated BOSS AW-3 compact-pedal renderer');
+const twahRenderer = html.slice(html.indexOf('function tWahArtHtml'), html.indexOf('function artPreviewHtml'));
+assert.match(twahRenderer, /boss aw3_nobg\.png/,
+  'T.WAH must use the original BOSS AW-3 artwork');
+assert.doesNotMatch(twahRenderer, /expressionArtHtml|GENERIC_WAH_MOTION_ART|PEDAL POS/,
+  'T.WAH must not reuse the moving Wah/FV expression-pedal renderer');
+assert.match(html, /function wireTWahControls\(id\)/,
+  'T.WAH must have isolated knob, mode and footswitch event handlers');
+assert.match(html, /if\(id==='FX1'&&c\.name==='T\. WAH'\)wireTWahControls\(id\)/,
+  'only the FX1 T.WAH detail view may activate the dedicated T.WAH controls');
+assert.match(html, /m\.Mode=\{lin:lin0\+tw\.Mode\[0\][^;]+;m\.Polarity=\{lin:lin0\+tw\.Polarity\[0\]/,
+  'T.WAH MODE must write the actual GT-1 Mode and Polarity parameters');
+assert.match(html, /dial\('FREQ','MANUAL · FREQ'/,
+  'AW-3 MANUAL must control GT-1 FREQ');
+assert.match(html, /dial\('SENS','SENS'/,
+  'AW-3 SENS must control GT-1 SENS');
+assert.match(html, /const extras=\['PEAK','LEVEL'\]/,
+  'GT-1 PEAK and LEVEL must remain additional controls, not be mapped to AW-3 DECAY');
+assert.match(html, /twah-unavailable[^]*DECAY sem parâmetro equivalente/,
+  'AW-3 DECAY must be visibly marked unavailable rather than mapped arbitrarily');
+assert.match(html, /modeNames=\['UP','DOWN','SHARP'\]/,
+  'T.WAH mode selector must expose only the supported UP, DOWN and SHARP modes');
+assert.match(html, /HUMANIZER não existe como modo nativo/,
+  'the UI must disclose that AW-3 HUMANIZER is not a native GT-1 T.WAH mode');
+assert.match(html, /TEMPO também não é reproduzido pelo T\. WAH/,
+  'the UI must not misrepresent WAVE PEDAL as native AW-3 TEMPO equivalence');
+assert.match(html, /\.twah-device\{[^}]*aspect-ratio:800\/1184/,
+  'AW-3 artwork must preserve its original aspect ratio');
+assert.doesNotMatch(twahRenderer, /wireWahArt|wireExpressionArt|expression-art/,
+  'T.WAH must not invoke shared Wah/FV movement or event wiring');
+
