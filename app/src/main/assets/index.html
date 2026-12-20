@@ -161,11 +161,11 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 /* BOSS GE-7: controles posicionados na nova arte integral boss eq7.png. */
 .ge7-art{position:relative;width:min(100%,330px);aspect-ratio:757/1337;margin:10px auto 14px;overflow:hidden;border:1px solid #30363d;border-radius:18px;background:#090b0d;box-shadow:0 12px 26px rgba(0,0,0,.38);line-height:0;touch-action:pan-y}
 .ge7-art>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
-.ge7-slider{position:absolute;top:7.45%;height:21.35%;width:6.2%;transform:translateX(-50%);z-index:2;touch-action:none;cursor:ns-resize;outline:none}
+.ge7-slider{position:absolute;width:6.2%;transform:translateX(-50%);z-index:2;touch-action:none;cursor:ns-resize;outline:none}
 .ge7-slider:before{content:"";position:absolute;left:50%;top:50%;width:12%;height:20%;transform:translate(-50%,-50%);border-radius:2px;background:#080a0c;pointer-events:none}
-.ge7-slider .ge7-thumb{position:absolute;left:50%;top:var(--ge7-position,50%);width:112%;height:27%;min-height:0;transform:translate(-50%,-50%);border-radius:9px;background:linear-gradient(90deg,#d5cfbd 0%,#f5f0df 18%,#fffdf2 42%,#f7f2e3 72%,#d2cbb9 100%);box-shadow:0 1px 2px rgba(0,0,0,.65),inset 0 0 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(126,116,94,.3);pointer-events:none}
+.ge7-slider .ge7-thumb{position:absolute;left:50%;top:var(--ge7-position,50%);width:112%;height:22%;min-height:0;transform:translate(-50%,-50%);border-radius:9px;background:linear-gradient(90deg,#d5cfbd 0%,#f5f0df 18%,#fffdf2 42%,#f7f2e3 72%,#d2cbb9 100%);box-shadow:0 1px 2px rgba(0,0,0,.65),inset 0 0 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(126,116,94,.3);pointer-events:none}
 .ge7-slider:focus-visible .ge7-thumb{outline:2px solid #ff9d35;outline-offset:2px}
-.ge7-led{position:absolute;left:79.05%;top:5.95%;width:4.1%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);z-index:3;background:transparent;pointer-events:none}
+.ge7-led{position:absolute;left:79.00%;top:6.00%;width:4.1%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);z-index:3;background:transparent;pointer-events:none}
 .ge7-led.is-on{background:rgba(255,45,35,.08);box-shadow:0 0 5px 2px rgba(255,45,35,.85),0 0 12px 4px rgba(255,45,35,.45)}
 .ge7-foot-hit{position:absolute;left:50%;top:78%;width:82%;height:26%;transform:translate(-50%,-50%);z-index:4;border:0;border-radius:12px;background:transparent;cursor:pointer;touch-action:manipulation}
 .ge7-foot-hit:focus-visible{outline:2px solid #ff9d35;outline-offset:2px}
@@ -1062,9 +1062,16 @@ function limiterArtHtml(id,c,on){
 }
 function eqReferenceArtHtml(file,label,secondary){return '<div class="eq-reference-art"><img src="'+artSource(file)+'" alt="'+esc(label)+'" loading="lazy">'+(secondary?'<div class="eq-reference-secondary"><img src="'+artSource(secondary.file)+'" alt="'+esc(secondary.label)+'" loading="lazy"></div>':'')+'<small>'+esc(label)+'</small></div>';}
 function graphicEqHtml(id,knobs,on){
- const xs=[18.5,27.5,36.6,45.7,54.8,63.9,72.9,84.9];
- const sliders=knobs.map((k,i)=>'<div class="ge7-slider" data-ge7-knob="'+esc(k)+'" role="slider" tabindex="0" aria-label="'+esc(k)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+val(id,k)+'" style="left:'+xs[i]+'%;--ge7-position:'+(4.5+(100-val(id,k))*.91)+'%"><span class="ge7-thumb"></span></div>').join('');
- return '<div class="ge7-art" data-ge7-art><img src="'+artSource('boss eq7.png')+'" alt="BOSS GE-7 Equalizer com oito controles deslizantes interativos"><div class="ge7-controls">'+sliders+'</div><i class="ge7-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i><button class="ge7-foot-hit" type="button" data-ge7-foot aria-label="Acionar footswitch do Graphic EQ"></button></div>';
+ // Centros medidos individualmente na arte-fonte 757x1337: sete bandas e LEVEL.
+ // Cada faixa mantém sua própria coordenada; a área de toque é mais larga que o cursor visível.
+ const tracks=[
+  {x:18.36,top:7.48,height:21.10},{x:27.48,top:7.48,height:21.10},
+  {x:36.59,top:7.48,height:21.10},{x:45.71,top:7.48,height:21.10},
+  {x:54.82,top:7.48,height:21.10},{x:63.94,top:7.48,height:21.10},
+  {x:72.92,top:7.48,height:21.10},{x:84.94,top:7.48,height:21.10}
+ ];
+ const sliders=knobs.map((k,i)=>{const p=tracks[i];if(!p)return '';return '<div class="ge7-slider" data-ge7-knob="'+esc(k)+'" role="slider" tabindex="0" aria-label="'+esc(k)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+val(id,k)+'" style="left:'+p.x+'%;top:'+p.top+'%;height:'+p.height+'%;--ge7-position:'+(4.5+(100-val(id,k))*.91)+'%"><span class="ge7-thumb"></span></div>'}).join('');
+ return '<div class="ge7-art" data-ge7-art><img src="'+artSource('boss eq7.png')+'" alt="BOSS GE-7 Equalizer com sete bandas e LEVEL em oito faders interativos"><div class="ge7-controls">'+sliders+'</div><i class="ge7-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i><button class="ge7-foot-hit" type="button" data-ge7-foot aria-label="Acionar footswitch do Graphic EQ"></button></div>';
 }
 function wireGraphicEqControls(id){
  const stage=document.querySelector('[data-ge7-art]');if(!stage)return;
