@@ -50,7 +50,9 @@ assert.match(html,/const pair=PEDAL_MOTION_ART\[c\.ref\]\|\|GENERIC_WAH_MOTION_A
 assert.match(html,/c\.name==='PEDAL BEND'/,'Pedal Bend remains outside generic wah mapping');
 assert.match(html,/wireExpressionArt\(id\)/);
 assert.match(html,/if\(document\.querySelector\('\.expression-art\[data-expression-id="'\+id\+'"\],\[data-pedal-motion="1"\]'\)\)wireWahArt\(id\)/,'all layered wah pedals and single-layer Pedal Bend receive pointer handlers');
-assert.match(html,/function tWahArtHtml\(id,c,knobs,on\)\{[\s\S]*?GENERIC_WAH_MOTION_ART\.base[\s\S]*?GENERIC_WAH_MOTION_ART\.platform/,'T.WAH uses the approved layered generic BOSS pair');
+const twah=html.slice(html.indexOf('function tWahArtHtml'),html.indexOf('function artPreviewHtml'));
+assert.match(twah,/boss aw3_nobg\.png/,'T.WAH uses the original compact BOSS AW-3 pedal artwork');
+assert.doesNotMatch(twah,/GENERIC_WAH_MOTION_ART|expressionArtHtml|wireWahArt/,'T.WAH stays independent from the Wah/FV expression-pedal motion system');
 assert.match(html,/transform-origin:50% 40%/,'hinge axis is 60% up from the bottom edge of the top image');
 const wire=html.match(/function wireExpressionArt\(id\)\{[\s\S]*?\n\}/);
 assert.ok(wire,'expression motion wiring must exist');
