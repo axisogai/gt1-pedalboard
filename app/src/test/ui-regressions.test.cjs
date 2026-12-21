@@ -184,7 +184,7 @@ assert.match(html, /function feedbackerHtml\(id,c,on\)/,
   'FEEDBACKER must render a dedicated BOSS FB-2 panel');
 assert.match(html, /pedalArtHtml\(id,c,\['BOOST LEVEL','DEPTH','TONE','CHARACTER'\],on,'boss fb2_nobg\.png','BOSS FB-2'\)/,
   'FB-2 artwork must retain its four original physical control positions');
-assert.match(html, /data-art-knob="BOOST LEVEL" data-art-disabled="1"[\s\S]*?data-art-knob="TONE" data-art-disabled="1"[\s\S]*?data-art-knob="CHARACTER" data-art-disabled="1"/,
+assert.match(html, /\['BOOST LEVEL','TONE','CHARACTER'\]\.forEach\(k=>\{[\s\S]*?data-art-disabled="1"/,
   'BOOST LEVEL, TONE and CHARACTER must remain unavailable');
 assert.match(html, /function setFeedbackerTrigger\(id,on\)[\s\S]*?ST\.val\[id\+'\:TRIGGER'\]=on\?100:0[\s\S]*?pushKnob\(id,'TRIGGER'\)/,
   'FEEDBACKER trigger must write the real GT-1 Trigger parameter');
