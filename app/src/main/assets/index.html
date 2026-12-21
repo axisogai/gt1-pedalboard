@@ -907,7 +907,8 @@ const PEDAL_LAYOUT={
  'BOSS DS-1':{knobs:[[28,13.5,31],[75,13.5,31],[52,22.5,28]],led:[50,5],foot:[50,85]},
  'BOSS DA-2':{knobs:[[15.7,22.3,50],[40.0,22.3,50],[64.3,22.3,50],[87.7,22.3,50]],led:[52.3,10.0],foot:[50,85]},
  'BOSS NS-2':{knobs:[[29,15,33],[73,15,33]],led:[50,5],foot:[50,85]},
- 'BOSS BF-3':{knobs:[[18,17,25],[39,17,25],[60,17,25],[81,17,25]],led:[50,7.5],foot:[50,85]},
+ // BF-3: centros medidos individualmente na arte original (864x1186; limites alfa ~142..722 x 62..1102). O primeiro knob físico RES/MANUAL controla RESONANCE; MODE não tem equivalente na GT-1.
+ 'BOSS BF-3':{knobs:[[18.5,16.6,48],[39.7,16.6,48],[60.3,16.6,48],[81.5,16.6,48]],unmapped:[[81.5,16.6,48]],led:[50,6.7],foot:[50,85]},
  'BOSS DD-7':{knobs:[[18,20,29],[40,20,29],[60,20,29],[81,20,29]],led:[50,5],foot:[50,85]},
  // O PH-3 tem RATE, DEPTH e RES físicos. O STAGE oferece 10/FALL/RISE/STEP além de 4/8/12; como a GT-1 usa 4/8/12/BiPHASE, não há equivalência completa. O seletor físico fica marcado como indisponível e o STAGE nativo é selecionado no painel GT-1.
  'BOSS PH-3':{knobs:[[19.1,17.1,48],[40.0,17.1,48],[60.9,17.1,48]],unmapped:[[81.7,17.1,48]],led:[50.4,6.7],foot:[50,85]},
@@ -1082,6 +1083,30 @@ function limiterArtHtml(id,c,on){
   const physical=pedalArtHtml(id,c,['LEVEL','RELEASE','THRESHOLD'],on,'boss lm2_nobg.png','BOSS LM-2');
   const extras=['ATTACK','RATIO'].map(k=>knobHtml(id,k,'#f1fbfd',52,'b')).join('');
   return physical+'<div class="equipment-control-panel limiter-extra-controls" style="--equip-accent:#63b9cc;--equip-shadow:#17323a;--equip-ink:#f1fbfd;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLES ADICIONAIS · GT-1</div><div class="knobs" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px;margin:8px auto 0">'+extras+'</div></div>';
+}
+function flangerLowCutIndex(id){
+ const m=pmap(id).m['LOW CUT'];
+ return m?Math.max(0,Math.min(m.max,Math.round(k2r(val(id,'LOW CUT'),m.max)))):0;
+}
+function setFlangerLowCut(index){
+ const id=ST.sel;
+ if(!['FX1','FX2'].includes(id)||cur(id).name!=='FLANGER')return;
+ const m=pmap(id).m['LOW CUT'];if(!m)return;
+ const i=Math.max(0,Math.min(m.max,Math.round(index)));
+ ST.val[id+':LOW CUT']=r2k(i,m.max);
+ pushKnob(id,'LOW CUT');render();
+}
+function flangerHtml(id,c,on){
+ // BF-3: RES/MANUAL é um único knob físico. A superfície controla RESONANCE;
+ // MANUAL continua independente no painel GT-1. MODE fica indisponível.
+ const physical=pedalArtHtml(id,c,['RESONANCE','DEPTH','RATE'],on,'boss bf3_nobg.png','BOSS BF-3');
+ const lowCut=flangerLowCutIndex(id);
+ const lowCutLabel=lowCut===0?'FLAT':'55–800 Hz · nível '+lowCut+'/10';
+ const lowCutButtons=Array.from({length:11},(_,i)=>'<button class="chip '+(i===lowCut?'on':'')+'" onclick="setFlangerLowCut('+i+')" aria-pressed="'+(i===lowCut)+'">'+(i===0?'FLAT':i+'/10')+'</button>').join('');
+ const selector='<div class="flanger-lowcut"><div class="geq-title">LOW CUT · '+lowCutLabel+'</div><div class="strip" style="justify-content:center;flex-wrap:wrap">'+lowCutButtons+'</div><p class="hint">FLAT desativa o filtro. As outras dez posições percorrem a faixa documentada de 55 Hz a 800 Hz; o guia da GT-1 informa a faixa, não os valores intermediários individuais.</p></div>';
+ const extras=['MANUAL','LEVEL'].map(k=>knobHtml(id,k,'#f8eeff',48,'b')).join('');
+ const panel='<div class="equipment-control-panel flanger-controls" style="--equip-accent:#8b57c6;--equip-shadow:#5b3490;--equip-ink:#f8eeff;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLES ADICIONAIS · GT-1</div>'+selector+'<div class="knobs" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:280px;margin:10px auto 0">'+extras+'</div><p class="hint">O knob esquerdo RES/MANUAL do BF-3 é compartilhado; sua área interativa foi associada a RESONANCE. MANUAL é ajustado separadamente aqui. O seletor MODE do BF-3 oferece STANDARD, ULTRA, GATE/PAN e MOMENTARY, sem parâmetro MODE correspondente no Flanger da GT-1; por isso permanece marcado como indisponível na arte.</p></div>';
+ return physical+panel;
 }
 function phaserStageIndex(id){return Math.max(0,Math.min(3,Math.round(val(id,'STAGE')*3/100)))}
 function setPhaserStage(index){
@@ -1464,6 +1489,7 @@ function detailView(){
  const overtone=(id==='FX1'||id==='FX2')&&c.name==='OVERTONE';
  const feedbacker=id==='FX1'&&c.name==='FEEDBACKER';
  const phaser=b.cat==='FX'&&c.name==='PHASER';
+ const flanger=b.cat==='FX'&&c.name==='FLANGER';
  const realArtFile=feedbacker?'boss fb2_nobg.png':overtone?'boss mo2_nobg.png':octave?'boss oc3_nobg.png':slowGear?'boss sg1_nobg.png':compressorCs3?'BOSS CS-3 vetorial.png':limiterLm2?'boss lm2_nobg.png':b.cat==='PRA'&&['STACK CRUNCH','HiGAIN STACK'].includes(c.name)?'boss stack 4x2.png':ART_BY_REF[c.ref||''];
  const hasModelArtwork=B[id].cat==='FX'&&['COMPRESSOR','LIMITER'].includes(c.name);
  const genericArt=!realArtFile&&!ART_BY_EFFECT[c.name]&&!hasModelArtwork&&b.cat!=='PRA'?genericArtFor(id,b,c,knobs):null;
@@ -1473,14 +1499,14 @@ function detailView(){
  const pitchShifter=id==='FX1'&&c.name==='PITCH SHIFTER';
  const artLayoutRef=feedbacker?'BOSS FB-2':overtone?'BOSS MO-2':harmonist?'BOSS PS-6':pitchShifter?'BOSS PS-5':octave?'BOSS OC-3':slowGear?'BOSS SG-1':compressorCs3?'BOSS CS-3':limiterLm2?'BOSS LM-2':genericArt?.layout||null;
  const toneModify=id==='FX1'&&c.name==='TONE MODIFY',guitarSim=id==='FX1'&&c.name==='GUITAR SIM',acGuitarSim=id==='FX1'&&c.name==='AC.GTR SIM',acProcessor=id==='FX1'&&c.name==='AC.PROC';const tWah=id==='FX1'&&c.name==='T. WAH';
- const eq=phaser?phaserHtml(id,c,on):feedbacker?feedbackerHtml(id,c,on):overtone?overToneHtml(id,c,on):harmonist?harmonistHtml(id,c,on):pitchShifter?pitchShifterHtml(id,c,on):octave?octaveHtml(id,c,on):slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?artPreviewHtml(id,c)+stompHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const eq=flanger?flangerHtml(id,c,on):phaser?phaserHtml(id,c,on):feedbacker?feedbackerHtml(id,c,on):overtone?overToneHtml(id,c,on):harmonist?harmonistHtml(id,c,on):pitchShifter?pitchShifterHtml(id,c,on):octave?octaveHtml(id,c,on):slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?artPreviewHtml(id,c)+stompHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
  ${l?`<div class="dd"><button class="arrow" onclick="step(-1)">${arrowSvg('M15 6l-6 6 6 6')}</button><button class="sel" onclick="ST.open=!ST.open;render()"><span style="flex:1;font-weight:800;letter-spacing:.06em;font-size:18px">${c.name}</span><span class="lbl">${l.length} tipos ▾</span></button><button class="arrow" onclick="step(1)">${arrowSvg('M9 6l6 6-6 6')}</button></div>
  <div class="strip" id="strip">${l.map((t,i)=>`<button class="chip ${i===ST.type[id]?'on':''}" onclick="setType(${i})">${t.name}</button>`).join('')}</div>`:''}
  ${fxModelSelectorHtml(id,c)}
- ${toneModify||guitarSim||acGuitarSim||acProcessor||tWah||slowGear||octave||pitchShifter||harmonist||overtone||feedbacker||phaser?'':artFile&&(b.cat==='PRA'||isPedalArt)?'':artPreviewHtml(id,c)}${eq}
+ ${toneModify||guitarSim||acGuitarSim||acProcessor||tWah||slowGear||octave||pitchShifter||harmonist||overtone||feedbacker||phaser||flanger?'':artFile&&(b.cat==='PRA'||isPedalArt)?'':artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
  if(document.querySelector('.expression-art[data-expression-id="'+id+'"],[data-pedal-motion="1"]'))wireWahArt(id);
  if(id==='FX1'&&c.name==='T. WAH')wireTWahControls(id);
