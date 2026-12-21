@@ -146,6 +146,22 @@ assert.match(html, /'BOSS PS-5':\{knobs:\[\[60\.5,17\.1,58\]\],unmapped:\[\[18\.
   'PITCH SHIFTER must use measured PS-5 PITCH, unavailable controls and CHECK LED positions');
 assert.ok(html.indexOf("const pitchShifter=id==='FX1'&&c.name==='PITCH SHIFTER'") < html.indexOf('const artLayoutRef=pitchShifter?'),
   'PITCH SHIFTER selector must be initialized before its first use during pedal rendering');
+assert.match(html, /'BOSS PS-6':\{knobs:\[\[15\.2,18\.3,48\],\[38\.3,18\.3,48\],\[62\.2,18\.3,48\],\[85\.2,18\.3,48\]\],led:\[50,6\.8\],foot:\[50,76\]/,
+  'HARMONIST must use PS-6 physical control, LED and BOSS footswitch geometry');
+assert.match(html, /function harmonistHtml\(id,c,on\)/,
+  'HARMONIST must use a dedicated PS-6 renderer');
+assert.match(html, /pedalArtHtml\(id,c,\['BALANCE','HARMONY','KEY','MODE'\],on,'boss ps6_nobg\.png','BOSS PS-6'\)/,
+  'PS-6 artwork must preserve physical knob order');
+assert.match(html, /data-art-knob="BALANCE" data-art-disabled="1"/,
+  'PS-6 BALANCE must be visibly unavailable and non-interactive');
+assert.match(html, /data-art-knob="MODE" data-art-disabled="1"/,
+  'PS-6 MODE must be visibly unavailable and non-interactive');
+assert.match(html, /"knobs":\["HARMONY","KEY","PRE-DELAY","E\.LEVEL","FEEDBACK","D\.LEVEL"\]/,
+  'GT-1 Harmonist must expose all mapped parameters including Master Key');
+assert.match(html, /fam==='Harmonist'\?Object\.assign\(\{\},al,\{KEY:\['Master Key'\]\}\)/,
+  'HARMONIST KEY control must map to GT-1 Master Key without changing other effects');
+assert.match(html, /if\(foot&&ref==='BOSS PS-6'\)[\s\S]*?foot\.style\.width='82%'[\s\S]*?foot\.style\.height='30%'/,
+  'PS-6 footswitch hit area must stay within the black BOSS logo plate');
 assert.match(html, /function pitchShifterHtml\(id,c,on\)/,
   'PITCH SHIFTER must use a dedicated PS-5 renderer');
 assert.match(html, /pedalArtHtml\(id,c,\['PITCH'\],on,'Boss ps5\.png','BOSS PS-5'\)/,
