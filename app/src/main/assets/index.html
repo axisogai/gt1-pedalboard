@@ -1346,7 +1346,7 @@ function wireArtControls(id){
   let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.artKnob;
   const angle=e=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;return Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI};
   const upd=next=>{
-   const v=k==='Type'?Math.round(Math.max(0,Math.min(100,next))*3/100)*100/3:Math.max(0,Math.min(100,Math.round(next)));
+   const v=k==='Type'?Math.round(Math.max(0,Math.min(100,next))*3/100)*100/3:next;
    ST.val[id+':'+k]=v;
    const label=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.textContent.trim().startsWith(k+' '));
    if(label)label.innerHTML=esc(k)+' <b>'+v+'</b>';
