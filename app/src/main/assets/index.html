@@ -1343,7 +1343,7 @@ function wireArtControls(id){
  const stage=document.querySelector('.pedal-art');if(!stage)return;
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
   if(el.dataset.artDisabled==='1'){el.style.pointerEvents='none';return}
-  let act=false,lastAngle=0,accum=0,startValue=0,lastY=0,startX=0,startPointerY=0,gesture=null;const k=el.dataset.artKnob,vertical=el.dataset.artGesture==='vertical';
+  let act=false,lastAngle=0,accum=0,startValue=0,lastY=0,startX=0,startPointerY=0,gesture=null,touchActive=false,touchY=0,touchAccum=0,touchStartValue=0;const k=el.dataset.artKnob,vertical=el.dataset.artGesture==='vertical';
   const angle=e=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;return Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI};
   const upd=next=>{
    const v=k==='Type'?Math.round(Math.max(0,Math.min(100,next))*3/100)*100/3:next;
@@ -1393,6 +1393,27 @@ function wireArtControls(id){
   });
   el.addEventListener('pointerup',e=>{e.stopPropagation();if(act)pushKnob(id,k);act=false;gesture=null});
   el.addEventListener('pointercancel',()=>{act=false;gesture=null});
+  // Android WebView: caminho Touch Events independente para os knobs do CH-1.
+  // pointerdown pode ocorrer antes de touchstart; o toque assume o gesto para evitar dupla atualização.
+  if(vertical){
+   el.addEventListener('touchstart',e=>{
+    if(!e.changedTouches||!e.changedTouches.length)return;
+    e.preventDefault();touchActive=true;act=false;gesture=null;
+    touchY=e.changedTouches[0].clientY;touchAccum=0;touchStartValue=val(id,k);
+   },{passive:false});
+   el.addEventListener('touchmove',e=>{
+    if(!touchActive||!e.changedTouches||!e.changedTouches.length)return;
+    e.preventDefault();const y=e.changedTouches[0].clientY;
+    touchAccum+=touchY-y;touchY=y;
+    const v=Math.max(0,Math.min(100,Math.round(touchStartValue+touchAccum*(100/120))));
+    if(v!==val(id,k))upd(v);
+   },{passive:false});
+   const finishTouch=()=>{
+    if(!touchActive)return;touchActive=false;pushKnob(id,k);
+   };
+   el.addEventListener('touchend',finishTouch,{passive:true});
+   el.addEventListener('touchcancel',finishTouch,{passive:true});
+  }
  });
  const foot=stage.querySelector('[data-art-foot]');if(foot){
   if(id==='FX1'&&cur(id).name==='FEEDBACKER'){
