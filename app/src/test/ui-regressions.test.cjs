@@ -142,7 +142,7 @@ assert.match(html, /if\(foot&&\(ref==='BOSS AW-3'\|\|ref==='BOSS SG-1'\)\)/,
   'SLOW GEAR footswitch hit area must be restricted to the black BOSS logo plate, not the whole lower pedal');
 assert.match(html, /'BOSS SG-1':\{knobs:\[\[28\.5,12\.8,80,28\.5,12\.8\],\[71\.5,12\.8,80,71\.5,12\.8\]\],led:\[50\.0,6\.1\],foot:\[50,77\]/,
   'SLOW GEAR must use the measured two-knob, LED and BOSS footswitch geometry from the SG-1 artwork');
-assert.match(html, /'BOSS PS-5':\\{knobs:\\[\\[61\\.6,17\\.1,58\\]\\],unmapped:\\[\\[14\\.6,17\\.1,58\\],\\[38\\.4,17\\.1,58\\],\\[85\\.2,17\\.1,58\\]\\],led:\\[50\\.0,6\\.3\\],foot:\\[50,76\\]/,
+assert.match(html, /'BOSS PS-5':\\{knobs:\\[\\[60\\.5,17\\.1,58\\]\\],unmapped:\\[\\[18\\.3,17\\.1,58\\],\\[39\\.5,17\\.1,58\\],\\[81\\.5,17\\.1,58\\]\\],led:\\[50\\.0,6\\.3\\],foot:\\[50,76\\]/,
   'PITCH SHIFTER must use measured PS-5 PITCH, unavailable controls and CHECK LED positions');
 assert.match(html, /function pitchShifterHtml\\(id,c,on\\)/,
   'PITCH SHIFTER must use a dedicated PS-5 renderer');
