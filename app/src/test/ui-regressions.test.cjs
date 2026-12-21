@@ -142,7 +142,7 @@ assert.match(html, /if\(foot&&\(ref==='BOSS AW-3'\|\|ref==='BOSS SG-1'\)\)/,
   'SLOW GEAR footswitch hit area must be restricted to the black BOSS logo plate, not the whole lower pedal');
 assert.match(html, /'BOSS SG-1':\{knobs:\[\[28\.5,12\.8,80,28\.5,12\.8\],\[71\.5,12\.8,80,71\.5,12\.8\]\],led:\[50\.0,6\.1\],foot:\[50,77\]/,
   'SLOW GEAR must use the measured two-knob, LED and BOSS footswitch geometry from the SG-1 artwork');
-assert.match(html, /'BOSS OC-3':\{knobs:\[\[21\.1,17\.0,58\],\[40\.4,17\.0,58\],\[60\.5,17\.0,58\]\],unmapped:\[\[79\.0,17\.0,58\]\],led:\[49\.9,7\.3\],foot:\[50,77\]/,
+assert.match(html, /'BOSS OC-3':\{knobs:\[\[14\.9,16\.5,60\],\[36\.8,16\.5,60\],\[58\.7,16\.5,60\]\],unmapped:\[\[80\.6,16\.5,60\]\],led:\[47\.7,6\.3\],foot:\[50,77\]/,
   'OCTAVE must use calibrated OC-3 knob, unavailable MODE, LED and footswitch positions');
 assert.match(html, /function octaveHtml\(id,c,on\)/,
   'OCTAVE must render a dedicated BOSS OC-3 pedal');
