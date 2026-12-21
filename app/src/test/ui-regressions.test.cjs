@@ -152,7 +152,7 @@ assert.match(html, /octave\?'boss oc3_nobg\.png'/,
   'OCTAVE must use the existing original BOSS OC-3 asset');
 assert.match(html, /octave\?'BOSS OC-3'/,
   'OCTAVE must use its individual physical control geometry');
-assert.match(html, /ref==='BOSS OC-3'/,
+assert.match(html, /if\(foot&&ref==='BOSS OC-3'\)[\s\S]*?foot\.style\.width='78%'[\s\S]*?foot\.style\.height='30%'/,
   'OC-3 footswitch hit area must be limited to the black BOSS logo plate');
 assert.match(html, /function slowGearHtml\(id,c,on\)/,
   'SLOW GEAR must render its own BOSS SG-1 panel');

@@ -1034,7 +1034,10 @@ function layoutPedalArt(img){
  hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const diameter=Math.max(30,Math.min(66,p[2]*2*scale*(p[5]||1)));el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
  const ledEl=stage.querySelector('.art-led');if(cfg.led){place(ledEl,cfg.led);if(ledEl)ledEl.style.display='block'}else if(ledEl)ledEl.style.display='none';
  const foot=stage.querySelector('.art-foot-hit');
- if(foot&&(ref==='BOSS AW-3'||ref==='BOSS SG-1'||ref==='BOSS OC-3')){
+ if(foot&&ref==='BOSS OC-3'){
+  // OC-3: limitar o toque à placa preta com o logotipo BOSS, sem alcançar a moldura marrom.
+  foot.style.left='50%';foot.style.top='76.5%';foot.style.width='78%';foot.style.height='30%';foot.style.borderRadius='12px';
+ }else if(foot&&(ref==='BOSS AW-3'||ref==='BOSS SG-1')){
   // AW-3 e SG-1: limitar o toque à placa preta com o logotipo BOSS, sem incluir a área de inscrições acima.
   foot.style.left='50%';foot.style.top='77%';foot.style.width='84%';foot.style.height='31%';foot.style.borderRadius='12px';
  }else if(foot&&(ref.startsWith('BOSS ')||ref.startsWith('GEN_BOSS_'))){
