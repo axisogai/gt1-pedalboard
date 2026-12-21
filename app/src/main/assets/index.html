@@ -1063,7 +1063,10 @@ function layoutPedalArt(img){
  }else if(foot&&ref==='BOSS OC-3'){
   // OC-3: limitar o toque à placa preta com o logotipo BOSS, sem alcançar a moldura marrom.
   foot.style.left='50%';foot.style.top='76.5%';foot.style.width='78%';foot.style.height='30%';foot.style.borderRadius='12px';
- }else if(foot&&ref==='BOSS VB-2'){
+ }else if(foot&&ref==='BOSS CH-1'){
+   // CH-1: acionamento integrado à placa preta inferior da própria imagem.
+   foot.style.left='50%';foot.style.top='77%';foot.style.width='84%';foot.style.height='30%';foot.style.borderRadius='12px';
+  }else if(foot&&ref==='BOSS VB-2'){
   // VB-2: o acionamento cobre a placa preta inferior do pedal, como área de toque integrada à própria imagem.
   foot.style.left='50%';foot.style.top='77%';foot.style.width='84%';foot.style.height='30%';foot.style.borderRadius='12px';
  }else if(foot&&(ref==='BOSS AW-3'||ref==='BOSS SG-1')){
@@ -1173,6 +1176,14 @@ function setPhaserStage(index){
  const id=ST.sel;if(!['FX1','FX2'].includes(id)||cur(id).name!=='PHASER')return;
  const i=Math.max(0,Math.min(3,Math.round(index)));
  ST.val[id+':STAGE']=Math.round(i*100/3);pushKnob(id,'STAGE');render();
+}
+function chorusHtml(id,c,on){
+ // CH-1: E.LEVEL, EQ, RATE e DEPTH são os quatro controles físicos.
+ // EQ é aproximado por HIGH CUT; LOW CUT não existe no CH-1 e fica no painel GT-1.
+ const physical=pedalArtHtml(id,c,['E.LEVEL','HIGH CUT','RATE','DEPTH'],on,'boss ch1.png','BOSS CH-1');
+ const lowCut=knobHtml(id,'LOW CUT','#eef4ff',48,'b');
+ const panel='<div class="equipment-control-panel chorus-controls" style="--equip-accent:#4a7fd0;--equip-shadow:#2c5099;--equip-ink:#eef4ff;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLE ADICIONAL · GT-1</div><div class="knobs" style="display:grid;grid-template-columns:minmax(0,1fr);max-width:170px;margin:10px auto 0">'+lowCut+'</div><p class="hint">E.LEVEL, RATE e DEPTH controlam os knobs homônimos do CH-1. O controle EQ do CH-1 atua como ajuste tonal e foi associado a HIGH CUT, a aproximação mais próxima entre os parâmetros disponíveis na GT-1. LOW CUT é exclusivo do bloco CHORUS da GT-1 e permanece no painel adicional. O LED CHECK acompanha o estado do efeito; o toque na placa preta inferior da imagem liga/desliga o bloco.</p></div>';
+ return physical+panel;
 }
 function phaserHtml(id,c,on){
  const physical=pedalArtHtml(id,c,['RATE','DEPTH','RESONANCE'],on,'boss ph3_nobg.png','BOSS PH-3');
@@ -1561,7 +1572,7 @@ function detailView(){
  const pitchShifter=id==='FX1'&&c.name==='PITCH SHIFTER';
  const artLayoutRef=feedbacker?'BOSS FB-2':overtone?'BOSS MO-2':harmonist?'BOSS PS-6':pitchShifter?'BOSS PS-5':octave?'BOSS OC-3':slowGear?'BOSS SG-1':compressorCs3?'BOSS CS-3':limiterLm2?'BOSS LM-2':genericArt?.layout||null;
  const toneModify=id==='FX1'&&c.name==='TONE MODIFY',guitarSim=id==='FX1'&&c.name==='GUITAR SIM',acGuitarSim=id==='FX1'&&c.name==='AC.GTR SIM',acProcessor=id==='FX1'&&c.name==='AC.PROC';const tWah=id==='FX1'&&c.name==='T. WAH';
- const eq=rotary?rotaryHtml(id,c,on):tremolo?tremoloHtml(id,c,on):flanger?flangerHtml(id,c,on):phaser?phaserHtml(id,c,on):feedbacker?feedbackerHtml(id,c,on):overtone?overToneHtml(id,c,on):harmonist?harmonistHtml(id,c,on):pitchShifter?pitchShifterHtml(id,c,on):octave?octaveHtml(id,c,on):slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?uniVibeHtml(id,c,on):c.name==='VIBRATO'?vibratoHtml(id,c,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const eq=rotary?rotaryHtml(id,c,on):tremolo?tremoloHtml(id,c,on):flanger?flangerHtml(id,c,on):phaser?phaserHtml(id,c,on):feedbacker?feedbackerHtml(id,c,on):overtone?overToneHtml(id,c,on):harmonist?harmonistHtml(id,c,on):pitchShifter?pitchShifterHtml(id,c,on):octave?octaveHtml(id,c,on):slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?uniVibeHtml(id,c,on):c.name==='VIBRATO'?vibratoHtml(id,c,on):c.name==='CHORUS'?chorusHtml(id,c,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
