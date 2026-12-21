@@ -176,6 +176,18 @@ assert.match(html, /if\(foot&&ref==='BOSS PS-5'\)[\s\S]*?foot\.style\.width='82%
   'PS-5 footswitch hit area must stay within the black BOSS logo plate');
 assert.match(html, /'BOSS OC-3':\{knobs:\[\[14\.9,16\.5,60\],\[36\.8,16\.5,60\],\[58\.7,16\.5,60\]\],unmapped:\[\[80\.6,16\.5,60\]\],led:\[47\.7,6\.3\],foot:\[50,77\]/,
   'OCTAVE must use calibrated OC-3 knob, unavailable MODE, LED and footswitch positions');
+assert.match(html, /'BOSS MO-2':\{knobs:\[\[17\.6,17\.2,52\],\[38\.9,17\.2,52\],\[60\.4,17\.2,52\],\[81\.9,17\.2,52\]\],unmapped:\[\[17\.6,17\.2,52\],\[81\.9,17\.2,52\]\],led:\[49\.7,6\.5\],foot:\[50,81\]/,
+  'OVERTONE must use calibrated MO-2 physical knobs, unavailable BALANCE/MODE, LED and footswitch geometry');
+assert.match(html, /function overToneHtml\(id,c,on\)/,
+  'OVERTONE must render a dedicated BOSS MO-2 panel');
+assert.match(html, /pedalArtHtml\(id,c,\['BALANCE','TONE','DETUNE','MODE'\],on,'boss mo2_nobg\.png','BOSS MO-2'\)/,
+  'MO-2 artwork must preserve all four original physical control positions');
+assert.match(html, /data-art-knob="BALANCE" data-art-disabled="1"[\s\S]*?data-art-knob="MODE" data-art-disabled="1"/,
+  'MO-2 BALANCE and MODE must remain visibly unavailable and non-interactive');
+assert.match(html, /\['LOWER','UPPER','D\.LEVEL'\]/,
+  'GT-1 OVERTONE LOWER, UPPER and DIRECT LEVEL must be available in the auxiliary panel');
+assert.match(html, /if\(foot&&ref==='BOSS MO-2'\)[\s\S]*?foot\.style\.width='78%'[\s\S]*?foot\.style\.height='30%'/,
+  'MO-2 footswitch hit area must stay within the black BOSS logo plate');
 assert.match(html, /function octaveHtml\(id,c,on\)/,
   'OCTAVE must render a dedicated BOSS OC-3 pedal');
 assert.match(html, /pedalArtHtml\(id,c,\['DIRECT','-1 OCT','-2 OCT'\],on,'boss oc3_nobg\.png','BOSS OC-3'\)/,
