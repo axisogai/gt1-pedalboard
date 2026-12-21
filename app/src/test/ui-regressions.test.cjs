@@ -178,6 +178,22 @@ assert.match(html, /'BOSS OC-3':\{knobs:\[\[14\.9,16\.5,60\],\[36\.8,16\.5,60\],
   'OCTAVE must use calibrated OC-3 knob, unavailable MODE, LED and footswitch positions');
 assert.match(html, /'BOSS MO-2':\{knobs:\[\[17\.6,17\.2,52\],\[38\.9,17\.2,52\],\[60\.4,17\.2,52\],\[81\.9,17\.2,52\]\],unmapped:\[\[17\.6,17\.2,52\],\[81\.9,17\.2,52\]\],led:\[49\.7,6\.5\],foot:\[50,81\]/,
   'OVERTONE must use calibrated MO-2 physical knobs, unavailable BALANCE/MODE, LED and footswitch geometry');
+assert.match(html, /'BOSS FB-2':\{knobs:\[\[17\.8,17\.1,52\],\[39\.2,17\.1,52\],\[60\.8,17\.1,52\],\[82\.2,17\.1,52\]\],unmapped:\[\[17\.8,17\.1,52\],\[60\.8,17\.1,52\],\[82\.2,17\.1,52\]\],led:\[50\.1,6\.45\],foot:\[50,77\.2\]/,
+  'FEEDBACKER must use calibrated FB-2 knob, LED and footswitch geometry');
+assert.match(html, /function feedbackerHtml\(id,c,on\)/,
+  'FEEDBACKER must render a dedicated BOSS FB-2 panel');
+assert.match(html, /pedalArtHtml\(id,c,\['BOOST LEVEL','DEPTH','TONE','CHARACTER'\],on,'boss fb2_nobg\.png','BOSS FB-2'\)/,
+  'FB-2 artwork must retain its four original physical control positions');
+assert.match(html, /data-art-knob="BOOST LEVEL" data-art-disabled="1"[\s\S]*?data-art-knob="TONE" data-art-disabled="1"[\s\S]*?data-art-knob="CHARACTER" data-art-disabled="1"/,
+  'BOOST LEVEL, TONE and CHARACTER must remain unavailable');
+assert.match(html, /function setFeedbackerTrigger\(id,on\)[\s\S]*?ST\.val\[id\+'\:TRIGGER'\]=on\?100:0[\s\S]*?pushKnob\(id,'TRIGGER'\)/,
+  'FEEDBACKER trigger must write the real GT-1 Trigger parameter');
+assert.match(html, /function wireFeedbackerControls\(id\)[\s\S]*?pointerdown[\s\S]*?pointerup[\s\S]*?setFeedbackerTrigger\(id,true\)/,
+  'Auxiliary trigger control must be momentary, active only while pressed');
+assert.match(html, /if\(id==='FX1'&&cur\(id\)\.name==='FEEDBACKER'\)[\s\S]*?foot\.addEventListener\('pointerdown'[\s\S]*?foot\.addEventListener\('click'/,
+  'FB-2 footswitch must engage momentary feedback and retain effect on/off click');
+assert.match(html, /if\(foot&&ref==='BOSS FB-2'\)[\s\S]*?foot\.style\.width='84%'[\s\S]*?foot\.style\.height='30%'/,
+  'FB-2 footswitch hit area must stay within the black BOSS logo plate');
 assert.match(html, /function overToneHtml\(id,c,on\)/,
   'OVERTONE must render a dedicated BOSS MO-2 panel');
 assert.match(html, /pedalArtHtml\(id,c,\['BALANCE','TONE','DETUNE','MODE'\],on,'boss mo2_nobg\.png','BOSS MO-2'\)/,
