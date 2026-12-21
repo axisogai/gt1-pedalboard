@@ -889,7 +889,7 @@ const PEDAL_LAYOUT={
  'BOSS BD-2':{knobs:[[29.0,12.6,150],[76.5,12.6,150],[52.9,24.1,132]],led:[52.6,6.5],foot:[50,85]},
  'BOSS OD-1':{knobs:[[27.3,13.7,132],[72.9,13.7,132]],led:[50,6.8],foot:[50,84]},
  'BOSS OS-2':{knobs:[[15.1,16.6,44],[38.5,16.6,44],[61.9,16.6,44],[85.7,16.6,44]],led:[50,6.2],foot:[50,85]},
- 'BOSS CH-1':{knobs:[[15.0,17.0,52],[38.5,17.0,52],[62.0,17.0,52],[85.0,17.0,52]],led:[50,8.0],foot:[50,85]},
+ 'BOSS CH-1':{knobs:[[15.0,17.0,52],[38.5,17.0,52],[62.0,17.0,52],[85.0,17.0,52]],led:[50,6.5],foot:[50,85]},
  'BOSS PS-5':{knobs:[[15.0,17.8,48],[38.0,17.8,48],[62.0,17.8,48],[85.0,17.8,48]],led:[50,6.2],foot:[50,85]},
  'BOSS PS-6':{knobs:[[18.8,17.6,45],[39.25,17.6,45],[60.25,17.6,45],[81.1,17.6,45]],unmapped:[[18.8,17.6,45],[81.1,17.6,45]],led:[50,6.8],foot:[50,76]},
  // MO-2: BALANCE e MODE não têm equivalentes diretos; TONE e DETUNE são funcionais.
@@ -1345,7 +1345,7 @@ function wireArtControls(id){
   if(el.dataset.artDisabled==='1'){el.style.pointerEvents='none';return}
   let act=false,lastAngle=0,accum=0,startValue=0,lastY=0;const k=el.dataset.artKnob;
   const angle=e=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;return Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI};
-  const dragGesture=['BOSS CH-1','BOSS VB-2','BOSS TR-2','BOSS PH-3','BOSS BF-3'].includes(stage.dataset.artRef);
+  const dragGesture=['BOSS VB-2','BOSS TR-2','BOSS PH-3','BOSS BF-3'].includes(stage.dataset.artRef);
   const upd=next=>{
    const v=k==='Type'?Math.round(Math.max(0,Math.min(100,next))*3/100)*100/3:Math.max(0,Math.min(100,Math.round(next)));
    ST.val[id+':'+k]=v;
