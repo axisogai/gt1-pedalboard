@@ -138,7 +138,7 @@ assert.match(html, /'BOSS AC-3':\{knobs:\[\[19\.06,17\.07,53,19\.06,17\.07\],\[4
   'AC.PROC must use the original BOSS AC-3 control geometry');
 assert.match(html, /\[82\.69,17\.20,49\.5,82\.69,17\.20\]/,
   'AC.PROC MODE must keep its individual circular crop dimensions');
-assert.match(html, /'BOSS SG-1':\{knobs:\[\[28\.5,12\.8,80,28\.5,12\.8\],\[71\.5,12\.8,80,71\.5,12\.8\]\],led:\[50\.0,6\.1\],foot:\[50,77\]/,
+assert.match(html, /if\(foot&&\(ref==='BOSS AW-3'\|\|ref==='BOSS SG-1'\)\)/,\n  'SLOW GEAR footswitch hit area must be restricted to the black BOSS logo plate, not the whole lower pedal');\nassert.match(html, /'BOSS SG-1':\{knobs:\[\[28\.5,12\.8,80,28\.5,12\.8\],\[71\.5,12\.8,80,71\.5,12\.8\]\],led:\[50\.0,6\.1\],foot:\[50,77\]/,
   'SLOW GEAR must use the measured two-knob, LED and BOSS footswitch geometry from the SG-1 artwork');
 assert.match(html, /function slowGearHtml\(id,c,on\)/,
   'SLOW GEAR must render its own BOSS SG-1 panel');
