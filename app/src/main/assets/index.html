@@ -1344,6 +1344,7 @@ function wireArtControls(id){
  const stage=document.querySelector('.pedal-art');if(!stage)return;
  const chorusDebug=stage.dataset.artRef==='BOSS CH-1';
  const chorusDiag=msg=>{if(!chorusDebug)return;const out=document.getElementById('chorus-touch-diagnostic');if(out)out.textContent='DIAGNÓSTICO · '+msg};
+ let chorusActiveTouch=null;
  if(chorusDebug){
   const describe=e=>{
    const t=e.target?.closest?.('.art-knob-hit');
@@ -1353,9 +1354,24 @@ function wireArtControls(id){
    const hit=t||under?.closest?.('.art-knob-hit');
    return (e.type+' · '+(e.pointerType||'touch')+' · '+(hit?.dataset.artKnob||'fora do knob')+(Number.isFinite(x)?' · '+Math.round(x)+','+Math.round(y):''));
   };
-  ['pointerdown','pointermove','pointerup','pointercancel','touchstart','touchmove','touchend','touchcancel'].forEach(type=>{
-   stage.addEventListener(type,e=>{if(type.endsWith('move')||type==='pointerdown'||type==='touchstart'||type.endsWith('cancel'))chorusDiag(describe(e))},{capture:true,passive:type.startsWith('touch')?true:undefined});
+  ['pointerdown','pointermove','pointerup','pointercancel'].forEach(type=>{
+   stage.addEventListener(type,e=>{if(type==='pointerdown'||type==='pointermove')chorusDiag(describe(e))},{capture:true});
   });
+  stage.addEventListener('touchstart',e=>{
+   const hit=e.target?.closest?.('.art-knob-hit');
+   if(hit&&hit._chorusTouchStart){e.preventDefault();chorusActiveTouch=hit;hit._chorusTouchStart(e)}
+   else chorusDiag(describe(e));
+  },{capture:true,passive:false});
+  stage.addEventListener('touchmove',e=>{
+   if(chorusActiveTouch&&chorusActiveTouch._chorusTouchMove){e.preventDefault();chorusActiveTouch._chorusTouchMove(e)}
+   else chorusDiag('touchmove sem sessão ativa · '+describe(e));
+  },{capture:true,passive:false});
+  const finishChorusTouch=e=>{
+   if(chorusActiveTouch&&chorusActiveTouch._chorusTouchEnd){chorusActiveTouch._chorusTouchEnd();chorusActiveTouch=null}
+   chorusDiag(describe(e));
+  };
+  stage.addEventListener('touchend',finishChorusTouch,{capture:true,passive:true});
+  stage.addEventListener('touchcancel',finishChorusTouch,{capture:true,passive:true});
  }
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
   if(el.dataset.artDisabled==='1'){el.style.pointerEvents='none';return}
@@ -1375,7 +1391,9 @@ function wireArtControls(id){
    stage.dataset.pedalId=id;renderPedalRotors(stage,stage.querySelector('img'));pushKnobT(id,k);
   };
   el.addEventListener('pointerdown',e=>{
-   e.preventDefault();e.stopPropagation();act=true;lastAngle=angle(e);lastY=startPointerY=e.clientY;startX=e.clientX;accum=0;gesture=null;startValue=val(id,k);chorusDiag('pointerdown no hotspot · '+k+' · '+e.pointerType);
+   e.preventDefault();e.stopPropagation();
+   if(vertical&&e.pointerType==='touch')return;
+   act=true;lastAngle=angle(e);lastY=startPointerY=e.clientY;startX=e.clientX;accum=0;gesture=null;startValue=val(id,k);chorusDiag('pointerdown no hotspot · '+k+' · '+e.pointerType);
    stage.dataset.pedalId=id;
    if(el.setPointerCapture)el.setPointerCapture(e.pointerId);
   });
@@ -1412,23 +1430,21 @@ function wireArtControls(id){
   // Android WebView: caminho Touch Events independente para os knobs do CH-1.
   // pointerdown pode ocorrer antes de touchstart; o toque assume o gesto para evitar dupla atualização.
   if(vertical){
-   el.addEventListener('touchstart',e=>{
+   el._chorusTouchStart=e=>{
     if(!e.changedTouches||!e.changedTouches.length)return;
-    e.preventDefault();e.stopPropagation();touchActive=true;act=false;gesture=null;
-    touchY=e.changedTouches[0].clientY;touchAccum=0;touchStartValue=val(id,k);chorusDiag('touchstart hotspot · '+k);
-   },{passive:false});
-   el.addEventListener('touchmove',e=>{
-    if(!touchActive||!e.changedTouches||!e.changedTouches.length)return;
-    e.preventDefault();const y=e.changedTouches[0].clientY;
-    touchAccum+=touchY-y;touchY=y;
-    const v=Math.max(0,Math.min(100,Math.round(touchStartValue+touchAccum*(100/120))));
-    if(v!==val(id,k)){upd(v);chorusDiag('VALOR ALTERADO · '+k+' = '+v+' · touch')}
-   },{passive:false});
-   const finishTouch=()=>{
-    if(!touchActive)return;touchActive=false;pushKnob(id,k);
+    touchActive=true;act=false;gesture=null;
+    touchY=e.changedTouches[0].clientY;touchAccum=0;touchStartValue=val(id,k);
+    chorusDiag('TOQUE INICIADO · '+k+' = '+touchStartValue);
    };
-   el.addEventListener('touchend',finishTouch,{passive:true});
-   el.addEventListener('touchcancel',finishTouch,{passive:true});
+   el._chorusTouchMove=e=>{
+    if(!touchActive||!e.changedTouches||!e.changedTouches.length){chorusDiag('TOQUE SEM SESSÃO · '+k);return}
+    const y=e.changedTouches[0].clientY,delta=touchY-y;
+    touchAccum+=delta;touchY=y;
+    const v=Math.max(0,Math.min(100,Math.round(touchStartValue+touchAccum*(100/120))));
+    if(v!==val(id,k)){upd(v);chorusDiag('VALOR ALTERADO · '+k+' = '+v+' · ΔY '+Math.round(delta))}
+    else chorusDiag('TOQUE RECEBIDO · '+k+' = '+v+' · ΔY '+Math.round(delta));
+   };
+   el._chorusTouchEnd=()=>{if(touchActive){touchActive=false;pushKnob(id,k)}};
   }
  });
  const foot=stage.querySelector('[data-art-foot]');if(foot){
