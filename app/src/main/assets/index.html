@@ -1181,9 +1181,10 @@ function chorusHtml(id,c,on){
  // CH-1: E.LEVEL, EQ, RATE e DEPTH são os quatro controles físicos.
  // EQ é aproximado por HIGH CUT; LOW CUT não existe no CH-1 e fica no painel GT-1.
  const physical=pedalArtHtml(id,c,['E.LEVEL','HIGH CUT','RATE','DEPTH'],on,'boss ch1.png','BOSS CH-1');
+ const diagnostic='<div id="chorus-touch-diagnostic" role="status" style="margin:8px auto;padding:7px 10px;max-width:520px;border:1px solid #53616f;border-radius:8px;background:#101820;color:#d7e5f2;font:11px ui-monospace,monospace;overflow-wrap:anywhere">DIAGNÓSTICO DE TOQUE · aguardando interação</div>';
  const lowCut=knobHtml(id,'LOW CUT','#eef4ff',48,'b');
  const panel='<div class="equipment-control-panel chorus-controls" style="--equip-accent:#4a7fd0;--equip-shadow:#2c5099;--equip-ink:#eef4ff;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLE ADICIONAL · GT-1</div><div class="knobs" style="display:grid;grid-template-columns:minmax(0,1fr);max-width:170px;margin:10px auto 0">'+lowCut+'</div><p class="hint">E.LEVEL, RATE e DEPTH controlam os knobs homônimos do CH-1. O controle EQ do CH-1 atua como ajuste tonal e foi associado a HIGH CUT, a aproximação mais próxima entre os parâmetros disponíveis na GT-1. LOW CUT é exclusivo do bloco CHORUS da GT-1 e permanece no painel adicional. O LED CHECK acompanha o estado do efeito; o toque na placa preta inferior da imagem liga/desliga o bloco.</p></div>';
- return physical+panel;
+ return physical+diagnostic+panel;
 }
 function phaserHtml(id,c,on){
  const physical=pedalArtHtml(id,c,['RATE','DEPTH','RESONANCE'],on,'boss ph3_nobg.png','BOSS PH-3');
@@ -1341,6 +1342,21 @@ function wirePedalMotion(id){
 function wireWahArt(id){if(document.querySelector('.expression-art[data-expression-id="'+id+'"]'))wireExpressionArt(id);else wirePedalMotion(id)}
 function wireArtControls(id){
  const stage=document.querySelector('.pedal-art');if(!stage)return;
+ const chorusDebug=stage.dataset.artRef==='BOSS CH-1';
+ const chorusDiag=msg=>{if(!chorusDebug)return;const out=document.getElementById('chorus-touch-diagnostic');if(out)out.textContent='DIAGNÓSTICO · '+msg};
+ if(chorusDebug){
+  const describe=e=>{
+   const t=e.target?.closest?.('.art-knob-hit');
+   const touch=e.changedTouches?.[0]||e.touches?.[0];
+   const x=touch?touch.clientX:e.clientX,y=touch?touch.clientY:e.clientY;
+   const under=Number.isFinite(x)&&Number.isFinite(y)?document.elementFromPoint(x,y):null;
+   const hit=t||under?.closest?.('.art-knob-hit');
+   return (e.type+' · '+(e.pointerType||'touch')+' · '+(hit?.dataset.artKnob||'fora do knob')+(Number.isFinite(x)?' · '+Math.round(x)+','+Math.round(y):''));
+  };
+  ['pointerdown','pointermove','pointerup','pointercancel','touchstart','touchmove','touchend','touchcancel'].forEach(type=>{
+   stage.addEventListener(type,e=>{if(type.endsWith('move')||type==='pointerdown'||type==='touchstart'||type.endsWith('cancel'))chorusDiag(describe(e))},{capture:true,passive:type.startsWith('touch')?true:undefined});
+  });
+ }
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
   if(el.dataset.artDisabled==='1'){el.style.pointerEvents='none';return}
   let act=false,lastAngle=0,accum=0,startValue=0,lastY=0,startX=0,startPointerY=0,gesture=null,touchActive=false,touchY=0,touchAccum=0,touchStartValue=0;const k=el.dataset.artKnob,vertical=el.dataset.artGesture==='vertical';
@@ -1359,7 +1375,7 @@ function wireArtControls(id){
    stage.dataset.pedalId=id;renderPedalRotors(stage,stage.querySelector('img'));pushKnobT(id,k);
   };
   el.addEventListener('pointerdown',e=>{
-   e.preventDefault();e.stopPropagation();act=true;lastAngle=angle(e);lastY=startPointerY=e.clientY;startX=e.clientX;accum=0;gesture=null;startValue=val(id,k);
+   e.preventDefault();e.stopPropagation();act=true;lastAngle=angle(e);lastY=startPointerY=e.clientY;startX=e.clientX;accum=0;gesture=null;startValue=val(id,k);chorusDiag('pointerdown no hotspot · '+k+' · '+e.pointerType);
    stage.dataset.pedalId=id;
    if(el.setPointerCapture)el.setPointerCapture(e.pointerId);
   });
@@ -1389,7 +1405,7 @@ function wireArtControls(id){
     lastAngle=now;accum+=delta;
     v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/270))));
    }
-   if(v!==val(id,k))upd(v);
+   if(v!==val(id,k)){upd(v);chorusDiag('VALOR ALTERADO · '+k+' = '+v+' · pointer')}
   });
   el.addEventListener('pointerup',e=>{e.stopPropagation();if(act)pushKnob(id,k);act=false;gesture=null});
   el.addEventListener('pointercancel',()=>{act=false;gesture=null});
@@ -1398,15 +1414,15 @@ function wireArtControls(id){
   if(vertical){
    el.addEventListener('touchstart',e=>{
     if(!e.changedTouches||!e.changedTouches.length)return;
-    e.preventDefault();touchActive=true;act=false;gesture=null;
-    touchY=e.changedTouches[0].clientY;touchAccum=0;touchStartValue=val(id,k);
+    e.preventDefault();e.stopPropagation();touchActive=true;act=false;gesture=null;
+    touchY=e.changedTouches[0].clientY;touchAccum=0;touchStartValue=val(id,k);chorusDiag('touchstart hotspot · '+k);
    },{passive:false});
    el.addEventListener('touchmove',e=>{
     if(!touchActive||!e.changedTouches||!e.changedTouches.length)return;
     e.preventDefault();const y=e.changedTouches[0].clientY;
     touchAccum+=touchY-y;touchY=y;
     const v=Math.max(0,Math.min(100,Math.round(touchStartValue+touchAccum*(100/120))));
-    if(v!==val(id,k))upd(v);
+    if(v!==val(id,k)){upd(v);chorusDiag('VALOR ALTERADO · '+k+' = '+v+' · touch')}
    },{passive:false});
    const finishTouch=()=>{
     if(!touchActive)return;touchActive=false;pushKnob(id,k);
