@@ -917,6 +917,9 @@ const PEDAL_LAYOUT={
  'Roland RE-201':{knobs:[[60.4,81.6,50],[70.0,81.6,50],[70.0,52.0,50],[79.8,81.6,50]],led:[87.2,81.6],foot:[50,96]},
  // TR-2: centros medidos na arte original (864x1186); raio em pixels da imagem-fonte.
  'BOSS TR-2':{knobs:[[27.2,12.9,80],[72.6,12.9,80],[50.0,23.9,61]],led:[50.0,6.3],foot:[50,85]},
+ // Shin-ei Uni-Vibe: INTENSITY -> DEPTH, VOLUME -> LEVEL e SLOW -> RATE.
+ // FAST não tem parâmetro equivalente (o UNI-V da GT-1 oferece apenas um RATE).
+ 'Shin-ei Uni-Vibe':{knobs:[[17.3,25.5,74],[82.7,25.5,74],[33.1,50.0,74],[66.9,50.0,74]],unmapped:[[66.9,50.0,74]],led:null,foot:null},
  'BOSS VB-2':{knobs:[[20,15,28],[43,15,28],[66,15,28],[89,15,28]],led:[50,5],foot:[50,85]},
  'Ibanez TS-808':{knobs:[[25.5,12.3,109],[74.5,12.3,107],[50.0,25.4,109]],led:[50,5],foot:[50,80]},
  'EHX Big Muff π':{knobs:[[21.8,21.1,120],[50.2,21.1,120],[78.8,21.1,120]],led:[50,39.5],foot:[50,73]},
@@ -1042,7 +1045,10 @@ function layoutPedalArt(img){
  hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const diameter=Math.max(30,Math.min(66,p[2]*2*scale*(p[5]||1)));el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
  const ledEl=stage.querySelector('.art-led');if(cfg.led){place(ledEl,cfg.led);if(ledEl)ledEl.style.display='block'}else if(ledEl)ledEl.style.display='none';
  const foot=stage.querySelector('.art-foot-hit');
- if(foot&&ref==='BOSS PS-6'){
+ if(foot&&ref==='Shin-ei Uni-Vibe'){
+  // A arte tem dois footswitches próprios; nenhum corresponde ao acionamento da GT-1.
+  foot.style.display='none';
+ }else if(foot&&ref==='BOSS PS-6'){
   // PS-6: limitar o toque à placa preta com o logotipo BOSS.
   foot.style.left='50%';foot.style.top='76%';foot.style.width='82%';foot.style.height='30%';foot.style.borderRadius='12px';
  }else if(foot&&ref==='BOSS PS-5'){
@@ -1107,6 +1113,12 @@ function flangerHtml(id,c,on){
  const selector='<div class="flanger-lowcut"><div class="geq-title">LOW CUT · '+lowCutLabel+'</div><div class="strip" style="justify-content:center;flex-wrap:wrap">'+lowCutButtons+'</div><p class="hint">FLAT desativa o filtro. As outras dez posições percorrem a faixa documentada de 55 Hz a 800 Hz; o guia da GT-1 informa a faixa, não os valores intermediários individuais.</p></div>';
  const extras=['MANUAL','LEVEL'].map(k=>knobHtml(id,k,'#f8eeff',48,'b')).join('');
  const panel='<div class="equipment-control-panel flanger-controls" style="--equip-accent:#8b57c6;--equip-shadow:#5b3490;--equip-ink:#f8eeff;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLES ADICIONAIS · GT-1</div>'+selector+'<div class="knobs" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:280px;margin:10px auto 0">'+extras+'</div><p class="hint">O knob esquerdo RES/MANUAL do BF-3 é compartilhado; sua área interativa foi associada a RESONANCE. MANUAL é ajustado separadamente aqui. O seletor MODE do BF-3 oferece STANDARD, ULTRA, GATE/PAN e MOMENTARY, sem parâmetro MODE correspondente no Flanger da GT-1; por isso permanece marcado como indisponível na arte.</p></div>';
+ return physical+panel;
+}
+function uniVibeHtml(id,c,on){
+ // A imagem Shin-ei é preservada integralmente. Só os três controles com equivalência GT-1 recebem interação.
+ const physical=pedalArtHtml(id,c,['DEPTH','LEVEL','RATE'],on,'Shin-ei - Uni-Vibe vectorial.png','Shin-ei Uni-Vibe');
+ const panel='<div class="equipment-control-panel uni-vibe-controls" style="--equip-accent:#6b4f9c;--equip-shadow:#42306e;--equip-ink:#f2ecff;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">UNI-V · CONTROLES GT-1</div><div style="display:flex;justify-content:center;margin-top:10px"><button class="chip '+(on?'on':'off')+'" style="display:flex;align-items:center;justify-content:center;gap:10px;min-width:156px;border-radius:999px;padding:10px 18px;font-weight:700;letter-spacing:.06em;border:1px solid '+(on?'#7df5a5':'#65716b')+';background:'+(on?'linear-gradient(180deg,#173d2a,#10271c)':'linear-gradient(180deg,#303936,#202725)')+';color:'+(on?'#d9ffe5':'#d1d8d4')+';box-shadow:'+(on?'0 0 7px rgba(78,255,145,.38),inset 0 0 8px rgba(78,255,145,.14)':'inset 0 1px 3px rgba(0,0,0,.35)')+'" onclick="toggle(\\''+id+'\\')" aria-label="Ligar ou desligar UNI-V" aria-pressed="'+on+'"><span aria-hidden="true" style="width:11px;height:11px;border-radius:50%;display:inline-block;background:'+(on?'#65ff9a':'#59635e')+';box-shadow:'+(on?'0 0 5px #65ff9a,0 0 13px rgba(101,255,154,.95)':'inset 0 1px 2px rgba(0,0,0,.7)')+'"></span>LIGA / DESLIGA</button></div><p class="hint">INTENSITY controla DEPTH, VOLUME controla LEVEL e SLOW controla RATE. FAST não possui parâmetro correspondente no UNI-V da GT-1 e fica marcado como indisponível. O seletor CHORUS/VIBRATO e os dois footswitches permanecem apenas na referência visual, sem receber funções que a GT-1 não oferece.</p></div>';
  return physical+panel;
 }
 function rotarySpeedIndex(id){return val(id,'SPEED')>=50?1:0}
@@ -1528,7 +1540,7 @@ function detailView(){
  const pitchShifter=id==='FX1'&&c.name==='PITCH SHIFTER';
  const artLayoutRef=feedbacker?'BOSS FB-2':overtone?'BOSS MO-2':harmonist?'BOSS PS-6':pitchShifter?'BOSS PS-5':octave?'BOSS OC-3':slowGear?'BOSS SG-1':compressorCs3?'BOSS CS-3':limiterLm2?'BOSS LM-2':genericArt?.layout||null;
  const toneModify=id==='FX1'&&c.name==='TONE MODIFY',guitarSim=id==='FX1'&&c.name==='GUITAR SIM',acGuitarSim=id==='FX1'&&c.name==='AC.GTR SIM',acProcessor=id==='FX1'&&c.name==='AC.PROC';const tWah=id==='FX1'&&c.name==='T. WAH';
- const eq=rotary?rotaryHtml(id,c,on):tremolo?tremoloHtml(id,c,on):flanger?flangerHtml(id,c,on):phaser?phaserHtml(id,c,on):feedbacker?feedbackerHtml(id,c,on):overtone?overToneHtml(id,c,on):harmonist?harmonistHtml(id,c,on):pitchShifter?pitchShifterHtml(id,c,on):octave?octaveHtml(id,c,on):slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?artPreviewHtml(id,c)+stompHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const eq=rotary?rotaryHtml(id,c,on):tremolo?tremoloHtml(id,c,on):flanger?flangerHtml(id,c,on):phaser?phaserHtml(id,c,on):feedbacker?feedbackerHtml(id,c,on):overtone?overToneHtml(id,c,on):harmonist?harmonistHtml(id,c,on):pitchShifter?pitchShifterHtml(id,c,on):octave?octaveHtml(id,c,on):slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?uniVibeHtml(id,c,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
