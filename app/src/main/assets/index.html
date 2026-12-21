@@ -891,7 +891,7 @@ const PEDAL_LAYOUT={
  'BOSS OS-2':{knobs:[[15.1,16.6,44],[38.5,16.6,44],[61.9,16.6,44],[85.7,16.6,44]],led:[50,6.2],foot:[50,85]},
  'BOSS CH-1':{knobs:[[15.0,17.0,52],[38.5,17.0,52],[62.0,17.0,52],[85.0,17.0,52]],led:[50,6.5],foot:[50,85]},
  'BOSS PS-5':{knobs:[[15.0,17.8,48],[38.0,17.8,48],[62.0,17.8,48],[85.0,17.8,48]],led:[50,6.2],foot:[50,85]},
- 'BOSS PS-6':{knobs:[[15.2,18.3,48],[38.3,18.3,48],[62.2,18.3,48],[85.2,18.3,48]],led:[50,6.8],foot:[50,76]},
+ 'BOSS PS-6':{knobs:[[18.8,17.6,52],[39.25,17.6,52],[60.25,17.6,52],[81.1,17.6,52]],unmapped:[[18.8,17.6,52],[81.1,17.6,52]],led:[50,6.8],foot:[50,76]},
  'BOSS OD-2':{knobs:[[15.3,16.5,57],[38.3,16.5,57],[61.3,16.5,57],[84.2,16.5,57]],led:[50,6.5],foot:[50,85]},
  'BOSS DM-2':{knobs:[[25.3,13.1,70],[75.7,13.1,70],[50.0,25.2,50]],led:[50,7.2],foot:[50,85]},
  'BOSS CS-3':{knobs:[[17.1,14.6,72],[39.0,14.6,72],[60.7,14.6,72],[82.8,14.6,72]],led:[50,6],foot:[50,84]},
@@ -1345,7 +1345,7 @@ function setAcProcessorType(index){const id=ST.sel;ST.val[id+':Type']=Math.round
 function harmonistHtml(id,c,on){
  let physical=pedalArtHtml(id,c,['BALANCE','HARMONY','KEY','MODE'],on,'boss ps6_nobg.png','BOSS PS-6');
  physical=physical.replace('data-art-knob="BALANCE"','data-art-knob="BALANCE" data-art-disabled="1"').replace('data-art-knob="MODE"','data-art-knob="MODE" data-art-disabled="1"');
- physical=physical.replace('<div class="art-layer">','<div class="art-layer"><span aria-hidden="true" style="position:absolute;left:15.2%;top:18.3%;transform:translate(-50%,-50%);z-index:8;width:24px;height:24px;border-radius:50%;background:#101316e8;border:1px solid #b8c0c8;color:#fff;font:700 20px/22px system-ui;text-align:center;pointer-events:none">×</span><span aria-hidden="true" style="position:absolute;left:85.2%;top:18.3%;transform:translate(-50%,-50%);z-index:8;width:24px;height:24px;border-radius:50%;background:#101316e8;border:1px solid #b8c0c8;color:#fff;font:700 20px/22px system-ui;text-align:center;pointer-events:none">×</span>');
+ // Os controles BALANCE e MODE são marcados pelo layout calibrado, no centro dos knobs originais.
  physical=physical.replace('HARMONY <b>','SHIFT / HARMONY <b>').replace('BALANCE <b>50</b>','BALANCE · SEM EQUIVALENTE').replace('MODE <b>50</b>','MODE · SEM EQUIVALENTE');
  const extras=['PRE-DELAY','E.LEVEL','FEEDBACK','D.LEVEL'].map(k=>knobHtml(id,k,'#e9faff',48,'b')).join('');
  const panel='<div class="equipment-control-panel harmonist-controls" style="--equip-accent:#39a9cf;--equip-shadow:#103747;--equip-ink:#e9faff;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLES ADICIONAIS · GT-1</div><div class="knobs" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px;margin:8px auto 0">'+extras+'</div><p class="hint">SHIFT controla o intervalo HARMONY; KEY define a tonalidade (MASTER KEY). BALANCE não tem equivalente único: DIRECT LEVEL e EFFECT LEVEL são independentes e estão disponíveis acima. MODE fica indisponível porque o HARMONIST da GT-1 trabalha com harmonia diatônica, sem os modos PITCH SHIFTER, DETUNE ou S-BEND do PS-6. RISE TIME e FALL TIME também são funções do S-BEND, sem equivalência neste efeito.</p></div>';

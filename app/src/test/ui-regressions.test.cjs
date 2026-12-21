@@ -146,8 +146,12 @@ assert.match(html, /'BOSS PS-5':\{knobs:\[\[60\.5,17\.1,58\]\],unmapped:\[\[18\.
   'PITCH SHIFTER must use measured PS-5 PITCH, unavailable controls and CHECK LED positions');
 assert.ok(html.indexOf("const pitchShifter=id==='FX1'&&c.name==='PITCH SHIFTER'") < html.indexOf('const artLayoutRef=harmonist?'),
   'PITCH SHIFTER selector must be initialized before its first use during pedal rendering');
-assert.match(html, /'BOSS PS-6':\{knobs:\[\[15\.2,18\.3,48\],\[38\.3,18\.3,48\],\[62\.2,18\.3,48\],\[85\.2,18\.3,48\]\],led:\[50,6\.8\],foot:\[50,76\]/,
+assert.match(html, /'BOSS PS-6':\{knobs:\[\[18\.8,17\.6,52\],\[39\.25,17\.6,52\],\[60\.25,17\.6,52\],\[81\.1,17\.6,52\]\],unmapped:\[\[18\.8,17\.6,52\],\[81\.1,17\.6,52\]\],led:\[50,6\.8\],foot:\[50,76\]/,
   'HARMONIST must use PS-6 physical control, LED and BOSS footswitch geometry');
+assert.match(html, /'BOSS PS-6':\{knobs:\[\[18\.8,17\.6,52\],\[39\.25,17\.6,52\],\[60\.25,17\.6,52\],\[81\.1,17\.6,52\]\]/,
+  'PS-6 SHIFT and KEY rotor centers must match the original artwork individually');
+assert.doesNotMatch(html, /left:15\.2%;top:18\.3%|left:85\.2%;top:18\.3%/,
+  'PS-6 unavailable-knob markers must use calibrated alpha-bound coordinates, not stage percentages');
 assert.match(html, /function harmonistHtml\(id,c,on\)/,
   'HARMONIST must use a dedicated PS-6 renderer');
 assert.match(html, /pedalArtHtml\(id,c,\['BALANCE','HARMONY','KEY','MODE'\],on,'boss ps6_nobg\.png','BOSS PS-6'\)/,
