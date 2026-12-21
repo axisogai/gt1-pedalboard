@@ -920,7 +920,7 @@ const PEDAL_LAYOUT={
  // Shin-ei Uni-Vibe: INTENSITY -> DEPTH, VOLUME -> LEVEL e SLOW -> RATE.
  // FAST não tem parâmetro equivalente (o UNI-V da GT-1 oferece apenas um RATE).
  'Shin-ei Uni-Vibe':{knobs:[[17.3,25.5,74],[82.7,25.5,74],[33.1,50.0,74],[66.9,50.0,74]],unmapped:[[66.9,50.0,74]],led:null,foot:null},
- 'BOSS VB-2':{knobs:[],led:null,foot:null},
+ 'BOSS VB-2':{knobs:[[19.5,17.5,43],[39.9,17.5,43],[60.3,17.5,43]],unmapped:[[80.5,17.5,43]],led:[50,7.7],foot:[50,96]},
  'Ibanez TS-808':{knobs:[[25.5,12.3,109],[74.5,12.3,107],[50.0,25.4,109]],led:[50,5],foot:[50,80]},
  'EHX Big Muff π':{knobs:[[21.8,21.1,120],[50.2,21.1,120],[78.8,21.1,120]],led:[50,39.5],foot:[50,73]},
  'Marshall GUV’NOR':{knobs:[[17.2,12.5,90],[41.0,12.5,90],[64.3,12.5,90],[87.8,12.5,90]],led:[52.9,7.2],foot:[50,74]},
@@ -1063,6 +1063,9 @@ function layoutPedalArt(img){
  }else if(foot&&ref==='BOSS OC-3'){
   // OC-3: limitar o toque à placa preta com o logotipo BOSS, sem alcançar a moldura marrom.
   foot.style.left='50%';foot.style.top='76.5%';foot.style.width='78%';foot.style.height='30%';foot.style.borderRadius='12px';
+ }else if(foot&&ref==='BOSS VB-2'){
+  // VB-2: o acionamento fica restrito ao pequeno footswitch físico na borda inferior.
+  foot.style.left='50%';foot.style.top='96%';foot.style.width='18%';foot.style.height='8%';foot.style.borderRadius='8px';
  }else if(foot&&(ref==='BOSS AW-3'||ref==='BOSS SG-1')){
   // AW-3 e SG-1: limitar o toque à placa preta com o logotipo BOSS, sem incluir a área de inscrições acima.
   foot.style.left='50%';foot.style.top='77%';foot.style.width='84%';foot.style.height='31%';foot.style.borderRadius='12px';
@@ -1130,14 +1133,13 @@ function setVibratoTrigger(on){
  render();
 }
 function vibratoHtml(id,c,on){
- // A imagem VB-2 é apenas referência visual; os parâmetros e o acionamento seguem o VIBRATO nativo da GT-1.
+ // RATE, DEPTH e RISE TIME controlam os três knobs contínuos do VB-2. MODE é um seletor sem equivalente direto na GT-1.
  if(ST.val[id+':TRIGGER']===undefined)ST.val[id+':TRIGGER']=0;
- const physical=pedalArtHtml(id,c,[],on,'boss vb2_nobg.png','BOSS VB-2');
- const controls=['RATE','DEPTH','RISE TIME','LEVEL'].map(k=>knobHtml(id,k,'#eaf6ff',48,'b')).join('');
+ const physical=pedalArtHtml(id,c,['RATE','DEPTH','RISE TIME'],on,'boss vb2_nobg.png','BOSS VB-2');
+ const level=knobHtml(id,'LEVEL','#eaf6ff',48,'b');
  const trigger=ST.val[id+':TRIGGER']>=50;
- const triggerButton='<div class="vibrato-trigger" style="display:flex;justify-content:center;margin-top:12px"><button class="chip '+(trigger?'on':'off')+'" onclick="setVibratoTrigger('+(!trigger)+')" aria-pressed="'+trigger+'" style="min-width:190px;border-radius:999px;padding:10px 18px;font-weight:700;letter-spacing:.05em;border:1px solid '+(trigger?'#7df5a5':'#65716b')+';background:'+(trigger?'linear-gradient(180deg,#173d2a,#10271c)':'linear-gradient(180deg,#303936,#202725)')+';color:'+(trigger?'#d9ffe5':'#d1d8d4')+';box-shadow:'+(trigger?'0 0 7px rgba(78,255,145,.38),inset 0 0 8px rgba(78,255,145,.14)':'inset 0 1px 3px rgba(0,0,0,.35)')+'"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:9px;background:'+(trigger?'#65ff9a':'#59635e')+';box-shadow:'+(trigger?'0 0 5px #65ff9a,0 0 13px rgba(101,255,154,.95)':'inset 0 1px 2px rgba(0,0,0,.7)')+'"></span>TRIGGER · '+(trigger?'ON':'OFF')+'</button></div>';
- const power='<div style="display:flex;justify-content:center;margin-top:10px"><button class="chip '+(on?'on':'off')+'" onclick="toggle(\''+id+'\')" aria-label="Ligar ou desligar efeito Vibrato" aria-pressed="'+on+'">EFEITO · '+(on?'LIGADO':'DESLIGADO')+'</button></div>';
- const panel='<div class="equipment-control-panel vibrato-controls" style="--equip-accent:#4f9bd0;--equip-shadow:#2d6c99;--equip-ink:#eaf6ff;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">VIBRATO · CONTROLES GT-1</div><div class="knobs" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px;margin:10px auto 0">'+controls+'</div>'+triggerButton+power+'<p class="hint">RATE ajusta a velocidade, DEPTH a intensidade, RISE TIME o tempo até atingir o vibrato definido e LEVEL o volume. TRIGGER é o acionamento próprio do efeito na GT-1; permanece separado do liga/desliga do bloco. A imagem BOSS VB-2 é uma referência visual, não uma afirmação de modelagem eletrônica exata.</p></div>';
+ const triggerButton='<div style="display:flex;justify-content:center;margin-top:10px"><button class="chip '+(trigger?'on':'off')+'" onclick="setVibratoTrigger('+(!trigger)+')" aria-label="Alternar parâmetro Trigger do Vibrato" aria-pressed="'+trigger+'">TRIGGER · '+(trigger?'ON':'OFF')+'</button></div>';
+ const panel='<div class="equipment-control-panel vibrato-controls" style="--equip-accent:#4f9bd0;--equip-shadow:#2d6c99;--equip-ink:#eaf6ff;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLES ADICIONAIS · GT-1</div><div class="knobs" style="display:grid;grid-template-columns:1fr;max-width:170px;margin:10px auto 0">'+level+'</div>'+triggerButton+'<p class="hint">RATE, DEPTH e RISE TIME atuam diretamente nos três knobs correspondentes do VB-2. MODE (LATCH / UNLATCH / BYPASS) não possui seletor equivalente no Vibrato da GT-1 e está marcado como indisponível na arte. LEVEL e TRIGGER são parâmetros nativos da GT-1 e ficam no painel auxiliar. O footswitch físico liga/desliga o bloco Vibrato; o LED CHECK acompanha esse estado.</p></div>';
  return physical+panel;
 }
 function rotarySpeedIndex(id){return val(id,'SPEED')>=50?1:0}
