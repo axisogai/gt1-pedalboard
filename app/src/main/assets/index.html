@@ -889,7 +889,7 @@ const PEDAL_LAYOUT={
  'BOSS BD-2':{knobs:[[29.0,12.6,150],[76.5,12.6,150],[52.9,24.1,132]],led:[52.6,6.5],foot:[50,85]},
  'BOSS OD-1':{knobs:[[27.3,13.7,132],[72.9,13.7,132]],led:[50,6.8],foot:[50,84]},
  'BOSS OS-2':{knobs:[[15.1,16.6,44],[38.5,16.6,44],[61.9,16.6,44],[85.7,16.6,44]],led:[50,6.2],foot:[50,85]},
- 'BOSS CH-1':{knobs:[[15.0,17.0,52],[38.5,17.0,52],[62.0,17.0,52],[85.0,17.0,52]],led:[50,6.5],foot:[50,85]},
+ 'BOSS CH-1':{knobs:[[15.0,17.0,52],[38.5,17.0,52],[62.0,17.0,52],[85.0,17.0,52]],led:[50,8.0],foot:[50,85]},
  'BOSS PS-5':{knobs:[[15.0,17.8,48],[38.0,17.8,48],[62.0,17.8,48],[85.0,17.8,48]],led:[50,6.2],foot:[50,85]},
  'BOSS PS-6':{knobs:[[18.8,17.6,45],[39.25,17.6,45],[60.25,17.6,45],[81.1,17.6,45]],unmapped:[[18.8,17.6,45],[81.1,17.6,45]],led:[50,6.8],foot:[50,76]},
  // MO-2: BALANCE e MODE não têm equivalentes diretos; TONE e DETUNE são funcionais.
@@ -1343,10 +1343,11 @@ function wireArtControls(id){
  const stage=document.querySelector('.pedal-art');if(!stage)return;
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
   if(el.dataset.artDisabled==='1'){el.style.pointerEvents='none';return}
-  let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.artKnob;
+  let act=false,lastAngle=0,accum=0,startValue=0,lastY=0;const k=el.dataset.artKnob;
   const angle=e=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;return Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI};
+  const dragGesture=['BOSS CH-1','BOSS VB-2','BOSS TR-2','BOSS PH-3','BOSS BF-3'].includes(stage.dataset.artRef);
   const upd=next=>{
-   const v=k==='Type'?Math.round(Math.max(0,Math.min(100,next))*3/100)*100/3:next;
+   const v=k==='Type'?Math.round(Math.max(0,Math.min(100,next))*3/100)*100/3:Math.max(0,Math.min(100,Math.round(next)));
    ST.val[id+':'+k]=v;
    const label=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.textContent.trim().startsWith(k+' '));
    if(label)label.innerHTML=esc(k)+' <b>'+v+'</b>';
@@ -1359,16 +1360,22 @@ function wireArtControls(id){
    stage.dataset.pedalId=id;renderPedalRotors(stage,stage.querySelector('img'));pushKnobT(id,k);
   };
   el.addEventListener('pointerdown',e=>{
-   e.preventDefault();e.stopPropagation();act=true;lastAngle=angle(e);accum=0;startValue=val(id,k);
+   e.preventDefault();e.stopPropagation();act=true;lastAngle=angle(e);lastY=e.clientY;accum=0;startValue=val(id,k);
    if(el.setPointerCapture)el.setPointerCapture(e.pointerId);
   });
   el.addEventListener('pointermove',e=>{
    if(!act)return;
-   let now=angle(e),delta=now-lastAngle;
-   if(delta>180)delta-=360;if(delta< -180)delta+=360;
-   lastAngle=now;accum+=delta;
-   const v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/270))));
-   if(v!==val(id,k))upd(v);
+   if(dragGesture){
+    accum+=lastY-e.clientY;lastY=e.clientY;
+    const v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/150))));
+    if(v!==val(id,k))upd(v);
+   }else{
+    let now=angle(e),delta=now-lastAngle;
+    if(delta>180)delta-=360;if(delta< -180)delta+=360;
+    lastAngle=now;accum+=delta;
+    const v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/270))));
+    if(v!==val(id,k))upd(v);
+   }
   });
   el.addEventListener('pointerup',e=>{e.stopPropagation();if(act)pushKnob(id,k);act=false});
   el.addEventListener('pointercancel',()=>act=false);
