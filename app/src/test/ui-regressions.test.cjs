@@ -144,6 +144,8 @@ assert.match(html, /'BOSS SG-1':\{knobs:\[\[28\.5,12\.8,80,28\.5,12\.8\],\[71\.5
   'SLOW GEAR must use the measured two-knob, LED and BOSS footswitch geometry from the SG-1 artwork');
 assert.match(html, /'BOSS PS-5':\{knobs:\[\[60\.5,17\.1,58\]\],unmapped:\[\[18\.3,17\.1,58\],\[39\.5,17\.1,58\],\[81\.5,17\.1,58\]\],led:\[50\.0,6\.3\],foot:\[50,76\]/,
   'PITCH SHIFTER must use measured PS-5 PITCH, unavailable controls and CHECK LED positions');
+assert.ok(html.indexOf("const pitchShifter=id==='FX1'&&c.name==='PITCH SHIFTER'") < html.indexOf('const artLayoutRef=pitchShifter?'),
+  'PITCH SHIFTER selector must be initialized before its first use during pedal rendering');
 assert.match(html, /function pitchShifterHtml\(id,c,on\)/,
   'PITCH SHIFTER must use a dedicated PS-5 renderer');
 assert.match(html, /pedalArtHtml\(id,c,\['PITCH'\],on,'Boss ps5\.png','BOSS PS-5'\)/,
