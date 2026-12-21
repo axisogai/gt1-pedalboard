@@ -1357,23 +1357,7 @@ function wireArtControls(id){
   ['pointerdown','pointermove','pointerup','pointercancel'].forEach(type=>{
    stage.addEventListener(type,e=>{if(type==='pointerdown'||type==='pointermove')chorusDiag(describe(e))},{capture:true});
   });
-  stage.addEventListener('touchstart',e=>{
-   const t=e.changedTouches?.[0]||e.touches?.[0];
-   const under=t?document.elementFromPoint(t.clientX,t.clientY):null;
-   const hit=e.target?.closest?.('.art-knob-hit')||under?.closest?.('.art-knob-hit');
-   if(hit&&hit._chorusTouchStart){e.preventDefault();chorusActiveTouch=hit;hit._chorusTouchStart(e)}
-   else chorusDiag('TOQUE INICIAL SEM HOTSPOT · '+describe(e));
-  },{capture:true,passive:false});
-  stage.addEventListener('touchmove',e=>{
-   if(chorusActiveTouch&&chorusActiveTouch._chorusTouchMove){e.preventDefault();chorusActiveTouch._chorusTouchMove(e)}
-   else chorusDiag('touchmove sem sessão ativa · '+describe(e));
-  },{capture:true,passive:false});
-  const finishChorusTouch=e=>{
-   if(chorusActiveTouch&&chorusActiveTouch._chorusTouchEnd){chorusActiveTouch._chorusTouchEnd();chorusActiveTouch=null}
-   chorusDiag(describe(e));
-  };
-  stage.addEventListener('touchend',finishChorusTouch,{capture:true,passive:true});
-  stage.addEventListener('touchcancel',finishChorusTouch,{capture:true,passive:true});
+  // CH-1 usa Pointer Events com pointer capture; Touch Events paralelos causavam perda da sessão.
  }
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
   if(el.dataset.artDisabled==='1'){el.style.pointerEvents='none';return}
@@ -1394,8 +1378,8 @@ function wireArtControls(id){
   };
   el.addEventListener('pointerdown',e=>{
    e.preventDefault();e.stopPropagation();
-   if(vertical&&e.pointerType==='touch')return;
-   act=true;lastAngle=angle(e);lastY=startPointerY=e.clientY;startX=e.clientX;accum=0;gesture=null;startValue=val(id,k);chorusDiag('pointerdown no hotspot · '+k+' · '+e.pointerType);
+   act=true;lastAngle=angle(e);lastY=startPointerY=e.clientY;startX=e.clientX;accum=0;gesture=null;startValue=val(id,k);
+   if(chorusDebug)chorusDiag('POINTER INICIADO · '+k+' · '+e.pointerType+' · '+startValue);
    stage.dataset.pedalId=id;
    if(el.setPointerCapture)el.setPointerCapture(e.pointerId);
   });
@@ -1425,29 +1409,11 @@ function wireArtControls(id){
     lastAngle=now;accum+=delta;
     v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/270))));
    }
-   if(v!==val(id,k)){upd(v);chorusDiag('VALOR ALTERADO · '+k+' = '+v+' · pointer')}
+   if(v!==val(id,k)){upd(v);if(chorusDebug)chorusDiag('VALOR ALTERADO · '+k+' = '+v+' · pointer')}
   });
   el.addEventListener('pointerup',e=>{e.stopPropagation();if(act)pushKnob(id,k);act=false;gesture=null});
   el.addEventListener('pointercancel',()=>{act=false;gesture=null});
-  // Android WebView: caminho Touch Events independente para os knobs do CH-1.
-  // pointerdown pode ocorrer antes de touchstart; o toque assume o gesto para evitar dupla atualização.
-  if(vertical){
-   el._chorusTouchStart=e=>{
-    if(!e.changedTouches||!e.changedTouches.length)return;
-    touchActive=true;act=false;gesture=null;
-    touchY=e.changedTouches[0].clientY;touchAccum=0;touchStartValue=val(id,k);
-    chorusDiag('TOQUE INICIADO · '+k+' = '+touchStartValue);
-   };
-   el._chorusTouchMove=e=>{
-    if(!touchActive||!e.changedTouches||!e.changedTouches.length){chorusDiag('TOQUE SEM SESSÃO · '+k);return}
-    const y=e.changedTouches[0].clientY,delta=touchY-y;
-    touchAccum+=delta;touchY=y;
-    const v=Math.max(0,Math.min(100,Math.round(touchStartValue+touchAccum*(100/120))));
-    if(v!==val(id,k)){upd(v);chorusDiag('VALOR ALTERADO · '+k+' = '+v+' · ΔY '+Math.round(delta))}
-    else chorusDiag('TOQUE RECEBIDO · '+k+' = '+v+' · ΔY '+Math.round(delta));
-   };
-   el._chorusTouchEnd=()=>{if(touchActive){touchActive=false;pushKnob(id,k)}};
-  }
+  // Todos os knobs, inclusive os verticais do CH-1, usam Pointer Events e captura explícita.
  });
  const foot=stage.querySelector('[data-art-foot]');if(foot){
   if(id==='FX1'&&cur(id).name==='FEEDBACKER'){
