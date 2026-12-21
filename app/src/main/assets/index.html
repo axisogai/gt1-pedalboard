@@ -1108,6 +1108,14 @@ function flangerHtml(id,c,on){
  const panel='<div class="equipment-control-panel flanger-controls" style="--equip-accent:#8b57c6;--equip-shadow:#5b3490;--equip-ink:#f8eeff;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLES ADICIONAIS · GT-1</div>'+selector+'<div class="knobs" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:280px;margin:10px auto 0">'+extras+'</div><p class="hint">O knob esquerdo RES/MANUAL do BF-3 é compartilhado; sua área interativa foi associada a RESONANCE. MANUAL é ajustado separadamente aqui. O seletor MODE do BF-3 oferece STANDARD, ULTRA, GATE/PAN e MOMENTARY, sem parâmetro MODE correspondente no Flanger da GT-1; por isso permanece marcado como indisponível na arte.</p></div>';
  return physical+panel;
 }
+function tremoloHtml(id,c,on){
+ // TR-2: RATE, DEPTH e WAVE são os três controles físicos reais.
+ // LEVEL existe na GT-1, mas não no TR-2; fica no painel auxiliar.
+ const physical=pedalArtHtml(id,c,['RATE','DEPTH','WAVE'],on,'boss tr2_nobg.png','BOSS TR-2');
+ const level=knobHtml(id,'LEVEL','#02201e',48,'b');
+ const panel='<div class="equipment-control-panel tremolo-controls" style="--equip-accent:#2fa8a0;--equip-shadow:#1b756f;--equip-ink:#02201e;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLE ADICIONAL · GT-1</div><div class="knobs" style="display:grid;grid-template-columns:minmax(0,1fr);max-width:150px;margin:10px auto 0">'+level+'</div><p class="hint">LEVEL ajusta o volume de saída do Tremolo na GT-1. O TR-2 original não possui um knob LEVEL; os três controles da arte permanecem associados a RATE, DEPTH e WAVE.</p></div>';
+ return physical+panel;
+}
 function phaserStageIndex(id){return Math.max(0,Math.min(3,Math.round(val(id,'STAGE')*3/100)))}
 function setPhaserStage(index){
  const id=ST.sel;if(!['FX1','FX2'].includes(id)||cur(id).name!=='PHASER')return;
@@ -1489,6 +1497,7 @@ function detailView(){
  const overtone=(id==='FX1'||id==='FX2')&&c.name==='OVERTONE';
  const feedbacker=id==='FX1'&&c.name==='FEEDBACKER';
  const phaser=b.cat==='FX'&&c.name==='PHASER';
+ const tremolo=b.cat==='FX'&&c.name==='TREMOLO';
  const flanger=b.cat==='FX'&&c.name==='FLANGER';
  const realArtFile=feedbacker?'boss fb2_nobg.png':overtone?'boss mo2_nobg.png':octave?'boss oc3_nobg.png':slowGear?'boss sg1_nobg.png':compressorCs3?'BOSS CS-3 vetorial.png':limiterLm2?'boss lm2_nobg.png':b.cat==='PRA'&&['STACK CRUNCH','HiGAIN STACK'].includes(c.name)?'boss stack 4x2.png':ART_BY_REF[c.ref||''];
  const hasModelArtwork=B[id].cat==='FX'&&['COMPRESSOR','LIMITER'].includes(c.name);
@@ -1499,7 +1508,7 @@ function detailView(){
  const pitchShifter=id==='FX1'&&c.name==='PITCH SHIFTER';
  const artLayoutRef=feedbacker?'BOSS FB-2':overtone?'BOSS MO-2':harmonist?'BOSS PS-6':pitchShifter?'BOSS PS-5':octave?'BOSS OC-3':slowGear?'BOSS SG-1':compressorCs3?'BOSS CS-3':limiterLm2?'BOSS LM-2':genericArt?.layout||null;
  const toneModify=id==='FX1'&&c.name==='TONE MODIFY',guitarSim=id==='FX1'&&c.name==='GUITAR SIM',acGuitarSim=id==='FX1'&&c.name==='AC.GTR SIM',acProcessor=id==='FX1'&&c.name==='AC.PROC';const tWah=id==='FX1'&&c.name==='T. WAH';
- const eq=flanger?flangerHtml(id,c,on):phaser?phaserHtml(id,c,on):feedbacker?feedbackerHtml(id,c,on):overtone?overToneHtml(id,c,on):harmonist?harmonistHtml(id,c,on):pitchShifter?pitchShifterHtml(id,c,on):octave?octaveHtml(id,c,on):slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?artPreviewHtml(id,c)+stompHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const eq=tremolo?tremoloHtml(id,c,on):flanger?flangerHtml(id,c,on):phaser?phaserHtml(id,c,on):feedbacker?feedbackerHtml(id,c,on):overtone?overToneHtml(id,c,on):harmonist?harmonistHtml(id,c,on):pitchShifter?pitchShifterHtml(id,c,on):octave?octaveHtml(id,c,on):slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?artPreviewHtml(id,c)+stompHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
