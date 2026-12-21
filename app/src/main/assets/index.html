@@ -1358,9 +1358,11 @@ function wireArtControls(id){
    stage.addEventListener(type,e=>{if(type==='pointerdown'||type==='pointermove')chorusDiag(describe(e))},{capture:true});
   });
   stage.addEventListener('touchstart',e=>{
-   const hit=e.target?.closest?.('.art-knob-hit');
+   const t=e.changedTouches?.[0]||e.touches?.[0];
+   const under=t?document.elementFromPoint(t.clientX,t.clientY):null;
+   const hit=e.target?.closest?.('.art-knob-hit')||under?.closest?.('.art-knob-hit');
    if(hit&&hit._chorusTouchStart){e.preventDefault();chorusActiveTouch=hit;hit._chorusTouchStart(e)}
-   else chorusDiag(describe(e));
+   else chorusDiag('TOQUE INICIAL SEM HOTSPOT · '+describe(e));
   },{capture:true,passive:false});
   stage.addEventListener('touchmove',e=>{
    if(chorusActiveTouch&&chorusActiveTouch._chorusTouchMove){e.preventDefault();chorusActiveTouch._chorusTouchMove(e)}
