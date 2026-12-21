@@ -921,6 +921,7 @@ const PEDAL_LAYOUT={
  // BOSS AC-3: REVERB/LEVEL, BODY, TOP e MODE; os três knobs contínuos associados são LEVEL, BASS e TREBLE. MODE é seletor discreto de TYPE.
  'BOSS AC-3':{knobs:[[19.06,17.07,53,19.06,17.07],[40.21,17.07,55,40.21,17.07],[61.54,17.07,54,61.54,17.07],[82.69,17.20,49.5,82.69,17.20]],led:[50.0,6.5],foot:[50,85]},
  'BOSS SG-1':{knobs:[[28.5,12.8,80,28.5,12.8],[71.5,12.8,80,71.5,12.8]],led:[50.0,6.1],foot:[50,77]},
+ 'BOSS OC-3':{knobs:[[21.1,17.0,58],[40.4,17.0,58],[60.5,17.0,58]],unmapped:[[79.0,17.0,58]],led:[49.9,7.3],foot:[50,77]},
  // AW-3: coordenadas individuais medidas na arte original (referência 800x1184, relativas aos limites alfa).
  // MANUAL/FREQ, SENS e MODE são controles funcionais; DECAY permanece impresso e é marcado como indisponível.
  'BOSS AW-3':{knobs:[[39.26,17.38,57,39.26,17.38],[60.57,17.38,57,60.57,17.38],[81.54,17.38,57,81.54,17.38]],unmapped:[[17.95,17.38,57]],led:[49.83,6.40],foot:[50,77]}
@@ -1033,7 +1034,7 @@ function layoutPedalArt(img){
  hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const diameter=Math.max(30,Math.min(66,p[2]*2*scale*(p[5]||1)));el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
  const ledEl=stage.querySelector('.art-led');if(cfg.led){place(ledEl,cfg.led);if(ledEl)ledEl.style.display='block'}else if(ledEl)ledEl.style.display='none';
  const foot=stage.querySelector('.art-foot-hit');
- if(foot&&(ref==='BOSS AW-3'||ref==='BOSS SG-1')){
+ if(foot&&(ref==='BOSS AW-3'||ref==='BOSS SG-1'||ref==='BOSS OC-3')){
   // AW-3 e SG-1: limitar o toque à placa preta com o logotipo BOSS, sem incluir a área de inscrições acima.
   foot.style.left='50%';foot.style.top='77%';foot.style.width='84%';foot.style.height='31%';foot.style.borderRadius='12px';
  }else if(foot&&(ref.startsWith('BOSS ')||ref.startsWith('GEN_BOSS_'))){
@@ -1330,6 +1331,11 @@ function acGuitarSimHtml(id,c,knobs,on){
 }
 const AC_PROCESSOR_TYPES=['SMALL','MEDIUM','BRIGHT','POWER'];
 function setAcProcessorType(index){const id=ST.sel;ST.val[id+':Type']=Math.round(Math.max(0,Math.min(3,index))*100/3);pushKnob(id,'Type');render()}
+function octaveHtml(id,c,on){
+ const physical=pedalArtHtml(id,c,['DIRECT','-1 OCT','-2 OCT'],on,'boss oc3_nobg.png','BOSS OC-3');
+ const note='<div class="equipment-control-panel octave-controls" style="--equip-accent:#a66b4f;--equip-shadow:#2a1711;--equip-ink:#f6eee8;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">MAPEAMENTO · GT-1 OCTAVE</div><p class="hint">DIRECT LEVEL controla o som original; OCT 1 LEVEL corresponde a -1 OCT. O controle CONTROL corresponde a -2 OCT quando o OC-3 está no modo OCT 2. O seletor MODE está marcado como indisponível: a GT-1 não oferece os modos POLY, RANGE ou DRIVE neste efeito.</p></div>';
+ return physical+note;
+}
 function slowGearHtml(id,c,on){
  const physical=pedalArtHtml(id,c,['SENS','RISE TIME'],on,'boss sg1_nobg.png','BOSS SG-1');
  const level=knobHtml(id,'LEVEL','#f4f5f6',48,'b');
@@ -1361,21 +1367,22 @@ function detailView(){
  const compressorCs3=compressorModel==='BOSS';
  const limiterLm2=limiterModel==='BOSS (LM-2)';
  const slowGear=id==='FX1'&&c.name==='SLOW GEAR';
- const realArtFile=slowGear?'boss sg1_nobg.png':compressorCs3?'BOSS CS-3 vetorial.png':limiterLm2?'boss lm2_nobg.png':b.cat==='PRA'&&['STACK CRUNCH','HiGAIN STACK'].includes(c.name)?'boss stack 4x2.png':ART_BY_REF[c.ref||''];
+ const octave=id==='FX1'&&c.name==='OCTAVE';
+ const realArtFile=octave?'boss oc3_nobg.png':slowGear?'boss sg1_nobg.png':compressorCs3?'BOSS CS-3 vetorial.png':limiterLm2?'boss lm2_nobg.png':b.cat==='PRA'&&['STACK CRUNCH','HiGAIN STACK'].includes(c.name)?'boss stack 4x2.png':ART_BY_REF[c.ref||''];
  const hasModelArtwork=B[id].cat==='FX'&&['COMPRESSOR','LIMITER'].includes(c.name);
  const genericArt=!realArtFile&&!ART_BY_EFFECT[c.name]&&!hasModelArtwork&&b.cat!=='PRA'?genericArtFor(id,b,c,knobs):null;
  const artFile=realArtFile||genericArt?.file||null;
  const isPedalArt=!!artFile&&b.cat!=='PRA'&&id!=='DLY';
- const artLayoutRef=slowGear?'BOSS SG-1':compressorCs3?'BOSS CS-3':limiterLm2?'BOSS LM-2':genericArt?.layout||null;
+ const artLayoutRef=octave?'BOSS OC-3':slowGear?'BOSS SG-1':compressorCs3?'BOSS CS-3':limiterLm2?'BOSS LM-2':genericArt?.layout||null;
  const toneModify=id==='FX1'&&c.name==='TONE MODIFY',guitarSim=id==='FX1'&&c.name==='GUITAR SIM',acGuitarSim=id==='FX1'&&c.name==='AC.GTR SIM',acProcessor=id==='FX1'&&c.name==='AC.PROC';const tWah=id==='FX1'&&c.name==='T. WAH';
- const eq=slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?artPreviewHtml(id,c)+stompHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const eq=octave?octaveHtml(id,c,on):slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?artPreviewHtml(id,c)+stompHtml(id,c,knobs,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
  ${l?`<div class="dd"><button class="arrow" onclick="step(-1)">${arrowSvg('M15 6l-6 6 6 6')}</button><button class="sel" onclick="ST.open=!ST.open;render()"><span style="flex:1;font-weight:800;letter-spacing:.06em;font-size:18px">${c.name}</span><span class="lbl">${l.length} tipos ▾</span></button><button class="arrow" onclick="step(1)">${arrowSvg('M9 6l6 6-6 6')}</button></div>
  <div class="strip" id="strip">${l.map((t,i)=>`<button class="chip ${i===ST.type[id]?'on':''}" onclick="setType(${i})">${t.name}</button>`).join('')}</div>`:''}
  ${fxModelSelectorHtml(id,c)}
- ${toneModify||guitarSim||acGuitarSim||acProcessor||tWah||slowGear?'':artFile&&(b.cat==='PRA'||isPedalArt)?'':artPreviewHtml(id,c)}${eq}
+ ${toneModify||guitarSim||acGuitarSim||acProcessor||tWah||slowGear||octave?'':artFile&&(b.cat==='PRA'||isPedalArt)?'':artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
  if(document.querySelector('.expression-art[data-expression-id="'+id+'"],[data-pedal-motion="1"]'))wireWahArt(id);
  if(id==='FX1'&&c.name==='T. WAH')wireTWahControls(id);

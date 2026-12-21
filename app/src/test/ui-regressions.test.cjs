@@ -142,6 +142,18 @@ assert.match(html, /if\(foot&&\(ref==='BOSS AW-3'\|\|ref==='BOSS SG-1'\)\)/,
   'SLOW GEAR footswitch hit area must be restricted to the black BOSS logo plate, not the whole lower pedal');
 assert.match(html, /'BOSS SG-1':\{knobs:\[\[28\.5,12\.8,80,28\.5,12\.8\],\[71\.5,12\.8,80,71\.5,12\.8\]\],led:\[50\.0,6\.1\],foot:\[50,77\]/,
   'SLOW GEAR must use the measured two-knob, LED and BOSS footswitch geometry from the SG-1 artwork');
+assert.match(html, /'BOSS OC-3':\\{knobs:\\[\\[21\\.1,17\\.0,58\\],\\[40\\.4,17\\.0,58\\],\\[60\\.5,17\\.0,58\\]\\],unmapped:\\[\\[79\\.0,17\\.0,58\\]\\],led:\\[49\\.9,7\\.3\\],foot:\\[50,77\\]/,
+  'OCTAVE must use calibrated OC-3 knob, unavailable MODE, LED and footswitch positions');
+assert.match(html, /function octaveHtml\\(id,c,on\\)/,
+  'OCTAVE must render a dedicated BOSS OC-3 pedal');
+assert.match(html, /pedalArtHtml\\(id,c,\\['DIRECT','-1 OCT','-2 OCT'\\],on,'boss oc3_nobg\\.png','BOSS OC-3'\\)/,
+  'OC-3 DIRECT, OCT1 and CONTROL in OCT2 mode must map to GT-1 Direct, -1 Oct and -2 Oct');
+assert.match(html, /octave\\?'boss oc3_nobg\\.png'/,
+  'OCTAVE must use the existing original BOSS OC-3 asset');
+assert.match(html, /octave\\?'BOSS OC-3'/,
+  'OCTAVE must use its individual physical control geometry');
+assert.match(html, /ref==='BOSS OC-3'/,
+  'OC-3 footswitch hit area must be limited to the black BOSS logo plate');
 assert.match(html, /function slowGearHtml\(id,c,on\)/,
   'SLOW GEAR must render its own BOSS SG-1 panel');
 assert.match(html, /pedalArtHtml\(id,c,\['SENS','RISE TIME'\],on,'boss sg1_nobg\.png','BOSS SG-1'\)/,
