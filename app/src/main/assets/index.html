@@ -911,7 +911,8 @@ const PEDAL_LAYOUT={
  'BOSS MT-2':{knobs:[[15.6,16.2,115],[38.9,16.2,108],[62.0,16.2,108],[85.3,16.2,115]],led:[50,6.5],foot:[50,85]},
  'MXR Distortion+':{knobs:[[23.8,19.3,140],[65.8,19.3,140]],led:[46.3,58.0],foot:[50,72]},
  // ML-2 / METAL DS: LEVEL -> E.LEVEL, LOW -> BOTTOM, HIGH -> TONE e DIST -> DRIVE. Centros e raios calibrados individualmente na arte original.
- 'BOSS ML-2':{knobs:[[17.3,15.9,64],[39.3,15.9,64],[61.3,15.9,64],[82.8,15.9,64]],led:[50.6,5.8],foot:[50,85]},
+ // ML-2 / METAL DS: raio ampliado para incluir face, saia estriada e borda externa completas; LED usa diâmetro próprio da lente na arte.
+ 'BOSS ML-2':{knobs:[[17.3,15.9,74],[39.3,15.9,74],[61.3,15.9,74],[82.8,15.9,74]],led:[50.6,5.8,34],foot:[50,85]},
  'BOSS DS-1':{knobs:[[28,13.5,31],[75,13.5,31],[52,22.5,28]],led:[50,5],foot:[50,85]},
  'BOSS DA-2':{knobs:[[15.7,22.3,50],[40.0,22.3,50],[64.3,22.3,50],[87.7,22.3,50]],led:[52.3,10.0],foot:[50,85]},
  'BOSS NS-2':{knobs:[[29,15,33],[73,15,33]],led:[50,5],foot:[50,85]},
@@ -1054,7 +1055,7 @@ function layoutPedalArt(img){
  const place=(el,p)=>{if(!el||!p)return;el.style.left=(bx+(p[0]/100-.5)*visW)+'px';el.style.top=(by+(p[1]/100-.5)*visH)+'px'};
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
  hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const diameter=Math.max(30,Math.min(66,p[2]*2*scale*(p[5]||1)));el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
- const ledEl=stage.querySelector('.art-led');if(cfg.led){place(ledEl,cfg.led);if(ledEl)ledEl.style.display='block'}else if(ledEl)ledEl.style.display='none';
+ const ledEl=stage.querySelector('.art-led');if(cfg.led){place(ledEl,cfg.led);if(ledEl){ledEl.style.display='block';const ledDiameter=cfg.led[2]?cfg.led[2]*scale:null;ledEl.style.width=ledDiameter?ledDiameter+'px':'';ledEl.style.height=ledDiameter?ledDiameter+'px':''}}else if(ledEl)ledEl.style.display='none';
  const foot=stage.querySelector('.art-foot-hit');
  if(foot&&ref==='Shin-ei Uni-Vibe'){
   // A arte tem dois footswitches próprios; nenhum corresponde ao acionamento da GT-1.
