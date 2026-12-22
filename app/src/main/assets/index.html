@@ -1083,13 +1083,13 @@ function layoutPedalArt(img){
 }
 function pedalArtHtml(id,c,knobs,on,file,layoutRef){
  const ref=c.ref||'',artRef=layoutRef||ref,positions=artControlPositions(artRef,knobs.length);
- const hot=knobs.slice(0,positions.length).map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'"'+''+' aria-label="Girar '+esc(k)+'"></button>').join('');
+ const hot=knobs.slice(0,positions.length).map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Girar '+esc(k)+'"></button>').join('');
  // Controles físicos sem parâmetro mapeado permanecem apenas na arte;
  // não sobrepor um X vermelho sobre o componente original.
  const values='<div class="art-knob-values">'+knobs.map(k=>{const shown=k==='Type'?'TYPE · '+AC_PROCESSOR_TYPES[Math.max(0,Math.min(3,Math.round(val(id,k)*3/100)))]:((['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL')?'OUTPUT':k);return '<span>'+esc(shown)+(k==='Type'?'':' <b>'+val(id,k)+'</b>')+'</span>'}).join('')+'</div>';
  const led='<i class="art-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>';
  const label=artRef.startsWith('GEN_')?'<div class="generic-effect-name">'+esc(c.name||c.ref||'EFEITO')+'</div>':'';
- return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"'+''+'><canvas class="art-rotor"></canvas>'+hot+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
+ return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
 }
 function limiterArtHtml(id,c,on){
   // A arte LM-2 tem LEVEL, TONE, RELEASE e THRESHOLD. TONE não possui parâmetro equivalente no Limiter da GT-1, portanto não recebe overlay nem altera outro parâmetro.
