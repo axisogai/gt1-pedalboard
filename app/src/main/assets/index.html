@@ -894,7 +894,8 @@ const PEDAL_LAYOUT={
  'LEAD DS':{knobs:[[28.0,13.6,62],[72.5,13.6,62],[50.0,23.8,54]],led:[50,6.3],foot:[50,97]},
  'BOSS BD-2':{knobs:[[29.0,12.6,150],[76.5,12.6,150],[52.9,24.1,132]],led:[52.6,6.5],foot:[50,85]},
  'BOSS OD-1':{knobs:[[27.3,13.7,132],[72.9,13.7,132]],led:[50,6.8],foot:[50,84]},
- 'BOSS OS-2':{knobs:[[15.1,16.6,44],[38.5,16.6,44],[61.9,16.6,44],[85.7,16.6,44]],led:[50,6.2],foot:[50,85]},
+ 'BOSS OS-2':{knobs:[[17.0,16.3,44,17.0,16.3],[38.2,16.3,44,38.2,16.3],[59.3,16.3,44,59.3,16.3],[80.5,16.3,44,80.5,16.3]],led:[49.1,6.3],foot:[50,85]},
+ 'BOSS OS-2 CLEAN BST':{knobs:[[17.0,16.3,44,17.0,16.3],[38.2,16.3,44,38.2,16.3],[59.3,16.3,44,59.3,16.3],[80.5,16.3,44,80.5,16.3]],led:[49.1,6.3],foot:[50,85],unmapped:[[80.5,16.3]]},
  'BOSS CH-1':{knobs:[[15.0,17.0,52],[38.5,17.0,52],[62.0,17.0,52],[85.0,17.0,52]],led:[50,6.5],foot:[50,85]},
  'BOSS PS-5':{knobs:[[15.0,17.8,48],[38.0,17.8,48],[62.0,17.8,48],[85.0,17.8,48]],led:[50,6.2],foot:[50,85]},
  'BOSS PS-6':{knobs:[[18.8,17.6,45],[39.25,17.6,45],[60.25,17.6,45],[81.1,17.6,45]],unmapped:[[18.8,17.6,45],[81.1,17.6,45]],led:[50,6.8],foot:[50,76]},
@@ -1096,6 +1097,13 @@ function pedalArtHtml(id,c,knobs,on,file,layoutRef){
  const led='<i class="art-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>';
  const label=artRef.startsWith('GEN_')?'<div class="generic-effect-name">'+esc(c.name||c.ref||'EFEITO')+'</div>':'';
  return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
+}
+function cleanBoostHtml(id,c,on){
+ // CLEAN BST usa o OS-2 como referência física: LEVEL, TONE e DRIVE controlam E.LEVEL, TONE e DRIVE; COLOR não tem parâmetro correspondente e recebe X.
+ let physical=pedalArtHtml(id,c,['E.LEVEL','TONE','DRIVE','COLOR'],on,'boss os2_nobg.png','BOSS OS-2 CLEAN BST');
+ physical=physical.replace('data-art-knob="COLOR"','data-art-knob="COLOR" data-art-disabled="1"');
+ physical=physical.replace('COLOR <b>50</b>','COLOR · SEM EQUIVALENTE');
+ return physical;
 }
 function midBoostHtml(id,c,on){
  // OS-2: os controles físicos, da esquerda para a direita, são LEVEL, TONE, DRIVE e COLOR.
@@ -1721,6 +1729,7 @@ function detailView(){
  const compressorCs3=compressorModel==='BOSS';
  const limiterLm2=limiterModel==='BOSS (LM-2)';
  const midBoost=id==='OD'&&c.name==='MID BOOST';
+ const cleanBoost=id==='OD'&&c.name==='CLEAN BST';
  const rotary=b.cat==='FX'&&c.name==='ROTARY';
  const slowGear=id==='FX1'&&c.name==='SLOW GEAR';
  const octave=id==='FX1'&&c.name==='OCTAVE';
@@ -1740,7 +1749,7 @@ function detailView(){
  const pitchShifter=id==='FX1'&&c.name==='PITCH SHIFTER';
  const artLayoutRef=subDelay?'BOSS DD-6':feedbacker?'BOSS FB-2':overtone?'BOSS MO-2':harmonist?'BOSS PS-6':pitchShifter?'BOSS PS-5':octave?'BOSS OC-3':slowGear?'BOSS SG-1':compressorCs3?'BOSS CS-3':limiterLm2?'BOSS LM-2':genericArt?.layout||null;
  const toneModify=id==='FX1'&&c.name==='TONE MODIFY',guitarSim=id==='FX1'&&c.name==='GUITAR SIM',acGuitarSim=id==='FX1'&&c.name==='AC.GTR SIM',acProcessor=id==='FX1'&&c.name==='AC.PROC';const tWah=id==='FX1'&&c.name==='T. WAH';
- const eq=midBoost?midBoostHtml(id,c,on):subDelay?subDelayHtml(id,c,on):chorus?chorusHtml(id,c,on):rotary?rotaryHtml(id,c,on):tremolo?tremoloHtml(id,c,on):flanger?flangerHtml(id,c,on):phaser?phaserHtml(id,c,on):feedbacker?feedbackerHtml(id,c,on):overtone?overToneHtml(id,c,on):harmonist?harmonistHtml(id,c,on):pitchShifter?pitchShifterHtml(id,c,on):octave?octaveHtml(id,c,on):slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?uniVibeHtml(id,c,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const eq=cleanBoost?cleanBoostHtml(id,c,on):midBoost?midBoostHtml(id,c,on):subDelay?subDelayHtml(id,c,on):chorus?chorusHtml(id,c,on):rotary?rotaryHtml(id,c,on):tremolo?tremoloHtml(id,c,on):flanger?flangerHtml(id,c,on):phaser?phaserHtml(id,c,on):feedbacker?feedbackerHtml(id,c,on):overtone?overToneHtml(id,c,on):harmonist?harmonistHtml(id,c,on):pitchShifter?pitchShifterHtml(id,c,on):octave?octaveHtml(id,c,on):slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?uniVibeHtml(id,c,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
