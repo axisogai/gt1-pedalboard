@@ -899,7 +899,8 @@ const PEDAL_LAYOUT={
  // Centros e raios medidos individualmente na arte original 1147x1836; LED cobre a lente vermelha completa.
  // Ibanez TS-808 / T-SCREAM: recorte ampliado para incluir toda a saia estriada dos knobs; patch cobre a borda fixa.
  // TS-808: ampliar a fonte do rotor para incluir toda a saia estriada; patch contido no perímetro físico do knob.
- 'Ibanez TS-808':{knobs:[[26.0,12.7,160],[50.0,26.1,170],[74.0,12.7,160]],led:[50.0,5.2,60],patchRadius:1.0,patchSampleRadius:1.20,rotorRadius:1.0,foot:[50,81]},
+ // TS-808: raio do rotor ampliado para incluir toda a saia estriada; hitbox independente para não sobrepor os knobs vizinhos.
+ 'Ibanez TS-808':{knobs:[[26.0,12.7,185],[50.0,26.1,195],[74.0,12.7,185]],led:[50.0,5.2,72],patchRadius:1.0,patchSampleRadius:1.20,rotorRadius:1.0,hitScale:.86,foot:[50,81]},
  // OS-2: centros calibrados na imagem 1024x1024; LEVEL, TONE e DRIVE são os três parâmetros da GT-1; COLOR não tem equivalente e recebe X.
  // OS-2: centros medidos novamente na arte original 1024x1024, relativos aos limites alfa visíveis. LEVEL/TONE/DRIVE são funcionais; COLOR não tem equivalente e recebe X.
  'BOSS OS-2':{knobs:[[16.9,16.3,43],[38.1,16.3,43],[59.1,16.3,43],[80.3,16.3,43]],unmapped:[[80.3,16.3,43]],led:[49.0,6.35],foot:[50,85]},
@@ -1060,10 +1061,10 @@ function layoutPedalArt(img){
  img.style.width=rw+'px';img.style.height=rh+'px';
  img.style.left=(sw/2-(x0+bw/2)*scale)+'px';img.style.top=(sh/2-(y0+bh/2)*scale)+'px';
  const bx=sw/2,by=sh/2,visW=bw*scale,visH=bh*scale;
- const cropScale=cfg.cropScale||1,ledScale=cfg.ledScale||1;
+ const cropScale=cfg.cropScale||1,ledScale=cfg.ledScale||1,hitScale=cfg.hitScale||1;
  const place=(el,p)=>{if(!el||!p)return;el.style.left=(bx+(p[0]/100-.5)*visW)+'px';el.style.top=(by+(p[1]/100-.5)*visH)+'px'};
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
- hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const diameter=Math.max(30,p[2]*2*scale*(p[5]||1)*cropScale);el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
+ hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const diameter=Math.max(30,p[2]*2*scale*(p[5]||1)*hitScale);el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
  const ledEl=stage.querySelector('.art-led');if(cfg.led){place(ledEl,cfg.led);if(ledEl){ledEl.style.display='block';if(cfg.led[2]){const ledDiameter=Math.max(9,cfg.led[2]*2*scale*ledScale);ledEl.style.width=ledDiameter+'px';ledEl.style.height=ledDiameter+'px'}}}else if(ledEl)ledEl.style.display='none';
  const foot=stage.querySelector('.art-foot-hit');
  if(foot&&ref==='Shin-ei Uni-Vibe'){
