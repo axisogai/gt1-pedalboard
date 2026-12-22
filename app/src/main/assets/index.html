@@ -890,9 +890,9 @@ function genericArtFor(id,b,c,knobs){
 const PEDAL_LAYOUT={
  // Coordenadas percentuais relativas à área visível da imagem; raio em pixels da imagem-fonte.
  // Cada pedal tem geometria própria. Não usar fallback genérico.
- 'FAT DS':{knobs:[[28.0,13.6,70],[72.5,13.6,70],[50.0,23.8,58]],led:[50.0,6.6,13],foot:[50,97]},
- 'LEAD DS':{knobs:[[28.0,13.6,70],[72.5,13.6,70],[50.0,23.8,58]],led:[50.0,6.6,13],foot:[50,97]},
- 'BOSS BD-2':{knobs:[[27.6,12.8,134],[72.4,12.8,134],[50.0,22.9,98]],led:[50.0,6.4,18],foot:[50,76]},
+ 'FAT DS':{knobs:[[28.0,13.6,70],[72.5,13.6,70],[50.0,23.8,58]],led:[50.0,6.6,13],cropScale:1.08,ledScale:1.12,foot:[50,97]},
+ 'LEAD DS':{knobs:[[28.0,13.6,70],[72.5,13.6,70],[50.0,23.8,58]],led:[50.0,6.6,13],cropScale:1.08,ledScale:1.12,foot:[50,97]},
+ 'BOSS BD-2':{knobs:[[27.6,12.8,134],[72.4,12.8,134],[50.0,22.9,98]],led:[50.0,6.1,18],cropScale:1.08,ledScale:1.12,foot:[50,76]},
  'BOSS OD-1':{knobs:[[27.3,13.7,132],[72.9,13.7,132]],led:[50,6.8],foot:[50,84]},
  // OS-2: centros calibrados na imagem 1024x1024; LEVEL, TONE e DRIVE são os três parâmetros da GT-1; COLOR não tem equivalente e recebe X.
  'BOSS OS-2':{knobs:[[16.9,16.3,43],[38.1,16.3,43],[59.1,16.3,43],[80.3,16.3,43]],unmapped:[[80.3,16.3,43]],led:[49.0,6.35],foot:[50,85]},
@@ -979,11 +979,12 @@ function renderPedalRotors(stage,img){
  ctx.drawImage(img,left,top,rw,rh);
  const ref=stage.dataset.artRef||'',bounds=ART_BOUNDS_CACHE.get(ref+'|'+img.naturalWidth+'x'+img.naturalHeight)||[0,0,img.naturalWidth,img.naturalHeight];
  const [x0,y0,x1,y1]=bounds,bw=x1-x0,bh=y1-y0,scale=Math.min(sw*.88/bw,sh*.90/bh),visW=bw*scale,visH=bh*scale;
+ const cropScale=cfg.cropScale||1,ledScale=cfg.ledScale||1;
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
  if(!positions.length)return;
  hits.forEach((el,i)=>{
   const p=positions[i];if(!p)return;
-  const rs=p[2],rd=rs*scale*(p[5]||1);
+  const rs=p[2],rd=rs*scale*(p[5]||1)*(cfg.cropScale||1);
   const sx=x0+((p[3]===undefined?p[0]:p[3])/100)*bw,sy=y0+((p[4]===undefined?p[1]:p[4])/100)*bh;
   const cx=sw/2+(p[0]/100-.5)*visW,cy=sh/2+(p[1]/100-.5)*visH;
   // Reconstrói o fundo sob o knob amostrando o anel externo na mesma direção
@@ -1016,7 +1017,7 @@ function renderPedalRotors(stage,img){
   }
   ctx.drawImage(patch,0,0,patch.width,patch.height,cx-rd,cy-rd,rd*2,rd*2);
   const rotorValue=el.dataset.artValue===undefined?val(stage.dataset.pedalId||'',el.dataset.artKnob):Number(el.dataset.artValue);const angle=(-135+270*rotorValue/100)*Math.PI/180;
-  ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*.94,0,Math.PI*2);ctx.clip();
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*.99,0,Math.PI*2);ctx.clip();
   ctx.drawImage(img,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
  });
 }
@@ -1052,8 +1053,8 @@ function layoutPedalArt(img){
  const bx=sw/2,by=sh/2,visW=bw*scale,visH=bh*scale;
  const place=(el,p)=>{if(!el||!p)return;el.style.left=(bx+(p[0]/100-.5)*visW)+'px';el.style.top=(by+(p[1]/100-.5)*visH)+'px'};
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
- hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const diameter=Math.max(30,Math.min(66,p[2]*2*scale*(p[5]||1)));el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
- const ledEl=stage.querySelector('.art-led');if(cfg.led){place(ledEl,cfg.led);if(ledEl){ledEl.style.display='block';if(cfg.led[2]){const ledDiameter=Math.max(9,Math.min(28,cfg.led[2]*2*scale));ledEl.style.width=ledDiameter+'px';ledEl.style.height=ledDiameter+'px'}}}else if(ledEl)ledEl.style.display='none';
+ hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const diameter=Math.max(30,p[2]*2*scale*(p[5]||1)*cropScale);el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
+ const ledEl=stage.querySelector('.art-led');if(cfg.led){place(ledEl,cfg.led);if(ledEl){ledEl.style.display='block';if(cfg.led[2]){const ledDiameter=Math.max(9,cfg.led[2]*2*scale*ledScale);ledEl.style.width=ledDiameter+'px';ledEl.style.height=ledDiameter+'px'}}}else if(ledEl)ledEl.style.display='none';
  const foot=stage.querySelector('.art-foot-hit');
  if(foot&&ref==='Shin-ei Uni-Vibe'){
   // A arte tem dois footswitches próprios; nenhum corresponde ao acionamento da GT-1.
