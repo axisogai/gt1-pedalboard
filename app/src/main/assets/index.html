@@ -901,7 +901,7 @@ const PEDAL_LAYOUT={
  // TS-808: ampliar a fonte do rotor para incluir toda a saia estriada; patch contido no perímetro físico do knob.
  // TS-808: raio do rotor ampliado para incluir toda a saia estriada; hitbox independente para não sobrepor os knobs vizinhos.
  // TS-808: centros e contornos medidos novamente na arte original 1147x1836. Raio de captura inclui a saia externa; máscara/rotor limitados ao contorno físico, hitbox independente.
- 'Ibanez TS-808':{knobs:[[25.72,12.80,132],[50.22,25.87,132],[74.28,12.80,132]],led:[50.22,5.12,42],patchRadius:.975,patchSampleRadius:1.13,rotorRadius:.975,hitScale:1.0,foot:[50,81]},
+ 'Ibanez TS-808':{knobs:[[25.72,12.80,132],[50.22,25.87,132],[74.28,12.80,132]],led:[50.22,5.12,42],patchRadius:1.06,patchSampleRadius:1.17,rotorRadius:1.0,hitScale:1.0,foot:[50,81]},
  // OS-2: centros calibrados na imagem 1024x1024; LEVEL, TONE e DRIVE são os três parâmetros da GT-1; COLOR não tem equivalente e recebe X.
  // OS-2: centros medidos novamente na arte original 1024x1024, relativos aos limites alfa visíveis. LEVEL/TONE/DRIVE são funcionais; COLOR não tem equivalente e recebe X.
  'BOSS OS-2':{knobs:[[16.9,16.3,43],[38.1,16.3,43],[59.1,16.3,43],[80.3,16.3,43]],unmapped:[[80.3,16.3,43]],led:[49.0,6.35],foot:[50,85]},
@@ -941,7 +941,7 @@ const PEDAL_LAYOUT={
  // FAST não tem parâmetro equivalente (o UNI-V da GT-1 oferece apenas um RATE).
  'Shin-ei Uni-Vibe':{knobs:[[17.3,25.5,74],[82.7,25.5,74],[33.1,50.0,74],[66.9,50.0,74]],unmapped:[[66.9,50.0,74]],led:null,foot:null},
  'BOSS VB-2':{knobs:[[20,15,28],[43,15,28],[66,15,28],[89,15,28]],led:[50,5],foot:[50,85]},
- 'Ibanez TS-808':{knobs:[[25.5,12.3,109],[74.5,12.3,107],[50.0,25.4,109]],led:[50,5],foot:[50,80]},
+ // TS-808 definido uma única vez acima; evita sobrescrever centros, raios e LED por uma calibração antiga.
  'EHX Big Muff π':{knobs:[[21.8,21.1,120],[50.2,21.1,120],[78.8,21.1,120]],led:[50,39.5],foot:[50,73]},
  'Marshall GUV’NOR':{knobs:[[17.2,12.5,90],[41.0,12.5,90],[64.3,12.5,90],[87.8,12.5,90]],led:[52.9,7.2],foot:[50,74]},
  'Proco RAT':{knobs:[[18.8,26.6,162],[49.2,26.6,162],[79.5,26.6,162]],led:null,foot:[50,72]},
