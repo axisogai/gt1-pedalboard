@@ -1354,10 +1354,39 @@ function wireArtControls(id){
    const hit=t||under?.closest?.('.art-knob-hit');
    return (e.type+' · '+(e.pointerType||'touch')+' · '+(hit?.dataset.artKnob||'fora do knob')+(Number.isFinite(x)?' · '+Math.round(x)+','+Math.round(y):''));
   };
-  ['pointerdown','pointermove','pointerup','pointercancel'].forEach(type=>{
-   stage.addEventListener(type,e=>{if(type==='pointerdown'||type==='pointermove')chorusDiag(describe(e))},{capture:true});
-  });
-  // CH-1 usa Pointer Events com pointer capture; Touch Events paralelos causavam perda da sessão.
+  let chorusGesture=null;
+  stage.style.touchAction='none';
+  stage.addEventListener('pointerdown',e=>{
+   const under=document.elementFromPoint(e.clientX,e.clientY);
+   const hit=e.target?.closest?.('.art-knob-hit')||under?.closest?.('.art-knob-hit');
+   if(!hit||hit.dataset.artDisabled==='1'){chorusDiag('POINTER DOWN SEM HOTSPOT · '+describe(e));return}
+   e.preventDefault();
+   chorusGesture={el:hit,id:e.pointerId,startY:e.clientY,lastY:e.clientY,startValue:val(hit.dataset.pedalId||stage.dataset.pedalId||id,hit.dataset.artKnob),accum:0};
+   chorusGesture.pedalId=stage.dataset.pedalId||id;
+   chorusDiag('POINTER INICIADO · '+hit.dataset.artKnob+' = '+chorusGesture.startValue);
+   try{stage.setPointerCapture(e.pointerId)}catch(_){}
+  },{capture:true});
+  stage.addEventListener('pointermove',e=>{
+   if(!chorusGesture||chorusGesture.id!==e.pointerId)return;
+   e.preventDefault();
+   const delta=chorusGesture.lastY-e.clientY;
+   chorusGesture.lastY=e.clientY;
+   chorusGesture.accum+=delta;
+   const next=Math.max(0,Math.min(100,Math.round(chorusGesture.startValue+chorusGesture.accum*(100/120))));
+   if(next!==val(chorusGesture.pedalId,chorusGesture.el.dataset.artKnob)){
+    chorusGesture.el._chorusUpdate?.(next);
+    chorusDiag('VALOR ALTERADO · '+chorusGesture.el.dataset.artKnob+' = '+next+' · ΔY '+Math.round(delta));
+   }else chorusDiag('GESTO RECEBIDO · '+chorusGesture.el.dataset.artKnob+' = '+next+' · ΔY '+Math.round(delta));
+  },{capture:true});
+  const finishChorusPointer=e=>{
+   if(chorusGesture&&chorusGesture.id===e.pointerId){
+    const g=chorusGesture;chorusGesture=null;
+    pushKnob(g.pedalId,g.el.dataset.artKnob);
+    chorusDiag('GESTO FINALIZADO · '+g.el.dataset.artKnob+' = '+val(g.pedalId,g.el.dataset.artKnob));
+   }else chorusDiag('POINTER FINALIZADO SEM SESSÃO · '+describe(e));
+  };
+  stage.addEventListener('pointerup',finishChorusPointer,{capture:true});
+  stage.addEventListener('pointercancel',finishChorusPointer,{capture:true});
  }
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
   if(el.dataset.artDisabled==='1'){el.style.pointerEvents='none';return}
@@ -1376,14 +1405,15 @@ function wireArtControls(id){
    }
    stage.dataset.pedalId=id;renderPedalRotors(stage,stage.querySelector('img'));pushKnobT(id,k);
   };
-  el.addEventListener('pointerdown',e=>{
+  if(chorusDebug){el._chorusUpdate=upd;stage.dataset.pedalId=id}
+  else   el.addEventListener('pointerdown',e=>{
    e.preventDefault();e.stopPropagation();
    act=true;lastAngle=angle(e);lastY=startPointerY=e.clientY;startX=e.clientX;accum=0;gesture=null;startValue=val(id,k);
    if(chorusDebug)chorusDiag('POINTER INICIADO · '+k+' · '+e.pointerType+' · '+startValue);
    stage.dataset.pedalId=id;
    if(el.setPointerCapture)el.setPointerCapture(e.pointerId);
   });
-  el.addEventListener('pointermove',e=>{
+  if(!chorusDebug)  el.addEventListener('pointermove',e=>{
    if(!act)return;
    e.preventDefault();
    let v;
@@ -1411,8 +1441,9 @@ function wireArtControls(id){
    }
    if(v!==val(id,k)){upd(v);if(chorusDebug)chorusDiag('VALOR ALTERADO · '+k+' = '+v+' · pointer')}
   });
-  el.addEventListener('pointerup',e=>{e.stopPropagation();if(act)pushKnob(id,k);act=false;gesture=null});
+  if(!chorusDebug){  el.addEventListener('pointerup',e=>{e.stopPropagation();if(act)pushKnob(id,k);act=false;gesture=null});
   el.addEventListener('pointercancel',()=>{act=false;gesture=null});
+  }
   // Todos os knobs, inclusive os verticais do CH-1, usam Pointer Events e captura explícita.
  });
  const foot=stage.querySelector('[data-art-foot]');if(foot){
