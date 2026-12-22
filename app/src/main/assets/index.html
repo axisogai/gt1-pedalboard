@@ -209,7 +209,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .art-knob-values{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:8px 2px 0}
 .art-knob-values span{font-size:10px;color:var(--mut);padding:4px 7px;border:1px solid #343a41;border-radius:6px;background:#15191d}
 .art-knob-values b{color:var(--txt);margin-left:4px}
-.art-knob-tag{position:absolute;z-index:6;transform:translate(-50%,-50%);padding:2px 5px;border:1px solid rgba(20,14,8,.55);border-radius:4px;background:rgba(20,14,8,.72);color:#fff4df;font:700 9px/1.2 system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap;pointer-events:none;text-shadow:0 1px 1px #000}
+.art-knob-tag{position:absolute;z-index:6;transform:translate(-50%,-50%);padding:2px 5px;border:1px solid rgba(20,14,8,.55);border-radius:4px;background:rgba(20,14,8,.72);color:#fff4df;font:700 9px/1.2 system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap;pointer-events:none;text-shadow:0 1px 1px #000}.art-device[data-art-ref="FAT DS"] .art-knob-tag,.art-device[data-art-ref="LEAD DS"] .art-knob-tag{padding:0;border:0;border-radius:0;background:transparent;color:#21160f;font:800 10px/1 system-ui,sans-serif;letter-spacing:.07em;text-shadow:none}
 .amp-controls-only{margin-top:10px;padding:12px;border:1px solid #343a41;border-radius:14px;background:linear-gradient(180deg,#252a30,#111417)}
 /* Painéis inferiores: cor amostrada do equipamento, fundo escurecido e tipografia não itálica no padrão DLY. */
 .equipment-control-panel{font-family:'Barlow Condensed','Outfit',sans-serif!important;border:1px solid var(--equip-accent,#343a41)!important;background:linear-gradient(145deg,var(--equip-accent,#252a30),var(--equip-shadow,#111417))!important;color:var(--equip-ink,#f4f5f6)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 20px rgba(0,0,0,.35)}
@@ -891,8 +891,8 @@ function genericArtFor(id,b,c,knobs){
 const PEDAL_LAYOUT={
  // Coordenadas percentuais relativas à área visível da imagem; raio em pixels da imagem-fonte.
  // Cada pedal tem geometria própria. Não usar fallback genérico.
- 'FAT DS':{knobs:[[28.0,13.6,66],[72.5,13.6,66],[50.0,23.8,51]],led:[50.0,6.6,13],cropScale:1.0,patchRadius:.99,patchSampleRadius:1.12,ledScale:1.12,labelMap:{DRIVE:'GAIN',TONE:'TONE','E.LEVEL':'LEVEL'},knobTags:[[28.0,20.4],[72.5,20.4],[50.0,17.0]],foot:[50,97]},
- 'LEAD DS':{knobs:[[28.0,13.6,66],[72.5,13.6,66],[50.0,23.8,51]],led:[50.0,6.6,13],cropScale:1.0,patchRadius:.99,patchSampleRadius:1.12,ledScale:1.12,labelMap:{DRIVE:'GAIN',TONE:'TONE','E.LEVEL':'LEVEL'},knobTags:[[28.0,20.4],[72.5,20.4],[50.0,17.0]],foot:[50,97]},
+ 'FAT DS':{knobs:[[28.0,13.6,66],[72.5,13.6,66],[50.0,23.8,51]],led:[50.0,6.6,13],cropScale:1.0,patchRadius:.99,patchSampleRadius:1.12,ledScale:1.12,labelMap:{DRIVE:'GAIN',TONE:'TONE','E.LEVEL':'LEVEL'},knobTags:[[28.0,24.8],[72.5,24.8],[50.0,18.5]],foot:[50,97]},
+ 'LEAD DS':{knobs:[[28.0,13.6,66],[72.5,13.6,66],[50.0,23.8,51]],led:[50.0,6.6,13],cropScale:1.0,patchRadius:.99,patchSampleRadius:1.12,ledScale:1.12,labelMap:{DRIVE:'GAIN',TONE:'TONE','E.LEVEL':'LEVEL'},knobTags:[[28.0,24.8],[72.5,24.8],[50.0,18.5]],foot:[50,97]},
  'BOSS BD-2':{knobs:[[72.4,12.8,134],[50.0,22.9,98],[27.6,12.8,134]],led:[49.8,6.1,21.5],cropScale:1.08,ledScale:1.0,labelMap:{DRIVE:'GAIN',TONE:'TONE','E.LEVEL':'LEVEL'},foot:[50,76]},
  'BOSS OD-1':{knobs:[[27.3,13.7,132],[72.9,13.7,132]],led:[50,6.8],foot:[50,84]},
  // OS-2: centros calibrados na imagem 1024x1024; LEVEL, TONE e DRIVE são os três parâmetros da GT-1; COLOR não tem equivalente e recebe X.
