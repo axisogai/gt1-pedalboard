@@ -19,6 +19,8 @@ As associações abaixo usam os nomes reais dos tipos exibidos pela GT-1. O nome
 | `BOSS BD-2 vetorial.png` | BOSS BD-2 Blues Driver | OD → BLUES OD | Associado |
 | `BOSS OD-1 vetorial.png` | BOSS OD-1 OverDrive | OD → OD-1 | Associado |
 | `BOSS OD-2 vetorial.png` | BOSS OD-2 Turbo OverDrive | OD → TURBO OD | Associado |
+| `boss fat ds.png` | Arte específica FAT DS | OD → FAT DS | Associado; substitui a arte BOSS Orange genérica |
+| `boss Lead ds.png` | Arte específica LEAD DS | OD → LEAD DS | Associado; substitui a arte BOSS Orange genérica |
 | `BOSS CS-3 vetorial.png` | BOSS CS-3 Compression Sustainer | FX1/FX2 → COMPRESSOR → modelo BOSS | Associado pelo seletor de modelo |
 | `BOSS MT-2 vetorial.png` | BOSS MT-2 Metal Zone | OD → METAL ZONE | Associado |
 | `boss ds1_nobg.png` | BOSS DS-1 | OD → DISTORTION | Associado |
