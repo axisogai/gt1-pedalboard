@@ -193,7 +193,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 /* Pedais usam uma moldura comum; o conteúdo transparente é normalizado sem alterar o arquivo original. */
 .pedal-art{aspect-ratio:.56;max-width:520px;margin-left:auto;margin-right:auto}
 .pedal-art>img{position:absolute;max-width:none;width:auto;height:auto;object-fit:fill;pointer-events:none;visibility:hidden}
-.art-knob-hit{position:absolute;transform:translate(-50%,-50%);width:clamp(50px,14vw,68px);height:clamp(50px,14vw,68px);border:0;border-radius:50%;padding:0;background:transparent;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab;z-index:3}.pedal-art[data-art-ref="BOSS CH-1"] .art-layer{pointer-events:auto}.pedal-art[data-art-ref="BOSS CH-1"] .art-knob-hit{pointer-events:auto;z-index:6}
+.art-knob-hit{position:absolute;transform:translate(-50%,-50%);width:clamp(50px,14vw,68px);height:clamp(50px,14vw,68px);border:0;border-radius:50%;padding:0;background:transparent;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab;z-index:3}
 .art-knob-hit:active{cursor:grabbing}
 .art-rotor{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .art-foot-hit{position:absolute;transform:translate(-50%,-50%);width:48%;height:20%;border:0;border-radius:18px;background:transparent;pointer-events:auto;touch-action:manipulation;z-index:2}
@@ -1083,13 +1083,13 @@ function layoutPedalArt(img){
 }
 function pedalArtHtml(id,c,knobs,on,file,layoutRef){
  const ref=c.ref||'',artRef=layoutRef||ref,positions=artControlPositions(artRef,knobs.length);
- const hot=knobs.slice(0,positions.length).map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'"'+(artRef==='BOSS CH-1'?' data-art-gesture="vertical"':'')+' aria-label="Girar '+esc(k)+'"></button>').join('');
+ const hot=knobs.slice(0,positions.length).map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'"'+''+' aria-label="Girar '+esc(k)+'"></button>').join('');
  // Controles físicos sem parâmetro mapeado permanecem apenas na arte;
  // não sobrepor um X vermelho sobre o componente original.
  const values='<div class="art-knob-values">'+knobs.map(k=>{const shown=k==='Type'?'TYPE · '+AC_PROCESSOR_TYPES[Math.max(0,Math.min(3,Math.round(val(id,k)*3/100)))]:((['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL')?'OUTPUT':k);return '<span>'+esc(shown)+(k==='Type'?'':' <b>'+val(id,k)+'</b>')+'</span>'}).join('')+'</div>';
  const led='<i class="art-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>';
  const label=artRef.startsWith('GEN_')?'<div class="generic-effect-name">'+esc(c.name||c.ref||'EFEITO')+'</div>':'';
- return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"'+(artRef==='BOSS CH-1'?' style="pointer-events:auto"':'')+'><canvas class="art-rotor"></canvas>'+hot+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
+ return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"'+''+'><canvas class="art-rotor"></canvas>'+hot+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
 }
 function limiterArtHtml(id,c,on){
   // A arte LM-2 tem LEVEL, TONE, RELEASE e THRESHOLD. TONE não possui parâmetro equivalente no Limiter da GT-1, portanto não recebe overlay nem altera outro parâmetro.
@@ -1178,13 +1178,12 @@ function setPhaserStage(index){
  ST.val[id+':STAGE']=Math.round(i*100/3);pushKnob(id,'STAGE');render();
 }
 function chorusHtml(id,c,on){
- // CH-1: E.LEVEL, EQ, RATE e DEPTH são os quatro controles físicos.
- // EQ é aproximado por HIGH CUT; LOW CUT não existe no CH-1 e fica no painel GT-1.
+ // CH-1 utiliza a mesma arte, hotspots e interação compartilhada dos demais pedais.
+ // EQ físico é aproximado por HIGH CUT; LOW CUT permanece como controle adicional da GT-1.
  const physical=pedalArtHtml(id,c,['E.LEVEL','HIGH CUT','RATE','DEPTH'],on,'boss ch1.png','BOSS CH-1');
- const diagnostic='<div id="chorus-touch-diagnostic" role="status" style="margin:8px auto;padding:7px 10px;max-width:520px;border:1px solid #53616f;border-radius:8px;background:#101820;color:#d7e5f2;font:11px ui-monospace,monospace;overflow-wrap:anywhere">DIAGNÓSTICO DE TOQUE · aguardando interação</div>';
  const lowCut=knobHtml(id,'LOW CUT','#eef4ff',48,'b');
- const panel='<div class="equipment-control-panel chorus-controls" style="--equip-accent:#4a7fd0;--equip-shadow:#2c5099;--equip-ink:#eef4ff;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLE ADICIONAL · GT-1</div><div class="knobs" style="display:grid;grid-template-columns:minmax(0,1fr);max-width:170px;margin:10px auto 0">'+lowCut+'</div><p class="hint">E.LEVEL, RATE e DEPTH controlam os knobs homônimos do CH-1. O controle EQ do CH-1 atua como ajuste tonal e foi associado a HIGH CUT, a aproximação mais próxima entre os parâmetros disponíveis na GT-1. LOW CUT é exclusivo do bloco CHORUS da GT-1 e permanece no painel adicional. O LED CHECK acompanha o estado do efeito; o toque na placa preta inferior da imagem liga/desliga o bloco.</p></div>';
- return physical+diagnostic+panel;
+ const panel='<div class="equipment-control-panel chorus-controls" style="--equip-accent:#4a7fd0;--equip-shadow:#2c5099;--equip-ink:#eef4ff;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLE ADICIONAL · GT-1</div><div class="knobs" style="display:grid;grid-template-columns:minmax(0,1fr);max-width:170px;margin:10px auto 0">'+lowCut+'</div><p class="hint">E.LEVEL, RATE e DEPTH controlam os knobs homônimos do CH-1. EQ foi associado a HIGH CUT. LOW CUT permanece como controle adicional da GT-1. O LED CHECK acompanha o estado do efeito; a placa preta inferior liga/desliga o bloco.</p></div>';
+ return physical+panel;
 }
 function phaserHtml(id,c,on){
  const physical=pedalArtHtml(id,c,['RATE','DEPTH','RESONANCE'],on,'boss ph3_nobg.png','BOSS PH-3');
@@ -1342,55 +1341,9 @@ function wirePedalMotion(id){
 function wireWahArt(id){if(document.querySelector('.expression-art[data-expression-id="'+id+'"]'))wireExpressionArt(id);else wirePedalMotion(id)}
 function wireArtControls(id){
  const stage=document.querySelector('.pedal-art');if(!stage)return;
- const chorusDebug=stage.dataset.artRef==='BOSS CH-1';
- const chorusDiag=msg=>{if(!chorusDebug)return;const out=document.getElementById('chorus-touch-diagnostic');if(out)out.textContent='DIAGNÓSTICO · '+msg};
- let chorusActiveTouch=null;
- if(chorusDebug){
-  const describe=e=>{
-   const t=e.target?.closest?.('.art-knob-hit');
-   const touch=e.changedTouches?.[0]||e.touches?.[0];
-   const x=touch?touch.clientX:e.clientX,y=touch?touch.clientY:e.clientY;
-   const under=Number.isFinite(x)&&Number.isFinite(y)?document.elementFromPoint(x,y):null;
-   const hit=t||under?.closest?.('.art-knob-hit');
-   return (e.type+' · '+(e.pointerType||'touch')+' · '+(hit?.dataset.artKnob||'fora do knob')+(Number.isFinite(x)?' · '+Math.round(x)+','+Math.round(y):''));
-  };
-  let chorusGesture=null;
-  stage.style.touchAction='none';
-  stage.addEventListener('pointerdown',e=>{
-   const under=document.elementFromPoint(e.clientX,e.clientY);
-   const hit=e.target?.closest?.('.art-knob-hit')||under?.closest?.('.art-knob-hit');
-   if(!hit||hit.dataset.artDisabled==='1'){chorusDiag('POINTER DOWN SEM HOTSPOT · '+describe(e));return}
-   e.preventDefault();
-   chorusGesture={el:hit,id:e.pointerId,startY:e.clientY,lastY:e.clientY,startValue:val(hit.dataset.pedalId||stage.dataset.pedalId||id,hit.dataset.artKnob),accum:0};
-   chorusGesture.pedalId=stage.dataset.pedalId||id;
-   chorusDiag('POINTER INICIADO · '+hit.dataset.artKnob+' = '+chorusGesture.startValue);
-   try{stage.setPointerCapture(e.pointerId)}catch(_){}
-  },{capture:true});
-  stage.addEventListener('pointermove',e=>{
-   if(!chorusGesture||chorusGesture.id!==e.pointerId)return;
-   e.preventDefault();
-   const delta=chorusGesture.lastY-e.clientY;
-   chorusGesture.lastY=e.clientY;
-   chorusGesture.accum+=delta;
-   const next=Math.max(0,Math.min(100,Math.round(chorusGesture.startValue+chorusGesture.accum*(100/120))));
-   if(next!==val(chorusGesture.pedalId,chorusGesture.el.dataset.artKnob)){
-    chorusGesture.el._chorusUpdate?.(next);
-    chorusDiag('VALOR ALTERADO · '+chorusGesture.el.dataset.artKnob+' = '+next+' · ΔY '+Math.round(delta));
-   }else chorusDiag('GESTO RECEBIDO · '+chorusGesture.el.dataset.artKnob+' = '+next+' · ΔY '+Math.round(delta));
-  },{capture:true});
-  const finishChorusPointer=e=>{
-   if(chorusGesture&&chorusGesture.id===e.pointerId){
-    const g=chorusGesture;chorusGesture=null;
-    pushKnob(g.pedalId,g.el.dataset.artKnob);
-    chorusDiag('GESTO FINALIZADO · '+g.el.dataset.artKnob+' = '+val(g.pedalId,g.el.dataset.artKnob));
-   }else chorusDiag('POINTER FINALIZADO SEM SESSÃO · '+describe(e));
-  };
-  stage.addEventListener('pointerup',finishChorusPointer,{capture:true});
-  stage.addEventListener('pointercancel',finishChorusPointer,{capture:true});
- }
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
   if(el.dataset.artDisabled==='1'){el.style.pointerEvents='none';return}
-  let act=false,lastAngle=0,accum=0,startValue=0,lastY=0,startX=0,startPointerY=0,gesture=null,touchActive=false,touchY=0,touchAccum=0,touchStartValue=0;const k=el.dataset.artKnob,vertical=el.dataset.artGesture==='vertical';
+  let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.artKnob;
   const angle=e=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;return Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI};
   const upd=next=>{
    const v=k==='Type'?Math.round(Math.max(0,Math.min(100,next))*3/100)*100/3:next;
@@ -1405,46 +1358,20 @@ function wireArtControls(id){
    }
    stage.dataset.pedalId=id;renderPedalRotors(stage,stage.querySelector('img'));pushKnobT(id,k);
   };
-  if(chorusDebug){el._chorusUpdate=upd;stage.dataset.pedalId=id}
-  else   el.addEventListener('pointerdown',e=>{
-   e.preventDefault();e.stopPropagation();
-   act=true;lastAngle=angle(e);lastY=startPointerY=e.clientY;startX=e.clientX;accum=0;gesture=null;startValue=val(id,k);
-   if(chorusDebug)chorusDiag('POINTER INICIADO · '+k+' · '+e.pointerType+' · '+startValue);
-   stage.dataset.pedalId=id;
+  el.addEventListener('pointerdown',e=>{
+   e.preventDefault();e.stopPropagation();act=true;lastAngle=angle(e);accum=0;startValue=val(id,k);
    if(el.setPointerCapture)el.setPointerCapture(e.pointerId);
   });
-  if(!chorusDebug)  el.addEventListener('pointermove',e=>{
+  el.addEventListener('pointermove',e=>{
    if(!act)return;
-   e.preventDefault();
-   let v;
-   if(vertical){
-    if(!gesture){
-     const dx=e.clientX-startX,dy=e.clientY-startPointerY;
-     if(Math.hypot(dx,dy)<6)return;
-     const r=el.getBoundingClientRect(),radius=Math.hypot(startX-(r.left+r.width/2),startPointerY-(r.top+r.height/2));
-     gesture=Math.abs(dx)>Math.abs(dy)*1.15?'circular':Math.abs(dy)>Math.abs(dx)*1.15?'vertical':radius>Math.min(r.width,r.height)*.28?'circular':'vertical';
-    }
-    if(gesture==='vertical'){
-     accum+=lastY-e.clientY;lastY=e.clientY;
-     v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/120))));
-    }else{
-     let now=angle(e),delta=now-lastAngle;
-     if(delta>180)delta-=360;if(delta< -180)delta+=360;
-     lastAngle=now;accum+=delta;
-     v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/270))));
-    }
-   }else{
-    let now=angle(e),delta=now-lastAngle;
-    if(delta>180)delta-=360;if(delta< -180)delta+=360;
-    lastAngle=now;accum+=delta;
-    v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/270))));
-   }
-   if(v!==val(id,k)){upd(v);if(chorusDebug)chorusDiag('VALOR ALTERADO · '+k+' = '+v+' · pointer')}
+   let now=angle(e),delta=now-lastAngle;
+   if(delta>180)delta-=360;if(delta< -180)delta+=360;
+   lastAngle=now;accum+=delta;
+   const v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/270))));
+   if(v!==val(id,k))upd(v);
   });
-  if(!chorusDebug){  el.addEventListener('pointerup',e=>{e.stopPropagation();if(act)pushKnob(id,k);act=false;gesture=null});
-  el.addEventListener('pointercancel',()=>{act=false;gesture=null});
-  }
-  // Todos os knobs, inclusive os verticais do CH-1, usam Pointer Events e captura explícita.
+  el.addEventListener('pointerup',e=>{e.stopPropagation();if(act)pushKnob(id,k);act=false});
+  el.addEventListener('pointercancel',()=>act=false);
  });
  const foot=stage.querySelector('[data-art-foot]');if(foot){
   if(id==='FX1'&&cur(id).name==='FEEDBACKER'){
