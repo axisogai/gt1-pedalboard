@@ -1512,6 +1512,9 @@ function wirePedalMotion(id){
 function wireWahArt(id){if(document.querySelector('.expression-art[data-expression-id="'+id+'"]'))wireExpressionArt(id);else wirePedalMotion(id)}
 function wireArtControls(id){
  const stage=document.querySelector('.pedal-art');if(!stage)return;
+ // Os indicadores são irmãos de .pedal-art no HTML gerado por pedalArtHtml().
+ // Mantê-los fora do canvas preserva o layout; a atualização deve buscá-los no contêiner pai.
+ const valuePanel=stage.parentElement?.querySelector('.art-knob-values');
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
   if(el.dataset.artDisabled==='1'){el.style.pointerEvents='none';return}
   let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.artKnob;
@@ -1519,11 +1522,11 @@ function wireArtControls(id){
   const upd=next=>{
    const v=k==='Type'?Math.round(Math.max(0,Math.min(100,next))*3/100)*100/3:next;
    ST.val[id+':'+k]=v;
-   const label=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.textContent.trim().startsWith(k+' '));
+   const label=[...(valuePanel?.querySelectorAll('span')||[])].find(x=>x.textContent.trim().startsWith(k+' '));
    if(label)label.innerHTML=esc(k)+' <b>'+v+'</b>';
    if(k==='Type'){
     const typeIndex=Math.max(0,Math.min(3,Math.round(v*3/100)));
-    const typeLabel=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.textContent.trim().startsWith('TYPE ·'));
+    const typeLabel=[...(valuePanel?.querySelectorAll('span')||[])].find(x=>x.textContent.trim().startsWith('TYPE ·'));
     if(typeLabel)typeLabel.textContent='TYPE · '+AC_PROCESSOR_TYPES[typeIndex];
     stage.querySelectorAll('[data-ac-type]').forEach(btn=>btn.classList.toggle('on',Number(btn.dataset.acType)===typeIndex));
    }
