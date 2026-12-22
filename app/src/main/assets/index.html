@@ -979,7 +979,7 @@ function renderPedalRotors(stage,img){
  ctx.drawImage(img,left,top,rw,rh);
  const ref=stage.dataset.artRef||'',bounds=ART_BOUNDS_CACHE.get(ref+'|'+img.naturalWidth+'x'+img.naturalHeight)||[0,0,img.naturalWidth,img.naturalHeight];
  const [x0,y0,x1,y1]=bounds,bw=x1-x0,bh=y1-y0,scale=Math.min(sw*.88/bw,sh*.90/bh),visW=bw*scale,visH=bh*scale;
- const cropScale=cfg.cropScale||1,ledScale=cfg.ledScale||1;
+ const cfg=PEDAL_LAYOUT[ref]||GENERIC_ART_LAYOUT[ref]||{};
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
  if(!positions.length)return;
  hits.forEach((el,i)=>{
@@ -1051,6 +1051,7 @@ function layoutPedalArt(img){
  img.style.width=rw+'px';img.style.height=rh+'px';
  img.style.left=(sw/2-(x0+bw/2)*scale)+'px';img.style.top=(sh/2-(y0+bh/2)*scale)+'px';
  const bx=sw/2,by=sh/2,visW=bw*scale,visH=bh*scale;
+ const cropScale=cfg.cropScale||1,ledScale=cfg.ledScale||1;
  const place=(el,p)=>{if(!el||!p)return;el.style.left=(bx+(p[0]/100-.5)*visW)+'px';el.style.top=(by+(p[1]/100-.5)*visH)+'px'};
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
  hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const diameter=Math.max(30,p[2]*2*scale*(p[5]||1)*cropScale);el.style.width=diameter+'px';el.style.height=diameter+'px'}else{el.style.display='none';el.style.pointerEvents='none'}});
