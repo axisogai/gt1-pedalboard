@@ -195,6 +195,10 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .pedal-art>img{position:absolute;max-width:none;width:auto;height:auto;object-fit:fill;pointer-events:none;visibility:hidden}
 .art-knob-hit{position:absolute;transform:translate(-50%,-50%);width:clamp(50px,14vw,68px);height:clamp(50px,14vw,68px);border:0;border-radius:50%;padding:0;background:transparent;pointer-events:auto;touch-action:none;cursor:grab;z-index:3}
 .art-knob-hit:active{cursor:grabbing}
+.chorus-knob-hit{position:absolute;transform:translate(-50%,-50%);border:0;border-radius:50%;padding:0;background:transparent;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab;z-index:6}
+.chorus-knob-hit:active{cursor:grabbing}
+.chorus-art{touch-action:pan-y}
+.chorus-rotor{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .art-rotor{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .art-foot-hit{position:absolute;transform:translate(-50%,-50%);width:48%;height:20%;border:0;border-radius:18px;background:transparent;pointer-events:auto;touch-action:manipulation;z-index:2}
 .art-led{position:absolute;transform:translate(-50%,-50%);width:clamp(9px,3vw,14px);height:clamp(9px,3vw,14px);border-radius:50%;border:1px solid #111;box-shadow:0 0 5px #000;pointer-events:none;z-index:4}
@@ -1153,6 +1157,177 @@ function setPhaserStage(index){
  const i=Math.max(0,Math.min(3,Math.round(index)));
  ST.val[id+':STAGE']=Math.round(i*100/3);pushKnob(id,'STAGE');render();
 }
+
+const CHORUS_KNOB_PARAMS=['E.LEVEL','HIGH CUT','RATE','DEPTH'];
+const CHORUS_KNOB_ANCHORS=[15.0,38.5,62.0,85.0];
+const CHORUS_ART_CACHE=new Map();
+function chorusFindComponent(data,w,h,box,predicate,minPixels){
+ const step=2,x0=Math.max(0,Math.floor(box.x0)),x1=Math.min(w,Math.ceil(box.x1)),y0=Math.max(0,Math.floor(box.y0)),y1=Math.min(h,Math.ceil(box.y1));
+ const gw=Math.max(1,Math.ceil((x1-x0)/step)),gh=Math.max(1,Math.ceil((y1-y0)/step)),size=gw*gh;
+ const mask=new Uint8Array(size),seen=new Uint8Array(size),queue=new Int32Array(size);
+ for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){
+  const x=Math.min(x1-1,x0+gx*step),y=Math.min(y1-1,y0+gy*step),i=(y*w+x)*4;
+  if(predicate(data[i],data[i+1],data[i+2],data[i+3]))mask[gy*gw+gx]=1;
+ }
+ let best=null;
+ for(let start=0;start<size;start++){
+  if(!mask[start]||seen[start])continue;
+  let head=0,tail=0,minX=gw,maxX=0,minY=gh,maxY=0,sumX=0,sumY=0;
+  queue[tail++]=start;seen[start]=1;
+  while(head<tail){
+   const p=queue[head++],x=p%gw,y=(p/gw)|0;
+   minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);sumX+=x;sumY+=y;
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+    if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=gw||ny>=gh)continue;
+    const ni=ny*gw+nx;if(mask[ni]&&!seen[ni]){seen[ni]=1;queue[tail++]=ni}
+   }
+  }
+  if(tail>=(minPixels||40)&&(!best||tail>best.count)){
+   const bw=(maxX-minX+1)*step,bh=(maxY-minY+1)*step;
+   best={count:tail,x:x0+((minX+maxX)/2)*step,y:y0+((minY+maxY)/2)*step,r:Math.max(8,Math.min(90,Math.min(bw,bh)*.5+3))};
+  }
+ }
+ return best;
+}
+function chorusMakePatch(img,pixels,x,y,r){
+ const coverR=r*1.42,size=Math.max(12,Math.ceil(coverR*2)),c=document.createElement('canvas');c.width=size;c.height=size;
+ const ctx=c.getContext('2d');
+ // O painel do CH-1 é preto; a máscara cobre o knob original inteiro, inclusive seu aro externo.
+ // A cor é amostrada ao redor da peça para não deixar o ponteiro da imagem-base aparente.
+ let samples=[];
+ if(pixels){
+  const w=img.naturalWidth,h=img.naturalHeight;
+  for(let n=0;n<16;n++){
+   const a=(Math.PI*2*n)/16,sx=Math.max(0,Math.min(w-1,Math.round(x+Math.cos(a)*coverR*1.22))),sy=Math.max(0,Math.min(h-1,Math.round(y+Math.sin(a)*coverR*1.22))),i=(sy*w+sx)*4;
+   if(pixels[i+3]>180)samples.push([pixels[i],pixels[i+1],pixels[i+2]]);
+  }
+ }
+ const median=ch=>{const v=samples.map(p=>p[ch]).sort((a,b)=>a-b);return v.length?v[Math.floor(v.length/2)]:8};
+ const rgb=[median(0),median(1),median(2)];
+ // Evita amostrar letras/dots do painel: a mediana da borda permanece no tom escuro do fundo.
+ const lum=rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722;
+ const fill=lum>75?[8,8,8]:rgb;
+ ctx.fillStyle='rgb('+fill.join(',')+')';ctx.beginPath();ctx.arc(size/2,size/2,coverR,0,Math.PI*2);ctx.fill();
+ return c;
+}
+function chorusMakeRotor(img,x,y,r){
+ const rotorR=r*1.24,size=Math.max(12,Math.ceil(rotorR*2)),c=document.createElement('canvas');c.width=size;c.height=size;
+ const ctx=c.getContext('2d');ctx.drawImage(img,x-rotorR,y-rotorR,rotorR*2,rotorR*2,0,0,size,size);
+ ctx.globalCompositeOperation='destination-in';ctx.beginPath();ctx.arc(size/2,size/2,rotorR*.99,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='source-over';
+ return c;
+}
+function analyzeChorusArt(img){
+ const key=(img.currentSrc||img.src)+'|'+img.naturalWidth+'x'+img.naturalHeight;
+ if(CHORUS_ART_CACHE.has(key))return CHORUS_ART_CACHE.get(key);
+ const w=img.naturalWidth,h=img.naturalHeight;let pixels=null,x0=0,y0=0,x1=w,y1=h;
+ try{
+  const raw=document.createElement('canvas');raw.width=w;raw.height=h;const rc=raw.getContext('2d',{willReadFrequently:true});rc.drawImage(img,0,0);pixels=rc.getImageData(0,0,w,h).data;
+  const cols=new Uint16Array(Math.ceil(w/4)),rows=new Uint16Array(Math.ceil(h/4));
+  for(let y=0;y<h;y+=4)for(let x=0;x<w;x+=4)if(pixels[(y*w+x)*4+3]>20){cols[Math.floor(x/4)]++;rows[Math.floor(y/4)]++}
+  const ci=[],ri=[];for(let i=0;i<cols.length;i++)if(cols[i]>=3)ci.push(i);for(let i=0;i<rows.length;i++)if(rows[i]>=3)ri.push(i);
+  if(ci.length&&ri.length){x0=ci[0]*4;y0=ri[0]*4;x1=Math.min(w,(ci[ci.length-1]+1)*4);y1=Math.min(h,(ri[ri.length-1]+1)*4)}
+ }catch(_){pixels=null}
+ const bw=x1-x0,bh=y1-y0,knobs=[];
+ for(let i=0;i<4;i++){
+  const ax=CHORUS_KNOB_ANCHORS[i],box={x0:x0+(ax-9)*bw/100,x1:x0+(ax+9)*bw/100,y0:y0+bh*.12,y1:y0+bh*.23};
+  const found=pixels?chorusFindComponent(pixels,w,h,box,(r,g,b,a)=>a>90&&((r+g+b)/3)>112&&(Math.max(r,g,b)-Math.min(r,g,b))<125,90):null;
+  const x=found?found.x:x0+ax*bw/100,y=found?found.y:y0+bh*.17,r=found?found.r:52;
+  knobs.push({x,y,r,maskR:r*1.42,rotorR:r*1.24,patch:chorusMakePatch(img,pixels,x,y,r),rotor:chorusMakeRotor(img,x,y,r)});
+ }
+ const ledBox={x0:x0+bw*.42,x1:x0+bw*.58,y0:y0+bh*.015,y1:y0+bh*.115};
+ const ledFound=pixels?chorusFindComponent(pixels,w,h,ledBox,(r,g,b,a)=>a>65&&r>65&&r>g*1.22&&r>b*1.18,5):null;
+ const led={x:ledFound?ledFound.x:x0+bw*.5,y:ledFound?ledFound.y:y0+bh*.065,r:ledFound?Math.max(8,ledFound.r):14};
+ led.patch=chorusMakePatch(img,pixels,led.x,led.y,led.r*1.35);
+ const result={w,h,x0,y0,x1,y1,bw,bh,knobs,led};
+ CHORUS_ART_CACHE.set(key,result);return result;
+}
+function renderChorusArt(stage,img){
+ const data=img&&img._chorusArtData;if(!data||!img.naturalWidth)return;
+ const canvas=stage.querySelector('.chorus-rotor');if(!canvas)return;
+ const sw=stage.clientWidth,sh=stage.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1),cw=Math.max(1,Math.round(sw*dpr)),ch=Math.max(1,Math.round(sh*dpr));
+ if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
+ const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,sw,sh);
+ const scale=Math.min(sw*.88/data.bw,sh*.90/data.bh),left=sw/2-(data.x0+data.bw/2)*scale,top=sh/2-(data.y0+data.bh/2)*scale;
+ const rw=data.w*scale,rh=data.h*scale;ctx.drawImage(img,left,top,rw,rh);
+ data.knobs.forEach((knob,i)=>{
+  const param=CHORUS_KNOB_PARAMS[i],r=knob.r*scale,maskR=knob.maskR*scale,rotorR=knob.rotorR*scale,cx=left+knob.x*scale,cy=top+knob.y*scale;
+  ctx.drawImage(knob.patch,cx-maskR,cy-maskR,maskR*2,maskR*2);
+  const value=val(stage.dataset.pedalId||'',param),angle=(-135+270*value/100)*Math.PI/180;
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.drawImage(knob.rotor,-rotorR,-rotorR,rotorR*2,rotorR*2);ctx.restore();
+ });
+ const lr=data.led.r*1.35*scale,lx=left+data.led.x*scale,ly=top+data.led.y*scale;
+ ctx.drawImage(data.led.patch,lx-lr,ly-lr,lr*2,lr*2);
+}
+function scheduleChorusArtRender(stage,img){
+ if(stage._chorusFramePending)return;stage._chorusFramePending=true;
+ requestAnimationFrame(()=>{stage._chorusFramePending=false;renderChorusArt(stage,img)});
+}
+function layoutChorusArt(img){
+ const stage=img.parentElement;if(!stage||!img.naturalWidth||!img.naturalHeight)return;
+ if(!stage.dataset.chorusResizeBound){
+  stage.dataset.chorusResizeBound='1';
+  const relayout=()=>layoutChorusArt(img);
+  if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(relayout);observer.observe(stage);stage._chorusResizeObserver=observer}
+  else window.addEventListener('resize',relayout,{passive:true});
+ }
+ const data=img._chorusArtData||(img._chorusArtData=analyzeChorusArt(img)),sw=stage.clientWidth,sh=stage.clientHeight;
+ const scale=Math.min(sw*.88/data.bw,sh*.90/data.bh),left=sw/2-(data.x0+data.bw/2)*scale,top=sh/2-(data.y0+data.bh/2)*scale;
+ img.style.width=(data.w*scale)+'px';img.style.height=(data.h*scale)+'px';img.style.left=left+'px';img.style.top=top+'px';
+ stage.querySelectorAll('.chorus-knob-hit').forEach((hit,i)=>{
+  const p=data.knobs[i];if(!p)return;const cx=left+p.x*scale,cy=top+p.y*scale,d=Math.max(44,Math.min(68,p.r*2*scale*1.45));
+  hit.style.left=cx+'px';hit.style.top=cy+'px';hit.style.width=d+'px';hit.style.height=d+'px';
+ });
+ const led=stage.querySelector('.art-led');if(led){
+  led.style.left=(left+data.led.x*scale)+'px';led.style.top=(top+data.led.y*scale)+'px';
+  const d=Math.max(9,Math.min(15,data.led.r*2*scale));led.style.width=d+'px';led.style.height=d+'px';
+ }
+ const foot=stage.querySelector('.art-foot-hit');if(foot){foot.style.left='50%';foot.style.top='77%';foot.style.width='84%';foot.style.height='30%';foot.style.borderRadius='12px'}
+ renderChorusArt(stage,img);img.style.visibility='hidden';
+}
+function chorusArtHtml(id,c,on){
+ const hot=CHORUS_KNOB_PARAMS.map((k,i)=>'<button class="chorus-knob-hit" type="button" data-chorus-knob="'+esc(k)+'" aria-label="Girar '+esc(['E.LEVEL','EQ','RATE','DEPTH'][i])+'"></button>').join('');
+ const led='<i class="art-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>';
+ const values='<div class="art-knob-values chorus-knob-values">'+CHORUS_KNOB_PARAMS.map((k,i)=>'<span data-chorus-value="'+esc(k)+'">'+esc(['E.LEVEL','EQ','RATE','DEPTH'][i])+' <b>'+val(id,k)+'</b></span>').join('')+'</div>';
+ return '<div class="art-device pedal-art chorus-art" data-art-ref="BOSS CH-1" data-pedal-id="'+esc(id)+'"><img onload="layoutChorusArt(this)" alt="BOSS CH-1 Super Chorus" src="'+artSource('boss ch1.png')+'"><div class="art-layer"><canvas class="chorus-rotor"></canvas>'+hot+led+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Ligar ou desligar Chorus"></button></div></div>'+values;
+}
+function wireChorusArtControls(id){
+ const stage=document.querySelector('.chorus-art[data-pedal-id="'+id+'"]');if(!stage)return;
+ const img=stage.querySelector('img');stage.dataset.pedalId=id;stage.style.touchAction='pan-y';
+ stage.querySelectorAll('.chorus-knob-hit').forEach(el=>{
+  const key=el.dataset.chorusKnob;let active=false,startValue=0,startY=0,lastY=0,lastAngle=0,accum=0;
+  const angle=e=>{const r=el.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))};
+  const update=next=>{
+   const v=Math.max(0,Math.min(100,Math.round(next)));ST.val[id+':'+key]=v;
+   const label=stage.parentElement.querySelector('[data-chorus-value="'+key+'"]');if(label)label.innerHTML=esc(key==='HIGH CUT'?'EQ':key)+' <b>'+v+'</b>';
+   scheduleChorusArtRender(stage,img);pushKnobT(id,key);
+  };
+  el.addEventListener('pointerdown',e=>{
+   e.preventDefault();e.stopPropagation();active=true;startValue=val(id,key);startY=lastY=e.clientY;lastAngle=angle(e);accum=0;
+   try{el.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  el.addEventListener('pointermove',e=>{
+   if(!active)return;e.preventDefault();
+   let next;
+   if(e.pointerType==='touch'){
+    accum+=lastY-e.clientY;lastY=e.clientY;next=startValue+accum*(100/135);
+   }else{
+    let now=angle(e),delta=now-lastAngle;if(delta>Math.PI)delta-=Math.PI*2;if(delta< -Math.PI)delta+=Math.PI*2;
+    lastAngle=now;accum+=delta;next=startValue+accum*(100/(Math.PI*1.5));
+   }
+   if(Math.round(next)!==val(id,key))update(next);
+  });
+  el.addEventListener('pointerup',e=>{if(!active)return;e.preventDefault();e.stopPropagation();active=false;pushKnob(id,key)});
+  el.addEventListener('pointercancel',()=>{active=false});
+  el.addEventListener('lostpointercapture',()=>{active=false});
+ });
+ const foot=stage.querySelector('[data-art-foot]');if(foot)foot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(id)});
+}
+function chorusHtml(id,c,on){
+ const physical=chorusArtHtml(id,c,on),lowCut=knobHtml(id,'LOW CUT','#eef4ff',48,'b');
+ const panel='<div class="equipment-control-panel chorus-controls" style="--equip-accent:#4a7fd0;--equip-shadow:#2c5099;--equip-ink:#eef4ff;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLE ADICIONAL · GT-1</div><div class="knobs" style="display:grid;grid-template-columns:minmax(0,1fr);max-width:170px;margin:10px auto 0">'+lowCut+'</div><p class="hint">E.LEVEL, RATE e DEPTH controlam os knobs homônimos do CH-1. EQ do CH-1 controla o corte de agudos e foi associado a HIGH CUT. LOW CUT permanece como controle adicional da GT-1.</p></div>';
+ return physical+panel;
+}
+
 function phaserHtml(id,c,on){
  const physical=pedalArtHtml(id,c,['RATE','DEPTH','RESONANCE'],on,'boss ph3_nobg.png','BOSS PH-3');
  const stages=['4 STAGE','8 STAGE','12 STAGE','BiPHASE'],selected=phaserStageIndex(id);
@@ -1531,6 +1706,7 @@ function detailView(){
  const phaser=b.cat==='FX'&&c.name==='PHASER';
  const tremolo=b.cat==='FX'&&c.name==='TREMOLO';
  const flanger=b.cat==='FX'&&c.name==='FLANGER';
+ const chorus=b.cat==='FX'&&c.name==='CHORUS';
  const realArtFile=feedbacker?'boss fb2_nobg.png':overtone?'boss mo2_nobg.png':octave?'boss oc3_nobg.png':slowGear?'boss sg1_nobg.png':compressorCs3?'BOSS CS-3 vetorial.png':limiterLm2?'boss lm2_nobg.png':b.cat==='PRA'&&['STACK CRUNCH','HiGAIN STACK'].includes(c.name)?'boss stack 4x2.png':ART_BY_REF[c.ref||''];
  const hasModelArtwork=B[id].cat==='FX'&&['COMPRESSOR','LIMITER'].includes(c.name);
  const genericArt=!rotary&&!realArtFile&&!ART_BY_EFFECT[c.name]&&!hasModelArtwork&&b.cat!=='PRA'?genericArtFor(id,b,c,knobs):null;
@@ -1540,7 +1716,7 @@ function detailView(){
  const pitchShifter=id==='FX1'&&c.name==='PITCH SHIFTER';
  const artLayoutRef=feedbacker?'BOSS FB-2':overtone?'BOSS MO-2':harmonist?'BOSS PS-6':pitchShifter?'BOSS PS-5':octave?'BOSS OC-3':slowGear?'BOSS SG-1':compressorCs3?'BOSS CS-3':limiterLm2?'BOSS LM-2':genericArt?.layout||null;
  const toneModify=id==='FX1'&&c.name==='TONE MODIFY',guitarSim=id==='FX1'&&c.name==='GUITAR SIM',acGuitarSim=id==='FX1'&&c.name==='AC.GTR SIM',acProcessor=id==='FX1'&&c.name==='AC.PROC';const tWah=id==='FX1'&&c.name==='T. WAH';
- const eq=rotary?rotaryHtml(id,c,on):tremolo?tremoloHtml(id,c,on):flanger?flangerHtml(id,c,on):phaser?phaserHtml(id,c,on):feedbacker?feedbackerHtml(id,c,on):overtone?overToneHtml(id,c,on):harmonist?harmonistHtml(id,c,on):pitchShifter?pitchShifterHtml(id,c,on):octave?octaveHtml(id,c,on):slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?uniVibeHtml(id,c,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const eq=chorus?chorusHtml(id,c,on):rotary?rotaryHtml(id,c,on):tremolo?tremoloHtml(id,c,on):flanger?flangerHtml(id,c,on):phaser?phaserHtml(id,c,on):feedbacker?feedbackerHtml(id,c,on):overtone?overToneHtml(id,c,on):harmonist?harmonistHtml(id,c,on):pitchShifter?pitchShifterHtml(id,c,on):octave?octaveHtml(id,c,on):slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?uniVibeHtml(id,c,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>
@@ -1554,7 +1730,7 @@ function detailView(){
  if(id==='FX1'&&c.name==='GRAPHIC EQ')wireGraphicEqControls(id);
  if(id==='FX1'&&c.name==='PARA.EQ')wireParametricEqControls(id);
  if(id==='FX1'&&c.name==='FEEDBACKER')wireFeedbackerControls(id);
- if((artFile&&(b.cat==='PRA'||isPedalArt))||acProcessor)wireArtControls(id);
+ if(chorus)wireChorusArtControls(id);else if((artFile&&(b.cat==='PRA'||isPedalArt))||acProcessor)wireArtControls(id);
  document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.k;
   const face=()=>el.querySelector('svg')||el;
   const angle=e=>{const r=face().getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI};
