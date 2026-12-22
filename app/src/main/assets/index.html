@@ -901,7 +901,7 @@ const PEDAL_LAYOUT={
  // TS-808: ampliar a fonte do rotor para incluir toda a saia estriada; patch contido no perímetro físico do knob.
  // TS-808: raio do rotor ampliado para incluir toda a saia estriada; hitbox independente para não sobrepor os knobs vizinhos.
  // TS-808: centros e contornos medidos novamente na arte original 1147x1836. Raio de captura inclui a saia externa; máscara/rotor limitados ao contorno físico, hitbox independente.
- 'Ibanez TS-808':{knobs:[[25.72,12.80,132],[50.22,25.87,132],[74.28,12.80,132]],led:[50.22,5.12,42],patchRadius:1.06,patchSampleRadius:1.17,rotorRadius:1.0,hitScale:1.0,foot:[50,81]},
+ 'Ibanez TS-808':{knobs:[[25.72,12.80,138],[50.22,25.87,138],[74.28,12.80,138]],led:[50.22,5.12,42],patchRadius:.9565,patchSampleRadius:1.10,rotorRadius:.9565,hitScale:1.0,foot:[50,81]},
  // OS-2: centros calibrados na imagem 1024x1024; LEVEL, TONE e DRIVE são os três parâmetros da GT-1; COLOR não tem equivalente e recebe X.
  // OS-2: centros medidos novamente na arte original 1024x1024, relativos aos limites alfa visíveis. LEVEL/TONE/DRIVE são funcionais; COLOR não tem equivalente e recebe X.
  'BOSS OS-2':{knobs:[[16.9,16.3,43],[38.1,16.3,43],[59.1,16.3,43],[80.3,16.3,43]],unmapped:[[80.3,16.3,43]],led:[49.0,6.35],foot:[50,85]},
@@ -1025,8 +1025,8 @@ function renderPedalRotors(stage,img){
  const cfg=PEDAL_LAYOUT[ref]||GENERIC_ART_LAYOUT[ref]||{};
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
  if(ref==='Ibanez TS-808'){
-  // Recorte próprio do TS-808: máscara facial reconstruída por mediana angular,
-  // sem incluir os pontos brancos externos; rotor circular cobre toda a saia estriada.
+  // Recorte próprio do TS-808: janela de origem ampliada e máscara/rotor limitados ao raio físico calibrado.
+  // A hitbox é posicionada separadamente em layoutPedalArt e não define o recorte visual.
   hits.forEach((el,i)=>{
    const p=positions[i];if(!p)return;
    const rs=p[2],rd=rs*scale,sx=x0+((p[3]===undefined?p[0]:p[3])/100)*bw,sy=y0+((p[4]===undefined?p[1]:p[4])/100)*bh;
