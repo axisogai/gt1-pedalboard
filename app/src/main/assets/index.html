@@ -769,7 +769,7 @@ function goBlock(id){ST.sel=id;ST.open=false;render();window.scrollTo(0,0)}
 // Referências vetoriais locais. Os PNGs ficam em assets/equipment/; a interface continua funcional sem eles.
 // Referências visuais adicionais por efeito nativo; não alteram o algoritmo GT-1.
 const ART_BY_EFFECT={
- 'COMPRESSOR':'boss gt100.png','TONE MODIFY':'boss gt100.png','GUITAR SIM':'boss gt100.png','AC.GTR SIM':'boss gt100.png','SUB DELAY':'boss gt100.png','ROTARY':'Leslie - 145 - vectoail.png',
+ 'COMPRESSOR':'boss gt100.png','TONE MODIFY':'boss gt100.png','GUITAR SIM':'boss gt100.png','AC.GTR SIM':'boss gt100.png','ROTARY':'Leslie - 145 - vectoail.png',
  'A-DIST':'boss da2_nobg.png','T. WAH':'boss aw3_nobg.png','60S FUZZ':'boss fz2_nobg.png',
  'LIMITER':'boss lm2_nobg.png','OVERTONE':'boss mo2_nobg.png','OCTAVE':'boss oc3_nobg.png',
  'PITCH SHIFTER':'Boss ps5.png','HARMONIST':'boss ps6_nobg.png','SLOW GEAR':'boss sg1_nobg.png','AC.PROC':'boss ac3_nobg.png',
@@ -779,7 +779,7 @@ const ART_BY_REF={
  'BOSS BD-2':'BOSS BD-2 vetorial.png','BOSS OD-1':'BOSS OD-1 vetorial.png','BOSS OD-2':'BOSS OD-2 vetorial.png',
  'BOSS CS-3':'BOSS CS-3 vetorial.png','MXR Dyna Comp':'MXR Dyna Comp vetorial.png','BOSS GE-7':'BOSS GE-7 Equalizer.png','BOSS DM-2':'Boss - DM2 vectorial.png','BOSS OS-2':'boss os2_nobg.png','BOSS amp':'boss amp.png','BOSS PS-6':'boss ps6_nobg.png','BOSS PS-5':'Boss ps5.png','BOSS CH-1':'boss ch1.png','Shin-ei Uni-Vibe':'Shin-ei - Uni-Vibe vectorial.png','Cry Baby V2':'Arbiter - Cry Baby vetorial.png','RMC Real McCoy':'RMC - Real McCoy 1 vetorial.png','VOX V846':'Vox V846.png','Roland RE-201':'Roland - RE-101 Space Echo vectorial.png','BOSS MT-2':'BOSS MT-2 vetorial.png','BOSS ML-2':'boss ml2_nobg.png','BOSS DA-2':'boss da2_nobg.png',
  'MXR Distortion+':'mxr distorion_nobg.png',
- 'BOSS DS-1':'boss ds1_nobg.png','BOSS NS-2':'boss ns2_nobg.png','BOSS BF-3':'boss bf3_nobg.png','BOSS DD-7':'boss dd7_nobg.png',
+ 'BOSS DS-1':'boss ds1_nobg.png','BOSS NS-2':'boss ns2_nobg.png','BOSS BF-3':'boss bf3_nobg.png','BOSS DD-7':'boss dd7_nobg.png','BOSS DD-6':'boss dd6.png',
  'BOSS PH-3':'boss ph3_nobg.png','BOSS RV-6':'boss rv6_nobg.png','BOSS TE-2':'boss te2_nobg.png',
  'BOSS TR-2':'boss tr2_nobg.png','BOSS VB-2':'boss vb2_nobg.png','BOSS SL-20':'boss sl20_nobg.png','EHX Big Muff π':'EHX Big Muff vetorial.png',
  'Proco RAT':'Proco RAT vetorial.png','Marshall GUV’NOR':'Marshall GUVNOR vetorial.png','Ibanez TS-808':'Ibanez TS-808 vetorial.png',
@@ -800,7 +800,7 @@ const ART_BY_REF={
  'Bogner Uberschall · alto ganho':'Bogner Uberschall · alto ganho vetorial.png','Orange Rockerverb · canal sujo':'Orange Rockerverb · canal sujo vetorial.png',
  'Hughes & Kettner Triamp AMP3':'Hughes & Kettner Triamp AMP3 vetorial.png'
 };
-const PEDAL_ART_REFS=new Set(['BOSS BD-2','BOSS DA-2','BOSS OD-1','BOSS OD-2','BOSS CS-3','MXR Dyna Comp','BOSS GE-7','BOSS DM-2','BOSS OS-2','BOSS amp','BOSS PS-6','BOSS CH-1','Shin-ei Uni-Vibe','Cry Baby V2','RMC Real McCoy','VOX V846','BOSS MT-2','BOSS ML-2','BOSS DS-1','BOSS NS-2','BOSS BF-3','BOSS DD-7','BOSS PH-3','BOSS RV-6','BOSS TE-2','BOSS TR-2','BOSS VB-2','BOSS SL-20','EHX Big Muff π','Proco RAT','Marshall GUV’NOR','Ibanez TS-808','Fuzz Face','Octave fuzz','Uni vibe','Dan Armstrong Orange Squeezer','TERA ECHO']);
+const PEDAL_ART_REFS=new Set(['BOSS BD-2','BOSS DA-2','BOSS OD-1','BOSS OD-2','BOSS CS-3','MXR Dyna Comp','BOSS GE-7','BOSS DM-2','BOSS OS-2','BOSS amp','BOSS PS-6','BOSS CH-1','Shin-ei Uni-Vibe','Cry Baby V2','RMC Real McCoy','VOX V846','BOSS MT-2','BOSS ML-2','BOSS DS-1','BOSS NS-2','BOSS BF-3','BOSS DD-7','BOSS DD-6','BOSS PH-3','BOSS RV-6','BOSS TE-2','BOSS TR-2','BOSS VB-2','BOSS SL-20','EHX Big Muff π','Proco RAT','Marshall GUV’NOR','Ibanez TS-808','Fuzz Face','Octave fuzz','Uni vibe','Dan Armstrong Orange Squeezer','TERA ECHO']);
 const ART_DATA_CACHE=new Map();
 function blendHex(a,b,p){
  const x=a.match(/[\da-f]{2}/gi)||['00','00','00'],y=b.match(/[\da-f]{2}/gi)||['00','00','00'];
@@ -914,6 +914,9 @@ const PEDAL_LAYOUT={
  // BF-3: centros medidos individualmente na arte original (864x1186; limites alfa ~142..722 x 62..1102). O primeiro knob físico RES/MANUAL controla RESONANCE; MODE não tem equivalente na GT-1.
  'BOSS BF-3':{knobs:[[18.5,16.6,48],[39.7,16.6,48],[60.3,16.6,48],[81.5,16.6,48]],unmapped:[[81.5,16.6,48]],led:[50,6.7],foot:[50,85]},
  'BOSS DD-7':{knobs:[[18,20,29],[40,20,29],[60,20,29],[81,20,29]],led:[50,5],foot:[50,85]},
+ // DD-6: centros e raios medidos na arte original (864x1186; limites alfa aproximados x=138..726, y=72..1104).
+ // Os três knobs contínuos recebem recorte/rotor; MODE permanece intacto como seletor físico sem equivalência no SUB DELAY.
+ 'BOSS DD-6':{knobs:[[18.7,16.1,53],[39.5,16.1,53],[60.6,16.1,53]],unmapped:[[81.5,16.1,53]],led:[50,6.6],foot:[50,85]},
  // O PH-3 tem RATE, DEPTH e RES físicos. O STAGE oferece 10/FALL/RISE/STEP além de 4/8/12; como a GT-1 usa 4/8/12/BiPHASE, não há equivalência completa. O seletor físico fica marcado como indisponível e o STAGE nativo é selecionado no painel GT-1.
  'BOSS PH-3':{knobs:[[19.1,17.1,48],[40.0,17.1,48],[60.9,17.1,48]],unmapped:[[81.7,17.1,48]],led:[50.4,6.7],foot:[50,85]},
  'BOSS RV-6':{knobs:[[18,18,30],[39,18,30],[60,18,30],[81,18,30]],led:[50,7.5],foot:[50,85]},
@@ -1088,6 +1091,12 @@ function pedalArtHtml(id,c,knobs,on,file,layoutRef){
  const led='<i class="art-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>';
  const label=artRef.startsWith('GEN_')?'<div class="generic-effect-name">'+esc(c.name||c.ref||'EFEITO')+'</div>':'';
  return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
+}
+function subDelayHtml(id,c,on){
+ // DD-6: E.LEVEL, F.BACK e D.TIME controlam E.LEVEL, FEEDBACK e TIME. MODE não possui equivalente e fica marcado como indisponível.
+ const physical=pedalArtHtml(id,c,['E.LEVEL','FEEDBACK','TIME'],on,'boss dd6.png','BOSS DD-6');
+ const extras=['HIGH CUT','D.LEVEL'].map(k=>knobHtml(id,k,'#f7f1e4',52,'b')).join('');
+ return physical+'<div class="equipment-control-panel sub-delay-controls" style="--equip-accent:#d8c18e;--equip-shadow:#66583b;--equip-ink:#f7f1e4;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLES ADICIONAIS · GT-1</div><div class="knobs" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px;margin:8px auto 0">'+extras+'</div><p class="hint">HIGH CUT e D.LEVEL são parâmetros próprios do SUB DELAY da GT-1 e permanecem no painel auxiliar. O seletor MODE do DD-6 não corresponde a um parâmetro contínuo deste efeito.</p></div>';
 }
 function limiterArtHtml(id,c,on){
   // A arte LM-2 tem LEVEL, TONE, RELEASE e THRESHOLD. TONE não possui parâmetro equivalente no Limiter da GT-1, portanto não recebe overlay nem altera outro parâmetro.
@@ -1707,16 +1716,17 @@ function detailView(){
  const tremolo=b.cat==='FX'&&c.name==='TREMOLO';
  const flanger=b.cat==='FX'&&c.name==='FLANGER';
  const chorus=b.cat==='FX'&&c.name==='CHORUS';
- const realArtFile=feedbacker?'boss fb2_nobg.png':overtone?'boss mo2_nobg.png':octave?'boss oc3_nobg.png':slowGear?'boss sg1_nobg.png':compressorCs3?'BOSS CS-3 vetorial.png':limiterLm2?'boss lm2_nobg.png':b.cat==='PRA'&&['STACK CRUNCH','HiGAIN STACK'].includes(c.name)?'boss stack 4x2.png':ART_BY_REF[c.ref||''];
+ const subDelay=b.cat==='FX'&&c.name==='SUB DELAY';
+ const realArtFile=subDelay?'boss dd6.png':feedbacker?'boss fb2_nobg.png':overtone?'boss mo2_nobg.png':octave?'boss oc3_nobg.png':slowGear?'boss sg1_nobg.png':compressorCs3?'BOSS CS-3 vetorial.png':limiterLm2?'boss lm2_nobg.png':b.cat==='PRA'&&['STACK CRUNCH','HiGAIN STACK'].includes(c.name)?'boss stack 4x2.png':ART_BY_REF[c.ref||''];
  const hasModelArtwork=B[id].cat==='FX'&&['COMPRESSOR','LIMITER'].includes(c.name);
  const genericArt=!rotary&&!realArtFile&&!ART_BY_EFFECT[c.name]&&!hasModelArtwork&&b.cat!=='PRA'?genericArtFor(id,b,c,knobs):null;
  const artFile=realArtFile||genericArt?.file||null;
  const isPedalArt=!!artFile&&b.cat!=='PRA'&&id!=='DLY';
  const harmonist=id==='FX1'&&c.name==='HARMONIST';
  const pitchShifter=id==='FX1'&&c.name==='PITCH SHIFTER';
- const artLayoutRef=feedbacker?'BOSS FB-2':overtone?'BOSS MO-2':harmonist?'BOSS PS-6':pitchShifter?'BOSS PS-5':octave?'BOSS OC-3':slowGear?'BOSS SG-1':compressorCs3?'BOSS CS-3':limiterLm2?'BOSS LM-2':genericArt?.layout||null;
+ const artLayoutRef=subDelay?'BOSS DD-6':feedbacker?'BOSS FB-2':overtone?'BOSS MO-2':harmonist?'BOSS PS-6':pitchShifter?'BOSS PS-5':octave?'BOSS OC-3':slowGear?'BOSS SG-1':compressorCs3?'BOSS CS-3':limiterLm2?'BOSS LM-2':genericArt?.layout||null;
  const toneModify=id==='FX1'&&c.name==='TONE MODIFY',guitarSim=id==='FX1'&&c.name==='GUITAR SIM',acGuitarSim=id==='FX1'&&c.name==='AC.GTR SIM',acProcessor=id==='FX1'&&c.name==='AC.PROC';const tWah=id==='FX1'&&c.name==='T. WAH';
- const eq=chorus?chorusHtml(id,c,on):rotary?rotaryHtml(id,c,on):tremolo?tremoloHtml(id,c,on):flanger?flangerHtml(id,c,on):phaser?phaserHtml(id,c,on):feedbacker?feedbackerHtml(id,c,on):overtone?overToneHtml(id,c,on):harmonist?harmonistHtml(id,c,on):pitchShifter?pitchShifterHtml(id,c,on):octave?octaveHtml(id,c,on):slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?uniVibeHtml(id,c,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const eq=subDelay?subDelayHtml(id,c,on):chorus?chorusHtml(id,c,on):rotary?rotaryHtml(id,c,on):tremolo?tremoloHtml(id,c,on):flanger?flangerHtml(id,c,on):phaser?phaserHtml(id,c,on):feedbacker?feedbackerHtml(id,c,on):overtone?overToneHtml(id,c,on):harmonist?harmonistHtml(id,c,on):pitchShifter?pitchShifterHtml(id,c,on):octave?octaveHtml(id,c,on):slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?uniVibeHtml(id,c,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>

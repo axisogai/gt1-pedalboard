@@ -78,9 +78,10 @@ Os arquivos abaixo estão versionados, mas sua presença no diretório não sign
 | Arquivo | Efeito/tipo GT-1 | Aplicação |
 |---|---|---|
 | `boss gt100.png` | COMPRESSOR: HI-BAND, LIGHT, FAT, MILD e STEREO | Referência visual genérica BOSS; BOSS CS-3, D-COMP e ORANGE mantêm suas imagens próprias. |
-| `boss gt100.png` | TONE MODIFY, GUITAR SIM, AC.GTR SIM e SUB DELAY | Referência visual BOSS GT-100, sem alterar parâmetros ou criar equivalência de algoritmo. |
+| `boss gt100.png` | TONE MODIFY, GUITAR SIM e AC.GTR SIM | Referência visual BOSS GT-100, sem alterar parâmetros ou criar equivalência de algoritmo. |
 | `Leslie - 145 - vectoail.png` | ROTARY | Referência visual do alto-falante rotativo Leslie 145. |
 | `boss ch1.png` | CHORUS | Imagem BOSS CH-1 escolhida pelo usuário. |
+| `boss dd6.png` | BOSS DD-6 | FX1 → SUB DELAY | E.LEVEL, F.BACK e D.TIME controlam E.LEVEL, FEEDBACK e TIME; MODE fica indisponível. HIGH CUT e D.LEVEL permanecem no painel auxiliar da GT-1. |
 
 A referência visual do SLICER é o **BOSS SL-20** (Loop Station). O asset anteriormente nomeado `boss sl2_nobg.png` foi renomeado para `boss sl20_nobg.png` conforme identificação do usuário. O nome do arquivo e a referência visual não criam um bloco SLICER fictício na cadeia nativa da GT-1.
 
