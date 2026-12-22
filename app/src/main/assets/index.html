@@ -892,7 +892,8 @@ const PEDAL_LAYOUT={
  // Cada pedal tem geometria própria. Não usar fallback genérico.
  'FAT DS':{knobs:[[28.0,13.6,62],[72.5,13.6,62],[50.0,23.8,54]],led:[50,6.3],foot:[50,97]},
  'LEAD DS':{knobs:[[28.0,13.6,62],[72.5,13.6,62],[50.0,23.8,54]],led:[50,6.3],foot:[50,97]},
- 'BOSS BD-2':{knobs:[[29.0,12.6,150],[76.5,12.6,150],[52.9,24.1,132]],led:[52.6,6.5],foot:[50,85]},
+ // BD-2: centros medidos novamente na arte original (área visível). LEVEL, TONE e GAIN.
+ 'BOSS BD-2':{knobs:[[25.4,12.0,68],[74.6,12.0,68],[50.0,21.6,68]],led:[50.0,6.1],foot:[50,76]},
  'BOSS OD-1':{knobs:[[27.3,13.7,132],[72.9,13.7,132]],led:[50,6.8],foot:[50,84]},
  // OS-2: centros calibrados na imagem 1024x1024; LEVEL, TONE e DRIVE são os três parâmetros da GT-1; COLOR não tem equivalente e recebe X.
  'BOSS OS-2':{knobs:[[16.9,16.3,43],[38.1,16.3,43],[59.1,16.3,43],[80.3,16.3,43]],unmapped:[[80.3,16.3,43]],led:[49.0,6.35],foot:[50,85]},
@@ -1079,8 +1080,11 @@ function layoutPedalArt(img){
  }else if(foot&&(ref==='FAT DS'||ref==='LEAD DS')){
   // FAT DS e LEAD DS: toda a placa preta inferior é a superfície de acionamento do efeito.
   foot.style.left='50%';foot.style.top='83%';foot.style.width='90%';foot.style.height='32%';foot.style.borderRadius='12px';
+ }else if(foot&&ref==='BOSS BD-2'){
+  // BD-2: somente a placa preta do footswitch; excluir moldura azul e inscrições acima.
+  foot.style.left='50%';foot.style.top='76%';foot.style.width='82%';foot.style.height='30%';foot.style.borderRadius='12px';
  }else if(foot&&(ref.startsWith('BOSS ')||ref.startsWith('GEN_BOSS_'))){
-  // Toda a área preta inferior do pedal BOSS funciona como acionamento.
+  // Área inferior padrão para os demais pedais BOSS.
   foot.style.left='50%';foot.style.top='77%';foot.style.width='88%';foot.style.height='42%';foot.style.borderRadius='14px';
  }else place(foot,cfg.foot||[50,84]);
  stage.querySelectorAll('.art-knob-x').forEach(el=>el.remove());
