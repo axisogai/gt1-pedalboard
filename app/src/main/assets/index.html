@@ -890,9 +890,9 @@ function genericArtFor(id,b,c,knobs){
 const PEDAL_LAYOUT={
  // Coordenadas percentuais relativas à área visível da imagem; raio em pixels da imagem-fonte.
  // Cada pedal tem geometria própria. Não usar fallback genérico.
- 'FAT DS':{knobs:[[28.0,13.6,62],[72.5,13.6,62],[50.0,23.8,54]],led:[50,6.3],foot:[50,97]},
- 'LEAD DS':{knobs:[[28.0,13.6,62],[72.5,13.6,62],[50.0,23.8,54]],led:[50,6.3],foot:[50,97]},
- 'BOSS BD-2':{knobs:[[29.0,12.6,150],[76.5,12.6,150],[52.9,24.1,132]],led:[52.6,6.5],foot:[50,85]},
+ 'FAT DS':{knobs:[[28.0,13.6,70],[72.5,13.6,70],[50.0,23.8,58]],led:[50,6.3],foot:[50,97]},
+ 'LEAD DS':{knobs:[[28.0,13.6,70],[72.5,13.6,70],[50.0,23.8,58]],led:[50,6.3],foot:[50,97]},
+ 'BOSS BD-2':{knobs:[[27.6,12.8,134],[72.4,12.8,134],[50.0,22.9,98]],led:[50.0,6.1],foot:[50,76]},
  'BOSS OD-1':{knobs:[[27.3,13.7,132],[72.9,13.7,132]],led:[50,6.8],foot:[50,84]},
  // OS-2: centros calibrados na imagem 1024x1024; LEVEL, TONE e DRIVE são os três parâmetros da GT-1; COLOR não tem equivalente e recebe X.
  'BOSS OS-2':{knobs:[[16.9,16.3,43],[38.1,16.3,43],[59.1,16.3,43],[80.3,16.3,43]],unmapped:[[80.3,16.3,43]],led:[49.0,6.35],foot:[50,85]},
@@ -1503,6 +1503,7 @@ function wirePedalMotion(id){
 function wireWahArt(id){if(document.querySelector('.expression-art[data-expression-id="'+id+'"]'))wireExpressionArt(id);else wirePedalMotion(id)}
 function wireArtControls(id){
  const stage=document.querySelector('.pedal-art');if(!stage)return;
+ const valuePanel=stage.parentElement?.querySelector('.art-knob-values');
  stage.querySelectorAll('.art-knob-hit').forEach(el=>{
   if(el.dataset.artDisabled==='1'){el.style.pointerEvents='none';return}
   let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.artKnob;
@@ -1510,11 +1511,11 @@ function wireArtControls(id){
   const upd=next=>{
    const v=k==='Type'?Math.round(Math.max(0,Math.min(100,next))*3/100)*100/3:next;
    ST.val[id+':'+k]=v;
-   const label=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.textContent.trim().startsWith(k+' '));
+   const label=[...(valuePanel?.querySelectorAll('span')||[])].find(x=>x.textContent.trim().startsWith(k+' '));
    if(label)label.innerHTML=esc(k)+' <b>'+v+'</b>';
    if(k==='Type'){
     const typeIndex=Math.max(0,Math.min(3,Math.round(v*3/100)));
-    const typeLabel=[...stage.querySelectorAll('.art-knob-values span')].find(x=>x.textContent.trim().startsWith('TYPE ·'));
+    const typeLabel=[...(valuePanel?.querySelectorAll('span')||[])].find(x=>x.textContent.trim().startsWith('TYPE ·'));
     if(typeLabel)typeLabel.textContent='TYPE · '+AC_PROCESSOR_TYPES[typeIndex];
     stage.querySelectorAll('[data-ac-type]').forEach(btn=>btn.classList.toggle('on',Number(btn.dataset.acType)===typeIndex));
    }
