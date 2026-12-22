@@ -900,7 +900,8 @@ const PEDAL_LAYOUT={
  // Ibanez TS-808 / T-SCREAM: recorte ampliado para incluir toda a saia estriada dos knobs; patch cobre a borda fixa.
  // TS-808: ampliar a fonte do rotor para incluir toda a saia estriada; patch contido no perímetro físico do knob.
  // TS-808: raio do rotor ampliado para incluir toda a saia estriada; hitbox independente para não sobrepor os knobs vizinhos.
- 'Ibanez TS-808':{knobs:[[26.0,12.7,185],[50.0,26.1,195],[74.0,12.7,185]],led:[50.0,5.2,72],patchRadius:1.0,patchSampleRadius:1.20,rotorRadius:1.0,hitScale:.86,foot:[50,81]},
+ // TS-808: centros e contornos medidos novamente na arte original 1147x1836. Raio de captura inclui a saia externa; máscara/rotor limitados ao contorno físico, hitbox independente.
+ 'Ibanez TS-808':{knobs:[[25.72,12.80,132],[50.22,25.87,132],[74.28,12.80,132]],led:[50.22,5.12,42],patchRadius:.975,patchSampleRadius:1.13,rotorRadius:.975,hitScale:1.0,foot:[50,81]},
  // OS-2: centros calibrados na imagem 1024x1024; LEVEL, TONE e DRIVE são os três parâmetros da GT-1; COLOR não tem equivalente e recebe X.
  // OS-2: centros medidos novamente na arte original 1024x1024, relativos aos limites alfa visíveis. LEVEL/TONE/DRIVE são funcionais; COLOR não tem equivalente e recebe X.
  'BOSS OS-2':{knobs:[[16.9,16.3,43],[38.1,16.3,43],[59.1,16.3,43],[80.3,16.3,43]],unmapped:[[80.3,16.3,43]],led:[49.0,6.35],foot:[50,85]},
@@ -979,6 +980,39 @@ function artControlPositions(ref,n){
 }
 const ART_BOUNDS_CACHE=new Map();
 const ART_PATCH_COLOR_CACHE=new Map();
+function buildTs808FacePatch(img,sx,sy,sourceRadius,maskRadius,sampleRadius){
+ const key=[img.naturalWidth,img.naturalHeight,sx,sy,sourceRadius,maskRadius,sampleRadius].join('|');
+ let cached=ART_PATCH_COLOR_CACHE.get('TS808|'+key);if(cached)return cached;
+ const margin=Math.ceil(sampleRadius+3),rx=Math.max(0,Math.floor(sx)-margin),ry=Math.max(0,Math.floor(sy)-margin);
+ const rw=Math.min(img.naturalWidth,Math.ceil(sx)+margin+1)-rx,rh=Math.min(img.naturalHeight,Math.ceil(sy)+margin+1)-ry;
+ const source=document.createElement('canvas');source.width=rw;source.height=rh;
+ const sourceCtx=source.getContext('2d',{willReadFrequently:true});sourceCtx.drawImage(img,rx,ry,rw,rh,0,0,rw,rh);
+ const sourceData=sourceCtx.getImageData(0,0,rw,rh).data;
+ const sample=(x,y)=>{const ix=Math.max(0,Math.min(rw-1,Math.round(x)-rx)),iy=Math.max(0,Math.min(rh-1,Math.round(y)-ry));const i=(iy*rw+ix)*4;return [sourceData[i],sourceData[i+1],sourceData[i+2],sourceData[i+3]]};
+ const size=Math.ceil(maskRadius*2+2),center=size/2,patch=document.createElement('canvas');patch.width=size;patch.height=size;
+ const pctx=patch.getContext('2d'),pixels=pctx.createImageData(size,size);
+ const offsets=[-.18,-.12,-.06,0,.06,.12,.18];
+ for(let py=0;py<size;py++)for(let px=0;px<size;px++){
+  const dx=px+.5-center,dy=py+.5-center,dist=Math.hypot(dx,dy);if(dist>maskRadius+1)continue;
+  const angle=Math.atan2(dy,dx),samples=[];
+  for(const offset of offsets){
+   const c=sample(sx+Math.cos(angle+offset)*sampleRadius,sy+Math.sin(angle+offset)*sampleRadius);
+   // A face verde é a única fonte válida; rejeita os pontos brancos de referência e sombras do knob.
+   if(c[3]>200&&c[1]>c[0]*1.12&&c[1]>c[2]*1.04&&c[1]<210)samples.push(c);
+  }
+  if(!samples.length){
+   for(const offset of [-.24,-.16,-.08,.08,.16,.24]){
+    const c=sample(sx+Math.cos(angle+offset)*sampleRadius,sy+Math.sin(angle+offset)*sampleRadius);
+    if(c[3]>200&&c[1]>c[0]*1.08&&c[1]>c[2]*1.02)samples.push(c);
+   }
+  }
+  if(!samples.length)continue;
+  const median=k=>{const v=samples.map(c=>c[k]).sort((a,b)=>a-b);return v[Math.floor(v.length/2)]};
+  const i=(py*size+px)*4,edge=Math.min(1,Math.max(0,maskRadius+.5-dist));
+  pixels.data[i]=median(0);pixels.data[i+1]=median(1);pixels.data[i+2]=median(2);pixels.data[i+3]=Math.round(255*edge);
+ }
+ pctx.putImageData(pixels,0,0);ART_PATCH_COLOR_CACHE.set('TS808|'+key,patch);return patch;
+}
 function renderPedalRotors(stage,img){
  const canvas=stage.querySelector('.art-rotor');if(!canvas||!img||!img.naturalWidth)return;
  const sw=stage.clientWidth,sh=stage.clientHeight,dpr=Math.min(3,window.devicePixelRatio||1);
@@ -990,6 +1024,23 @@ function renderPedalRotors(stage,img){
  const [x0,y0,x1,y1]=bounds,bw=x1-x0,bh=y1-y0,scale=Math.min(sw*.88/bw,sh*.90/bh),visW=bw*scale,visH=bh*scale;
  const cfg=PEDAL_LAYOUT[ref]||GENERIC_ART_LAYOUT[ref]||{};
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
+ if(ref==='Ibanez TS-808'){
+  // Recorte próprio do TS-808: máscara facial reconstruída por mediana angular,
+  // sem incluir os pontos brancos externos; rotor circular cobre toda a saia estriada.
+  hits.forEach((el,i)=>{
+   const p=positions[i];if(!p)return;
+   const rs=p[2],rd=rs*scale,sx=x0+((p[3]===undefined?p[0]:p[3])/100)*bw,sy=y0+((p[4]===undefined?p[1]:p[4])/100)*bh;
+   const cx=sw/2+(p[0]/100-.5)*visW,cy=sh/2+(p[1]/100-.5)*visH;
+   const maskRatio=cfg.patchRadius||.975,maskRadius=rs*maskRatio,sampleRadius=rs*(cfg.patchSampleRadius||1.13);
+   const patch=buildTs808FacePatch(img,sx,sy,rs,maskRadius,sampleRadius);
+   ctx.drawImage(patch,cx-rd*maskRatio,cy-rd*maskRatio,rd*maskRatio*2,rd*maskRatio*2);
+   const rotorValue=el.dataset.artValue===undefined?val(stage.dataset.pedalId||'',el.dataset.artKnob):Number(el.dataset.artValue);
+   const angle=(-135+270*rotorValue/100)*Math.PI/180;
+   ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*(cfg.rotorRadius||.975),0,Math.PI*2);ctx.clip();
+   ctx.drawImage(img,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
+  });
+  return;
+ }
  if(!positions.length)return;
  hits.forEach((el,i)=>{
   const p=positions[i];if(!p)return;
