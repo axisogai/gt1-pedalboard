@@ -209,6 +209,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .art-knob-values{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:8px 2px 0}
 .art-knob-values span{font-size:10px;color:var(--mut);padding:4px 7px;border:1px solid #343a41;border-radius:6px;background:#15191d}
 .art-knob-values b{color:var(--txt);margin-left:4px}
+.art-knob-tag{position:absolute;z-index:6;transform:translate(-50%,-50%);padding:2px 5px;border:1px solid rgba(20,14,8,.55);border-radius:4px;background:rgba(20,14,8,.72);color:#fff4df;font:700 9px/1.2 system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap;pointer-events:none;text-shadow:0 1px 1px #000}
 .amp-controls-only{margin-top:10px;padding:12px;border:1px solid #343a41;border-radius:14px;background:linear-gradient(180deg,#252a30,#111417)}
 /* Painéis inferiores: cor amostrada do equipamento, fundo escurecido e tipografia não itálica no padrão DLY. */
 .equipment-control-panel{font-family:'Barlow Condensed','Outfit',sans-serif!important;border:1px solid var(--equip-accent,#343a41)!important;background:linear-gradient(145deg,var(--equip-accent,#252a30),var(--equip-shadow,#111417))!important;color:var(--equip-ink,#f4f5f6)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 20px rgba(0,0,0,.35)}
@@ -890,9 +891,9 @@ function genericArtFor(id,b,c,knobs){
 const PEDAL_LAYOUT={
  // Coordenadas percentuais relativas à área visível da imagem; raio em pixels da imagem-fonte.
  // Cada pedal tem geometria própria. Não usar fallback genérico.
- 'FAT DS':{knobs:[[28.0,13.6,70],[72.5,13.6,70],[50.0,23.8,58]],led:[50.0,6.6,13],cropScale:1.08,ledScale:1.12,foot:[50,97]},
- 'LEAD DS':{knobs:[[28.0,13.6,70],[72.5,13.6,70],[50.0,23.8,58]],led:[50.0,6.6,13],cropScale:1.08,ledScale:1.12,foot:[50,97]},
- 'BOSS BD-2':{knobs:[[27.6,12.8,134],[72.4,12.8,134],[50.0,22.9,98]],led:[50.0,6.1,18],cropScale:1.08,ledScale:1.12,foot:[50,76]},
+ 'FAT DS':{knobs:[[28.0,13.6,70],[72.5,13.6,70],[50.0,23.8,58]],led:[50.0,6.6,13],cropScale:1.02,ledScale:1.12,knobTags:[[28,20.4],[72.5,20.4],[50,30.0]],foot:[50,97]},
+ 'LEAD DS':{knobs:[[28.0,13.6,70],[72.5,13.6,70],[50.0,23.8,58]],led:[50.0,6.6,13],cropScale:1.02,ledScale:1.12,knobTags:[[28,20.4],[72.5,20.4],[50,30.0]],foot:[50,97]},
+ 'BOSS BD-2':{knobs:[[72.4,12.8,134],[50.0,22.9,98],[27.6,12.8,134]],led:[49.8,6.1,21.5],cropScale:1.08,ledScale:1.0,foot:[50,76]},
  'BOSS OD-1':{knobs:[[27.3,13.7,132],[72.9,13.7,132]],led:[50,6.8],foot:[50,84]},
  // OS-2: centros calibrados na imagem 1024x1024; LEVEL, TONE e DRIVE são os três parâmetros da GT-1; COLOR não tem equivalente e recebe X.
  'BOSS OS-2':{knobs:[[16.9,16.3,43],[38.1,16.3,43],[59.1,16.3,43],[80.3,16.3,43]],unmapped:[[80.3,16.3,43]],led:[49.0,6.35],foot:[50,85]},
@@ -1091,14 +1092,13 @@ function layoutPedalArt(img){
  img.style.visibility='hidden';
 }
 function pedalArtHtml(id,c,knobs,on,file,layoutRef){
- const ref=c.ref||'',artRef=layoutRef||ref,positions=artControlPositions(artRef,knobs.length);
+ const ref=c.ref||'',artRef=layoutRef||ref,cfg=PEDAL_LAYOUT[artRef]||GENERIC_ART_LAYOUT[artRef]||{},positions=artControlPositions(artRef,knobs.length);
  const hot=knobs.slice(0,positions.length).map((k,i)=>'<button class="art-knob-hit" type="button" data-art-knob="'+esc(k)+'" aria-label="Girar '+esc(k)+'"></button>').join('');
- // Controles físicos sem parâmetro mapeado permanecem apenas na arte;
- // não sobrepor um X vermelho sobre o componente original.
- const values='<div class="art-knob-values">'+knobs.map(k=>{const shown=k==='Type'?'TYPE · '+AC_PROCESSOR_TYPES[Math.max(0,Math.min(3,Math.round(val(id,k)*3/100)))]:((['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL')?'OUTPUT':k);return '<span>'+esc(shown)+(k==='Type'?'':' <b>'+val(id,k)+'</b>')+'</span>'}).join('')+'</div>';
+ const tags=cfg.knobTags?knobs.slice(0,positions.length).map((k,i)=>{const p=cfg.knobTags[i];return p?'<span class="art-knob-tag" style="left:'+p[0]+'%;top:'+p[1]+'%">'+esc(cfg.labelMap?.[k]||k)+'</span>':''}).join(''):'';
+ const values='<div class="art-knob-values">'+knobs.map(k=>{const shown=k==='Type'?'TYPE · '+AC_PROCESSOR_TYPES[Math.max(0,Math.min(3,Math.round(val(id,k)*3/100)))]:cfg.labelMap?.[k]||((['BLUE BOX','BLUES OD'].includes(c.name)&&k==='LEVEL')?'OUTPUT':k);return '<span data-param="'+esc(k)+'" data-label="'+esc(shown)+'">'+esc(shown)+(k==='Type'?'':' <b>'+val(id,k)+'</b>')+'</span>'}).join('')+'</div>';
  const led='<i class="art-led '+(on?'is-on':'')+'" aria-label="LED '+(on?'ligado':'desligado')+'"></i>';
  const label=artRef.startsWith('GEN_')?'<div class="generic-effect-name">'+esc(c.name||c.ref||'EFEITO')+'</div>':'';
- return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
+ return '<div class="art-device pedal-art" data-art-ref="'+esc(artRef)+'" data-pedal-id="'+esc(id)+'"><img onload="layoutPedalArt(this)" alt="'+esc(ref||c.name)+'" src="'+artSource(file)+'"><div class="art-layer"><canvas class="art-rotor"></canvas>'+hot+tags+led+label+'<button class="art-foot-hit" type="button" data-art-foot="1" aria-label="Acionar footswitch do pedal"></button></div></div>'+values;
 }
 function os2OverdriveHtml(id,c,on){
  // A arte OS-2 tem LEVEL, TONE, DRIVE e COLOR. A GT-1 expõe E.LEVEL, TONE e DRIVE; associar por função, não pela ordem genérica do array.
@@ -1513,8 +1513,8 @@ function wireArtControls(id){
   const upd=next=>{
    const v=k==='Type'?Math.round(Math.max(0,Math.min(100,next))*3/100)*100/3:next;
    ST.val[id+':'+k]=v;
-   const label=[...(valuePanel?.querySelectorAll('span')||[])].find(x=>x.textContent.trim().startsWith(k+' '));
-   if(label)label.innerHTML=esc(k)+' <b>'+v+'</b>';
+   const label=[...(valuePanel?.querySelectorAll('span')||[])].find(x=>x.dataset.param===k);
+   if(label)label.innerHTML=esc(label.dataset.label||k)+' <b>'+v+'</b>';
    if(k==='Type'){
     const typeIndex=Math.max(0,Math.min(3,Math.round(v*3/100)));
     const typeLabel=[...(valuePanel?.querySelectorAll('span')||[])].find(x=>x.textContent.trim().startsWith('TYPE ·'));
