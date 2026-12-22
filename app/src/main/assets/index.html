@@ -960,9 +960,10 @@ function artControlPositions(ref,n){
 }
 const ART_BOUNDS_CACHE=new Map();
 const ART_PATCH_COLOR_CACHE=new Map();
+function schedulePedalRotorRender(stage,img){if(stage._rotorFramePending)return;stage._rotorFramePending=true;requestAnimationFrame(()=>{stage._rotorFramePending=false;renderPedalRotors(stage,img)})}
 function renderPedalRotors(stage,img){
  const canvas=stage.querySelector('.art-rotor');if(!canvas||!img||!img.naturalWidth)return;
- const sw=stage.clientWidth,sh=stage.clientHeight,dpr=Math.min(3,window.devicePixelRatio||1);
+ const sw=stage.clientWidth,sh=stage.clientHeight,dpr=ref==='BOSS CH-1'?Math.min(1.5,window.devicePixelRatio||1):Math.min(3,window.devicePixelRatio||1);
  const cw=Math.round(sw*dpr),ch=Math.round(sh*dpr);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
  const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,sw,sh);
  const left=parseFloat(img.style.left)||0,top=parseFloat(img.style.top)||0,rw=parseFloat(img.style.width)||0,rh=parseFloat(img.style.height)||0;
@@ -1345,6 +1346,29 @@ function wireArtControls(id){
   if(el.dataset.artDisabled==='1'){el.style.pointerEvents='none';return}
   let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.artKnob;
   const angle=e=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;return Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI};
+  const chorusTouch=stage.dataset.artRef==='BOSS CH-1';
+  let touchActive=false,touchStartY=0,touchStartValue=0,touchId=null;
+  if(chorusTouch){
+   el.addEventListener('touchstart',e=>{
+    if(!e.changedTouches||!e.changedTouches.length)return;
+    const t=e.changedTouches[0];touchActive=true;touchId=t.identifier;touchStartY=t.clientY;touchStartValue=val(id,k);
+    e.preventDefault();e.stopPropagation();
+   },{passive:false});
+   el.addEventListener('touchmove',e=>{
+    if(!touchActive)return;
+    const t=Array.from(e.changedTouches).find(x=>x.identifier===touchId)||e.touches[0];if(!t)return;
+    e.preventDefault();e.stopPropagation();
+    const delta=touchStartY-t.clientY;
+    const v=Math.max(0,Math.min(100,Math.round(touchStartValue+delta*(100/120))));
+    if(v!==val(id,k))upd(v);
+   },{passive:false});
+   const endTouch=e=>{
+    if(!touchActive)return;
+    e.preventDefault();e.stopPropagation();touchActive=false;touchId=null;pushKnob(id,k);
+   };
+   el.addEventListener('touchend',endTouch,{passive:false});
+   el.addEventListener('touchcancel',endTouch,{passive:false});
+  }
   const upd=next=>{
    const v=k==='Type'?Math.round(Math.max(0,Math.min(100,next))*3/100)*100/3:next;
    ST.val[id+':'+k]=v;
@@ -1356,13 +1380,15 @@ function wireArtControls(id){
     if(typeLabel)typeLabel.textContent='TYPE · '+AC_PROCESSOR_TYPES[typeIndex];
     stage.querySelectorAll('[data-ac-type]').forEach(btn=>btn.classList.toggle('on',Number(btn.dataset.acType)===typeIndex));
    }
-   stage.dataset.pedalId=id;renderPedalRotors(stage,stage.querySelector('img'));pushKnobT(id,k);
+   stage.dataset.pedalId=id;if(stage.dataset.artRef==='BOSS CH-1')schedulePedalRotorRender(stage,stage.querySelector('img'));else renderPedalRotors(stage,stage.querySelector('img'));pushKnobT(id,k);
   };
   el.addEventListener('pointerdown',e=>{
+   if(chorusTouch&&e.pointerType==='touch')return;
    e.preventDefault();e.stopPropagation();act=true;lastAngle=angle(e);accum=0;startValue=val(id,k);
    if(el.setPointerCapture)el.setPointerCapture(e.pointerId);
   });
   el.addEventListener('pointermove',e=>{
+   if(chorusTouch&&e.pointerType==='touch')return;
    if(!act)return;
    let now=angle(e),delta=now-lastAngle;
    if(delta>180)delta-=360;if(delta< -180)delta+=360;
@@ -1370,7 +1396,7 @@ function wireArtControls(id){
    const v=Math.max(0,Math.min(100,Math.round(startValue+accum*(100/270))));
    if(v!==val(id,k))upd(v);
   });
-  el.addEventListener('pointerup',e=>{e.stopPropagation();if(act)pushKnob(id,k);act=false});
+  el.addEventListener('pointerup',e=>{if(chorusTouch&&e.pointerType==='touch')return;e.stopPropagation();if(act)pushKnob(id,k);act=false});
   el.addEventListener('pointercancel',()=>act=false);
  });
  const foot=stage.querySelector('[data-art-foot]');if(foot){
