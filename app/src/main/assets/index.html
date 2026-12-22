@@ -904,7 +904,7 @@ const PEDAL_LAYOUT={
  'BOSS MO-2':{knobs:[[17.6,17.2,52],[38.9,17.2,52],[60.4,17.2,52],[81.9,17.2,52]],unmapped:[[17.6,17.2,52],[81.9,17.2,52]],led:[49.7,6.5],foot:[50,81]},
  // FB-2: FEEDBACK é o único knob com equivalência direta (DEPTH1); BOOST LEVEL, TONE e CHARACTER não existem no FEEDBACKER da GT-1.
  'BOSS FB-2':{knobs:[[17.8,17.1,52],[39.2,17.1,52],[60.8,17.1,52],[82.2,17.1,52]],unmapped:[[17.8,17.1,52],[60.8,17.1,52],[82.2,17.1,52]],led:[50.1,6.45],foot:[50,77.2]},
- 'BOSS OD-2':{knobs:[[15.7,16.8,53],[38.4,16.8,53],[61.2,16.8,53],[84.5,16.8,53]],unmapped:[[84.5,16.8,53]],led:[50.2,6.7,12],patchRadius:.99,patchSampleRadius:1.12,foot:[50,85]},
+ 'BOSS OD-2':{knobs:[[15.7,16.8,53],[38.4,16.8,53],[61.2,16.8,53],[84.5,16.8,53]],unmapped:[[84.5,16.8,53]],led:[50.2,6.7,12],patchRadius:1.04,patchSampleRadius:1.13,rotorRadius:1.02,foot:[50,85]},
  'BOSS DM-2':{knobs:[[25.3,13.1,70],[75.7,13.1,70],[50.0,25.2,50]],led:[50,7.2],foot:[50,85]},
  'BOSS CS-3':{knobs:[[17.1,14.6,72],[39.0,14.6,72],[60.7,14.6,72],[82.8,14.6,72]],led:[50,6],foot:[50,84]},
  // LM-2: LEVEL, RELEASE e THRESHOLD são os três controles físicos equivalentes; TONE permanece impresso na arte. ATTACK e RATIO ficam no painel auxiliar.
@@ -991,12 +991,14 @@ function renderPedalRotors(stage,img){
   // Reconstrói o fundo sob o knob amostrando o anel externo na mesma direção
   // de cada pixel. Isso preserva gradientes e transparência, evitando o disco
   // de cor média que deixava o knob original visível como um halo.
-  const patchKey=ref+'|'+img.naturalWidth+'x'+img.naturalHeight+'|'+[sx,sy,rs].join(',');
+  const patchRadius=cfg.patchRadius||.96,sampleRadius=rs*(cfg.patchSampleRadius||1.075);
+  const patchKey=ref+'|'+img.naturalWidth+'x'+img.naturalHeight+'|'+[sx,sy,rs,patchRadius,sampleRadius].join(',');
   let patch=ART_PATCH_COLOR_CACHE.get(patchKey);
   if(!patch){
-   const pw=Math.max(1,Math.ceil(rs*2)),ph=pw,pc=document.createElement('canvas');pc.width=pw;pc.height=ph;
-   const pctx=pc.getContext('2d'),pd=pctx.createImageData(pw,ph);
-   const radius=rs*(cfg.patchRadius||.96),sampleRadius=rs*(cfg.patchSampleRadius||1.075),margin=Math.ceil(sampleRadius)+2;
+   // O canvas acompanha o raio real do patch; antes ficava limitado a 2*rs,
+   // truncando qualquer máscara maior que 1.0 e deixando a borda fixa aparente.
+   const radius=rs*patchRadius,extent=Math.max(1,patchRadius),pw=Math.max(1,Math.ceil(rs*2*extent)),ph=pw,pc=document.createElement('canvas');pc.width=pw;pc.height=ph;
+   const pctx=pc.getContext('2d'),pd=pctx.createImageData(pw,ph),center=pw/2,margin=Math.ceil(Math.max(radius,sampleRadius))+2;
    const rx=Math.max(0,Math.floor(sx)-margin),ry=Math.max(0,Math.floor(sy)-margin);
    const rw=Math.min(img.naturalWidth,Math.ceil(sx)+margin+1)-rx,rh=Math.min(img.naturalHeight,Math.ceil(sy)+margin+1)-ry;
    const sampleCanvas=document.createElement('canvas');sampleCanvas.width=rw;sampleCanvas.height=rh;
@@ -1004,21 +1006,20 @@ function renderPedalRotors(stage,img){
    const sampleData=sampleCtx.getImageData(0,0,rw,rh).data;
    const sample=(x,y)=>{const ix=Math.max(0,Math.min(img.naturalWidth-1,Math.round(x)))-rx,iy=Math.max(0,Math.min(img.naturalHeight-1,Math.round(y)))-ry;return (iy*rw+ix)*4};
    for(let py=0;py<ph;py++)for(let px=0;px<pw;px++){
-    const dx=(px+.5)-rs,dy=(py+.5)-rs,dist=Math.hypot(dx,dy),di=(py*pw+px)*4;
+    const dx=(px+.5)-center,dy=(py+.5)-center,dist=Math.hypot(dx,dy),di=(py*pw+px)*4;
     const ox=Math.round(sx+dx),oy=Math.round(sy+dy);
     if(ox<0||oy<0||ox>=img.naturalWidth||oy>=img.naturalHeight)continue;
-    const oi=sample(ox,oy);
     if(dist<=radius+.5){
      const a=Math.atan2(dy,dx),qi=sample(sx+Math.cos(a)*sampleRadius,sy+Math.sin(a)*sampleRadius);
      pd.data[di]=sampleData[qi];pd.data[di+1]=sampleData[qi+1];pd.data[di+2]=sampleData[qi+2];
      pd.data[di+3]=Math.round(sampleData[qi+3]*Math.min(1,Math.max(0,radius+.5-dist)));
-    }else{pd.data[di+3]=0}
+    }
    }
    pctx.putImageData(pd,0,0);patch=pc;ART_PATCH_COLOR_CACHE.set(patchKey,patch);
   }
   ctx.drawImage(patch,0,0,patch.width,patch.height,cx-rd,cy-rd,rd*2,rd*2);
   const rotorValue=el.dataset.artValue===undefined?val(stage.dataset.pedalId||'',el.dataset.artKnob):Number(el.dataset.artValue);const angle=(-135+270*rotorValue/100)*Math.PI/180;
-  ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*.99,0,Math.PI*2);ctx.clip();
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*(cfg.rotorRadius||.99),0,Math.PI*2);ctx.clip();
   ctx.drawImage(img,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
  });
 }
