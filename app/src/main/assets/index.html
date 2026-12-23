@@ -1726,7 +1726,7 @@ function harmonistHtml(id,c,on){
  return physical+panel;
 }
 function pitchShifterHtml(id,c,on){
- const physical=pedalArtHtml(id,c,['PITCH'],on,'Boss ps5.png','BOSS PS-5');
+ const physical=pedalArtHtml(id,c,['PITCH'],on,'Boss PS5.png','BOSS PS-5');
  const extras=['FINE','PRE-DELAY','E.LEVEL','FEEDBACK','D.LEVEL'].map(k=>knobHtml(id,k,'#e9faff',48,'b')).join('');
  const panel='<div class="equipment-control-panel pitch-shifter-controls" style="--equip-accent:#46b8ce;--equip-shadow:#103943;--equip-ink:#e9faff;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLES ADICIONAIS · GT-1</div><div class="knobs" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px;margin:8px auto 0">'+extras+'</div><p class="hint">PITCH do PS-5 controla PITCH da GT-1. BALANCE não tem controle único equivalente: a GT-1 separa DIRECT LEVEL e EFFECT LEVEL. H.R. KEY só atua no modo HARMONIST; MODE seleciona modos que não existem neste bloco. D.TIME/SPEED não atua no modo PITCH SHIFTER. Esses controles físicos estão marcados como indisponíveis, sem alterar parâmetros não equivalentes.</p></div>';
  return physical+panel;
