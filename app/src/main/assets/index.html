@@ -920,10 +920,8 @@ const PEDAL_LAYOUT={
  'BOSS MT-2':{knobs:[[15.6,16.2,115],[38.9,16.2,108],[62.0,16.2,108],[85.3,16.2,115]],led:[50,6.5],foot:[50,85]},
  'MXR Distortion+':{knobs:[[23.8,19.3,140],[65.8,19.3,140]],led:[46.3,58.0],foot:[50,72]},
  // ML-2 / METAL DS: LEVEL -> E.LEVEL, LOW -> BOTTOM, HIGH -> TONE e DIST -> DRIVE.
- // Os knobs externos usam recorte visual menor; o sétimo campo preserva a área de toque original.
- // O recorte de origem é mais justo (64); p[5] mantém o diâmetro visual anterior e p[6] mantém a hitbox.
- // A máscara cobre todo o rotor para não deixar a arte original/carçaça aparecer na borda.
- // ML-2 / METAL DS: recalibrado do zero para Boss ML2.png (736x1343). Os quatro knobs têm o mesmo diâmetro físico nesta arte frontal.
+ // Geometria recalibrada do zero para Boss ML2.png (736x1343): quatro knobs com o mesmo diâmetro físico.
+ // O recorte visual cobre o contorno de cada knob; hitbox ampliada de forma independente.
  'BOSS ML-2':{knobs:[[18.6,15.8,61],[39.6,15.8,61],[61.0,15.8,61],[81.4,15.8,61]],patchRadius:1.0,patchSampleRadius:1.12,rotorRadius:.99,hitScale:1.15,led:[50.1,5.85,34],foot:[50,85]},
  'BOSS DS-1':{knobs:[[28,13.5,31],[75,13.5,31],[52,22.5,28]],led:[50,5],foot:[50,85]},
  // DA-2 / A-DIST: quatro controles físicos em ordem LEVEL, LOW, HIGH e A-DIST.
