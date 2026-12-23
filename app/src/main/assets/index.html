@@ -894,7 +894,7 @@ const PEDAL_LAYOUT={
  'FAT DS':{knobs:[[28.0,13.6,66],[72.5,13.6,66],[50.0,23.8,51]],led:[50.0,6.6,13],cropScale:1.0,patchRadius:.99,patchSampleRadius:1.12,ledScale:1.12,labelMap:{DRIVE:'GAIN',TONE:'TONE','E.LEVEL':'LEVEL'},knobTags:[[28.0,26.2],[72.5,26.2],[50.0,18.5]],foot:[50,97]},
  'LEAD DS':{knobs:[[28.0,13.6,66],[72.5,13.6,66],[50.0,23.8,51]],led:[50.0,6.6,13],cropScale:1.0,patchRadius:.99,patchSampleRadius:1.12,ledScale:1.12,labelMap:{DRIVE:'GAIN',TONE:'TONE','E.LEVEL':'LEVEL'},knobTags:[[28.0,26.2],[72.5,26.2],[50.0,18.5]],foot:[50,97]},
  'BOSS BD-2':{knobs:[[72.3,14.6,74],[50.0,25.1,55],[27.8,14.6,74]],led:[50.0,7.7,30],cropScale:1.0,ledScale:1.0,patchRadius:.975,patchSampleRadius:1.12,rotorRadius:.975,labelMap:{DRIVE:'GAIN',TONE:'TONE','E.LEVEL':'LEVEL'},foot:[50,77.5]},
- 'BOSS OD-1':{knobs:[[27.4,14.0,138],[73.2,13.8,138]],led:[50.3,6.7,23],patchRadius:1.08,patchSampleRadius:1.17,rotorRadius:.99,foot:[50,82]},
+ 'BOSS OD-1':{knobs:[[28.0,13.6,203],[75.0,13.6,203]],led:[50.0,6.2,76],rotorRadius:1.0,foot:[50,77.5]},
  // Ibanez TS-808 / T-SCREAM: DRIVE no knob OVERDRIVE (esquerda), TONE no centro e E.LEVEL no LEVEL (direita).
  // TS-808: recalibrado para a arte atual 799x1300. Centros relativos à área visível;
  // raio de captura inclui a saia externa, enquanto máscara/rotor ficam dentro do contorno físico.
@@ -1048,6 +1048,24 @@ function renderPedalRotors(stage,img){
   });
   return;
  }
+ if(ref==='BOSS OD-1'){
+  // OD-1: seleção circular direta, centrada no eixo do knob e limitada ao raio físico medido.
+  // Apaga apenas o knob estático com uma amostra pontual do fundo imediatamente ao lado.
+  hits.forEach((el,i)=>{
+   const p=positions[i];if(!p)return;
+   const rs=p[2],rd=rs*scale,sx=x0+((p[3]===undefined?p[0]:p[3])/100)*bw,sy=y0+((p[4]===undefined?p[1]:p[4])/100)*bh;
+   const cx=sw/2+(p[0]/100-.5)*visW,cy=sh/2+(p[1]/100-.5)*visH;
+   const sampleX=Math.max(0,Math.min(canvas.width-1,Math.round((cx+rd+3)*dpr)));
+   const sampleY=Math.max(0,Math.min(canvas.height-1,Math.round(cy*dpr)));
+   const bg=ctx.getImageData(sampleX,sampleY,1,1).data;
+   ctx.beginPath();ctx.arc(cx,cy,rd,0,Math.PI*2);ctx.fillStyle='rgb('+bg[0]+','+bg[1]+','+bg[2]+')';ctx.fill();
+   const rotorValue=el.dataset.artValue===undefined?val(stage.dataset.pedalId||'',el.dataset.artKnob):Number(el.dataset.artValue);
+   const angle=(-135+270*rotorValue/100)*Math.PI/180;
+   ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd,0,Math.PI*2);ctx.clip();
+   ctx.drawImage(img,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
+  });
+  return;
+ }
  if(!positions.length)return;
  hits.forEach((el,i)=>{
   const p=positions[i];if(!p)return;
@@ -1174,7 +1192,7 @@ function os2OverdriveHtml(id,c,on){
 function od1OverdriveHtml(id,c,on){
  // No OD-1 original: LEVEL (esquerda) controla E.LEVEL; OVER DRIVE (direita) controla DRIVE.
  // TONE é um parâmetro da GT-1 sem knob físico correspondente no OD-1 e permanece como controle auxiliar.
- const physical=pedalArtHtml(id,c,['E.LEVEL','DRIVE'],on,'BOSS OD-1 vetorial.png','BOSS OD-1');
+ const physical=pedalArtHtml(id,c,['E.LEVEL','DRIVE'],on,'Boss OD1.png','BOSS OD-1');
  const extra=knobHtml(id,'TONE','#f5d66c',52,'b');
  return physical+'<div class="equipment-control-panel od1-extra-controls" style="--equip-accent:#d8ad32;--equip-shadow:#6e5010;--equip-ink:#fff6d8;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLE ADICIONAL · GT-1</div><div class="knobs" style="display:grid;grid-template-columns:minmax(0,1fr);max-width:170px;margin:8px auto 0">'+extra+'</div><p class="hint">LEVEL do BOSS OD-1 controla E.LEVEL; OVER DRIVE controla DRIVE. TONE é um parâmetro nativo da GT-1 sem knob físico correspondente nesta arte.</p></div>';
 }
