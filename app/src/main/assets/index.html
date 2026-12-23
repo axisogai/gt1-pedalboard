@@ -899,7 +899,8 @@ const PEDAL_LAYOUT={
  // TS-808: recalibrado para a arte atual 799x1300. Centros relativos à área visível;
  // raio de captura inclui a saia externa, enquanto máscara/rotor ficam dentro do contorno físico.
  // LED usa diâmetro de origem (62 px) para cobrir a lente vermelha completa da nova arte.
- 'Ibanez TS-808':{knobs:[[25.9,13.15,89],[50.1,25.77,89],[74.0,13.15,89]],led:[50.1,5.08,62],patchRadius:.9565,patchSampleRadius:1.10,rotorRadius:.9565,hitScale:1.0,foot:[50,81]},
+ // Overdrive (esquerda) e Level (direita) com raio ligeiramente menor para excluir as linhas brancas da carcaça.
+ 'Ibanez TS-808':{knobs:[[25.9,13.15,84],[50.1,25.77,89],[74.0,13.15,84]],led:[50.1,5.08,62],patchRadius:.9565,patchSampleRadius:1.10,rotorRadius:.9565,hitScale:1.0,foot:[50,81]},
  // OS-2: centros calibrados na imagem 1024x1024; LEVEL, TONE e DRIVE são os três parâmetros da GT-1; COLOR não tem equivalente e recebe X.
  // OS-2: centros medidos novamente na arte original 1024x1024, relativos aos limites alfa visíveis. LEVEL/TONE/DRIVE são funcionais; COLOR não tem equivalente e recebe X.
  'BOSS OS-2':{knobs:[[16.9,16.3,43],[38.1,16.3,43],[59.1,16.3,43],[80.3,16.3,43]],unmapped:[[80.3,16.3,43]],led:[49.0,6.35],foot:[50,85]},
