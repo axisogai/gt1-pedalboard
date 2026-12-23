@@ -896,12 +896,10 @@ const PEDAL_LAYOUT={
  'BOSS BD-2':{knobs:[[72.4,12.8,134],[50.0,22.9,98],[27.6,12.8,134]],led:[49.8,6.1,21.5],cropScale:1.08,ledScale:1.0,labelMap:{DRIVE:'GAIN',TONE:'TONE','E.LEVEL':'LEVEL'},foot:[50,76]},
  'BOSS OD-1':{knobs:[[27.4,14.0,138],[73.2,13.8,138]],led:[50.3,6.7,23],patchRadius:1.08,patchSampleRadius:1.17,rotorRadius:.99,foot:[50,82]},
  // Ibanez TS-808 / T-SCREAM: DRIVE no knob OVERDRIVE (esquerda), TONE no centro e E.LEVEL no LEVEL (direita).
- // Centros e raios medidos individualmente na arte original 1147x1836; LED cobre a lente vermelha completa.
- // Ibanez TS-808 / T-SCREAM: recorte ampliado para incluir toda a saia estriada dos knobs; patch cobre a borda fixa.
- // TS-808: ampliar a fonte do rotor para incluir toda a saia estriada; patch contido no perímetro físico do knob.
- // TS-808: raio do rotor ampliado para incluir toda a saia estriada; hitbox independente para não sobrepor os knobs vizinhos.
- // TS-808: centros e contornos medidos novamente na arte original 1147x1836. Raio de captura inclui a saia externa; máscara/rotor limitados ao contorno físico, hitbox independente.
- 'Ibanez TS-808':{knobs:[[25.72,12.80,138],[50.22,25.87,138],[74.28,12.80,138]],led:[50.22,5.12,42],patchRadius:.9565,patchSampleRadius:1.10,rotorRadius:.9565,hitScale:1.0,foot:[50,81]},
+ // TS-808: recalibrado para a arte atual 799x1300. Centros relativos à área visível;
+ // raio de captura inclui a saia externa, enquanto máscara/rotor ficam dentro do contorno físico.
+ // LED usa diâmetro de origem (62 px) para cobrir a lente vermelha completa da nova arte.
+ 'Ibanez TS-808':{knobs:[[25.9,13.15,89],[50.1,25.77,89],[74.0,13.15,89]],led:[50.1,5.08,62],patchRadius:.9565,patchSampleRadius:1.10,rotorRadius:.9565,hitScale:1.0,foot:[50,81]},
  // OS-2: centros calibrados na imagem 1024x1024; LEVEL, TONE e DRIVE são os três parâmetros da GT-1; COLOR não tem equivalente e recebe X.
  // OS-2: centros medidos novamente na arte original 1024x1024, relativos aos limites alfa visíveis. LEVEL/TONE/DRIVE são funcionais; COLOR não tem equivalente e recebe X.
  'BOSS OS-2':{knobs:[[16.9,16.3,43],[38.1,16.3,43],[59.1,16.3,43],[80.3,16.3,43]],unmapped:[[80.3,16.3,43]],led:[49.0,6.35],foot:[50,85]},
