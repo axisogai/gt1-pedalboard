@@ -773,14 +773,14 @@ const ART_BY_EFFECT={
  'COMPRESSOR':'boss gt100.png','TONE MODIFY':'boss gt100.png','GUITAR SIM':'boss gt100.png','AC.GTR SIM':'boss gt100.png','ROTARY':'Leslie - 145 - vectoail.png',
  'A-DIST':'boss da2_nobg.png','T. WAH':'boss aw3_nobg.png','60S FUZZ':'boss fz2_nobg.png',
  'LIMITER':'boss lm2_nobg.png','OVERTONE':'boss mo2_nobg.png','OCTAVE':'boss oc3_nobg.png',
- 'PITCH SHIFTER':'Boss ps5.png','HARMONIST':'boss ps6_nobg.png','SLOW GEAR':'boss sg1_nobg.png','AC.PROC':'boss ac3_nobg.png',
+ 'PITCH SHIFTER':'Boss PS5.png','HARMONIST':'boss ps6_nobg.png','SLOW GEAR':'boss sg1_nobg.png','AC.PROC':'boss ac3_nobg.png',
  'FEEDBACKER':'boss fb2_nobg.png'
 };
 const ART_BY_REF={
- 'FAT DS':'boss fat ds.png','LEAD DS':'boss Lead ds.png','BOSS BD-2':'BOSS BD-2 vetorial.png','BOSS OD-1':'BOSS OD-1 vetorial.png','BOSS OD-2':'BOSS OD-2 vetorial.png',
- 'BOSS CS-3':'BOSS CS-3 vetorial.png','MXR Dyna Comp':'MXR Dyna Comp vetorial.png','BOSS GE-7':'BOSS GE-7 Equalizer.png','BOSS DM-2':'Boss - DM2 vectorial.png','BOSS OS-2':'boss os2_nobg.png','BOSS amp':'boss amp.png','BOSS PS-6':'boss ps6_nobg.png','BOSS PS-5':'Boss ps5.png','BOSS CH-1':'boss ch1.png','Shin-ei Uni-Vibe':'Shin-ei - Uni-Vibe vectorial.png','Cry Baby V2':'Arbiter - Cry Baby vetorial.png','RMC Real McCoy':'RMC - Real McCoy 1 vetorial.png','VOX V846':'Vox V846.png','Roland RE-201':'Roland - RE-101 Space Echo vectorial.png','BOSS MT-2':'BOSS MT-2 vetorial.png','BOSS ML-2':'boss ml2_nobg.png','BOSS DA-2':'boss da2_nobg.png',
- 'MXR Distortion+':'mxr distorion_nobg.png',
- 'BOSS DS-1':'boss ds1_nobg.png','BOSS NS-2':'boss ns2_nobg.png','BOSS BF-3':'boss bf3_nobg.png','BOSS DD-7':'boss dd7_nobg.png','BOSS DD-6':'boss dd6.png',
+ 'FAT DS':'boss fat ds.png','LEAD DS':'boss Lead ds.png','BOSS BD-2':'Boss BD2.png','BOSS OD-1':'Boss OD1.png','BOSS OD-2':'BOSS OD-2 vetorial.png',
+ 'BOSS CS-3':'BOSS CS-3 vetorial.png','MXR Dyna Comp':'MXR Dyna Comp vetorial.png','BOSS GE-7':'BOSS GE-7 Equalizer.png','BOSS DM-2':'Boss - DM2 vectorial.png','BOSS OS-2':'boss os2_nobg.png','BOSS amp':'boss amp.png','BOSS PS-6':'boss ps6_nobg.png','BOSS PS-5':'Boss PS5.png','BOSS CH-1':'boss ch1.png','Shin-ei Uni-Vibe':'Shin-ei - Uni-Vibe vectorial.png','Cry Baby V2':'Arbiter - Cry Baby vetorial.png','RMC Real McCoy':'RMC - Real McCoy 1 vetorial.png','VOX V846':'Vox V846.png','Roland RE-201':'Roland - RE-101 Space Echo vectorial.png','BOSS MT-2':'BOSS MT-2 vetorial.png','BOSS ML-2':'Boss ML2.png','BOSS DA-2':'boss da2_nobg.png',
+ 'MXR Distortion+':'MXR DST+.png',
+ 'BOSS DS-1':'boss ds1_nobg.png','BOSS NS-2':'Boss NS2.png','BOSS BF-3':'boss bf3_nobg.png','BOSS DD-7':'boss dd7_nobg.png','BOSS DD-6':'boss dd6.png',
  'BOSS PH-3':'boss ph3_nobg.png','BOSS RV-6':'boss rv6_nobg.png','BOSS TE-2':'boss te2_nobg.png',
  'BOSS TR-2':'boss tr2_nobg.png','BOSS VB-2':'boss vb2_nobg.png','BOSS SL-20':'boss sl20_nobg.png','EHX Big Muff π':'EHX Big Muff vetorial.png',
  'Proco RAT':'Proco RAT vetorial.png','Marshall GUV’NOR':'Marshall GUVNOR vetorial.png','Ibanez TS-808':'Ibanez TS-808 vetorial.png',
@@ -893,8 +893,9 @@ const PEDAL_LAYOUT={
  // Cada pedal tem geometria própria. Não usar fallback genérico.
  'FAT DS':{knobs:[[28.0,13.6,66],[72.5,13.6,66],[50.0,23.8,51]],led:[50.0,6.6,13],cropScale:1.0,patchRadius:.99,patchSampleRadius:1.12,ledScale:1.12,labelMap:{DRIVE:'GAIN',TONE:'TONE','E.LEVEL':'LEVEL'},knobTags:[[28.0,26.2],[72.5,26.2],[50.0,18.5]],foot:[50,97]},
  'LEAD DS':{knobs:[[28.0,13.6,66],[72.5,13.6,66],[50.0,23.8,51]],led:[50.0,6.6,13],cropScale:1.0,patchRadius:.99,patchSampleRadius:1.12,ledScale:1.12,labelMap:{DRIVE:'GAIN',TONE:'TONE','E.LEVEL':'LEVEL'},knobTags:[[28.0,26.2],[72.5,26.2],[50.0,18.5]],foot:[50,97]},
- 'BOSS BD-2':{knobs:[[72.4,12.8,134],[50.0,22.9,98],[27.6,12.8,134]],led:[49.8,6.1,21.5],cropScale:1.08,ledScale:1.0,labelMap:{DRIVE:'GAIN',TONE:'TONE','E.LEVEL':'LEVEL'},foot:[50,76]},
- 'BOSS OD-1':{knobs:[[27.4,14.0,138],[73.2,13.8,138]],led:[50.3,6.7,23],patchRadius:1.08,patchSampleRadius:1.17,rotorRadius:.99,foot:[50,82]},
+ // BOSS BD-2 · Boss BD2.png (864×1152): centros e raios medidos sobre a arte atual; LED centralizado na lente vermelha (diâmetro visual aproximado de 29 px) e ampliado para cobri-la integralmente.
+ 'BOSS BD-2':{knobs:[[72.3,14.6,74],[50.0,25.1,55],[27.8,14.6,74]],led:[50.0,7.7,30],cropScale:1.0,ledScale:1.0,patchRadius:.975,patchSampleRadius:1.12,rotorRadius:.975,labelMap:{DRIVE:'GAIN',TONE:'TONE','E.LEVEL':'LEVEL'},foot:[50,77.5]},
+ 'BOSS OD-1':{knobs:[[28.2,13.7,204],[74.2,13.7,204]],led:[51.5,6.2,56],patchRadius:.96,patchSampleRadius:1.12,rotorRadius:.96,foot:[50,82]},
  // Ibanez TS-808 / T-SCREAM: DRIVE no knob OVERDRIVE (esquerda), TONE no centro e E.LEVEL no LEVEL (direita).
  // TS-808: recalibrado para a arte atual 799x1300. Centros relativos à área visível;
  // raio de captura inclui a saia externa, enquanto máscara/rotor ficam dentro do contorno físico.
@@ -905,7 +906,8 @@ const PEDAL_LAYOUT={
  // OS-2: centros medidos novamente na arte original 1024x1024, relativos aos limites alfa visíveis. LEVEL/TONE/DRIVE são funcionais; COLOR não tem equivalente e recebe X.
  'BOSS OS-2':{knobs:[[16.9,16.3,43],[38.1,16.3,43],[59.1,16.3,43],[80.3,16.3,43]],unmapped:[[80.3,16.3,43]],led:[49.0,6.35],foot:[50,85]},
  'BOSS CH-1':{knobs:[[15.0,17.0,52],[38.5,17.0,52],[62.0,17.0,52],[85.0,17.0,52]],led:[50,6.5],foot:[50,85]},
- 'BOSS PS-5':{knobs:[[15.0,17.8,48],[38.0,17.8,48],[62.0,17.8,48],[85.0,17.8,48]],led:[50,6.2],foot:[50,85]},
+ // PS-5: centros medidos na arte Boss PS5.png (672x1494); área de toque permanece na placa preta BOSS.
+ 'BOSS PS-5':{knobs:[[18.2,16.9,54],[39.6,16.9,54],[60.7,16.9,54],[81.8,16.9,54]],led:[50,6.6,32],patchRadius:.96,patchSampleRadius:1.12,rotorRadius:.96,foot:[50,85]},
  'BOSS PS-6':{knobs:[[18.8,17.6,45],[39.25,17.6,45],[60.25,17.6,45],[81.1,17.6,45]],unmapped:[[18.8,17.6,45],[81.1,17.6,45]],led:[50,6.8],foot:[50,76]},
  // MO-2: BALANCE e MODE não têm equivalentes diretos; TONE e DETUNE são funcionais.
  'BOSS MO-2':{knobs:[[17.6,17.2,52],[38.9,17.2,52],[60.4,17.2,52],[81.9,17.2,52]],unmapped:[[17.6,17.2,52],[81.9,17.2,52]],led:[49.7,6.5],foot:[50,81]},
@@ -918,19 +920,20 @@ const PEDAL_LAYOUT={
  // LM-2: LEVEL, RELEASE e THRESHOLD são os três controles físicos equivalentes; TONE permanece impresso na arte. ATTACK e RATIO ficam no painel auxiliar.
  'BOSS LM-2':{knobs:[[18.2,16.4,57],[60.5,16.4,57],[81.7,16.4,57]],unmapped:[[39.3,16.4,57]],led:[50,6.7],foot:[50,95]},
  'BOSS MT-2':{knobs:[[15.6,16.2,115],[38.9,16.2,108],[62.0,16.2,108],[85.3,16.2,115]],led:[50,6.5],foot:[50,85]},
- 'MXR Distortion+':{knobs:[[23.8,19.3,140],[65.8,19.3,140]],led:[46.3,58.0],foot:[50,72]},
+ // MXR Distortion+: geometria recalibrada para MXR DST+.png (1536x2602).
+ 'MXR Distortion+':{knobs:[[28.1,18.8,307],[72.2,18.8,307]],led:[50,59.6,110],patchRadius:.96,patchSampleRadius:1.12,rotorRadius:.96,foot:[50,72.8]},
  // ML-2 / METAL DS: LEVEL -> E.LEVEL, LOW -> BOTTOM, HIGH -> TONE e DIST -> DRIVE.
- // Os knobs externos usam recorte visual menor; o sétimo campo preserva a área de toque original.
- // O recorte de origem é mais justo (64); p[5] mantém o diâmetro visual anterior e p[6] mantém a hitbox.
- // A máscara cobre todo o rotor para não deixar a arte original/carçaça aparecer na borda.
- 'BOSS ML-2':{knobs:[[17.3,15.9,64,undefined,undefined,68/64,74/64],[39.3,15.9,74],[61.3,15.9,74],[82.8,15.9,64,undefined,undefined,68/64,74/64]],patchRadius:1.0,patchSampleRadius:1.16,led:[50.6,5.8,34],foot:[50,85]},
+ // Geometria recalibrada do zero para Boss ML2.png (736x1343): quatro knobs com o mesmo diâmetro físico.
+ // O recorte visual cobre o contorno de cada knob; hitbox ampliada de forma independente.
+ 'BOSS ML-2':{knobs:[[18.21,15.86,63],[39.54,15.86,63],[60.73,15.86,63],[81.93,15.86,63]],patchRadius:.94,patchSampleRadius:1.12,rotorRadius:.94,hitScale:1.15,led:[50.0,5.8,34],foot:[50,85]},
  'BOSS DS-1':{knobs:[[28,13.5,31],[75,13.5,31],[52,22.5,28]],led:[50,5],foot:[50,85]},
  // DA-2 / A-DIST: quatro controles físicos em ordem LEVEL, LOW, HIGH e A-DIST.
  // Mapeamento nativo: E.LEVEL, BOTTOM, TONE e DRIVE; raio medido pela arte original boss da2_nobg.png.
  // DA-2: centros e contornos recalibrados na arte original; recorte integral do knob sem incluir a moldura externa.
  // DA-2: centros e raios medidos na nova arte frontal (672x1494; limites alfa 29,241–644,1342).
  'BOSS DA-2':{knobs:[[18.7,18.2,56],[39.5,18.2,56],[60.2,18.2,56],[81.1,18.2,56]],patchRadius:1.0,patchSampleRadius:1.16,rotorRadius:1.0,led:[49.8,7.6,30],foot:[50,98]},
- 'BOSS NS-2':{knobs:[[29,15,33],[73,15,33]],led:[50,5],foot:[50,85]},
+ // NS-2: THRESHOLD e DECAY são os dois controles mapeados; MODE não possui equivalente na GT-1.
+ 'BOSS NS-2':{knobs:[[39.5,16.4,68],[60.5,16.4,68],[81.5,16.4,68]],unmapped:[[81.5,16.4,68]],led:[50.3,6.3,32],patchRadius:.96,patchSampleRadius:1.12,rotorRadius:.96,foot:[50,85]},
  // BF-3: centros medidos individualmente na arte original (864x1186; limites alfa ~142..722 x 62..1102). O primeiro knob físico RES/MANUAL controla RESONANCE; MODE não tem equivalente na GT-1.
  'BOSS BF-3':{knobs:[[18.5,16.6,48],[39.7,16.6,48],[60.3,16.6,48],[81.5,16.6,48]],unmapped:[[81.5,16.6,48]],led:[50,6.7],foot:[50,85]},
  'BOSS DD-7':{knobs:[[18,20,29],[40,20,29],[60,20,29],[81,20,29]],led:[50,5],foot:[50,85]},
@@ -1174,7 +1177,7 @@ function os2OverdriveHtml(id,c,on){
 function od1OverdriveHtml(id,c,on){
  // No OD-1 original: LEVEL (esquerda) controla E.LEVEL; OVER DRIVE (direita) controla DRIVE.
  // TONE é um parâmetro da GT-1 sem knob físico correspondente no OD-1 e permanece como controle auxiliar.
- const physical=pedalArtHtml(id,c,['E.LEVEL','DRIVE'],on,'BOSS OD-1 vetorial.png','BOSS OD-1');
+ const physical=pedalArtHtml(id,c,['E.LEVEL','DRIVE'],on,'Boss OD1.png','BOSS OD-1');
  const extra=knobHtml(id,'TONE','#f5d66c',52,'b');
  return physical+'<div class="equipment-control-panel od1-extra-controls" style="--equip-accent:#d8ad32;--equip-shadow:#6e5010;--equip-ink:#fff6d8;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLE ADICIONAL · GT-1</div><div class="knobs" style="display:grid;grid-template-columns:minmax(0,1fr);max-width:170px;margin:8px auto 0">'+extra+'</div><p class="hint">LEVEL do BOSS OD-1 controla E.LEVEL; OVER DRIVE controla DRIVE. TONE é um parâmetro nativo da GT-1 sem knob físico correspondente nesta arte.</p></div>';
 }
@@ -1724,7 +1727,7 @@ function harmonistHtml(id,c,on){
  return physical+panel;
 }
 function pitchShifterHtml(id,c,on){
- const physical=pedalArtHtml(id,c,['PITCH'],on,'Boss ps5.png','BOSS PS-5');
+ const physical=pedalArtHtml(id,c,['PITCH'],on,'Boss PS5.png','BOSS PS-5');
  const extras=['FINE','PRE-DELAY','E.LEVEL','FEEDBACK','D.LEVEL'].map(k=>knobHtml(id,k,'#e9faff',48,'b')).join('');
  const panel='<div class="equipment-control-panel pitch-shifter-controls" style="--equip-accent:#46b8ce;--equip-shadow:#103943;--equip-ink:#e9faff;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLES ADICIONAIS · GT-1</div><div class="knobs" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px;margin:8px auto 0">'+extras+'</div><p class="hint">PITCH do PS-5 controla PITCH da GT-1. BALANCE não tem controle único equivalente: a GT-1 separa DIRECT LEVEL e EFFECT LEVEL. H.R. KEY só atua no modo HARMONIST; MODE seleciona modos que não existem neste bloco. D.TIME/SPEED não atua no modo PITCH SHIFTER. Esses controles físicos estão marcados como indisponíveis, sem alterar parâmetros não equivalentes.</p></div>';
  return physical+panel;
