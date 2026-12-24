@@ -954,7 +954,8 @@ const PEDAL_LAYOUT={
  // TS-808 definido uma única vez acima; evita sobrescrever centros, raios e LED por uma calibração antiga.
  'EHX Big Muff π':{knobs:[[21.8,21.1,120],[50.2,21.1,120],[78.8,21.1,120]],led:[50,39.5],foot:[50,73]},
  // Marshall GUV'NOR Plus: coordenadas relativas aos limites alfa do asset guvnor.png (1024x1024).
- 'Marshall GUV’NOR':{knobs:[[17.2,13.3,90],[39.5,13.3,90],[62.0,13.3,90],[83.8,13.3,90]],led:[50.0,7.2,27],foot:[50,73]},
+ // Marshall GUV'NOR Plus: centros e raios medidos na arte frontal guvnor.png (1024x1024), relativos aos limites alfa. Raios limitados à face útil dos knobs, sem aro/sombra.
+ 'Marshall GUV’NOR':{knobs:[[17.4,13.4,42],[39.5,13.4,42],[61.7,13.4,42],[83.0,13.4,42]],patchRadius:.96,patchSampleRadius:1.10,rotorRadius:.96,led:[50.0,7.3,27],foot:[50,73]},
  // Proco RAT: centros medidos na arte frontal 864x1152, relativos aos limites alfa; raio restrito à face do knob, antes dos feixes brancos radiais.
  // Proco RAT: LED físico virtual no centro do espaço livre entre a marca RAT e o footswitch.
  'Proco RAT':{knobs:[[19.9,28.0,65],[50.0,28.0,65],[80.1,28.0,65]],patchRadius:1.0,patchSampleRadius:1.14,rotorRadius:.96,led:[50.0,63.0,28],foot:[50,76]},
