@@ -24,7 +24,7 @@ As associações abaixo usam os nomes reais dos tipos exibidos pela GT-1. O nome
 | `BOSS CS-3 vetorial.png` | BOSS CS-3 Compression Sustainer | FX1/FX2 → COMPRESSOR → modelo BOSS | Associado pelo seletor de modelo |
 | `BOSS MT-2 vetorial.png` | BOSS MT-2 Metal Zone | OD → METAL ZONE | Associado |
 | `boss ds1_nobg.png` | BOSS DS-1 | OD → DISTORTION | Arte transparente mais recente aplicada sem retoque; controles recalibrados: DIST → DRIVE (direita), TONE → TONE (centro), LEVEL → E.LEVEL (esquerda); LED ampliado para 30 px para cobrir a lente estática. |
-| `Proco RAT.png` | Proco RAT | OD → RAT | PNG RGBA transparente, substitui a arte vetorial com fundo magenta; knobs e footswitch recalibrados para a imagem frontal. |
+| `Proco RAT.png` | Proco RAT | OD → RAT | PNG RGBA transparente, substitui a arte vetorial com fundo magenta; centros dos knobs recalibrados do zero na área alfa (19,9%/50,0%/80,1%; Y=28%); raio de 65 px limitado à face circular antes dos feixes brancos radiais; máscara e rotor ajustados. A arte original permanece intacta. |
 | `Boss ML2.png` | BOSS ML-2 Metal Core | OD → METAL DS | Nova arte frontal enviada em 23/12/2026; associada ao tipo nativo METAL DS. O arquivo anterior `boss ml2_nobg.png` é preservado. |
 | `boss bf3_nobg.png` | BOSS BF-3 | FX1/FX2 → FLANGER | Associado |
 | `boss ph3_nobg.png` | BOSS PH-3 | FX1/FX2 → PHASER | Associado |
