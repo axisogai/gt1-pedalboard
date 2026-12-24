@@ -955,8 +955,8 @@ const PEDAL_LAYOUT={
  'EHX Big Muff π':{knobs:[[21.8,21.1,120],[50.2,21.1,120],[78.8,21.1,120]],led:[50,39.5],foot:[50,73]},
  // GUV DS: GAIN→DRIVE, BASS→BOTTOM, TREBLE→TONE; VOLUME (último knob) não tem equivalente.
  'Marshall GUV’NOR':{knobs:[[17.4,13.4,42],[39.5,13.4,42],[61.7,13.4,42],[83.0,13.4,42]],unmapped:[[83.0,13.4,42]],patchRadius:.96,patchSampleRadius:1.10,rotorRadius:.96,led:[50.0,7.3,27],foot:[50,73]},
- // MXR DST+: recorte e rotor cobrem o diâmetro externo completo do knob (306 px de raio); o marcador branco acima fica fora da máscara e permanece fixo. LED medido na arte original: centro 50,0%/59,3%, diâmetro 180 px.
-  'MXR Distortion+':{knobs:[[28.1,19.5,306],[72.4,19.5,306]],faceRadius:306,patchRadius:1.0,patchSampleRadius:1.10,rotorRadius:1.0,led:[50.0,59.3,180],foot:[50,72.3]},
+ // MXR DST+: o rotor gira o knob completo (incluindo o ponto branco periférico). A máscara de limpeza é maior que o rotor para apagar todo o contorno original antes da rotação. LED: centro 50,0%/59,3%, diâmetro 180 px.
+  'MXR Distortion+':{knobs:[[28.1,19.5,306],[72.4,19.5,306]],faceRadius:306,patchRadius:1.06,patchSampleRadius:1.25,rotorRadius:1.0,led:[50.0,59.3,180],foot:[50,72.3]},
  // Proco RAT: centros medidos na arte frontal 864x1152, relativos aos limites alfa; raio restrito à face do knob, antes dos feixes brancos radiais.
  'Proco RAT':{knobs:[[19.9,28.0,65],[50.0,28.0,65],[80.1,28.0,65]],patchRadius:1.0,patchSampleRadius:1.14,rotorRadius:.96,led:null,foot:[50,76]},
  'Fuzz Face':{knobs:[[23.7,23.5,64],[77.1,23.5,64]],led:null,foot:[50,72]},
@@ -1067,7 +1067,7 @@ function renderPedalRotors(stage,img){
    const patchKey=ref+'|face|'+img.naturalWidth+'x'+img.naturalHeight+'|'+[sx,sy,outerRs,faceRs,patchRadius,sampleRadius].join(',');
    let patch=ART_PATCH_COLOR_CACHE.get(patchKey);
    if(!patch){
-    const size=Math.max(1,Math.ceil(faceRs*2)),pc=document.createElement('canvas');pc.width=size;pc.height=size;
+    const size=Math.max(1,Math.ceil(maskRadius*2)),pc=document.createElement('canvas');pc.width=size;pc.height=size;
     const pctx=pc.getContext('2d'),pd=pctx.createImageData(size,size),center=size/2,margin=Math.ceil(Math.max(maskRadius,sampleRadius))+2;
     const rx=Math.max(0,Math.floor(sx)-margin),ry=Math.max(0,Math.floor(sy)-margin);
     const rw=Math.min(img.naturalWidth,Math.ceil(sx)+margin+1)-rx,rh=Math.min(img.naturalHeight,Math.ceil(sy)+margin+1)-ry;
