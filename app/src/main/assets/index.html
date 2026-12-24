@@ -955,7 +955,8 @@ const PEDAL_LAYOUT={
  'EHX Big Muff π':{knobs:[[21.8,21.1,120],[50.2,21.1,120],[78.8,21.1,120]],led:[50,39.5],foot:[50,73]},
  // GUV DS: GAIN→DRIVE, BASS→BOTTOM, TREBLE→TONE; VOLUME (último knob) não tem equivalente.
  'Marshall GUV’NOR':{knobs:[[17.4,13.4,42],[39.5,13.4,42],[61.7,13.4,42],[83.0,13.4,42]],unmapped:[[83.0,13.4,42]],patchRadius:.96,patchSampleRadius:1.10,rotorRadius:.96,led:[50.0,7.3,27],foot:[50,73]},
- 'MXR Distortion+':{knobs:[[28.1,19.5,306],[72.0,19.5,306]],patchRadius:.96,patchSampleRadius:1.10,rotorRadius:.96,led:[50.0,59.4,120],foot:[50,72.3]},
+ // MXR DST+: centros relativos à área alfa; hitbox usa o diâmetro externo (306 px), mas recorte/rotor usam somente a face interna (260 px). O aro externo e o ponto fixo de referência permanecem estáticos.
+  'MXR Distortion+':{knobs:[[28.1,19.5,306],[72.4,19.5,306]],faceRadius:260,patchRadius:.99,patchSampleRadius:1.10,rotorRadius:.99,led:[50.0,59.4,120],foot:[50,72.3]},
  // Proco RAT: centros medidos na arte frontal 864x1152, relativos aos limites alfa; raio restrito à face do knob, antes dos feixes brancos radiais.
  'Proco RAT':{knobs:[[19.9,28.0,65],[50.0,28.0,65],[80.1,28.0,65]],patchRadius:1.0,patchSampleRadius:1.14,rotorRadius:.96,led:null,foot:[50,76]},
  'Fuzz Face':{knobs:[[23.7,23.5,64],[77.1,23.5,64]],led:null,foot:[50,72]},
@@ -1051,6 +1052,43 @@ function renderPedalRotors(stage,img){
    const angle=(-135+270*rotorValue/100)*Math.PI/180;
    ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*(cfg.rotorRadius||.975),0,Math.PI*2);ctx.clip();
    ctx.drawImage(img,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
+  });
+  return;
+ }
+ if(ref==='MXR Distortion+'){
+  // O DST+ tem aro externo e face interna separados. Reconstrói somente a face
+  // para girá-la; não gira o aro nem o ponto branco fixo acima do knob.
+  hits.forEach((el,i)=>{
+   const p=positions[i];if(!p||el.dataset.artDisabled==='1')return;
+   const outerRs=p[2],faceRs=cfg.faceRadius||outerRs,rd=faceRs*scale;
+   const sx=x0+((p[3]===undefined?p[0]:p[3])/100)*bw,sy=y0+((p[4]===undefined?p[1]:p[4])/100)*bh;
+   const cx=sw/2+(p[0]/100-.5)*visW,cy=sh/2+(p[1]/100-.5)*visH;
+   const patchRadius=cfg.patchRadius||.99,maskRadius=faceRs*patchRadius,sampleRadius=outerRs*(cfg.patchSampleRadius||1.10);
+   const patchKey=ref+'|face|'+img.naturalWidth+'x'+img.naturalHeight+'|'+[sx,sy,outerRs,faceRs,patchRadius,sampleRadius].join(',');
+   let patch=ART_PATCH_COLOR_CACHE.get(patchKey);
+   if(!patch){
+    const size=Math.max(1,Math.ceil(faceRs*2)),pc=document.createElement('canvas');pc.width=size;pc.height=size;
+    const pctx=pc.getContext('2d'),pd=pctx.createImageData(size,size),center=size/2,margin=Math.ceil(Math.max(maskRadius,sampleRadius))+2;
+    const rx=Math.max(0,Math.floor(sx)-margin),ry=Math.max(0,Math.floor(sy)-margin);
+    const rw=Math.min(img.naturalWidth,Math.ceil(sx)+margin+1)-rx,rh=Math.min(img.naturalHeight,Math.ceil(sy)+margin+1)-ry;
+    const sampleCanvas=document.createElement('canvas');sampleCanvas.width=rw;sampleCanvas.height=rh;
+    const sampleCtx=sampleCanvas.getContext('2d',{willReadFrequently:true});sampleCtx.drawImage(img,rx,ry,rw,rh,0,0,rw,rh);
+    const sampleData=sampleCtx.getImageData(0,0,rw,rh).data;
+    const sample=(x,y)=>{const ix=Math.max(0,Math.min(rw-1,Math.round(x)-rx)),iy=Math.max(0,Math.min(rh-1,Math.round(y)-ry));return (iy*rw+ix)*4};
+    for(let py=0;py<size;py++)for(let px=0;px<size;px++){
+     const dx=(px+.5)-center,dy=(py+.5)-center,dist=Math.hypot(dx,dy),di=(py*size+px)*4;
+     if(dist>maskRadius+.5)continue;
+     const a=Math.atan2(dy,dx),qi=sample(sx+Math.cos(a)*sampleRadius,sy+Math.sin(a)*sampleRadius);
+     pd.data[di]=sampleData[qi];pd.data[di+1]=sampleData[qi+1];pd.data[di+2]=sampleData[qi+2];
+     pd.data[di+3]=Math.round(sampleData[qi+3]*Math.min(1,Math.max(0,maskRadius+.5-dist)));
+    }
+    pctx.putImageData(pd,0,0);patch=pc;ART_PATCH_COLOR_CACHE.set(patchKey,patch);
+   }
+   ctx.drawImage(patch,cx-rd*patchRadius,cy-rd*patchRadius,rd*2*patchRadius,rd*2*patchRadius);
+   const rotorValue=el.dataset.artValue===undefined?val(stage.dataset.pedalId||'',el.dataset.artKnob):Number(el.dataset.artValue);
+   const angle=(-135+270*rotorValue/100)*Math.PI/180;
+   ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*(cfg.rotorRadius||.99),0,Math.PI*2);ctx.clip();
+   ctx.drawImage(img,sx-faceRs,sy-faceRs,faceRs*2,faceRs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
   });
   return;
  }
