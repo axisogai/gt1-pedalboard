@@ -116,4 +116,4 @@ A pasta também contém imagens vetoriais de pedais, amplificadores, equalizador
 | Arquivo | Referência | Calibração |
 |---|---|---|
 | `guvnor.png` | Marshall GUV’NOR Plus (GV-2), GUV DS | Arte frontal 1024×1024. GAIN→DRIVE, BASS→BOTTOM e TREBLE→TONE; o quarto knob, VOLUME (à direita), recebe X e não tem interação. LED e footswitch mantidos. |
-| `MXR DST+.png` | MXR Distortion+, DST+ | Arte frontal 1536×2602. OUTPUT (esquerda) mapeado para E.LEVEL; DISTORTION (direita) para DRIVE; TONE permanece no painel auxiliar. Centros medidos: knobs em 28,1%/19,5% e 72,0%/19,5%, raio de origem 306 px; LED em 50,0%/59,4%, diâmetro 120 px; footswitch em 50%/72,3%. Arte original preservada. |
+| `MXR DST+.png` | MXR Distortion+, DST+ | Arte frontal 1536×2602. OUTPUT (esquerda) mapeado para E.LEVEL; DISTORTION (direita) para DRIVE; TONE permanece no painel auxiliar. Centros recalibrados pela arte: 28,1%/19,5% e 72,4%/19,5%; hitboxes com raio externo de 306 px. Recorte/rotor especiais limitados à face interna (raio 260 px), preservando o aro externo e o ponto branco fixo. LED em 50,0%/59,4%, diâmetro 120 px; footswitch em 50%/72,3%. Arte original preservada. |
