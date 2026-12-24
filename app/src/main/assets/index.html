@@ -924,7 +924,10 @@ const PEDAL_LAYOUT={
  // Recorte e rotor reduzidos para permanecer dentro da face preta de cada knob, sem alcançar a carcaça.
  // Centros e raio de origem (72 px) preservados; máscara/rotor em 0.75 e hitbox original independente.
  'BOSS ML-2':{knobs:[[18.8,15.7,72],[39.5,15.7,72],[60.5,15.7,72],[81.3,15.7,72]],patchRadius:.75,patchSampleRadius:1.08,rotorRadius:.75,led:[50.1,5.8,34],foot:[50,95]},
- 'BOSS DS-1':{knobs:[[28,13.5,31],[75,13.5,31],[52,22.5,28]],led:[50,5],foot:[50,85]},
+ // DS-1: ordem de knobsOf(OD) = DRIVE, TONE, E.LEVEL; corresponde fisicamente a DIST (direita), TONE (centro), LEVEL (esquerda).
+ // Centros e raios medidos novamente na arte transparente boss ds1_nobg.png; todos os três controles têm equivalência nativa.
+ // Máscara ligeiramente maior que o rotor para remover a arte fixa sem deixar halo; rotor permanece dentro da face preta.
+ 'BOSS DS-1':{knobs:[[72.5,12.5,73],[49.5,22.4,53],[26.5,12.5,73]],patchRadius:1.02,patchSampleRadius:1.12,rotorRadius:.99,led:[49.5,6.1],foot:[50,97]},
  // DA-2 / A-DIST: quatro controles físicos em ordem LEVEL, LOW, HIGH e A-DIST.
  // Mapeamento nativo: E.LEVEL, BOTTOM, TONE e DRIVE; raio medido pela arte original boss da2_nobg.png.
  // DA-2: centros e contornos recalibrados na arte original; recorte integral do knob sem incluir a moldura externa.
