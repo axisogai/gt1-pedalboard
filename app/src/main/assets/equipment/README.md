@@ -22,7 +22,7 @@ As associações abaixo usam os nomes reais dos tipos exibidos pela GT-1. O nome
 | `boss fat ds.png` | Arte específica FAT DS | OD → FAT DS | Associado; substitui a arte BOSS Orange genérica |
 | `boss Lead ds.png` | Arte específica LEAD DS | OD → LEAD DS | Associado; substitui a arte BOSS Orange genérica |
 | `BOSS CS-3 vetorial.png` | BOSS CS-3 Compression Sustainer | FX1/FX2 → COMPRESSOR → modelo BOSS | Associado pelo seletor de modelo |
-| `BOSS MT-2 vetorial.png` | BOSS MT-2 Metal Zone | OD → METAL ZONE | Associado |
+| `BOSS MT-2 vetorial.png` | BOSS MT-2 Metal Zone | OD → METAL ZONE | Arte original 1344×756 preservada; calibração própria sobre limites alfa x=477..866/y=30..724. LEVEL→E.LEVEL, LOW (anel interno do primeiro EQ)→BOTTOM, HIGH (anel externo)→TONE e DIST→DRIVE. MIDDLE e MID FREQ sem equivalente na GT-1, marcados com X. Anéis concêntricos HIGH/LOW com rotação independente; LED e footswitch calibrados na imagem. |
 | `boss ds1_nobg.png` | BOSS DS-1 | OD → DISTORTION | Arte transparente mais recente aplicada sem retoque; controles recalibrados: DIST → DRIVE (direita), TONE → TONE (centro), LEVEL → E.LEVEL (esquerda); LED ampliado para 30 px para cobrir a lente estática. |
 | `Proco RAT.png` | Proco RAT | OD → RAT | PNG RGBA transparente, substitui a arte vetorial com fundo magenta; centros dos knobs recalibrados do zero na área alfa (19,9%/50,0%/80,1%; Y=28%); raio de 65 px limitado à face circular antes dos feixes brancos radiais; máscara e rotor ajustados. A arte original permanece intacta. |
 | `Boss ML2.png` | BOSS ML-2 Metal Core | OD → METAL DS | Nova arte frontal enviada em 23/12/2026; associada ao tipo nativo METAL DS. O arquivo anterior `boss ml2_nobg.png` é preservado. |
