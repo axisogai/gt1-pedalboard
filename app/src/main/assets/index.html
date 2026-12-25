@@ -1006,7 +1006,8 @@ const PEDAL_LAYOUT={
  // Shin-ei Uni-Vibe: INTENSITY -> DEPTH, VOLUME -> LEVEL e SLOW -> RATE.
  // FAST não tem parâmetro equivalente (o UNI-V da GT-1 oferece apenas um RATE).
  'Shin-ei Uni-Vibe':{knobs:[[17.3,25.5,74],[82.7,25.5,74],[33.1,50.0,74],[66.9,50.0,74]],unmapped:[[66.9,50.0,74]],led:null,foot:null},
- 'BOSS VB-2':{knobs:[[20,15,28],[43,15,28],[66,15,28],[89,15,28]],led:[50,5],foot:[50,85]},
+ // VB-2: três knobs contínuos (RATE, DEPTH, RISE TIME); MODE físico fica sem mapeamento. Centros e raio restaurados da calibração específica da arte boss vb2_nobg.png.
+ 'BOSS VB-2':{knobs:[[19.5,17.5,43],[39.9,17.5,43],[60.3,17.5,43]],unmapped:[[80.5,17.5,43]],led:[50.1,7.7],foot:[50,85]},
  // TS-808 definido uma única vez acima; evita sobrescrever centros, raios e LED por uma calibração antiga.
  'EHX Big Muff π':{knobs:[[21.8,21.1,120],[50.2,21.1,120],[78.8,21.1,120]],led:[50,39.5],foot:[50,73]},
  'Marshall GUV’NOR':{knobs:[[17.2,12.5,90],[41.0,12.5,90],[64.3,12.5,90],[87.8,12.5,90]],led:[52.9,7.2],foot:[50,74]},
