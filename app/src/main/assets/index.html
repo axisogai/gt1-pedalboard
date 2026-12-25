@@ -391,13 +391,13 @@ const knobsOf=id=>{const b=B[id]; if(b.knobs) return b.knobs; if(id==='OD'&&cur(
 const DLY_VALUE_STORE=ST.val;
 const dlyModelName=()=>CAT.DLY[ST.type.DLY]?.name||'STANDARD';
 ST.val=new Proxy(DLY_VALUE_STORE,{
- get(target,key,receiver){
-  if(typeof key==='string'&&key.startsWith('DLY:'))return Reflect.get(target,'DLY@'+dlyModelName()+key.slice(3),receiver);
-  return Reflect.get(target,key,receiver);
+ get(target,key){
+  if(typeof key==='string'&&key.startsWith('DLY:'))return target['DLY@'+dlyModelName()+key.slice(3)];
+  return target[key];
  },
- set(target,key,value,receiver){
-  if(typeof key==='string'&&key.startsWith('DLY:'))return Reflect.set(target,'DLY@'+dlyModelName()+key.slice(3),value,receiver);
-  return Reflect.set(target,key,value,receiver);
+ set(target,key,value){
+  if(typeof key==='string'&&key.startsWith('DLY:')){target['DLY@'+dlyModelName()+key.slice(3)]=value;return true}
+  target[key]=value;return true;
  }
 });
 const val=(id,k)=>{const key=id+':'+k; return ST.val[key]===undefined?50:ST.val[key]};
