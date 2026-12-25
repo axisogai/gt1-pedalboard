@@ -85,6 +85,8 @@ Os arquivos abaixo estão versionados, mas sua presença no diretório não sign
 | `Leslie - 145 - vectoail.png` | ROTARY | Referência visual do alto-falante rotativo Leslie 145. |
 | `boss ch1.png` | CHORUS | Imagem BOSS CH-1 escolhida pelo usuário. |
 | `boss dd6.png` | BOSS DD-6 | FX1 → SUB DELAY | E.LEVEL, F.BACK e D.TIME controlam E.LEVEL, FEEDBACK e TIME; MODE fica indisponível. HIGH CUT e D.LEVEL permanecem no painel auxiliar da GT-1. |
+| `Tycobrahe - Octavia vectorial.png` | Tycobrahe Octavia | OD → OCT FUZZ | VOLUME→E.LEVEL e BOOST→DRIVE; TONE e BOTTOM ficam no painel auxiliar. LED virtual acima da inscrição Octavia, conforme solicitado. |
+| `EHX Big Muff vetorial.png` | Electro-Harmonix Big Muff π | OD → MUFF FUZZ | VOLUME→E.LEVEL, TONE→TONE e SUSTAIN→DRIVE; BOTTOM fica no painel auxiliar. LED alinhado à lente amarela original. |
 
 A referência visual do SLICER é o **BOSS SL-20** (Loop Station). O asset anteriormente nomeado `boss sl2_nobg.png` foi renomeado para `boss sl20_nobg.png` conforme identificação do usuário. O nome do arquivo e a referência visual não criam um bloco SLICER fictício na cadeia nativa da GT-1.
 
