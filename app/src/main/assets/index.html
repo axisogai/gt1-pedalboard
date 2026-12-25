@@ -423,7 +423,7 @@ function pmap(id){
  const add=(fam,base,al)=>{lin0=base;len=GTM.fam[fam].len;const aliases=fam==='Harmonist'?Object.assign({},al,{KEY:['Master Key']}):al;(knobsOf(id)||[]).forEach(k=>{const r=findP(fam,k,aliases);if(r)m[k]={lin:base+r[0],w:r[1],max:r[2]}})};
  if(id==='OD')add('ODDS',49,GEN);
  else if(id==='PRA')add('PreAmp',81,GEN);
- else if(id==='DLY')nm==='TERA ECHO'?add('TeraEcho',2154,Object.assign({},GEN,{'HIGH CUT':['Tone']})):add('Delay',737,GEN);
+ else if(id==='DLY')nm==='TERA ECHO'?add('TeraEcho',2154,Object.assign({},GEN,{'HIGH CUT':['Tone'],'D.LEVEL':['D.Level']})):add('Delay',737,GEN);
  else if(id==='REV')nm==='DELAY'?add('ReverbDelay',2160,GEN):add('Reverb',785,GEN);
  else if(id==='NS'){add('NoiseSuppress',868,GEN);const detect=GTM.fam.NoiseSuppress.p.Detect;m.DETECT={lin:868+detect[0],w:detect[1],max:detect[2]}}
  else if(id==='PDL')t<6?add('PedalWah',806,GEN):add('PedalBend',802,GEN);
