@@ -13,6 +13,18 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Validar JavaScript inline do WebView
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('app/src/main/assets/index.html', 'utf8');
+          const blocks = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi)]
+            .filter(([, attrs, body]) => !/\\bsrc\\s*=/i.test(attrs) && body.trim());
+          if (!blocks.length) throw new Error('Nenhum script inline encontrado em index.html');
+          fs.writeFileSync('/tmp/gt1-pedalboard-inline.js', blocks.map(([, , body]) => body).join('\\n;\\n'));
+          console.log(`Validando ${blocks.length} bloco(s) JavaScript inline.`);
+          NODE
+          node --check /tmp/gt1-pedalboard-inline.js
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - name: Preparar Android SDK (já vem na imagem do runner)
