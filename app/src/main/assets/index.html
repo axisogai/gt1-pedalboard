@@ -947,7 +947,8 @@ const PEDAL_LAYOUT={
  // BOSS DM-2: ECHO→E.LEVEL, INTENSITY→FEEDBACK e REPEAT RATE→TIME; três recortes calibrados na imagem original 896x1200.
  'BOSS DM-2':{knobs:[[27.7,13.2,72],[72.3,13.2,72],[50.0,23.4,56]],led:[50,7.0,26],foot:[50,77],labelMap:{'E.LEVEL':'ECHO','FEEDBACK':'INTENSITY','TIME':'REPEAT RATE'}},
  // BOSS TE-2: quatro knobs físicos mapeados diretamente aos parâmetros Tera Echo; HOLD e D.LEVEL ficam no painel auxiliar.
- 'BOSS TE-2':{knobs:[[18.8,16.6,65],[39.6,16.6,65],[60.4,16.6,65],[81.5,16.6,65]],led:[50,7.2,24],foot:[50,77],labelMap:{'TIME':'S-TIME'}},
+ // TE-2: raio reduzido para acompanhar o aro externo dos knobs sem alcançar a carcaça; LED centralizado na lente CHECK da arte atual.
+ 'BOSS TE-2':{knobs:[[18.8,16.6,56],[39.6,16.6,56],[60.4,16.6,56],[81.5,16.6,56]],patchRadius:1.0,patchSampleRadius:1.12,rotorRadius:.98,led:[50,6.1,28],foot:[50,77],labelMap:{'TIME':'S-TIME'}},
  // BF-3: centros medidos individualmente na arte original (864x1186; limites alfa ~142..722 x 62..1102). O primeiro knob físico RES/MANUAL controla RESONANCE; MODE não tem equivalente na GT-1.
  'BOSS BF-3':{knobs:[[18.5,16.6,48],[39.7,16.6,48],[60.3,16.6,48],[81.5,16.6,48]],unmapped:[[81.5,16.6,48]],led:[50,6.7],foot:[50,85]},
  // DD-6: centros e raios medidos na arte original (864x1186; limites alfa aproximados x=138..726, y=72..1104).
