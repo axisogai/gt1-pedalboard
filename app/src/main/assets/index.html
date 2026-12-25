@@ -962,7 +962,7 @@ const PEDAL_LAYOUT={
  // LED virtual solicitado pelo usuário: centralizado acima da inscrição Octavia; não faz parte da arte original.
  'Octave fuzz':{knobs:[[25.4,16.0,88],[74.7,16.0,88]],led:[50,35],foot:[50,76.2]},
  // EHX Big Muff Pi: Volume→E.LEVEL, Tone→TONE e Sustain→DRIVE; BOTTOM permanece no painel auxiliar. LED sobre a lente amarela original.
- 'EHX Big Muff π':{knobs:[[21.7,21.0,104],[50.0,21.0,104],[78.3,21.0,104]],led:[50.0,39.2,64],foot:[50,75.5]},
+ 'EHX Big Muff π':{knobs:[[21.7,21.0,102],[50.0,21.0,102],[78.3,21.0,102]],led:[50.0,39.2,64],foot:[50,70.2]},
  'Dan Armstrong Orange Squeezer':{knobs:[],led:null,foot:[25,20]},
  // BOSS AC-3: REVERB/LEVEL, BODY, TOP e MODE; os três knobs contínuos associados são LEVEL, BASS e TREBLE. MODE é seletor discreto de TYPE.
  'BOSS AC-3':{knobs:[[19.06,17.07,53,19.06,17.07],[40.21,17.07,55,40.21,17.07],[61.54,17.07,54,61.54,17.07],[82.69,17.20,49.5,82.69,17.20]],led:[50.0,6.5],foot:[50,85]},
@@ -1155,6 +1155,9 @@ function layoutPedalArt(img){
  }else if(foot&&(ref==='BOSS AW-3'||ref==='BOSS SG-1')){
   // AW-3 e SG-1: limitar o toque à placa preta com o logotipo BOSS, sem incluir a área de inscrições acima.
   foot.style.left='50%';foot.style.top='77%';foot.style.width='84%';foot.style.height='31%';foot.style.borderRadius='12px';
+ }else if(foot&&ref==='EHX Big Muff π'){
+  // Big Muff: hitbox circular restrita ao footswitch cromado, sem cobrir o lettering inferior.
+  foot.style.left='50%';foot.style.top='70.2%';foot.style.width='24%';foot.style.height='10%';foot.style.borderRadius='50%';
  }else if(foot&&ref==='Octave fuzz'){
   // Octavia: acionar somente o corpo circular do footswitch central, sem cobrir a marca Tycobrahe.
   foot.style.left='50%';foot.style.top='76.2%';foot.style.width='27%';foot.style.height='14%';foot.style.borderRadius='50%';
