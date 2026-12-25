@@ -384,6 +384,7 @@ const KN={OD:['DRIVE','TONE','E.LEVEL'],PRA:['GAIN','BASS','MIDDLE','TREBLE','PR
 const ST={order:['FX1','PDL','OD','PRA','NS','DLY','FV','FX2','REV'],on:{},type:{},val:{},view:'chain',sel:null,open:false};
 Object.keys(B).forEach(id=>{ST.on[id]=['OD','PRA','NS','DLY','REV'].includes(id); const b=B[id]; ST.type[id]=b.cat?Math.max(0,CAT[b.cat].findIndex(t=>t.name===b.def)):0});
 ST.val['NS:DETECT']=0;
+ST.val['DLY:HOLD']=0;
 const list=id=>B[id].cat?CAT[B[id].cat]:null;
 const cur=id=>{const l=list(id);return l?l[ST.type[id]]:{name:B[id].fixed,ref:B[id].ref||''}};
 const knobsOf=id=>{const b=B[id]; if(b.knobs) return b.knobs; if(id==='DLY'){if(cur(id).name==='TAPE')return ['TIME','FEEDBACK','HIGH CUT','E.LEVEL'];if(cur(id).name==='TERA ECHO')return ['TIME','FEEDBACK','TONE','E.LEVEL','HOLD','D.LEVEL'];return ['TIME','FEEDBACK','HIGH CUT','E.LEVEL','TAP TIME','MOD RATE','MOD DEPTH']} if(id==='OD'&&cur(id).name==='OCT FUZZ')return ['E.LEVEL','DRIVE','TONE','BOTTOM']; if(id==='OD'&&cur(id).name==='MUFF FUZZ')return ['E.LEVEL','TONE','DRIVE','BOTTOM']; if(id==='OD'&&cur(id).name==='METAL ZONE')return ['E.LEVEL','BOTTOM','TONE','DRIVE']; if(id==='OD'&&['METAL DS','A-DIST'].includes(cur(id).name))return ['E.LEVEL','BOTTOM','TONE','DRIVE']; if(b.cat==='FX'){const k=cur(id).knobs||[];return k.slice(0,9)} return KN[b.cat]};
@@ -1286,13 +1287,14 @@ function subDelayHtml(id,c,on){
  const extras=['HIGH CUT','D.LEVEL'].map(k=>knobHtml(id,k,'#f7f1e4',52,'b')).join('');
  return physical+'<div class="equipment-control-panel sub-delay-controls" style="--equip-accent:#d8c18e;--equip-shadow:#66583b;--equip-ink:#f7f1e4;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLES ADICIONAIS · GT-1</div><div class="knobs" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px;margin:8px auto 0">'+extras+'</div><p class="hint">HIGH CUT e D.LEVEL são parâmetros próprios do SUB DELAY da GT-1 e permanecem no painel auxiliar. O seletor MODE do DD-6 não corresponde a um parâmetro contínuo deste efeito.</p></div>';
 }
+function toggleDelayHold(){ST.val['DLY:HOLD']=val('DLY','HOLD')>=50?0:100;pushKnob('DLY','HOLD');render()}
 function delayPedalHtml(id,c,on,knobs){
  const tera=c.name==='TERA ECHO',analog=c.name==='ANALOG';
  const file=tera?'boss te2_nobg.png':analog?'Boss - DM2 vectorial.png':'boss dd7_nobg.png';
  const layout=tera?'BOSS TE-2':analog?'BOSS DM-2':'BOSS DD-7';
  const physical=tera?['E.LEVEL','TONE','FEEDBACK','TIME']:['E.LEVEL','FEEDBACK','TIME'];
  const extras=knobs.filter(k=>!physical.includes(k));
- const controls=extras.map(k=>knobHtml(id,k,'#f3f5f7',48,'b')).join('');
+ const controls=extras.map(k=>k==='HOLD'?'<button class="chip '+(val(id,k)>=50?'on':'')+'" style="width:100%;min-height:70px;white-space:normal" onclick="toggleDelayHold()" aria-pressed="'+(val(id,k)>=50)+'"><b>HOLD</b><small style="display:block">'+(val(id,k)>=50?'ON':'OFF')+'</small></button>':knobHtml(id,k,'#f3f5f7',48,'b')).join('');
  const mapping=tera
   ?'E.LEVEL, TONE, FEEDBACK e S-TIME são ajustados diretamente nos quatro knobs do TE-2. HOLD e D.LEVEL ficam no painel inferior.'
   :analog
