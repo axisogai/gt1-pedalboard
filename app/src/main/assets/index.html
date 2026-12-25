@@ -1977,7 +1977,7 @@ function detailView(){
  const knobs=knobsOf(id)||[];
  let rows='';if(ST.open&&l)rows=`<div class="ddl" style="top:140px">${l.map((t,i)=>`<button class="${i===ST.type[id]?'on':''}" onclick="setType(${i})"><span>${t.name}</span><small>${t.cat||t.ref||''}</small></button>`).join('')}</div>`;
  const compressorModel=(id==='FX1'||id==='FX2')&&c.name==='COMPRESSOR'?FX_MODEL_OPTIONS[c.name][fxModelIndex(id)]:null;
- const limiterModel=id==='FX1'&&c.name==='LIMITER'?FX_MODEL_OPTIONS[c.name][fxModelIndex(id)]:null;
+ const limiterModel=(id==='FX1'||id==='FX2')&&c.name==='LIMITER'?FX_MODEL_OPTIONS[c.name][fxModelIndex(id)]:null;
  // O CS-3 e o LM-2 usam a própria arte como superfície interativa.
  const compressorCs3=compressorModel==='BOSS';
  const compressorDcomp=compressorModel==='D-COMP';
