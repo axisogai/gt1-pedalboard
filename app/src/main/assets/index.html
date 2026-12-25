@@ -374,7 +374,7 @@ const B={
  PDL:{n:'PDL',cat:'PDL',bg:'linear-gradient(160deg,#dfe3e8,#c3c8ce 50%,#8e949c)',fg:'#101214',def:'CRY WAH',off:[0x06,0x20]},
  OD :{n:'OD', cat:'OD', bg:'linear-gradient(160deg,#72c862,#58b04a 50%,#3f8a34)',fg:'#06160a',def:'T-SCREAM',off:[0x00,0x30]},
  PRA:{n:'PRA',cat:'PRA',bg:'linear-gradient(160deg,#e6c673,#d3ae5a 50%,#a5833a)',fg:'#1a1205',def:'HiGAIN STACK',off:[0x00,0x50]},
- NS :{n:'NS', cat:null, bg:'linear-gradient(160deg,#737a82,#5b6168 50%,#40454b)',fg:'#ffffff',fixed:'Noise Suppr.',ref:'BOSS NS-2',knobs:['THRESHOLD','RELEASE'],off:null},
+ NS :{n:'NS', cat:null, bg:'linear-gradient(160deg,#737a82,#5b6168 50%,#40454b)',fg:'#ffffff',fixed:'Noise Suppr.',ref:'BOSS NS-2',knobs:['THRESHOLD','RELEASE','DETECT'],off:null},
  DLY:{n:'DLY',cat:'DLY',bg:'linear-gradient(160deg,#5b92de,#3f78c4 50%,#2d5a96)',fg:'#ffffff',def:'ANALOG',off:null},
  FV :{n:'FV', cat:null, bg:'linear-gradient(160deg,#e9ecef,#c3c8ce 50%,#969ca4)',fg:'#101214',fixed:'Foot Volume',knobs:['MIN','MAX','LEVEL'],off:null},
  FX2:{n:'FX2',cat:'FX',bg:'linear-gradient(160deg,#f7a252,#f08a2c 50%,#c36b17)',fg:'#1d0d02',def:'PHASER',off:null},
@@ -383,6 +383,7 @@ const B={
 const KN={OD:['DRIVE','TONE','E.LEVEL'],PRA:['GAIN','BASS','MIDDLE','TREBLE','PRESENCE','LEVEL'],DLY:['TIME','FEEDBACK','HIGH CUT','E.LEVEL'],REV:['TIME','PRE-DELAY','LOW CUT','HIGH CUT','E.LEVEL'],PDL:['PEDAL POS','MIN','MAX','E.LEVEL']};
 const ST={order:['FX1','PDL','OD','PRA','NS','DLY','FV','FX2','REV'],on:{},type:{},val:{},view:'chain',sel:null,open:false};
 Object.keys(B).forEach(id=>{ST.on[id]=['OD','PRA','NS','DLY','REV'].includes(id); const b=B[id]; ST.type[id]=b.cat?Math.max(0,CAT[b.cat].findIndex(t=>t.name===b.def)):0});
+ST.val['NS:DETECT']=0;
 const list=id=>B[id].cat?CAT[B[id].cat]:null;
 const cur=id=>{const l=list(id);return l?l[ST.type[id]]:{name:B[id].fixed,ref:B[id].ref||''}};
 const knobsOf=id=>{const b=B[id]; if(b.knobs) return b.knobs; if(id==='OD'&&cur(id).name==='OCT FUZZ')return ['E.LEVEL','DRIVE','TONE','BOTTOM']; if(id==='OD'&&cur(id).name==='MUFF FUZZ')return ['E.LEVEL','TONE','DRIVE','BOTTOM']; if(id==='OD'&&cur(id).name==='METAL ZONE')return ['E.LEVEL','BOTTOM','TONE','DRIVE']; if(id==='OD'&&['METAL DS','A-DIST'].includes(cur(id).name))return ['E.LEVEL','BOTTOM','TONE','DRIVE']; if(b.cat==='FX'){const k=cur(id).knobs||[];return k.slice(0,9)} return KN[b.cat]};
@@ -424,7 +425,7 @@ function pmap(id){
  else if(id==='PRA')add('PreAmp',81,GEN);
  else if(id==='DLY')nm==='TERA ECHO'?add('TeraEcho',2154,Object.assign({},GEN,{'HIGH CUT':['Tone']})):add('Delay',737,GEN);
  else if(id==='REV')nm==='DELAY'?add('ReverbDelay',2160,GEN):add('Reverb',785,GEN);
- else if(id==='NS')add('NoiseSuppress',868,GEN);
+ else if(id==='NS'){add('NoiseSuppress',868,GEN);const detect=GTM.fam.NoiseSuppress.p.Detect;m.DETECT={lin:868+detect[0],w:detect[1],max:detect[2]}}
  else if(id==='PDL')t<6?add('PedalWah',806,GEN):add('PedalBend',802,GEN);
  else if(B[id].cat==='FX'){const f=FXCAT[nm];if(f!==undefined){const fam=FXN[f];add(fam,GTM.fx[f][id==='FX2'?1:0],GEN);if(fam==='Compressor'||fam==='Limiter'||fam==='ToneModify'||fam==='GuitarSim'||fam==='ACProcessor'){const tr=findP(fam,'Type',GEN);if(tr)m.Type={lin:lin0+tr[0],w:tr[1],max:tr[2]}}if(id==='FX1'&&nm==='T. WAH'){const tw=GTM.fam.TWah.p;m.Mode={lin:lin0+tw.Mode[0],w:tw.Mode[1],max:tw.Mode[2]};m.Polarity={lin:lin0+tw.Polarity[0],w:tw.Polarity[1],max:tw.Polarity[2]}}}}
  return {m,lin0,len}}
@@ -433,6 +434,7 @@ const r2k=(r,max)=>Math.max(0,Math.min(100,Math.round(r*100/max)));
 function pushKnob(id,k){const m=pmap(id).m[k];if(!m)return;const r=k2r(val(id,k),m.max);send(dt1(A(m.lin),m.w===2?[r>>7,r&127]:[r]))}
 const KT={};
 function pushKnobT(id,k){const key=id+':'+k;if(KT[key]){KT[key].dirty=true;return}pushKnob(id,k);KT[key]={dirty:false};setTimeout(()=>{const d=KT[key].dirty;delete KT[key];if(d)pushKnob(id,k)},70)}
+function setNsDetect(index){ST.val['NS:DETECT']=r2k(index,2);pushKnob('NS','DETECT');render()}
 function pushType(id){if(TP[id]===undefined)return;send(dt1(A(TP[id]),[typeByte(id,ST.type[id])]));
  if(['FX1','FX2','DLY','REV','PDL'].includes(id))setTimeout(()=>{const p=pmap(id);if(p.len)send(rq1(A(p.lin0),p.len))},160)}
 function pushOrder(){send(dt1(A(CHLIN),ST.order.map(id=>CHID[id])))}
@@ -937,7 +939,9 @@ const PEDAL_LAYOUT={
  // DA-2: centros e contornos recalibrados na arte original; recorte integral do knob sem incluir a moldura externa.
  // DA-2: centros e raios medidos na nova arte frontal (672x1494; limites alfa 29,241–644,1342).
  'BOSS DA-2':{knobs:[[18.7,18.2,56],[39.5,18.2,56],[60.2,18.2,56],[81.1,18.2,56]],patchRadius:1.0,patchSampleRadius:1.16,rotorRadius:1.0,led:[49.8,7.6,30],foot:[50,98]},
- 'BOSS NS-2':{knobs:[[29,15,33],[73,15,33]],led:[50,5],foot:[50,85]},
+ // BOSS NS-2: três knobs físicos. THRESHOLD→THRESHOLD; DECAY→RELEASE; MODE não equivale a DETECT e recebe X.
+ // BOSS NS-2: raio ampliado para cobrir toda a borda externa dos knobs na arte original durante a rotação.
+ 'BOSS NS-2':{knobs:[[39.7,16.6,47],[60.9,16.6,47]],unmapped:[[82.1,16.6,33]],led:[50,6.5],foot:[50,85]},
  // BF-3: centros medidos individualmente na arte original (864x1186; limites alfa ~142..722 x 62..1102). O primeiro knob físico RES/MANUAL controla RESONANCE; MODE não tem equivalente na GT-1.
  'BOSS BF-3':{knobs:[[18.5,16.6,48],[39.7,16.6,48],[60.3,16.6,48],[81.5,16.6,48]],unmapped:[[81.5,16.6,48]],led:[50,6.7],foot:[50,85]},
  'BOSS DD-7':{knobs:[[18,20,29],[40,20,29],[60,20,29],[81,20,29]],led:[50,5],foot:[50,85]},
@@ -1247,6 +1251,14 @@ function muffFuzzHtml(id,c,on){
  const physical=pedalArtHtml(id,c,['E.LEVEL','TONE','DRIVE'],on,'EHX Big Muff vetorial.png','EHX Big Muff π');
  const extra=knobHtml(id,'BOTTOM','#d9d9d9',48,'b');
  const panel='<div class="equipment-control-panel muff-fuzz-controls" style="--equip-accent:#b9b9b9;--equip-shadow:#555;--equip-ink:#f1f1f1;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLE ADICIONAL · GT-1</div><div class="knobs" style="display:grid;grid-template-columns:minmax(0,1fr);max-width:170px;margin:8px auto 0">'+extra+'</div><p class="hint">VOLUME → E.LEVEL · TONE → TONE · SUSTAIN → DRIVE. BOTTOM fica no painel auxiliar porque o Big Muff original não possui esse controle.</p></div>';
+ return physical+panel;
+}
+function noiseSuppressHtml(id,c,on){
+ const physical=pedalArtHtml(id,c,['THRESHOLD','RELEASE'],on,'boss ns2_nobg.png','BOSS NS-2');
+ const selected=Math.max(0,Math.min(2,Math.round(val(id,'DETECT')*2/100)));
+ const options=[['INPUT','Entrada'],['NS INPUT','Entrada do NS'],['FV OUT','Saída do FV']];
+ const buttons=options.map((o,i)=>'<button class="chip '+(i===selected?'on':'')+'" onclick="setNsDetect('+i+')" aria-pressed="'+(i===selected)+'"><b>'+o[0]+'</b><small style="display:block;font-size:10px;opacity:.8">'+o[1]+'</small></button>').join('');
+ const panel='<div class="equipment-control-panel ns-detect-controls" style="--equip-accent:#9aa3ad;--equip-shadow:#4c545d;--equip-ink:#f1f4f7;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">DETECT · PONTO DE DETECÇÃO</div><div class="strip" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px">'+buttons+'</div><p class="hint">INPUT usa o sinal da entrada e é o padrão. NS INPUT detecta o sinal na entrada do supressor, útil para preservar caudas de delay quando o DLY vem antes do NS. FV OUT detecta o volume depois do Foot Volume. O knob MODE do NS-2 não corresponde a DETECT na GT-1 e fica marcado com X.</p></div>';
  return physical+panel;
 }
 function os2OverdriveHtml(id,c,on){
@@ -1905,7 +1917,7 @@ function detailView(){
  const pitchShifter=id==='FX1'&&c.name==='PITCH SHIFTER';
  const artLayoutRef=subDelay?'BOSS DD-6':feedbacker?'BOSS FB-2':overtone?'BOSS MO-2':harmonist?'BOSS PS-6':pitchShifter?'BOSS PS-5':octave?'BOSS OC-3':slowGear?'BOSS SG-1':compressorCs3?'BOSS CS-3':limiterLm2?'BOSS LM-2':genericArt?.layout||null;
  const muffFuzz=id==='OD'&&c.name==='MUFF FUZZ';const octFuzz=id==='OD'&&c.name==='OCT FUZZ';const metalZone=id==='OD'&&c.name==='METAL ZONE';const od1Overdrive=id==='OD'&&c.name==='OD-1';const turboOverdrive=id==='OD'&&c.name==='TURBO OD';const os2Overdrive=id==='OD'&&['MID BOOST','CLEAN BST','TREBLE BST','CRUNCH','NATURAL OD','WARM OD'].includes(c.name);const toneModify=id==='FX1'&&c.name==='TONE MODIFY',guitarSim=id==='FX1'&&c.name==='GUITAR SIM',acGuitarSim=id==='FX1'&&c.name==='AC.GTR SIM',acProcessor=id==='FX1'&&c.name==='AC.PROC';const tWah=id==='FX1'&&c.name==='T. WAH';
- const eq=muffFuzz?muffFuzzHtml(id,c,on):octFuzz?octFuzzHtml(id,c,on):subDelay?subDelayHtml(id,c,on):chorus?chorusHtml(id,c,on):rotary?rotaryHtml(id,c,on):tremolo?tremoloHtml(id,c,on):flanger?flangerHtml(id,c,on):phaser?phaserHtml(id,c,on):feedbacker?feedbackerHtml(id,c,on):overtone?overToneHtml(id,c,on):harmonist?harmonistHtml(id,c,on):pitchShifter?pitchShifterHtml(id,c,on):octave?octaveHtml(id,c,on):slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?uniVibeHtml(id,c,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):turboOverdrive?turboOdHtml(id,c,on):od1Overdrive?od1OverdriveHtml(id,c,on):os2Overdrive?os2OverdriveHtml(id,c,on):metalZone?metalZoneHtml(id,c,on):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
+ const eq=id==='NS'?noiseSuppressHtml(id,c,on):muffFuzz?muffFuzzHtml(id,c,on):octFuzz?octFuzzHtml(id,c,on):subDelay?subDelayHtml(id,c,on):chorus?chorusHtml(id,c,on):rotary?rotaryHtml(id,c,on):tremolo?tremoloHtml(id,c,on):flanger?flangerHtml(id,c,on):phaser?phaserHtml(id,c,on):feedbacker?feedbackerHtml(id,c,on):overtone?overToneHtml(id,c,on):harmonist?harmonistHtml(id,c,on):pitchShifter?pitchShifterHtml(id,c,on):octave?octaveHtml(id,c,on):slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?uniVibeHtml(id,c,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):turboOverdrive?turboOdHtml(id,c,on):od1Overdrive?od1OverdriveHtml(id,c,on):os2Overdrive?os2OverdriveHtml(id,c,on):metalZone?metalZoneHtml(id,c,on):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
  $('#app').innerHTML=`<div class="top"><button class="back" onclick="ST.view='chain';render()">‹ Pedaleira</button><div class="brand" style="font-size:16px">${b.n} · POSIÇÃO ${ST.order.indexOf(id)+1}</div><span style="width:48px"></span></div>

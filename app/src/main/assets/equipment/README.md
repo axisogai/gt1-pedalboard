@@ -87,6 +87,7 @@ Os arquivos abaixo estão versionados, mas sua presença no diretório não sign
 | `boss dd6.png` | BOSS DD-6 | FX1 → SUB DELAY | E.LEVEL, F.BACK e D.TIME controlam E.LEVEL, FEEDBACK e TIME; MODE fica indisponível. HIGH CUT e D.LEVEL permanecem no painel auxiliar da GT-1. |
 | `Tycobrahe - Octavia vectorial.png` | Tycobrahe Octavia | OD → OCT FUZZ | VOLUME→E.LEVEL e BOOST→DRIVE; TONE e BOTTOM ficam no painel auxiliar. LED virtual acima da inscrição Octavia, conforme solicitado. |
 | `EHX Big Muff vetorial.png` | Electro-Harmonix Big Muff π | OD → MUFF FUZZ | VOLUME→E.LEVEL, TONE→TONE e SUSTAIN→DRIVE; BOTTOM fica no painel auxiliar. LED alinhado à lente amarela original. |
+| `boss ns2_nobg.png` | BOSS NS-2 | NS → Noise Suppressor | THRESHOLD→THRESHOLD e DECAY→RELEASE. MODE não equivale a DETECT e fica marcado com X; DETECT (INPUT, NS INPUT, FV OUT) é selecionado no painel auxiliar. LED CHECK/MUTE alinhado à lente superior; LED REDUCTION permanece na arte. |
 
 A referência visual do SLICER é o **BOSS SL-20** (Loop Station). O asset anteriormente nomeado `boss sl2_nobg.png` foi renomeado para `boss sl20_nobg.png` conforme identificação do usuário. O nome do arquivo e a referência visual não criam um bloco SLICER fictício na cadeia nativa da GT-1.
 
