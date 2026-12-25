@@ -1096,7 +1096,7 @@ function renderPedalRotors(stage,img){
    const rs=p[2],rd=rs*scale,sx=x0+(p[0]/100)*bw,sy=y0+(p[1]/100)*bh;
    const cx=sw/2+(p[0]/100-.5)*visW,cy=sh/2+(p[1]/100-.5)*visH;
    const inner=mode==='annulus'?innerSourceRadius:0;
-   const maskR=rs*(cfg.patchRadius||1.04),sampleR=mode==='annulus'?rs*(cfg.patchSampleRadius||1.14):rs*(cfg.patchSampleRadius||1.14);
+   const maskR=rs*(cfg.patchRadius||1.04),sampleR=mode==='innerDisk'?23.2:rs*(cfg.patchSampleRadius||1.14);
    const patch=makePatch(sx,sy,maskR,inner,sampleR);
    ctx.drawImage(patch,cx-rd*(cfg.patchRadius||1.04),cy-rd*(cfg.patchRadius||1.04),rd*2*(cfg.patchRadius||1.04),rd*2*(cfg.patchRadius||1.04));
    const rotorValue=el.dataset.artValue===undefined?val(stage.dataset.pedalId||'',el.dataset.artKnob):Number(el.dataset.artValue);
@@ -1110,7 +1110,7 @@ function renderPedalRotors(stage,img){
   // Ordem importa: limpa/desenha primeiro o anel HIGH, depois o disco LOW, sem apagar o anel.
   draw(0,'disk',0);
   draw(2,'annulus',23.8);
-  draw(1,'disk',0);
+  draw(1,'innerDisk',0);
   draw(3,'disk',0);
   return;
  }
