@@ -303,6 +303,34 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .twah-note{font-size:12px;line-height:1.4;color:#d8cbb8;margin:10px 2px 0}
 
 </style></head><body>
+<div id="gt1-startup-diagnostic" role="alert" style="display:none;position:fixed;z-index:2147483647;inset:0;overflow:auto;padding:22px;background:#120b0b;color:#fff;font:14px/1.5 monospace;white-space:pre-wrap">
+<strong style="color:#ff8a65">FALHA AO INICIAR A INTERFACE GT-1</strong>
+<div id="gt1-startup-diagnostic-message" style="margin-top:12px"></div>
+</div>
+<script>
+(function(){
+ function show(kind,detail){
+  var panel=document.getElementById('gt1-startup-diagnostic');
+  var message=document.getElementById('gt1-startup-diagnostic-message');
+  if(!panel||!message)return;
+  message.textContent=kind+'\n'+String(detail||'Erro sem detalhes');
+  panel.style.display='block';
+ }
+ window.addEventListener('error',function(event){
+  show('ERRO JAVASCRIPT',[
+   event.message||'Falha ao executar script',
+   event.filename||'',
+   'linha '+(event.lineno||'?')+', coluna '+(event.colno||'?'),
+   event.error&&event.error.stack||''
+  ].join('\n'));
+ });
+ window.addEventListener('unhandledrejection',function(event){
+  var reason=event.reason;
+  show('PROMISE REJEITADA',reason&&reason.stack||reason);
+ });
+ console.log('[GT1] Monitor de inicialização carregado');
+})();
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="mxChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#cfd4da"/><stop offset=".46" stop-color="#6b7078"/><stop offset=".5" stop-color="#2a2d31"/><stop offset=".56" stop-color="#8e949c"/><stop offset=".82" stop-color="#e3e6ea"/><stop offset="1" stop-color="#8a9098"/></linearGradient>
 <linearGradient id="mxChromeR" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#cfd4da"/><stop offset=".46" stop-color="#6b7078"/><stop offset=".5" stop-color="#2a2d31"/><stop offset=".56" stop-color="#8e949c"/><stop offset=".82" stop-color="#e3e6ea"/><stop offset="1" stop-color="#8a9098"/></linearGradient>
