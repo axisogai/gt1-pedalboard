@@ -470,7 +470,7 @@ function pmap(id){
  else if(id==='REV')nm==='DELAY'?add('ReverbDelay',2160,GEN):add('Reverb',785,GEN);
  else if(id==='NS'){add('NoiseSuppress',868,GEN);const detect=GTM.fam.NoiseSuppress.p.Detect;m.DETECT={lin:868+detect[0],w:detect[1],max:detect[2]}}
  else if(id==='PDL')t<6?add('PedalWah',806,GEN):add('PedalBend',802,GEN);
- else if(B[id].cat==='FX'){const f=FXCAT[nm];if(f!==undefined){const fam=FXN[f];add(fam,GTM.fx[f][id==='FX2'?1:0],GEN);if(fam==='Compressor'||fam==='Limiter'||fam==='ToneModify'||fam==='GuitarSim'||fam==='ACProcessor'){const tr=findP(fam,'Type',GEN);if(tr)m.Type={lin:lin0+tr[0],w:tr[1],max:tr[2]}}if(id==='FX1'&&nm==='T. WAH'){const tw=GTM.fam.TWah.p;m.Mode={lin:lin0+tw.Mode[0],w:tw.Mode[1],max:tw.Mode[2]};m.Polarity={lin:lin0+tw.Polarity[0],w:tw.Polarity[1],max:tw.Polarity[2]}}}}
+ else if(B[id].cat==='FX'){const f=FXCAT[nm];if(f!==undefined){const fam=FXN[f];add(fam,GTM.fx[f][id==='FX2'?1:0],GEN);if(fam==='Compressor'||fam==='Limiter'||fam==='ToneModify'||fam==='GuitarSim'||fam==='ACProcessor'){const tr=findP(fam,'Type',GEN);if(tr)m.Type={lin:lin0+tr[0],w:tr[1],max:tr[2]}}if((id==='FX1'||id==='FX2')&&nm==='T. WAH'){const tw=GTM.fam.TWah.p;m.Mode={lin:lin0+tw.Mode[0],w:tw.Mode[1],max:tw.Mode[2]};m.Polarity={lin:lin0+tw.Polarity[0],w:tw.Polarity[1],max:tw.Polarity[2]}}}}
  return {m,lin0,len}}
 const k2r=(k,max)=>Math.round(k*max/100);
 const r2k=(r,max)=>Math.max(0,Math.min(100,Math.round(r*100/max)));
@@ -1818,7 +1818,7 @@ function twahModeIndex(id){
  return mode?2:(polarity?1:0);
 }
 function setTWahMode(id,index){
- if(id!=='FX1'||!B[id]||cur(id).name!=='T. WAH')return;
+ if(!['FX1','FX2'].includes(id)||!B[id]||cur(id).name!=='T. WAH')return;
  const i=((Math.round(index)%3)+3)%3;
  ST.val[id+':Mode']=i===2?100:0;
  ST.val[id+':Polarity']=i===1?100:0;
@@ -2002,7 +2002,7 @@ function detailView(){
  const harmonist=id==='FX1'&&c.name==='HARMONIST';
  const pitchShifter=id==='FX1'&&c.name==='PITCH SHIFTER';
  const artLayoutRef=dlyArtwork?(c.name==='ANALOG'?'BOSS DM-2':c.name==='TERA ECHO'?'BOSS TE-2':'BOSS DD-7'):subDelay?'BOSS DD-6':feedbacker?'BOSS FB-2':overtone?'BOSS MO-2':harmonist?'BOSS PS-6':pitchShifter?'BOSS PS-5':octave?'BOSS OC-3':slowGear?'BOSS SG-1':compressorCs3?'BOSS CS-3':compressorDcomp?'MXR Dyna Comp':limiterLm2?'BOSS LM-2':genericArt?.layout||null;
- const muffFuzz=id==='OD'&&c.name==='MUFF FUZZ';const octFuzz=id==='OD'&&c.name==='OCT FUZZ';const metalZone=id==='OD'&&c.name==='METAL ZONE';const od1Overdrive=id==='OD'&&c.name==='OD-1';const turboOverdrive=id==='OD'&&c.name==='TURBO OD';const os2Overdrive=id==='OD'&&['MID BOOST','CLEAN BST','TREBLE BST','CRUNCH','NATURAL OD','WARM OD'].includes(c.name);const toneModify=id==='FX1'&&c.name==='TONE MODIFY',guitarSim=id==='FX1'&&c.name==='GUITAR SIM',acGuitarSim=id==='FX1'&&c.name==='AC.GTR SIM',acProcessor=id==='FX1'&&c.name==='AC.PROC';const tWah=id==='FX1'&&c.name==='T. WAH';
+ const muffFuzz=id==='OD'&&c.name==='MUFF FUZZ';const octFuzz=id==='OD'&&c.name==='OCT FUZZ';const metalZone=id==='OD'&&c.name==='METAL ZONE';const od1Overdrive=id==='OD'&&c.name==='OD-1';const turboOverdrive=id==='OD'&&c.name==='TURBO OD';const os2Overdrive=id==='OD'&&['MID BOOST','CLEAN BST','TREBLE BST','CRUNCH','NATURAL OD','WARM OD'].includes(c.name);const toneModify=id==='FX1'&&c.name==='TONE MODIFY',guitarSim=id==='FX1'&&c.name==='GUITAR SIM',acGuitarSim=id==='FX1'&&c.name==='AC.GTR SIM',acProcessor=id==='FX1'&&c.name==='AC.PROC';const tWah=(id==='FX1'||id==='FX2')&&c.name==='T. WAH';
  const eq=id==='NS'?noiseSuppressHtml(id,c,on):compressorDcomp?dCompArtHtml(id,c,on):dlyArtwork?delayPedalHtml(id,c,on,knobs):muffFuzz?muffFuzzHtml(id,c,on):octFuzz?octFuzzHtml(id,c,on):subDelay?subDelayHtml(id,c,on):chorus?chorusHtml(id,c,on):rotary?rotaryHtml(id,c,on):tremolo?tremoloHtml(id,c,on):flanger?flangerHtml(id,c,on):phaser?phaserHtml(id,c,on):feedbacker?feedbackerHtml(id,c,on):overtone?overToneHtml(id,c,on):harmonist?harmonistHtml(id,c,on):pitchShifter?pitchShifterHtml(id,c,on):octave?octaveHtml(id,c,on):slowGear?slowGearHtml(id,c,on):acProcessor?acProcessorHtml(id,c,knobs,on):acGuitarSim?acGuitarSimHtml(id,c,knobs,on):guitarSim?guitarSimHtml(id,c,knobs,on):toneModify?toneModifyHtml(id,c,knobs,on):limiterLm2?limiterArtHtml(id,c,on):id==='DLY'?rackHtml(id,c,knobs,on):id==='FX1'&&c.name==='GRAPHIC EQ'?graphicEqHtml(id,knobs,on):id==='FX1'&&c.name==='PARA.EQ'?parametricEqHtml(id,knobs,on):tWah?tWahArtHtml(id,c,knobs,on):id==='FV'?fvWahArtHtml(id,c,knobs,on):id==='PDL'?wahArtHtml(id,c,knobs,on):c.name==='UNI-V'?uniVibeHtml(id,c,on):realArtFile&&b.cat==='PRA'?ampArtHtml(id,c,knobs,on,realArtFile):turboOverdrive?turboOdHtml(id,c,on):od1Overdrive?od1OverdriveHtml(id,c,on):os2Overdrive?os2OverdriveHtml(id,c,on):metalZone?metalZoneHtml(id,c,on):isPedalArt?pedalArtHtml(id,c,knobs,on,artFile,artLayoutRef):b.cat==='PRA'?ampHtml(id,c,knobs,on):['DLY','REV','NS','FV'].includes(id)?rackHtml(id,c,knobs,on):stompHtml(id,c,knobs,on);
  const pm=pmap(id).m,un=knobs.filter(k=>!pm[k]);
  const hint=(ST.connected?'Os ajustes são enviados à GT-1.':'Conecte a GT-1 para enviar os ajustes.')+(un.length?' Só no app (sem endereço conhecido): '+un.join(', ')+'.':'')+(SW[id]===undefined?' Este bloco não liga/desliga a GT-1.':'');
@@ -2013,7 +2013,7 @@ function detailView(){
  ${toneModify||guitarSim||acGuitarSim||acProcessor||tWah||slowGear||octave||pitchShifter||harmonist||overtone||feedbacker||phaser||flanger?'':artFile&&(b.cat==='PRA'||isPedalArt)?'':artPreviewHtml(id,c)}${eq}
  <div class="card"><div class="lbl">${c.ref||c.cat||'SOBRE'}</div><div class="desc" style="margin-top:4px">${c.desc||''}</div><div class="hint">${hint}</div></div>${rows}<div style="height:96px"></div>`+navBar(id);
  if(document.querySelector('.expression-art[data-expression-id="'+id+'"],[data-pedal-motion="1"]'))wireWahArt(id);
- if(id==='FX1'&&c.name==='T. WAH')wireTWahControls(id);
+ if((id==='FX1'||id==='FX2')&&c.name==='T. WAH')wireTWahControls(id);
  if(id==='FX1'&&c.name==='GRAPHIC EQ')wireGraphicEqControls(id);
  if(id==='FX1'&&c.name==='PARA.EQ')wireParametricEqControls(id);
  if(id==='FX1'&&c.name==='FEEDBACKER')wireFeedbackerControls(id);
