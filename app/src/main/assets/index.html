@@ -313,7 +313,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
   var panel=document.getElementById('gt1-startup-diagnostic');
   var message=document.getElementById('gt1-startup-diagnostic-message');
   if(!panel||!message)return;
-  message.textContent=kind+'\\n'+String(detail||'Erro sem detalhes');
+  message.textContent=kind+'\n'+String(detail||'Erro sem detalhes');
   panel.style.display='block';
  }
  window.addEventListener('error',function(event){
@@ -322,7 +322,7 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
    event.filename||'',
    'linha '+(event.lineno||'?')+', coluna '+(event.colno||'?'),
    event.error&&event.error.stack||''
-  ].join('\\n'));
+  ].join('\n'));
  });
  window.addEventListener('unhandledrejection',function(event){
   var reason=event.reason;
