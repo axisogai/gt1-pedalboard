@@ -2051,7 +2051,7 @@ function setType(i){
  if(id==='DLY'&&i!==ST.type.DLY){
   const next=CAT.DLY[i]?.name||'STANDARD';
   const prefix='DLY@'+next+':';
-  const hasMemory=Object.keys(DLY_VALUE_STORE).some(k=>k.startsWith(prefix));
+  const hasMemory=Object.keys(DLY_VALUE_STORE).some(k=>k.startsWith(prefix)&&!k.endsWith(':HOLD'));
   if(!hasMemory)(knobsOf('DLY')||[]).forEach(k=>{DLY_VALUE_STORE[prefix+k]=val('DLY',k)});
  }
  ST.type[id]=i;ST.open=false;pushType(id);render()
