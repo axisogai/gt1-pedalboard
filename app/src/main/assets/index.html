@@ -943,7 +943,7 @@ const PEDAL_LAYOUT={
  // BOSS NS-2: raio ampliado para cobrir toda a borda externa dos knobs na arte original durante a rotação.
  'BOSS NS-2':{knobs:[[39.7,16.6,47],[60.9,16.6,47]],unmapped:[[82.1,16.6,33]],led:[50,6.5],foot:[50,85]},
  // BOSS DD-7: centros e raios medidos individualmente na arte original 864x1152. E.LEVEL, F.BACK e D.TIME funcionais; MODE sem parâmetro contínuo equivalente.
- 'BOSS DD-7':{knobs:[[18.4,16.0,70],[39.5,16.0,70],[60.7,16.0,70],[81.9,16.0,70]],unmapped:[[81.9,16.0,70]],led:[50,6.0,28],foot:[50,77],labelMap:{'FEEDBACK':'F.BACK','TIME':'D.TIME'}},
+ 'BOSS DD-7':{knobs:[[21.2,19.3,70],[40.5,19.3,70],[59.6,19.3,70],[78.9,19.3,70]],unmapped:[[78.9,19.3,70]],led:[50,10.3,28],foot:[50,91],labelMap:{'FEEDBACK':'F.BACK','TIME':'D.TIME'}},
  // BOSS DM-2: ECHO→E.LEVEL, INTENSITY→FEEDBACK e REPEAT RATE→TIME; três recortes calibrados na imagem original 896x1200.
  'BOSS DM-2':{knobs:[[27.7,13.2,72],[72.3,13.2,72],[50.0,23.4,56]],led:[50,7.0,26],foot:[50,77],labelMap:{'E.LEVEL':'ECHO','FEEDBACK':'INTENSITY','TIME':'REPEAT RATE'}},
  // BOSS TE-2: quatro knobs físicos mapeados diretamente aos parâmetros Tera Echo; HOLD e D.LEVEL ficam no painel auxiliar.
@@ -1929,7 +1929,7 @@ function detailView(){
  const chorus=b.cat==='FX'&&c.name==='CHORUS';
  const subDelay=b.cat==='FX'&&c.name==='SUB DELAY';
  const dlyArtwork=id==='DLY'&&c.name!=='TAPE';
- const dlyArtFile=dlyArtwork?(c.name==='ANALOG'?'Boss - DM2 vectorial.png':c.name==='TERA ECHO'?'boss te2_nobg.png':'boss dd7_nobg.png'):null;
+ const dlyArtFile=dlyArtwork?(c.name==='ANALOG'?'Boss - DM2 vectorial.png':c.name==='TERA ECHO'?'boss te2_nobg.png':' dd7_nobg.png'):null;
  const realArtFile=dlyArtFile||(subDelay?'boss dd6.png':feedbacker?'boss fb2_nobg.png':overtone?'boss mo2_nobg.png':octave?'boss oc3_nobg.png':slowGear?'boss sg1_nobg.png':compressorCs3?'BOSS CS-3 vetorial.png':limiterLm2?'boss lm2_nobg.png':b.cat==='PRA'&&['STACK CRUNCH','HiGAIN STACK'].includes(c.name)?'boss stack 4x2.png':ART_BY_REF[c.ref||'']);
  const hasModelArtwork=B[id].cat==='FX'&&['COMPRESSOR','LIMITER'].includes(c.name);
  const genericArt=!rotary&&!realArtFile&&!ART_BY_EFFECT[c.name]&&!hasModelArtwork&&b.cat!=='PRA'?genericArtFor(id,b,c,knobs):null;
