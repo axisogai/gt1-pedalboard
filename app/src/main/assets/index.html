@@ -942,8 +942,8 @@ const PEDAL_LAYOUT={
  // BOSS NS-2: três knobs físicos. THRESHOLD→THRESHOLD; DECAY→RELEASE; MODE não equivale a DETECT e recebe X.
  // BOSS NS-2: raio ampliado para cobrir toda a borda externa dos knobs na arte original durante a rotação.
  'BOSS NS-2':{knobs:[[39.7,16.6,47],[60.9,16.6,47]],unmapped:[[82.1,16.6,33]],led:[50,6.5],foot:[50,85]},
- // BOSS DD-7: recalibrado na arte atual 758x1284. Quatro centros medidos na imagem; raio reduzido para conter o aro dos knobs, sem alcançar a carcaça. MODE permanece sem equivalência contínua.
- 'BOSS DD-7':{knobs:[[21.2,19.3,60],[40.5,19.3,60],[59.6,19.3,60],[78.9,19.3,60]],unmapped:[[78.9,19.3,60]],patchRadius:1.0,patchSampleRadius:1.12,rotorRadius:1.0,led:[50,10.3,32],foot:[50,91],labelMap:{'FEEDBACK':'F.BACK','TIME':'D.TIME'}},
+ // BOSS DD-7: coordenadas recalculadas a partir dos limites alfa da arte atual (758x1284; área visível x=64..690, y=62..1278). Knobs e LED posicionados em relação à área visível, não ao canvas transparente.
+ 'BOSS DD-7':{knobs:[[15.5,17.1,60],[38.7,17.1,60],[61.8,17.1,60],[85.3,17.1,60]],unmapped:[[85.3,17.1,60]],patchRadius:1.0,patchSampleRadius:1.12,rotorRadius:1.0,led:[50.5,5.9,32],foot:[50,91],labelMap:{'FEEDBACK':'F.BACK','TIME':'D.TIME'}},
  // BOSS DM-2: ECHO→E.LEVEL, INTENSITY→FEEDBACK e REPEAT RATE→TIME; três recortes calibrados na imagem original 896x1200.
  'BOSS DM-2':{knobs:[[27.7,13.2,72],[72.3,13.2,72],[50.0,23.4,56]],led:[50,7.0,26],foot:[50,77],labelMap:{'E.LEVEL':'ECHO','FEEDBACK':'INTENSITY','TIME':'REPEAT RATE'}},
  // BOSS TE-2: quatro knobs físicos mapeados diretamente aos parâmetros Tera Echo; HOLD e D.LEVEL ficam no painel auxiliar.
