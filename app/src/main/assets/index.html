@@ -947,8 +947,7 @@ const PEDAL_LAYOUT={
  // DD-7: centros de destino permanecem nos eixos físicos; centros de origem independentes corrigem a excentricidade observada na rotação (E.LEVEL e D.TIME). F.BACK permanece como referência.
  // DD-7: origem e destino usam o centro geométrico real de cada knob; máscara cobre o aro inteiro para impedir que a arte estática apareça atrás do rotor. E.LEVEL, F.BACK e D.TIME mantêm centros independentes no layout.
  // DD-7 recalibrado diretamente na arte original (bounds alfa x=64..690, y=62..1278): E.LEVEL centro fonte (161,254), D.TIME (451,254); raio de recorte limitado ao contorno do knob para não invadir a carcaça.
- // DD-7: centros medidos pelo contorno circular externo de cada knob na arte original (758x1284). E.LEVEL e D.TIME recebem raio completo de 63 px para incluir a borda serrilhada, sem deixar o aro estático aparecer atrás do rotor.
- 'BOSS DD-7':{knobs:[[15.34,15.71,63],[38.7,15.7,58],[61.82,15.71,63],[85.3,15.7,58]],unmapped:[[85.3,15.7,58]],patchRadius:1.0,patchSampleRadius:1.10,rotorRadius:1.0,led:[50.5,5.9,40],foot:[50,91],labelMap:{'FEEDBACK':'F.BACK','TIME':'D.TIME'}},
+ 'BOSS DD-7':{knobs:[[15.5,15.7,58],[38.7,15.7,58],[61.8,15.7,58],[85.3,15.7,58]],unmapped:[[85.3,15.7,58]],patchRadius:1.0,patchSampleRadius:1.16,rotorRadius:1.0,led:[50.5,5.9,40],foot:[50,91],labelMap:{'FEEDBACK':'F.BACK','TIME':'D.TIME'}},
  // BOSS DM-2: ECHO→E.LEVEL, INTENSITY→FEEDBACK e REPEAT RATE→TIME; três recortes calibrados na imagem original 896x1200.
  'BOSS DM-2':{knobs:[[27.7,13.2,72],[72.3,13.2,72],[50.0,23.4,56]],led:[50,7.0,26],foot:[50,77],labelMap:{'E.LEVEL':'ECHO','FEEDBACK':'INTENSITY','TIME':'REPEAT RATE'}},
  // BOSS TE-2: quatro knobs físicos mapeados diretamente aos parâmetros Tera Echo; HOLD e D.LEVEL ficam no painel auxiliar.
