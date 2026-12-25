@@ -1177,7 +1177,7 @@ function pedalArtHtml(id,c,knobs,on,file,layoutRef){
 }
 function octFuzzHtml(id,c,on){
  // A Octavia tem somente VOLUME e BOOST físicos. Os outros dois parâmetros nativos da GT-1 ficam no painel auxiliar.
- const physical=pedalArtHtml(id,c,['E.LEVEL','DRIVE','TONE','BOTTOM'],on,'Tycobrahe - Octavia vectorial.png','Octave fuzz');
+ const physical=pedalArtHtml(id,c,['E.LEVEL','DRIVE'],on,'Tycobrahe - Octavia vectorial.png','Octave fuzz');
  const extras=['TONE','BOTTOM'].map(k=>knobHtml(id,k,'#d9e8ff',48,'b')).join('');
  const panel='<div class="equipment-control-panel oct-fuzz-controls" style="--equip-accent:#4b83c9;--equip-shadow:#234a79;--equip-ink:#eaf3ff;padding:12px 14px;border-radius:14px;margin-top:10px"><div class="geq-title">CONTROLES ADICIONAIS · GT-1</div><div class="knobs" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px;margin:8px auto 0;gap:4px">'+extras+'</div><p class="hint">VOLUME → E.LEVEL · BOOST → DRIVE. A GT-1 também oferece TONE e BOTTOM, mas a Octavia original não possui knobs correspondentes; por isso esses dois parâmetros ficam disponíveis aqui, sem criar controles fictícios na imagem.</p></div>';
  return physical+panel;
