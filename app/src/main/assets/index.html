@@ -1127,8 +1127,32 @@ function renderPedalRotors(stage,img){
   draw(3,'disk',0);
   return;
  }
+ if(ref==='BOSS DD-7'){
+  // DD-7: E.LEVEL e D.TIME usam uma placa limpa gerada de uma região comprovadamente livre
+  // da arte. O PNG original continua sendo a fonte dos rotores; não há amostragem radial
+  // que possa copiar o aro original, inscrições ou controles vizinhos para trás do knob.
+  const sampleCanvas=document.createElement('canvas');sampleCanvas.width=11;sampleCanvas.height=11;
+  const sampleCtx=sampleCanvas.getContext('2d',{willReadFrequently:true});
+  sampleCtx.drawImage(img,370-5,160-5,11,11,0,0,11,11);
+  const sample=sampleCtx.getImageData(0,0,11,11).data,channels=[[],[],[],[]];
+  for(let q=0;q<sample.length;q+=4)for(let c=0;c<4;c++)channels[c].push(sample[q+c]);
+  const median=values=>{values.sort((a,b)=>a-b);return values[Math.floor(values.length/2)]};
+  const face='rgba('+median(channels[0])+','+median(channels[1])+','+median(channels[2])+','+(median(channels[3])/255)+')';
+  [0,2].forEach(index=>{
+   const el=hits[index],p=positions[index];if(!el||!p)return;
+   const rs=p[2],rd=rs*scale,sx=x0+(p[0]/100)*bw,sy=y0+(p[1]/100)*bh;
+   const cx=sw/2+(p[0]/100-.5)*visW,cy=sh/2+(p[1]/100-.5)*visH;
+   const cleanRadius=rs*1.08;
+   ctx.save();ctx.fillStyle=face;ctx.beginPath();ctx.arc(cx,cy,cleanRadius*scale,0,Math.PI*2);ctx.fill();ctx.restore();
+   const rotorValue=el.dataset.artValue===undefined?val(stage.dataset.pedalId||'',el.dataset.artKnob):Number(el.dataset.artValue);
+   const angle=(-135+270*rotorValue/100)*Math.PI/180;
+   ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*(cfg.rotorRadius||1),0,Math.PI*2);ctx.clip();
+   ctx.drawImage(img,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
+  });
+ }
  if(!positions.length)return;
  hits.forEach((el,i)=>{
+  if(ref==='BOSS DD-7'&&(i===0||i===2))return;
   const p=positions[i];if(!p)return;
   const rs=p[2],rd=rs*scale*(p[5]||1)*(cfg.cropScale||1);
   const sx=x0+((p[3]===undefined?p[0]:p[3])/100)*bw,sy=y0+((p[4]===undefined?p[1]:p[4])/100)*bh;
