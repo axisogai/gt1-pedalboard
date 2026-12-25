@@ -109,3 +109,11 @@ Os assets atuais de expressão (`boss expressao.png`) e wah (associações exist
 ## Outros assets
 
 A pasta também contém imagens vetoriais de pedais, amplificadores, equalizadores, pedais genéricos e acessórios. Os nomes dos arquivos são usados como identificadores pelo catálogo e devem ser preservados exatamente.
+
+
+## Pedais de distorção calibrados
+
+| Arquivo | Referência | Calibração |
+|---|---|---|
+| `guvnor.png` | Marshall GUV’NOR Plus (GV-2), GUV DS | Arte frontal 1024×1024. GAIN→DRIVE, BASS→BOTTOM e TREBLE→TONE; o quarto knob, VOLUME (à direita), recebe X e não tem interação. LED e footswitch mantidos. |
+| `MXR DST+.png` | MXR Distortion+, DST+ | Arte frontal 1536×2602 preservada. OUTPUT (esquerda) mapeado para E.LEVEL; DISTORTION (direita) para DRIVE. Não exibir TONE nem knob auxiliar inferior. Centros dos knobs: 28,1%/19,5% e 72,4%/19,5%; raio externo de 306 px; máscara de limpeza restaurada para 1,10× e amostragem 1,20× (valores da calibração anterior, em que o usuário aprovou o tamanho/rotação dos knobs); rotor 1,0×. LED reposicionado para o centro geométrico da lente original em 50,0%/58,2%, diâmetro 190 px; footswitch em 50%/72,3%. |
