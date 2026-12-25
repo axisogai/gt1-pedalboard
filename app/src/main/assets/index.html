@@ -942,7 +942,6 @@ const PEDAL_LAYOUT={
  // BOSS NS-2: três knobs físicos. THRESHOLD→THRESHOLD; DECAY→RELEASE; MODE não equivale a DETECT e recebe X.
  // BOSS NS-2: raio ampliado para cobrir toda a borda externa dos knobs na arte original durante a rotação.
  'BOSS NS-2':{knobs:[[39.7,16.6,47],[60.9,16.6,47]],unmapped:[[82.1,16.6,33]],led:[50,6.5],foot:[50,85]},
- // BOSS DD-7: centros e raios medidos individualmente na arte original 864x1152. E.LEVEL, F.BACK e D.TIME funcionais; MODE sem parâmetro contínuo equivalente.
  // BOSS DD-7: recalibrado na arte atual 758x1284. Quatro centros medidos na imagem; raio reduzido para conter o aro dos knobs, sem alcançar a carcaça. MODE permanece sem equivalência contínua.
  'BOSS DD-7':{knobs:[[21.2,19.3,60],[40.5,19.3,60],[59.6,19.3,60],[78.9,19.3,60]],unmapped:[[78.9,19.3,60]],patchRadius:1.0,patchSampleRadius:1.12,rotorRadius:1.0,led:[50,10.3,32],foot:[50,91],labelMap:{'FEEDBACK':'F.BACK','TIME':'D.TIME'}},
  // BOSS DM-2: ECHO→E.LEVEL, INTENSITY→FEEDBACK e REPEAT RATE→TIME; três recortes calibrados na imagem original 896x1200.
@@ -1292,7 +1291,7 @@ function subDelayHtml(id,c,on){
 function toggleDelayHold(){ST.val['DLY:HOLD']=val('DLY','HOLD')>=50?0:100;pushKnob('DLY','HOLD');render()}
 function delayPedalHtml(id,c,on,knobs){
  const tera=c.name==='TERA ECHO',analog=c.name==='ANALOG';
- const file=tera?'boss te2_nobg.png':analog?'Boss - DM2 vectorial.png':'boss dd7_nobg.png';
+ const file=tera?'boss te2_nobg.png':analog?'Boss - DM2 vectorial.png':' dd7_nobg.png';
  const layout=tera?'BOSS TE-2':analog?'BOSS DM-2':'BOSS DD-7';
  const physical=tera?['E.LEVEL','TONE','FEEDBACK','TIME']:['E.LEVEL','FEEDBACK','TIME'];
  const extras=knobs.filter(k=>!physical.includes(k));
