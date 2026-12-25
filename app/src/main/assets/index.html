@@ -1000,7 +1000,6 @@ const PEDAL_LAYOUT={
  // O PH-3 tem RATE, DEPTH e RES físicos. O STAGE oferece 10/FALL/RISE/STEP além de 4/8/12; como a GT-1 usa 4/8/12/BiPHASE, não há equivalência completa. O seletor físico fica marcado como indisponível e o STAGE nativo é selecionado no painel GT-1.
  'BOSS PH-3':{knobs:[[19.1,17.1,48],[40.0,17.1,48],[60.9,17.1,48]],unmapped:[[81.7,17.1,48]],led:[50.4,6.7],foot:[50,85]},
  'BOSS RV-6':{knobs:[[18,18,30],[39,18,30],[60,18,30],[81,18,30]],led:[50,7.5],foot:[50,85]},
- 'BOSS TE-2':{knobs:[[19,18,27],[41,18,27],[62,18,27],[84,18,27]],led:[50,5],foot:[50,85]},
  'Roland RE-201':{knobs:[[60.4,81.6,50],[70.0,81.6,50],[70.0,52.0,50],[79.8,81.6,50]],led:[87.2,81.6],foot:[50,96]},
  // TR-2: centros medidos na arte original (864x1186); raio em pixels da imagem-fonte.
  'BOSS TR-2':{knobs:[[27.2,12.9,80],[72.6,12.9,80],[50.0,23.9,61]],led:[50.0,6.3],foot:[50,85]},
@@ -1084,6 +1083,14 @@ function buildTs808FacePatch(img,sx,sy,sourceRadius,maskRadius,sampleRadius){
  }
  pctx.putImageData(pixels,0,0);ART_PATCH_COLOR_CACHE.set('TS808|'+key,patch);return patch;
 }
+function artRotorValue(stage,el){
+ const id=stage.dataset.pedalId||'',key=el.dataset.artKnob;
+ const current=val(id,key);
+ // No DLY, o valor visual sempre vem da memória do algoritmo ativo.
+ // Isso evita que um ângulo/captura antigo sobreviva à troca entre STANDARD, PAN e TERA ECHO.
+ if(id==='DLY'){el.dataset.artValue=String(current);return current}
+ return el.dataset.artValue===undefined?current:Number(el.dataset.artValue);
+}
 function renderPedalRotors(stage,img){
  const canvas=stage.querySelector('.art-rotor');if(!canvas||!img||!img.naturalWidth)return;
  const sw=stage.clientWidth,sh=stage.clientHeight,dpr=Math.min(3,window.devicePixelRatio||1);
@@ -1105,7 +1112,7 @@ function renderPedalRotors(stage,img){
    const maskRatio=cfg.patchRadius||.975,maskRadius=rs*maskRatio,sampleRadius=rs*(cfg.patchSampleRadius||1.13);
    const patch=buildTs808FacePatch(img,sx,sy,rs,maskRadius,sampleRadius);
    ctx.drawImage(patch,cx-rd*maskRatio,cy-rd*maskRatio,rd*maskRatio*2,rd*maskRatio*2);
-   const rotorValue=el.dataset.artValue===undefined?val(stage.dataset.pedalId||'',el.dataset.artKnob):Number(el.dataset.artValue);
+   const rotorValue=artRotorValue(stage,el);
    const angle=(-135+270*rotorValue/100)*Math.PI/180;
    ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*(cfg.rotorRadius||.975),0,Math.PI*2);ctx.clip();
    ctx.drawImage(img,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
@@ -1152,7 +1159,7 @@ function renderPedalRotors(stage,img){
    const maskR=rs*(cfg.patchRadius||1.04),sampleR=mode==='innerDisk'?23.2:rs*(cfg.patchSampleRadius||1.14);
    const patch=makePatch(sx,sy,maskR,inner,sampleR);
    ctx.drawImage(patch,cx-rd*(cfg.patchRadius||1.04),cy-rd*(cfg.patchRadius||1.04),rd*2*(cfg.patchRadius||1.04),rd*2*(cfg.patchRadius||1.04));
-   const rotorValue=el.dataset.artValue===undefined?val(stage.dataset.pedalId||'',el.dataset.artKnob):Number(el.dataset.artValue);
+   const rotorValue=artRotorValue(stage,el);
    const angle=(-135+270*rotorValue/100)*Math.PI/180;
    ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();
    ctx.arc(0,0,rd*(cfg.rotorRadius||.99),0,Math.PI*2);
@@ -1201,7 +1208,7 @@ function renderPedalRotors(stage,img){
    const cx=sw/2+(p[0]/100-.5)*visW,cy=sh/2+(p[1]/100-.5)*visH;
    const clean=buildDd7Patch(sx,sy,rs),extent=rd*clean.ratio;
    ctx.drawImage(clean.patch,cx-extent,cy-extent,extent*2,extent*2);
-   const rotorValue=el.dataset.artValue===undefined?val(stage.dataset.pedalId||'',el.dataset.artKnob):Number(el.dataset.artValue);
+   const rotorValue=artRotorValue(stage,el);
    const angle=(-135+270*rotorValue/100)*Math.PI/180;
    ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*(cfg.rotorRadius||1),0,Math.PI*2);ctx.clip();
    ctx.drawImage(img,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
@@ -1244,7 +1251,7 @@ function renderPedalRotors(stage,img){
    pctx.putImageData(pd,0,0);patch=pc;ART_PATCH_COLOR_CACHE.set(patchKey,patch);
   }
   ctx.drawImage(patch,0,0,patch.width,patch.height,cx-rd*patchRadius,cy-rd*patchRadius,rd*2*patchRadius,rd*2*patchRadius);
-  const rotorValue=el.dataset.artValue===undefined?val(stage.dataset.pedalId||'',el.dataset.artKnob):Number(el.dataset.artValue);const angle=(-135+270*rotorValue/100)*Math.PI/180;
+  const rotorValue=artRotorValue(stage,el);const angle=(-135+270*rotorValue/100)*Math.PI/180;
   ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*(cfg.rotorRadius||.99),0,Math.PI*2);ctx.clip();
   ctx.drawImage(img,sx-rs,sy-rs,rs*2,rs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
  });
@@ -1378,7 +1385,7 @@ function delayPedalHtml(id,c,on,knobs){
  const tera=c.name==='TERA ECHO',analog=c.name==='ANALOG';
  const file=tera?'boss te2_nobg.png':analog?'Boss - DM2 vectorial.png':' dd7_nobg.png';
  const layout=tera?'BOSS TE-2':analog?'BOSS DM-2':'BOSS DD-7';
- const physical=tera?['E.LEVEL','TONE','FEEDBACK','TIME']:['E.LEVEL','FEEDBACK','TIME'];
+ const physical=tera?['TIME','FEEDBACK','TONE','E.LEVEL']:['E.LEVEL','FEEDBACK','TIME'];
  const extras=knobs.filter(k=>!physical.includes(k));
  const controls=extras.map(k=>k==='HOLD'?'<button class="chip '+(val(id,k)>=50?'on':'')+'" style="width:100%;min-height:70px;white-space:normal" onclick="toggleDelayHold()" aria-pressed="'+(val(id,k)>=50)+'"><b>HOLD</b><small style="display:block">'+(val(id,k)>=50?'ON':'OFF')+'</small></button>':knobHtml(id,k,'#f3f5f7',48,'b')).join('');
  const mapping=tera
