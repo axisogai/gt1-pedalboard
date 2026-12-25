@@ -10,7 +10,13 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.OpenableColumns
 import android.util.Base64
+import android.util.Log
+import android.webkit.ConsoleMessage
 import android.webkit.JavascriptInterface
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import java.io.File
@@ -29,7 +35,34 @@ class MainActivity : Activity() {
         setContentView(web)
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
-        web.webViewClient = WebViewClient()
+        web.webChromeClient = object : WebChromeClient() {
+            override fun onConsoleMessage(message: ConsoleMessage): Boolean {
+                val line = "${message.message()} (linha ${message.lineNumber()}, ${message.sourceId()})"
+                when (message.messageLevel()) {
+                    ConsoleMessage.MessageLevel.ERROR -> Log.e("GT1WebView", line)
+                    ConsoleMessage.MessageLevel.WARNING -> Log.w("GT1WebView", line)
+                    else -> Log.d("GT1WebView", line)
+                }
+                return true
+            }
+        }
+        web.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView, url: String) {
+                super.onPageFinished(view, url)
+                Log.i("GT1WebView", "Página carregada: $url")
+            }
+
+            override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
+                super.onReceivedError(view, request, error)
+                val detail = "WebView erro ${error.errorCode}: ${error.description}; url=${request.url}; mainFrame=${request.isForMainFrame}"
+                if (request.isForMainFrame) Log.e("GT1WebView", detail) else Log.w("GT1WebView", detail)
+            }
+
+            override fun onReceivedHttpError(view: WebView, request: WebResourceRequest, response: WebResourceResponse) {
+                super.onReceivedHttpError(view, request, response)
+                Log.w("GT1WebView", "HTTP ${response.statusCode} ${response.reasonPhrase}; url=${request.url}")
+            }
+        }
         midi = MidiBridge(this) { js -> runOnUiThread { web.evaluateJavascript(js, null) } }
         web.addJavascriptInterface(Bridge(), "Android")
         shared = extractShared(intent)
