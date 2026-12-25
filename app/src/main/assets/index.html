@@ -2016,7 +2016,7 @@ function detailView(){
  const subDelay=b.cat==='FX'&&c.name==='SUB DELAY';
  const dlyArtwork=id==='DLY'&&c.name!=='TAPE';
  const dlyArtFile=dlyArtwork?(c.name==='ANALOG'?'Boss - DM2 vectorial.png':c.name==='TERA ECHO'?'boss te2_nobg.png':' dd7_nobg.png'):null;
- const realArtFile=dlyArtFile||(subDelay?'boss dd6.png':feedbacker?'boss fb2_nobg.png':overtone?'boss mo2_nobg.png':octave?'boss oc3_nobg.png':slowGear?'boss sg1_nobg.png':compressorCs3?'BOSS CS-3 vetorial.png':limiterLm2?'boss lm2_nobg.png':b.cat==='PRA'&&['STACK CRUNCH','HiGAIN STACK'].includes(c.name)?'boss stack 4x2.png':ART_BY_REF[c.ref||''];
+ const realArtFile=dlyArtFile||(subDelay?'boss dd6.png':feedbacker?'boss fb2_nobg.png':overtone?'boss mo2_nobg.png':octave?'boss oc3_nobg.png':slowGear?'boss sg1_nobg.png':compressorCs3?'BOSS CS-3 vetorial.png':limiterLm2?'boss lm2_nobg.png':b.cat==='PRA'&&['STACK CRUNCH','HiGAIN STACK'].includes(c.name)?'boss stack 4x2.png':ART_BY_REF[c.ref||'']);
  const hasModelArtwork=B[id].cat==='FX'&&['COMPRESSOR','LIMITER'].includes(c.name);
  const genericArt=!rotary&&!realArtFile&&!ART_BY_EFFECT[c.name]&&!hasModelArtwork&&b.cat!=='PRA'?genericArtFor(id,b,c,knobs):null;
  const artFile=realArtFile||genericArt?.file||null;
