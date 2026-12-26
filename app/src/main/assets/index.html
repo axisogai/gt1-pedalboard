@@ -1343,7 +1343,7 @@ function layoutPedalArt(img){
   if(detected){
    ledEl.style.left=((parseFloat(img.style.left)||0)+detected.x*scale)+'px';
    ledEl.style.top=((parseFloat(img.style.top)||0)+detected.y*scale)+'px';
-   const diameter=ref==='BOSS DS-1'?Math.max(9,Math.min(14,window.innerWidth*.03)):detected.diameter*scale;ledEl.style.width=diameter+'px';ledEl.style.height=diameter+'px';
+   const diameter=detected.diameter*scale;ledEl.style.width=diameter+'px';ledEl.style.height=diameter+'px';
    ledEl.dataset.pixelDetected='1';
   }else{place(ledEl,cfg.led);const diameter=cfg.led[2]?cfg.led[2]*scale*ledScale:null;ledEl.style.width=diameter?diameter+'px':'';ledEl.style.height=diameter?diameter+'px':''}
  }else{place(ledEl,cfg.led);const diameter=cfg.led[2]?cfg.led[2]*scale*ledScale:null;ledEl.style.width=diameter?diameter+'px':'';ledEl.style.height=diameter?diameter+'px':''}
