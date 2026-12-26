@@ -414,7 +414,7 @@ Object.keys(B).forEach(id=>{ST.on[id]=['OD','PRA','NS','DLY','REV'].includes(id)
 ST.val['NS:DETECT']=0;
 const list=id=>B[id].cat?CAT[B[id].cat]:null;
 const cur=id=>{const l=list(id);return l?l[ST.type[id]]:{name:B[id].fixed,ref:B[id].ref||''}};
-const knobsOf=id=>{const b=B[id]; if(b.knobs) return b.knobs; if(id==='DLY'){if(cur(id).name==='TAPE')return ['TIME','FEEDBACK','HIGH CUT','E.LEVEL'];if(cur(id).name==='TERA ECHO')return ['TIME','FEEDBACK','TONE','E.LEVEL','HOLD','D.LEVEL'];return ['TIME','FEEDBACK','HIGH CUT','E.LEVEL','TAP TIME','MOD RATE','MOD DEPTH']} if(id==='OD'&&cur(id).name==='OCT FUZZ')return ['E.LEVEL','DRIVE','TONE','BOTTOM']; if(id==='OD'&&cur(id).name==='MUFF FUZZ')return ['E.LEVEL','TONE','DRIVE','BOTTOM']; if(id==='OD'&&cur(id).name==='METAL ZONE')return ['E.LEVEL','BOTTOM','TONE','DRIVE']; if(id==='OD'&&['METAL DS','A-DIST'].includes(cur(id).name))return ['E.LEVEL','BOTTOM','TONE','DRIVE']; if(b.cat==='FX'){const k=cur(id).knobs||[];return k.slice(0,9)} return KN[b.cat]};
+const knobsOf=id=>{const b=B[id]; if(b.knobs) return b.knobs; if(id==='DLY'){if(cur(id).name==='TAPE')return ['TIME','FEEDBACK','HIGH CUT','E.LEVEL'];if(cur(id).name==='TERA ECHO')return ['TIME','FEEDBACK','TONE','E.LEVEL','HOLD','D.LEVEL'];return ['TIME','FEEDBACK','HIGH CUT','E.LEVEL','TAP TIME','MOD RATE','MOD DEPTH']} if(id==='OD'&&cur(id).name==='OCT FUZZ')return ['E.LEVEL','DRIVE','TONE','BOTTOM']; if(id==='OD'&&cur(id).name==='MUFF FUZZ')return ['E.LEVEL','TONE','DRIVE','BOTTOM']; if(id==='OD'&&cur(id).name==='METAL ZONE')return ['E.LEVEL','BOTTOM','TONE','DRIVE']; if(id==='OD'&&cur(id).name==='GUV DS')return ['DRIVE','BOTTOM','TONE']; if(id==='OD'&&cur(id).name==='DST+')return ['E.LEVEL','DRIVE','TONE']; if(id==='OD'&&['METAL DS','A-DIST'].includes(cur(id).name))return ['E.LEVEL','BOTTOM','TONE','DRIVE']; if(b.cat==='FX'){const k=cur(id).knobs||[];return k.slice(0,9)} return KN[b.cat]};
 // Cada algoritmo DLY mantém sua própria memória, mesmo quando compartilha o mesmo bloco físico.
 const DLY_VALUE_STORE=ST.val;
 const dlyModelName=()=>CAT.DLY[ST.type.DLY]?.name||'STANDARD';
@@ -972,7 +972,7 @@ const PEDAL_LAYOUT={
  // LEVEL→E.LEVEL; LOW (anel interno do primeiro EQ)→BOTTOM; HIGH (anel externo)→TONE; DIST→DRIVE.
  // MIDDLE e MID FREQ não têm equivalentes no OD/DS da GT-1 e recebem X. Os dois anéis EQ são renderizados/rotacionados separadamente.
  'BOSS MT-2':{knobs:[[18.7,18.1,34],[39.5,18.1,23],[39.5,18.1,34],[81.3,18.1,34]],patchRadius:1.04,patchSampleRadius:1.14,rotorRadius:.99,led:[50.0,7.8,16],unmapped:[[60.3,15.15]],foot:[50,97.7]},
- 'MXR Distortion+':{knobs:[[23.8,19.3,140],[65.8,19.3,140]],led:[46.3,58.0],foot:[50,72]},
+ 'MXR Distortion+':{knobs:[[28.1,19.5,306],[72.4,19.5,306]],faceRadius:306,patchRadius:1.10,patchSampleRadius:1.20,rotorRadius:1.0,led:[50.0,58.2,190],foot:[50,72.3]},
  // ML-2 / METAL DS: LEVEL -> E.LEVEL, LOW -> BOTTOM, HIGH -> TONE e DIST -> DRIVE.
  // Recorte e rotor reduzidos para permanecer dentro da face preta de cada knob, sem alcançar a carcaça.
  // Centros e raio de origem (72 px) preservados; máscara/rotor em 0.75 e hitbox original independente.
@@ -1013,9 +1013,10 @@ const PEDAL_LAYOUT={
  'BOSS VB-2':{knobs:[[19.5,17.5,43],[39.9,17.5,43],[60.3,17.5,43]],unmapped:[[80.5,17.5,43]],led:[50.1,7.7],foot:[50,85]},
  // TS-808 definido uma única vez acima; evita sobrescrever centros, raios e LED por uma calibração antiga.
  'EHX Big Muff π':{knobs:[[21.8,21.1,120],[50.2,21.1,120],[78.8,21.1,120]],led:[50,39.5],foot:[50,73]},
- 'Marshall GUV’NOR':{knobs:[[17.2,12.5,90],[41.0,12.5,90],[64.3,12.5,90],[87.8,12.5,90]],led:[52.9,7.2],foot:[50,74]},
+ // GUV DS: GAIN→DRIVE, BASS→BOTTOM, TREBLE→TONE; VOLUME (último knob) não tem equivalente.
+ 'Marshall GUV’NOR':{knobs:[[17.4,13.4,42],[39.5,13.4,42],[61.7,13.4,42],[83.0,13.4,42]],unmapped:[[83.0,13.4,42]],patchRadius:.96,patchSampleRadius:1.10,rotorRadius:.96,led:[50.0,7.3,27],foot:[50,73]},
  // Proco RAT: centros medidos na arte frontal 864x1152, relativos aos limites alfa; raio restrito à face do knob, antes dos feixes brancos radiais.
- 'Proco RAT':{knobs:[[19.9,28.0,65],[50.0,28.0,65],[80.1,28.0,65]],patchRadius:1.0,patchSampleRadius:1.14,rotorRadius:.96,led:null,foot:[50,76]},
+ 'Proco RAT':{knobs:[[19.9,28.0,65],[50.0,28.0,65],[80.1,28.0,65]],patchRadius:1.0,patchSampleRadius:1.14,rotorRadius:.96,led:[50.0,63.0,28],foot:[50,76]},
  'Fuzz Face':{knobs:[[23.7,23.5,64],[77.1,23.5,64]],led:null,foot:[50,72]},
  // Tycobrahe Octavia: VOLUME→E.LEVEL e BOOST→DRIVE; TONE/BOTTOM no painel auxiliar; LED virtual solicitado.
  'Octave fuzz':{knobs:[[25.4,16.0,88],[74.7,16.0,88]],led:[50,42],foot:[50,76.2]},
@@ -1176,6 +1177,43 @@ function renderPedalRotors(stage,img){
   draw(2,'annulus',23.8);
   draw(1,'innerDisk',0);
   draw(3,'disk',0);
+  return;
+ }
+ if(ref==='MXR Distortion+'){
+  // O DST+ tem aro externo e face interna separados. Reconstrói somente a face
+  // para girá-la; não gira o aro nem o ponto branco fixo acima do knob.
+  hits.forEach((el,i)=>{
+   const p=positions[i];if(!p||el.dataset.artDisabled==='1')return;
+   const outerRs=p[2],faceRs=cfg.faceRadius||outerRs,rd=faceRs*scale;
+   const sx=x0+((p[3]===undefined?p[0]:p[3])/100)*bw,sy=y0+((p[4]===undefined?p[1]:p[4])/100)*bh;
+   const cx=sw/2+(p[0]/100-.5)*visW,cy=sh/2+(p[1]/100-.5)*visH;
+   const patchRadius=cfg.patchRadius||.99,maskRadius=faceRs*patchRadius,sampleRadius=outerRs*(cfg.patchSampleRadius||1.10);
+   const patchKey=ref+'|face|'+img.naturalWidth+'x'+img.naturalHeight+'|'+[sx,sy,outerRs,faceRs,patchRadius,sampleRadius].join(',');
+   let patch=ART_PATCH_COLOR_CACHE.get(patchKey);
+   if(!patch){
+    const size=Math.max(1,Math.ceil(maskRadius*2)),pc=document.createElement('canvas');pc.width=size;pc.height=size;
+    const pctx=pc.getContext('2d'),pd=pctx.createImageData(size,size),center=size/2,margin=Math.ceil(Math.max(maskRadius,sampleRadius))+2;
+    const rx=Math.max(0,Math.floor(sx)-margin),ry=Math.max(0,Math.floor(sy)-margin);
+    const rw=Math.min(img.naturalWidth,Math.ceil(sx)+margin+1)-rx,rh=Math.min(img.naturalHeight,Math.ceil(sy)+margin+1)-ry;
+    const sampleCanvas=document.createElement('canvas');sampleCanvas.width=rw;sampleCanvas.height=rh;
+    const sampleCtx=sampleCanvas.getContext('2d',{willReadFrequently:true});sampleCtx.drawImage(img,rx,ry,rw,rh,0,0,rw,rh);
+    const sampleData=sampleCtx.getImageData(0,0,rw,rh).data;
+    const sample=(x,y)=>{const ix=Math.max(0,Math.min(rw-1,Math.round(x)-rx)),iy=Math.max(0,Math.min(rh-1,Math.round(y)-ry));return (iy*rw+ix)*4};
+    for(let py=0;py<size;py++)for(let px=0;px<size;px++){
+     const dx=(px+.5)-center,dy=(py+.5)-center,dist=Math.hypot(dx,dy),di=(py*size+px)*4;
+     if(dist>maskRadius+.5)continue;
+     const a=Math.atan2(dy,dx),qi=sample(sx+Math.cos(a)*sampleRadius,sy+Math.sin(a)*sampleRadius);
+     pd.data[di]=sampleData[qi];pd.data[di+1]=sampleData[qi+1];pd.data[di+2]=sampleData[qi+2];
+     pd.data[di+3]=Math.round(sampleData[qi+3]*Math.min(1,Math.max(0,maskRadius+.5-dist)));
+    }
+    pctx.putImageData(pd,0,0);patch=pc;ART_PATCH_COLOR_CACHE.set(patchKey,patch);
+   }
+   ctx.drawImage(patch,cx-rd*patchRadius,cy-rd*patchRadius,rd*2*patchRadius,rd*2*patchRadius);
+   const rotorValue=el.dataset.artValue===undefined?val(stage.dataset.pedalId||'',el.dataset.artKnob):Number(el.dataset.artValue);
+   const angle=(-135+270*rotorValue/100)*Math.PI/180;
+   ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,rd*(cfg.rotorRadius||.99),0,Math.PI*2);ctx.clip();
+   ctx.drawImage(img,sx-faceRs,sy-faceRs,faceRs*2,faceRs*2,-rd,-rd,rd*2,rd*2);ctx.restore();
+  });
   return;
  }
  if(!positions.length)return;
