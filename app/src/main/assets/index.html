@@ -1077,7 +1077,7 @@ function detectArtworkLed(img,ref){
   const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
   const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-  const region=ref==='BOSS CS-3'?[.40,.60,.035,.10]:ref==='BOSS OD-1'?[.43,.57,.045,.095]:ref==='BOSS DS-1'?[.40,.60,.08,.23]:ref==='BOSS DA-2'?[.47,.53,.20,.245]:ref==='BOSS DD-7'?[.48,.52,.06,.10]:[.35,.65,.08,.22];
+  const region=ref==='BOSS CS-3'?[.40,.60,.035,.10]:ref==='BOSS OD-1'?[.43,.57,.045,.095]:ref==='BOSS DS-1'?[.40,.60,.08,.23]:ref==='BOSS DA-2'?[.47,.53,.20,.245]:ref==='BOSS DD-7'?[.47,.53,.085,.125]:[.35,.65,.08,.22];
   const x0=Math.floor(canvas.width*region[0]),x1=Math.ceil(canvas.width*region[1]);
   const y0=Math.floor(canvas.height*region[2]),y1=Math.ceil(canvas.height*region[3]);
   const w=x1-x0,h=y1-y0,seen=new Uint8Array(w*h),queue=new Int32Array(w*h);
