@@ -1800,7 +1800,7 @@ function wireArtControls(id){
   el.addEventListener('pointercancel',()=>act=false);
  });
  const foot=stage.querySelector('[data-art-foot]');if(foot){
-  if(id==='FX1'&&cur(id).name==='FEEDBACKER'){
+  if((id==='FX1'||id==='FX2')&&cur(id).name==='FEEDBACKER'){
    let held=false;const release=()=>{if(held){held=false;setFeedbackerTrigger(id,false)}};
    foot.addEventListener('pointerdown',e=>{held=true;if(foot.setPointerCapture)foot.setPointerCapture(e.pointerId);setFeedbackerTrigger(id,true)});
    foot.addEventListener('pointerup',release);foot.addEventListener('pointercancel',release);foot.addEventListener('lostpointercapture',release);
@@ -1912,7 +1912,7 @@ function pitchShifterHtml(id,c,on){
  return physical+panel;
 }
 function setFeedbackerTrigger(id,on){
- if(id!=='FX1'||cur(id).name!=='FEEDBACKER')return;
+ if(!['FX1','FX2'].includes(id)||cur(id).name!=='FEEDBACKER')return;
  ST.val[id+':TRIGGER']=on?100:0;
  pushKnob(id,'TRIGGER');
  const btn=document.querySelector('[data-feedback-trigger]');
@@ -1986,7 +1986,7 @@ function detailView(){
  const slowGear=(id==='FX1'||id==='FX2')&&c.name==='SLOW GEAR';
  const octave=(id==='FX1'||id==='FX2')&&c.name==='OCTAVE';
  const overtone=(id==='FX1'||id==='FX2')&&c.name==='OVERTONE';
- const feedbacker=id==='FX1'&&c.name==='FEEDBACKER';
+ const feedbacker=(id==='FX1'||id==='FX2')&&c.name==='FEEDBACKER';
  const phaser=b.cat==='FX'&&c.name==='PHASER';
  const tremolo=b.cat==='FX'&&c.name==='TREMOLO';
  const flanger=b.cat==='FX'&&c.name==='FLANGER';
@@ -2016,7 +2016,7 @@ function detailView(){
  if((id==='FX1'||id==='FX2')&&c.name==='T. WAH')wireTWahControls(id);
  if((id==='FX1'||id==='FX2')&&c.name==='GRAPHIC EQ')wireGraphicEqControls(id);
  if((id==='FX1'||id==='FX2')&&c.name==='PARA.EQ')wireParametricEqControls(id);
- if(id==='FX1'&&c.name==='FEEDBACKER')wireFeedbackerControls(id);
+ if((id==='FX1'||id==='FX2')&&c.name==='FEEDBACKER')wireFeedbackerControls(id);
  if(chorus)wireChorusArtControls(id);else if((artFile&&(b.cat==='PRA'||isPedalArt))||acProcessor)wireArtControls(id);
  document.querySelectorAll('.knob:not(.art-knob)').forEach(el=>{let act=false,lastAngle=0,accum=0,startValue=0;const k=el.dataset.k;
   const face=()=>el.querySelector('svg')||el;
