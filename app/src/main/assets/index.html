@@ -1040,6 +1040,7 @@ const PEDAL_LAYOUT={
  'BOSS AC-3':{knobs:[[19.06,17.07,53,19.06,17.07],[40.21,17.07,55,40.21,17.07],[61.54,17.07,54,61.54,17.07],[82.69,17.20,49.5,82.69,17.20]],led:[50.0,6.5],foot:[50,85]},
  'BOSS SG-1':{knobs:[[28.5,12.8,80,28.5,12.8],[71.5,12.8,80,71.5,12.8]],led:[49.9,5.95,28],foot:[50,77]},
  'BOSS OC-3':{knobs:[[14.9,16.5,60],[36.8,16.5,60],[58.7,16.5,60]],unmapped:[[80.6,16.5,60]],led:[47.7,6.3],foot:[50,77]},
+ // PS-5: quatro knobs na arte original; PITCH é o único controle contínuo equivalente no PITCH SHIFTER. BALANCE, HR.KEY e MODE ficam marcados com X. Centros e raios preservam a calibração individual da imagem.
  'BOSS PS-5':{knobs:[[60.5,17.1,58]],unmapped:[[18.3,17.1,58],[39.5,17.1,58],[81.5,17.1,58]],led:[50.1,7.15,26],foot:[50,76]},
  // AW-3: coordenadas individuais medidas na arte original (referência 800x1184, relativas aos limites alfa).
  // MANUAL/FREQ, SENS e MODE são controles funcionais; DECAY permanece impresso e é marcado como indisponível.
@@ -1078,7 +1079,7 @@ function detectArtworkLed(img,ref){
   const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
   const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-  const region=ref==='BOSS CS-3'?[.40,.60,.035,.10]:ref==='BOSS OD-1'?[.43,.57,.045,.095]:ref==='BOSS DS-1'?[.40,.60,.08,.23]:ref==='BOSS DA-2'?[.47,.53,.20,.245]:ref==='BOSS DD-7'?[.47,.53,.085,.125]:ref==='BOSS RV-6'?[.46,.54,.07,.13]:[.35,.65,.08,.22];
+  const region=ref==='BOSS CS-3'?[.40,.60,.035,.10]:ref==='BOSS OD-1'?[.43,.57,.045,.095]:ref==='BOSS DS-1'?[.40,.60,.08,.23]:ref==='BOSS DA-2'?[.47,.53,.20,.245]:ref==='BOSS DD-7'?[.47,.53,.085,.125]:ref==='BOSS RV-6'?[.46,.54,.07,.13]:ref==='BOSS PS-5'?[.48,.52,.10,.14]:[.35,.65,.08,.22];
   const x0=Math.floor(canvas.width*region[0]),x1=Math.ceil(canvas.width*region[1]);
   const y0=Math.floor(canvas.height*region[2]),y1=Math.ceil(canvas.height*region[3]);
   const w=x1-x0,h=y1-y0,seen=new Uint8Array(w*h),queue=new Int32Array(w*h);
@@ -1343,7 +1344,7 @@ function layoutPedalArt(img){
  const place=(el,p)=>{if(!el||!p)return;el.style.left=(bx+(p[0]/100-.5)*visW)+'px';el.style.top=(by+(p[1]/100-.5)*visH)+'px'};
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
  hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const diameter=Math.max(30,p[2]*2*scale*(p[5]||1)*(p[6]||1)*hitScale);el.style.width=diameter+'px';el.style.height=diameter+'px';if(ref==='BOSS MT-2'){if(el.dataset.artKnob==='TONE'){const ring='radial-gradient(circle, transparent 0 64%, #000 68%)';el.style.webkitMaskImage=ring;el.style.maskImage=ring;el.style.zIndex='2'}else if(el.dataset.artKnob==='BOTTOM'){el.style.zIndex='3'}}}else{el.style.display='none';el.style.pointerEvents='none'}});
- const ledEl=stage.querySelector('.art-led');if(cfg.led){if(ledEl){ledEl.style.display='block';if(ref==='BOSS BD-2'||ref==='BOSS CS-3'||ref==='BOSS OD-1'||ref==='BOSS DS-1'||ref==='BOSS DA-2'||ref==='BOSS DD-7'||ref==='BOSS RV-6'){
+ const ledEl=stage.querySelector('.art-led');if(cfg.led){if(ledEl){ledEl.style.display='block';if(ref==='BOSS BD-2'||ref==='BOSS CS-3'||ref==='BOSS OD-1'||ref==='BOSS DS-1'||ref==='BOSS DA-2'||ref==='BOSS DD-7'||ref==='BOSS RV-6'||ref==='BOSS PS-5'){
   const detected=detectArtworkLed(img,ref);
   if(detected){
    ledEl.style.left=((parseFloat(img.style.left)||0)+detected.x*scale)+'px';
