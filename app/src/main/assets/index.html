@@ -1984,7 +1984,7 @@ function detailView(){
  const limiterLm2=limiterModel==='BOSS (LM-2)';
  const rotary=b.cat==='FX'&&c.name==='ROTARY';
  const slowGear=(id==='FX1'||id==='FX2')&&c.name==='SLOW GEAR';
- const octave=id==='FX1'&&c.name==='OCTAVE';
+ const octave=(id==='FX1'||id==='FX2')&&c.name==='OCTAVE';
  const overtone=(id==='FX1'||id==='FX2')&&c.name==='OVERTONE';
  const feedbacker=id==='FX1'&&c.name==='FEEDBACKER';
  const phaser=b.cat==='FX'&&c.name==='PHASER';
