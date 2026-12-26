@@ -204,6 +204,8 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 .art-led{position:absolute;transform:translate(-50%,-50%);width:clamp(9px,3vw,14px);height:clamp(9px,3vw,14px);border-radius:50%;border:1px solid #111;box-shadow:0 0 5px #000;pointer-events:none;z-index:4}
 .art-led.is-on{background:#ff3028;box-shadow:0 0 7px 3px rgba(255,35,25,.85),0 0 2px #fff inset}.art-led:not(.is-on){background:#35100f;opacity:.8}
 .art-device[data-art-ref="EHX Big Muff π"] .art-led.is-on{background:#ffd83d;box-shadow:0 0 8px 3px rgba(255,210,35,.9),0 0 2px #fff inset}.art-device[data-art-ref="EHX Big Muff π"] .art-led:not(.is-on){background:#4a3610;opacity:.9}
+.art-device[data-art-ref="BOSS BD-2"] .art-led.is-on{background:radial-gradient(circle at 34% 28%,#ffaaa3 0 9%,#ff5149 27%,#e51f19 58%,#8e100d 86%,#4a0908 100%);box-shadow:0 0 6px 2px rgba(255,35,25,.7),inset 0 1px 2px rgba(255,220,215,.8)}
+.art-device[data-art-ref="BOSS BD-2"] .art-led:not(.is-on){background:radial-gradient(circle at 34% 28%,#74302d 0 9%,#4a1715 28%,#30100f 62%,#180706 100%);box-shadow:0 0 3px 1px rgba(0,0,0,.65),inset 0 1px 2px rgba(160,80,75,.25);opacity:1}
 .art-knob-x{position:absolute;transform:translate(-50%,-50%);z-index:5;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:rgba(5,12,15,.76);border:1px solid rgba(225,245,250,.55);color:#f3fbfd;font:900 18px/1 system-ui,sans-serif;text-shadow:0 1px 3px #000;box-shadow:0 1px 5px rgba(0,0,0,.7);pointer-events:none}
 .generic-effect-name{position:absolute;left:10%;right:10%;bottom:39%;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;color:#171717;font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-style:normal;letter-spacing:.045em;text-transform:uppercase;font-size:clamp(11px,3.6vw,18px);line-height:1.1;text-shadow:0 1px 1px rgba(255,255,255,.45);pointer-events:none}
 .wah-art-name{position:absolute;left:12%;right:12%;top:8%;z-index:4;text-align:center;color:#171717;font:italic 800 clamp(12px,4vw,20px) 'Trebuchet MS',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 1px rgba(255,255,255,.65);pointer-events:none}
@@ -1055,6 +1057,44 @@ function artControlPositions(ref,n){
 }
 const ART_BOUNDS_CACHE=new Map();
 const ART_PATCH_COLOR_CACHE=new Map();
+const ART_LED_CACHE=new Map();
+// Detecta o centro físico da lente vermelha diretamente na arte-fonte.
+// A camada visual usa o mesmo centro e diâmetro detectados, sem depender de coordenadas percentuais.
+function detectArtworkLed(img,ref){
+ const key=ref+'|'+img.naturalWidth+'x'+img.naturalHeight;
+ if(ART_LED_CACHE.has(key))return ART_LED_CACHE.get(key);
+ try{
+  const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
+  const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+  const x0=Math.floor(canvas.width*.35),x1=Math.ceil(canvas.width*.65);
+  const y0=Math.floor(canvas.height*.08),y1=Math.ceil(canvas.height*.22);
+  const w=x1-x0,h=y1-y0,seen=new Uint8Array(w*h),queue=new Int32Array(w*h);
+  const redAt=(x,y)=>{const i=((y0+y)*canvas.width+x0+x)*4,r=data[i],g=data[i+1],b=data[i+2];return r>95&&r>g*1.35&&r>b*1.3&&g<145&&b<145};
+  let best=null;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const start=y*w+x;if(seen[start]||!redAt(x,y))continue;
+   let head=0,tail=0,minX=x,maxX=x,minY=y,maxY=y,weightedX=0,weightedY=0,totalWeight=0;
+   queue[tail++]=start;seen[start]=1;
+   while(head<tail){
+    const p=queue[head++],px=p%w,py=Math.floor(p/w),di=((y0+py)*canvas.width+x0+px)*4;
+    const r=data[di],g=data[di+1],b=data[di+2],weight=Math.max(1,r-Math.max(g,b));
+    weightedX+=(x0+px)*weight;weightedY+=(y0+py)*weight;totalWeight+=weight;
+    minX=Math.min(minX,px);maxX=Math.max(maxX,px);minY=Math.min(minY,py);maxY=Math.max(maxY,py);
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+     if(!dx&&!dy)continue;const nx=px+dx,ny=py+dy;
+     if(nx<0||ny<0||nx>=w||ny>=h)continue;
+     const ni=ny*w+nx;if(!seen[ni]&&redAt(nx,ny)){seen[ni]=1;queue[tail++]=ni}
+    }
+   }
+   if(tail>=18&&(!best||tail>best.count)){
+    best={count:tail,x:weightedX/totalWeight,y:weightedY/totalWeight,diameter:Math.max(maxX-minX+1,maxY-minY+1)+4};
+   }
+  }
+  ART_LED_CACHE.set(key,best);
+  return best;
+ }catch(_){ART_LED_CACHE.set(key,null);return null}
+}
 function buildTs808FacePatch(img,sx,sy,sourceRadius,maskRadius,sampleRadius){
  const key=[img.naturalWidth,img.naturalHeight,sx,sy,sourceRadius,maskRadius,sampleRadius].join('|');
  let cached=ART_PATCH_COLOR_CACHE.get('TS808|'+key);if(cached)return cached;
@@ -1291,7 +1331,16 @@ function layoutPedalArt(img){
  const place=(el,p)=>{if(!el||!p)return;el.style.left=(bx+(p[0]/100-.5)*visW)+'px';el.style.top=(by+(p[1]/100-.5)*visH)+'px'};
  const hits=[...stage.querySelectorAll('.art-knob-hit')],positions=artControlPositions(ref,hits.length);
  hits.forEach((el,i)=>{const p=positions[i];if(p){place(el,p);const diameter=Math.max(30,p[2]*2*scale*(p[5]||1)*(p[6]||1)*hitScale);el.style.width=diameter+'px';el.style.height=diameter+'px';if(ref==='BOSS MT-2'){if(el.dataset.artKnob==='TONE'){const ring='radial-gradient(circle, transparent 0 64%, #000 68%)';el.style.webkitMaskImage=ring;el.style.maskImage=ring;el.style.zIndex='2'}else if(el.dataset.artKnob==='BOTTOM'){el.style.zIndex='3'}}}else{el.style.display='none';el.style.pointerEvents='none'}});
- const ledEl=stage.querySelector('.art-led');if(cfg.led){place(ledEl,cfg.led);if(ledEl){ledEl.style.display='block';const ledDiameter=cfg.led[2]?cfg.led[2]*scale*ledScale:null;ledEl.style.width=ledDiameter?ledDiameter+'px':'';ledEl.style.height=ledDiameter?ledDiameter+'px':''}}else if(ledEl)ledEl.style.display='none';
+ const ledEl=stage.querySelector('.art-led');if(cfg.led){if(ledEl){ledEl.style.display='block';if(ref==='BOSS BD-2'){
+  const detected=detectArtworkLed(img,ref);
+  if(detected){
+   ledEl.style.left=((parseFloat(img.style.left)||0)+detected.x*scale)+'px';
+   ledEl.style.top=((parseFloat(img.style.top)||0)+detected.y*scale)+'px';
+   const diameter=detected.diameter*scale;ledEl.style.width=diameter+'px';ledEl.style.height=diameter+'px';
+   ledEl.dataset.pixelDetected='1';
+  }else{place(ledEl,cfg.led);const diameter=cfg.led[2]?cfg.led[2]*scale*ledScale:null;ledEl.style.width=diameter?diameter+'px':'';ledEl.style.height=diameter?diameter+'px':''}
+ }else{place(ledEl,cfg.led);const diameter=cfg.led[2]?cfg.led[2]*scale*ledScale:null;ledEl.style.width=diameter?diameter+'px':'';ledEl.style.height=diameter?diameter+'px':''}
+ }}else if(ledEl)ledEl.style.display='none';
  const foot=stage.querySelector('.art-foot-hit');
  if(foot&&ref==='Shin-ei Uni-Vibe'){
   // A arte tem dois footswitches próprios; nenhum corresponde ao acionamento da GT-1.
