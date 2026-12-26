@@ -830,7 +830,7 @@ function goBlock(id){ST.sel=id;ST.open=false;render();window.scrollTo(0,0)}
 // Referências visuais adicionais por efeito nativo; não alteram o algoritmo GT-1.
 const ART_BY_EFFECT={
  'COMPRESSOR':'boss gt100.png','TONE MODIFY':'boss gt100.png','GUITAR SIM':'boss gt100.png','AC.GTR SIM':'boss gt100.png','ROTARY':'Leslie - 145 - vectoail.png',
- 'A-DIST':'boss da2_nobg.png','T. WAH':'boss aw3_nobg.png','60S FUZZ':'boss fz2_nobg.png',
+ 'A-DIST':'boss da2_nobg.png','T. WAH':'boss aw3_nobg.png',
  'LIMITER':'boss lm2_nobg.png','OVERTONE':'boss mo2_nobg.png','OCTAVE':'boss oc3_nobg.png',
  'PITCH SHIFTER':'Boss ps5.png','HARMONIST':'boss ps6_nobg.png','SLOW GEAR':'boss sg1_nobg.png','AC.PROC':'boss ac3_nobg.png',
  'FEEDBACKER':'boss fb2_nobg.png'
@@ -1030,7 +1030,7 @@ const PEDAL_LAYOUT={
  'Marshall GUV’NOR':{knobs:[[17.4,13.4,42],[39.5,13.4,42],[61.7,13.4,42],[83.0,13.4,42]],unmapped:[[83.0,13.4,42]],patchRadius:.96,patchSampleRadius:1.10,rotorRadius:.96,led:[50.0,7.3,27],foot:[50,73]},
  // Proco RAT: centros medidos na arte frontal 864x1152, relativos aos limites alfa; raio restrito à face do knob, antes dos feixes brancos radiais.
  'Proco RAT':{knobs:[[19.9,28.0,65],[50.0,28.0,65],[80.1,28.0,65]],patchRadius:1.0,patchSampleRadius:1.14,rotorRadius:.96,led:[50.0,63.0,28],foot:[50,76]},
- 'Fuzz Face':{knobs:[[23.7,23.5,64],[77.1,23.5,64]],led:[50.0,7.1,27],foot:[50,72]},
+ 'Fuzz Face':{knobs:[[23.7,23.5,64],[77.1,23.5,64]],led:[50.0,39.0,26],foot:[50,72]}, 
  // Tycobrahe Octavia: VOLUME→E.LEVEL e BOOST→DRIVE; TONE/BOTTOM no painel auxiliar; LED virtual solicitado.
  'Octave fuzz':{knobs:[[25.4,16.0,88],[74.7,16.0,88]],led:[50,42],foot:[50,76.2]},
  // EHX Big Muff Pi: VOLUME→E.LEVEL, TONE→TONE e SUSTAIN→DRIVE; BOTTOM no painel auxiliar.
@@ -1079,7 +1079,7 @@ function detectArtworkLed(img,ref){
   const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
   const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-  const region=ref==='BOSS CS-3'?[.40,.60,.035,.10]:ref==='BOSS OD-1'?[.43,.57,.045,.095]:ref==='BOSS DS-1'?[.40,.60,.08,.23]:ref==='BOSS DA-2'?[.47,.53,.20,.245]:ref==='BOSS DD-7'?[.47,.53,.085,.125]:ref==='BOSS RV-6'?[.46,.54,.07,.13]:ref==='BOSS PS-5'?[.48,.52,.10,.14]:ref==='Ibanez TS-808'?[.46,.54,.008,.092]:ref==='BOSS OD-2'?[.46,.54,.04,.09]:ref==='Marshall GUV’NOR'?[.48,.52,.08,.13]:ref==='MXR Distortion+'?[.46,.54,.55,.64]:ref==='Fuzz Face'?[.46,.54,.142,.172]:[.35,.65,.08,.22];
+  const region=ref==='BOSS CS-3'?[.40,.60,.035,.10]:ref==='BOSS OD-1'?[.43,.57,.045,.095]:ref==='BOSS DS-1'?[.40,.60,.08,.23]:ref==='BOSS DA-2'?[.47,.53,.20,.245]:ref==='BOSS DD-7'?[.47,.53,.085,.125]:ref==='BOSS RV-6'?[.46,.54,.07,.13]:ref==='BOSS PS-5'?[.48,.52,.10,.14]:ref==='Ibanez TS-808'?[.46,.54,.008,.092]:ref==='BOSS OD-2'?[.46,.54,.04,.09]:ref==='Marshall GUV’NOR'?[.48,.52,.08,.13]:ref==='MXR Distortion+'?[.46,.54,.55,.64]:[.35,.65,.08,.22];
   const x0=Math.floor(canvas.width*region[0]),x1=Math.ceil(canvas.width*region[1]);
   const y0=Math.floor(canvas.height*region[2]),y1=Math.ceil(canvas.height*region[3]);
   const w=x1-x0,h=y1-y0,seen=new Uint8Array(w*h),queue=new Int32Array(w*h);
@@ -1232,7 +1232,7 @@ function renderPedalRotors(stage,img){
   draw(3,'disk',0);
   return;
  }
- if(ref==='MXR Distortion+'||ref==='Fuzz Face'){
+ if(ref==='MXR Distortion+'){
   // O DST+ tem aro externo e face interna separados. Reconstrói somente a face
   // para girá-la; não gira o aro nem o ponto branco fixo acima do knob.
   hits.forEach((el,i)=>{
@@ -1976,7 +1976,7 @@ function wireTWahControls(id){
 function artPreviewHtml(id,c){
  const ref=c.ref||'';
  let file=ART_BY_EFFECT[c.name]||ART_BY_REF[ref],label=ART_BY_EFFECT[c.name]?'BOSS · referência visual':ref;
- const labels={'COMPRESSOR':'BOSS GT-100 · referência visual','TONE MODIFY':'BOSS GT-100 · referência visual','GUITAR SIM':'BOSS GT-100 · referência visual','AC.GTR SIM':'BOSS GT-100 · referência visual','SUB DELAY':'BOSS GT-100 · referência visual','ROTARY':'Leslie 145 · referência visual','A-DIST':'BOSS DA-2 · referência visual (A-DIST/MDP)','T. WAH':'BOSS AW-3 · referência visual','60S FUZZ':'BOSS FZ-2 · referência visual','LIMITER':'BOSS LM-2 · referência visual','OVERTONE':'BOSS MO-2 · referência visual','OCTAVE':'BOSS OC-3 · referência visual','PITCH SHIFTER':'BOSS PS-5 · referência visual','HARMONIST':'BOSS PS-6 · referência visual','SLOW GEAR':'BOSS SG-1 · referência visual','AC.PROC':'BOSS AC-3 · referência visual','FEEDBACKER':'BOSS FB-2 · referência visual'};
+ const labels={'COMPRESSOR':'BOSS GT-100 · referência visual','TONE MODIFY':'BOSS GT-100 · referência visual','GUITAR SIM':'BOSS GT-100 · referência visual','AC.GTR SIM':'BOSS GT-100 · referência visual','SUB DELAY':'BOSS GT-100 · referência visual','ROTARY':'Leslie 145 · referência visual','A-DIST':'BOSS DA-2 · referência visual (A-DIST/MDP)','T. WAH':'BOSS AW-3 · referência visual','60S FUZZ':'Fuzz Face · referência visual','LIMITER':'BOSS LM-2 · referência visual','OVERTONE':'BOSS MO-2 · referência visual','OCTAVE':'BOSS OC-3 · referência visual','PITCH SHIFTER':'BOSS PS-5 · referência visual','HARMONIST':'BOSS PS-6 · referência visual','SLOW GEAR':'BOSS SG-1 · referência visual','AC.PROC':'BOSS AC-3 · referência visual','FEEDBACKER':'BOSS FB-2 · referência visual'};
  if(labels[c.name])label=labels[c.name];
  if(B[id].cat==='FX'&&FX_MODEL_OPTIONS[c.name]){
   const model=FX_MODEL_OPTIONS[c.name][fxModelIndex(id)];
