@@ -1079,6 +1079,7 @@ function detectArtworkLed(img,ref){
   const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
   const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+  // MT-2: busca restrita à lente CHECK da arte original.
   const region=ref==='BOSS CS-3'?[.40,.60,.035,.10]:ref==='BOSS OD-1'?[.43,.57,.045,.095]:ref==='BOSS DS-1'?[.40,.60,.08,.23]:ref==='BOSS DA-2'?[.47,.53,.20,.245]:ref==='BOSS DD-7'?[.47,.53,.085,.125]:ref==='BOSS RV-6'?[.46,.54,.07,.13]:ref==='BOSS PS-5'?[.48,.52,.10,.14]:ref==='Ibanez TS-808'?[.46,.54,.008,.092]:ref==='BOSS OD-2'?[.46,.54,.04,.09]:ref==='Marshall GUV’NOR'?[.48,.52,.08,.13]:ref==='MXR Distortion+'?[.46,.54,.55,.64]:ref==='BOSS MT-2'?[.47,.53,.07,.15]:[.35,.65,.08,.22];
   const x0=Math.floor(canvas.width*region[0]),x1=Math.ceil(canvas.width*region[1]);
   const y0=Math.floor(canvas.height*region[2]),y1=Math.ceil(canvas.height*region[3]);
