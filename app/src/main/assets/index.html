@@ -1081,7 +1081,7 @@ function detectArtworkLed(img,ref){
   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
   const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
   // MT-2: busca restrita à lente CHECK da arte original.
-  const region=ref==='BOSS MO-2'?[.46,.54,.09,.13]:ref==='BOSS FB-2'?[.46,.54,.07,.11]:ref==='BOSS CS-3'?[.40,.60,.035,.10]:ref==='BOSS OD-1'?[.43,.57,.045,.095]:ref==='BOSS DS-1'?[.40,.60,.08,.23]:ref==='BOSS DA-2'?[.47,.53,.20,.245]:ref==='BOSS DD-7'?[.47,.53,.085,.125]:ref==='BOSS RV-6'?[.46,.54,.07,.13]:ref==='BOSS PS-5'?[.48,.52,.10,.14]:ref==='Ibanez TS-808'?[.46,.54,.008,.092]:ref==='BOSS OD-2'?[.46,.54,.04,.09]:ref==='Marshall GUV’NOR'?[.48,.52,.08,.13]:ref==='MXR Distortion+'?[.46,.54,.55,.64]:ref==='BOSS MT-2'?[.47,.53,.07,.15]:[.35,.65,.08,.22];
+  const region=ref==='BOSS BF-3'?[.47,.53,.09,.135]:ref==='BOSS MO-2'?[.46,.54,.09,.13]:ref==='BOSS FB-2'?[.46,.54,.07,.11]:ref==='BOSS CS-3'?[.40,.60,.035,.10]:ref==='BOSS OD-1'?[.43,.57,.045,.095]:ref==='BOSS DS-1'?[.40,.60,.08,.23]:ref==='BOSS DA-2'?[.47,.53,.20,.245]:ref==='BOSS DD-7'?[.47,.53,.085,.125]:ref==='BOSS RV-6'?[.46,.54,.07,.13]:ref==='BOSS PS-5'?[.48,.52,.10,.14]:ref==='Ibanez TS-808'?[.46,.54,.008,.092]:ref==='BOSS OD-2'?[.46,.54,.04,.09]:ref==='Marshall GUV’NOR'?[.48,.52,.08,.13]:ref==='MXR Distortion+'?[.46,.54,.55,.64]:ref==='BOSS MT-2'?[.47,.53,.07,.15]:[.35,.65,.08,.22];
   const x0=Math.floor(canvas.width*region[0]),x1=Math.ceil(canvas.width*region[1]);
   const y0=Math.floor(canvas.height*region[2]),y1=Math.ceil(canvas.height*region[3]);
   const w=x1-x0,h=y1-y0,seen=new Uint8Array(w*h),queue=new Int32Array(w*h);
@@ -1179,7 +1179,7 @@ function renderPedalRotors(stage,img){
   });
   return;
  }
- if(ref==='BOSS MT-2'){
+ if(ref==='BOSS MT-2'||ref==='BOSS PH-3'||ref==='BOSS BF-3'){
   // MT-2: quatro parâmetros GT-1 sobre seis controles físicos. LEVEL/DIST são discos simples;
   // o primeiro EQ é concêntrico: HIGH gira somente o anel externo e LOW somente o disco interno.
   const makePatch=(sx,sy,outerR,innerR,sampleR)=>{
