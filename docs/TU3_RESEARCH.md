@@ -22,6 +22,12 @@ Os arquivos `Boss tu3 off.png` e `Boss tu3 on.png` estão em `app/src/main/asset
 3. A referência pode ser ajustada entre 435 e 445 Hz; a saída pode ser MUTE, BYPASS ou THRU.
 4. A documentação oficial consultada não especifica uma mensagem MIDI/SysEx que retorne a nota detectada ou o desvio em cents.
 
+## Comunicação nativa da GT-1
+
+O README público do projeto independente GT-Connect também registra que a GT-1 não aceita diretamente Program Change nem Control Change; o controle externo é convertido para SysEx Roland. O código de protocolo consultado nesse projeto implementa identidade, leitura/escrita de memória e leitura do edit buffer, mas não documenta uma operação de afinador. Isso reforça que o CC#17 do MIDX-20 precisa ser tratado como uma função de tradução do bridge, e não como mensagem nativa da GT-1.
+
+Referência consultada apenas para pesquisa de protocolo (sem copiar código): https://github.com/PauloNetoGit/GT-Connect
+
 ## Cuidado com CC#17
 
 A documentação do Primova MIDX-20 GT-1 Bridge lista CC#17 como TUNER ON/OFF (0–63 OFF; 64–127 ON). Porém, o manual do MIDX-20 explica que um MIDI Bridge é software específico que recebe CC/PC e converte as solicitações para o equipamento-alvo. O fabricante também registra que o GT-1 requer o bridge específico.
