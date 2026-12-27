@@ -147,7 +147,15 @@ class MidiBridge(private val ctx: Context, private val toJs: (String) -> Unit) {
                     val n = c.bulkTransfer(inp, buf, buf.size, 100)
                     var o = 0
                     while (n > 0 && o + 4 <= n) {
-                        val len = when (buf[o].toInt() and 0x0F) { 4, 7 -> 3; 6 -> 2; 5 -> 1; else -> 0 }
+                        // USB-MIDI: o primeiro nibble do CIN informa quantos bytes MIDI são válidos.
+                        val cin = buf[o].toInt() and 0x0F
+                        val len = when (cin) {
+                            0x2 -> 2
+                            0x3, 0x4, 0x7, 0x8, 0x9, 0xA, 0xB, 0xE -> 3
+                            0x5, 0xF -> 1
+                            0x6, 0xC, 0xD -> 2
+                            else -> 0
+                        }
                         if (len > 0) feed(buf, o + 1, len)
                         o += 4
                     }
@@ -241,16 +249,84 @@ class MidiBridge(private val ctx: Context, private val toJs: (String) -> Unit) {
         status("Conectado: " + (info.properties.getString(MidiDeviceInfo.PROPERTY_NAME) ?: "MIDI") + " (" + info.inputPortCount + " ent / " + info.outputPortCount + " saí)")
     }
 
-    /** Junta pedaços de SysEx (F0..F7) e entrega cada mensagem completa ao JS em hexadecimal. */
+    // Estado do parser MIDI em fluxo (API MIDI Android) e dos pacotes USB-MIDI.
+    private var inSysex = false
+    private var runningStatus = 0
+    private var pendingStatus = 0
+    private val pendingData = ArrayList<Int>(2)
+
+    private fun emitMidi(bytes: List<Int>) {
+        if (bytes.isEmpty()) return
+        val hex = bytes.joinToString("") { "%02X".format(it) }
+        toJs("window.onMidi && window.onMidi('$hex')")
+    }
+
+    /** Entrega SysEx e mensagens MIDI comuns completas ao JS, preservando running status e realtime. */
     private fun feed(d: ByteArray, off: Int, n: Int) {
         for (i in off until off + n) {
             val b = d[i].toInt() and 0xFF
-            if (b == 0xF0) acc.reset()
-            if (acc.size() > 0 || b == 0xF0) acc.write(b)
-            if (b == 0xF7 && acc.size() > 0) {
-                val hex = acc.toByteArray().joinToString("") { "%02X".format(it) }
+
+            // Realtime pode aparecer entre bytes de qualquer outra mensagem.
+            if (b >= 0xF8) {
+                emitMidi(listOf(b))
+                continue
+            }
+
+            if (inSysex) {
+                acc.write(b)
+                if (b == 0xF7) {
+                    val message = acc.toByteArray().map { it.toInt() and 0xFF }
+                    acc.reset()
+                    inSysex = false
+                    emitMidi(message)
+                }
+                continue
+            }
+
+            if (b == 0xF0) {
                 acc.reset()
-                toJs("window.onMidi && window.onMidi('$hex')")
+                acc.write(b)
+                inSysex = true
+                runningStatus = 0
+                pendingStatus = 0
+                pendingData.clear()
+                continue
+            }
+
+            if (b >= 0x80) {
+                pendingData.clear()
+                if (b >= 0xF0) {
+                    // System Common cancela running status.
+                    runningStatus = 0
+                    pendingStatus = b
+                    val expected = when (b) {
+                        0xF1, 0xF3 -> 1
+                        0xF2 -> 2
+                        else -> 0
+                    }
+                    if (expected == 0) {
+                        emitMidi(listOf(b))
+                        pendingStatus = 0
+                    }
+                } else {
+                    runningStatus = b
+                    pendingStatus = b
+                }
+                continue
+            }
+
+            val status = if (pendingStatus != 0) pendingStatus else runningStatus
+            if (status == 0) continue
+            pendingData.add(b)
+            val expected = when (status) {
+                0xF1, 0xF3, 0xC0, 0xD0 -> 1
+                0xF2 -> 2
+                else -> 2
+            }
+            if (pendingData.size >= expected) {
+                emitMidi(listOf(status) + pendingData.take(expected))
+                pendingData.clear()
+                pendingStatus = if (status < 0xF0) runningStatus else 0
             }
         }
     }
