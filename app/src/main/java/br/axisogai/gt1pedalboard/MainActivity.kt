@@ -269,7 +269,6 @@ class MainActivity : Activity() {
         }
         @JavascriptInterface fun connectBle(address: String) = midi.connectBle(address)
         @JavascriptInterface fun sendSysex(hex: String) = midi.sendHex(hex)
-        @JavascriptInterface fun sendControlChange(channel: Int, controller: Int, value: Int) = midi.sendControlChange(channel, controller, value)
         @JavascriptInterface fun askClaude(text: String) {
             val send = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
