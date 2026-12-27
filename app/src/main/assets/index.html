@@ -140,6 +140,13 @@ pre{margin:0;font:11px ui-monospace,monospace;color:#9fd5b6;white-space:pre-wrap
 #nav .in{position:relative;max-width:520px;margin:0 auto;display:flex;gap:2px;padding:7px 5px;border-radius:14px;background:radial-gradient(120% 120% at 50% 0%,#1c2025,#0c0e10);border:1px solid #2d3136;box-shadow:0 -6px 20px rgba(0,0,0,.5)}
 #nav .wire{position:absolute;left:8px;right:8px;top:50%;height:3px;margin-top:-6px;border-radius:2px;background:#ff8a2b;box-shadow:0 0 8px #ff7a1a;opacity:.85}
 #nav .mt{position:relative;flex:1;min-width:0;height:58px;padding:2px 0 0;border-radius:8px;border:1px solid #343a41;background:linear-gradient(180deg,#252a30,#15181b);text-align:center;color:#e8eaed}
+#nav .mt{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#nav .mt.drag{z-index:5;transform:scale(1.06);box-shadow:0 0 0 2px #ff6a2b,0 12px 22px rgba(0,0,0,.65);cursor:grabbing}
+#nav .mt.drop-target{outline:2px dashed #ff6a2b;outline-offset:1px}
+.nav-thumb{height:30px;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none}
+#nav .mt .nav-thumb img{display:block;width:100%;height:30px;object-fit:contain;object-position:center}
+#nav .mt .nav-thumb svg{width:100%;height:30px;display:block}
+#nav .mt .nav-thumb .chain-thumb-fallback{display:block;width:100%;height:30px}
 #nav .mt svg{width:100%;height:30px;display:block}
 #nav .mt b{display:block;font-size:8.5px;letter-spacing:.02em}
 #nav .mt.sel{border-color:#ffb02b;box-shadow:0 0 0 1px #ffb02b,0 0 12px rgba(255,176,43,.7)}
@@ -825,8 +832,37 @@ function miniSvg(id){const col=midCol(id),b=B[id];
  const wd=sh==='wide';return `<svg viewBox="0 0 60 46"><rect x="${wd?7:13}" y="3" width="${wd?46:34}" height="40" rx="4" fill="${col}" stroke="#000" stroke-opacity=".6"/><circle cx="${wd?20:24}" cy="13" r="4.4" fill="#16181b"/><path d="M${wd?20:24} 13v-3.6" stroke="#fff" stroke-width="1.3"/><circle cx="${wd?40:36}" cy="13" r="4.4" fill="#16181b"/><path d="M${wd?40:36} 13v-3.6" stroke="#fff" stroke-width="1.3"/><rect x="${wd?12:18}" y="22" width="${wd?36:24}" height="13" rx="2" fill="#1c1e21"/><circle cx="30" cy="29" r="4" fill="#cfd4da" stroke="#333"/></svg>`}
 const NAV_PAD='padding-bottom:96px';
 function navBar(sel){return `<div id="nav"><div class="in"><i class="wire"></i>${ST.order.map(id=>{const on=ST.on[id];
- return `<button class="mt${id===sel?' sel':''}${on?'':' off'}" onclick="goBlock('${id}')" aria-label="${B[id].n}">${miniSvg(id)}<b>${B[id].n}</b><i class="dot" style="background:${on?'#4cdc7a':'#3a3f46'};box-shadow:${on?'0 0 5px #4cdc7a':'none'}"></i></button>`}).join('')}</div></div>`}
+ return `<button class="mt${id===sel?' sel':''}${on?'':' off'}" data-nav-id="${id}" aria-label="${B[id].n}" title="Segure e arraste para reorganizar"><span class="nav-thumb">${chainEquipmentThumbHtml(id)}</span><b>${B[id].n}</b><i class="dot" style="background:${on?'#4cdc7a':'#3a3f46'};box-shadow:${on?'0 0 5px #4cdc7a':'none'}"></i></button>`}).join('')}</div></div>`}
 function goBlock(id){ST.sel=id;ST.open=false;render();window.scrollTo(0,0)}
+function attachNavTiles(){
+ const nav=$('#nav');if(!nav)return;
+ nav.querySelectorAll('.mt').forEach(el=>{
+  let timer=null,dragging=false,moved=false,sx=0,sy=0;
+  const targetAt=(x,y)=>{const hit=document.elementFromPoint(x,y)?.closest('#nav .mt');return hit&&hit!==el?hit:null};
+  el.addEventListener('pointerdown',e=>{
+   sx=e.clientX;sy=e.clientY;dragging=false;moved=false;
+   timer=setTimeout(()=>{dragging=true;el.classList.add('drag');el.style.pointerEvents='none';try{el.setPointerCapture(e.pointerId)}catch(_){};navigator.vibrate&&navigator.vibrate(15)},350);
+  });
+  el.addEventListener('pointermove',e=>{
+   if(!dragging){if(Math.hypot(e.clientX-sx,e.clientY-sy)>8){clearTimeout(timer);moved=true}return}
+   e.preventDefault();el.style.transform=`translate(${e.clientX-sx}px,${e.clientY-sy}px)`;
+   nav.querySelectorAll('.mt').forEach(k=>k.classList.remove('drop-target'));
+   const target=targetAt(e.clientX,e.clientY);if(target)target.classList.add('drop-target');
+  });
+  el.addEventListener('pointerup',e=>{
+   clearTimeout(timer);
+   if(dragging){
+    e.preventDefault();e.stopPropagation();const target=targetAt(e.clientX,e.clientY);
+    const from=ST.order.indexOf(el.dataset.navId),to=target?ST.order.indexOf(target.dataset.navId):-1;
+    if(from>=0&&to>=0&&from!==to)ST.order.splice(to,0,ST.order.splice(from,1)[0]);
+    pushOrder();render();return;
+   }
+   if(moved){e.preventDefault();e.stopPropagation();return}
+   goBlock(el.dataset.navId);
+  });
+  el.addEventListener('pointercancel',()=>{clearTimeout(timer);if(dragging)render()});
+ });
+}
 // Referências vetoriais locais. Os PNGs ficam em assets/equipment/; a interface continua funcional sem eles.
 // Referências visuais adicionais por efeito nativo; não alteram o algoritmo GT-1.
 const ART_BY_EFFECT={
@@ -2186,7 +2222,7 @@ function sheetView(){let el=document.getElementById('sheet');if(!el){el=document
  <div class="row" style="padding:0 14px 10px"><button onclick="readNames()">${NM.busy?'Lendo '+NM.i+'/99…':'Ler da GT-1'}</button><span class="hint" style="margin:0">${ST.connected?'Toque num preset para carregar':'Conecte a GT-1 para ler'}</span></div>
  <div class="shl">${Array.from({length:99},(_,i)=>`<button class="${i===ST.preset?'on':''}" onclick="pickPreset(${i})"><span class="no">U${pad2(i+1)}</span><span class="nm">${esc(n[i]||'—')}</span></button>`).join('')}</div></div>`;
  const nl=el.querySelector('.shl');if(nl)nl.scrollTop=top}
-function render(){ST.view==='chain'?chainView():detailView();if(ST.sheet)sheetView()}
+function render(){ST.view==='chain'?chainView():detailView();if(ST.view==='detail')attachNavTiles();if(ST.sheet)sheetView()}
 render();
 setTimeout(()=>{window.onShared&&window.onShared();hasA&&refreshDevs(false)},80);
 </script></body></html>
