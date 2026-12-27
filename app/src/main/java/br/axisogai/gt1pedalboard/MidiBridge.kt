@@ -331,6 +331,24 @@ class MidiBridge(private val ctx: Context, private val toJs: (String) -> Unit) {
         }
     }
 
+    /** Envia Control Change MIDI (canal 1..16, controlador e valor 0..127). */
+    fun sendControlChange(channel: Int, controller: Int, value: Int) {
+        if (channel !in 1..16 || controller !in 0..127 || value !in 0..127) {
+            return status("Parâmetros MIDI inválidos")
+        }
+        val bytes = byteArrayOf((0xB0 + channel - 1).toByte(), controller.toByte(), value.toByte())
+        if (usbConn != null) {
+            val packet = byteArrayOf(0x0B, bytes[0], bytes[1], bytes[2])
+            val c = usbConn ?: return status("Sem conexão")
+            val ep = usbOut ?: return status("Sem porta de saída USB")
+            val sent = c.bulkTransfer(ep, packet, packet.size, 1000)
+            if (sent != packet.size) status("Falha ao enviar Control Change MIDI")
+            return
+        }
+        val p = inPort ?: return status("Sem conexão")
+        p.send(bytes, 0, bytes.size)
+    }
+
     fun sendHex(hex: String) {
         val clean = hex.replace(" ", "")
         if (clean.length % 2 != 0) return status("Hex inválido")
